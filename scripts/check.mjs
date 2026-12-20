@@ -3,9 +3,15 @@ import { createHash } from "node:crypto";
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Script } from "node:vm";
-import { data, outputs, read, root } from "./sync_public.mjs";
+import { data, localMedia, outputs, read, root } from "./sync_public.mjs";
 
 for (const [name, content] of Object.entries(outputs())) {
+  // An image-only upload can precede the next offline catalogue refresh.
+  if (name === "data/local-media.js") {
+    const snapshot = JSON.parse(read(name).slice("window.ATLAS_LOCAL_MEDIA = ".length, -2));
+    assert.equal(read(name), localMedia(snapshot?.paths || []), name);
+    continue;
+  }
   assert.equal(read(name), content, "Run node scripts/sync_atlas.mjs to refresh " + name);
 }
 const app = read("app.js");
@@ -75,9 +81,45 @@ function list(dir = "") {
 list();
 const permitted = new Set(read(".gitignore").split("\n")
   .filter(s => s.startsWith("!/") && !s.endsWith("/")).map(s => s.slice(2)));
+const manual = JSON.parse(read("data/manual-images.json"));
+const extraCredits = read("MANUAL-IMAGES.md");
+const optional = new Set();
+const ids = new Set();
+for (const row of manual.records) {
+  assert(!ids.has(row.id) && manual.credits[row.group]?.author && manual.credits[row.group].terms);
+  ids.add(row.id);
+  if (row.source) assert.match(row.source, /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[0-9a-f]{40}\//);
+  else assert.equal(row.group, "own");
+  assert.match(row.file, /^assets\/images\/[a-z0-9-]+\.(png|jpg|webp)$/);
+  assert.match(row.thumbFile, /^assets\/thumbs\/[a-z0-9-]+\.webp$/);
+  if (row.cutoutFile) {
+    assert.match(row.cutoutFile, /^assets\/cutouts\/[a-z0-9-]+\.png$/);
+    assert(row.qa?.method);
+  }
+  const credit = extraCredits.split("\n").find(s => s.startsWith("| " + row.id + " | " + row.group + " |"));
+  for (const name of [row.file, row.thumbFile, row.cutoutFile].filter(Boolean)) {
+    assert(!files.has(name) && !optional.has(name) && permitted.has(name), name);
+    assert(credit?.includes("`" + name + "`"), name);
+    const entry = manual.files[name];
+    assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    assert.match(entry.blob, /^[a-f0-9]{40}$/);
+    assert(Number.isSafeInteger(entry.bytes) && entry.bytes > 0);
+    optional.add(name);
+    if (!all.has(name)) permitted.delete(name);
+  }
+}
+assert.equal(ids.size, 108);
+assert.equal(optional.size, 271);
+assert.deepEqual(optional, new Set(Object.keys(manual.files)));
 assert.deepEqual(all, permitted, "Unexpected or absent public file");
 for (const name of all) {
-  if (files.has(name)) {
+  if (optional.has(name)) {
+    const bytes = readFileSync(resolve(root, name));
+    const entry = manual.files[name];
+    assert.equal(bytes.length, entry.bytes, name);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), entry.sha256, name);
+    assert.equal(createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex"), entry.blob, name);
+  } else if (files.has(name)) {
     const bytes = readFileSync(resolve(root, name));
     assert.equal(createHash("sha256").update(bytes).digest("hex"), files.get(name), name);
     assert(credits.includes("(" + name + ")"), "Credit missing for " + name);
@@ -124,6 +166,7 @@ function checkRecord(x) {
   Object.values(x).forEach(checkRecord);
 }
 checkRecord(data);
+for (const id of ids) assert(absent.has(id), id);
 const report = JSON.parse(read("data/cutout_qa.json"));
 const cutouts = JSON.parse(read("data/cutouts.json"));
 assert.deepEqual(Object.values(cutouts).sort(), [...files.keys()].filter(f => f.startsWith("assets/cutouts/")).sort());
@@ -218,4 +261,5 @@ for (const c of data.characters) {
 }
 assert.deepEqual(used, new Set(upstream.keys()));
 console.log("PASS", all.size, "files,", characters.size, "characters,", sources, "source/video entries,",
-  files.size, "verified artwork files,", absent.size, "omitted images");
+  files.size, "baseline artwork files,", [...optional].filter(f => all.has(f)).length, "manual files,",
+  absent.size - manual.records.filter(row => all.has(row.file)).length, "omitted images");

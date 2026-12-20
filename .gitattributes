@@ -2,3 +2,4 @@
 *.png binary
 *.webp binary
 *.bat text eol=crlf
+*.jpg binary

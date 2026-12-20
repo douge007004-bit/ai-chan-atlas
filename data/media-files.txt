@@ -1,0 +1,5 @@
+---
+layout: null
+---
+{% for file in site.static_files %}{% if file.path contains '/assets/' %}{{ file.path }}
+{% endif %}{% endfor %}

@@ -20,6 +20,7 @@ const read = (dir, name) => {
 };
 const fromLocal = name => read(root, name);
 const copyList = [
+  "MANUAL-IMAGES.md", "data/manual-images.json", "data/media-files.txt", "manual-images.js",
   "app.js", "styles.css", "cutout-check.css", "cutout-check.js", "package-lock.json",
   "启动AI娘图谱.bat", "停止AI娘图谱.bat", "同步到GitHub.bat",
   "scripts/local_server.mjs", "scripts/local_server.test.mjs", "scripts/watch_manual_cutouts.mjs",
@@ -60,7 +61,9 @@ function generate(dir) {
   pkg.scripts["sync:catalog"] = "node scripts/sync_public.mjs";
   pkg.scripts["check:release"] = "node scripts/check.mjs";
   write("package.json", json(pkg));
-  const html = fromLocal("index.html");
+  const addMedia = html => html.replace('<script defer src="data/characters.js"></script>',
+    '$&\n  <script defer src="data/local-media.js"></script>\n  <script defer src="manual-images.js"></script>');
+  const html = addMedia(fromLocal("index.html"));
   assert.equal(html.split("<!-- atlas-edition -->").length, 2, "index.html 缺少版本标记");
   write("index.html", html.replace("<!-- atlas-edition -->",
     '<meta name="atlas-edition" content="public">\n  ' +
@@ -68,18 +71,24 @@ function generate(dir) {
   write("data/characters.json", json(atlas));
   write("data/cutout_qa.json", json(report));
   write("data/cutouts.json", json(Object.fromEntries(report.records.map(r => [r.file, r.cutout]))));
-  const template = fromLocal("scripts/cutout-check.template.html").replace('href="favicon.ico"', 'href="assets/icon.svg"');
+  const template = addMedia(fromLocal("scripts/cutout-check.template.html")).replace('href="favicon.ico"', 'href="assets/icon.svg"');
   write("scripts/cutout-check.template.html", template);
   const marker = "/*__QA_PAYLOAD__*/{}";
   assert.equal(template.split(marker).length, 2);
   write("cutout-check.html", template.replace(marker, () => JSON.stringify(report).replaceAll("<", "\\u003c")));
   node(dir, "scripts/sync_public.mjs");
   planned.add("data/characters.js");
+  planned.add("data/local-media.js");
   planned.add("MISSING.md");
   const attrs = read(dir, ".gitattributes");
-  if (!attrs.includes("*.bat text eol=crlf")) write(".gitattributes", attrs.trimEnd() + "\n*.bat text eol=crlf\n");
+  const attributes = new Set(attrs.trimEnd().split("\n"));
+  attributes.add("*.bat text eol=crlf");
+  attributes.add("*.jpg binary");
+  write(".gitattributes", [...attributes].join("\n") + "\n");
   const rules = new Set(read(dir, ".gitignore").trimEnd().split("\n"));
   for (const name of [...planned].sort()) rules.add("!/" + name);
+  // Allow the maintainer to add verified images by hand. Never stage them here.
+  for (const name of Object.keys(JSON.parse(read(dir, "data/manual-images.json")).files)) rules.add("!/" + name);
   write(".gitignore", [...rules].join("\n") + "\n");
   for (const name of planned) {
     if (/\.(m?js)$/.test(name)) node(dir, "--check", name);
@@ -89,7 +98,7 @@ function generate(dir) {
   node(dir, "--test", "scripts/local_server.test.mjs", "scripts/public_catalog.test.mjs");
   git(dir, "add", "--", ...planned);
   const files = git(dir, "diff", "--cached", "--name-only", "-z").split("\0").filter(Boolean);
-  for (const name of files) assert(planned.has(name), "发现未列入发布范围的文件 " + name);
+  for (const name of files) assert(planned.has(name) && !name.startsWith("assets/"), "发现未列入发布范围的文件 " + name);
   assert(!git(dir, "diff", "--name-only"), "校验后存在额外改动");
   // Reserve IDs even for cancelled previews. A later edit cannot reassign a previously shared ID.
   const temp = mapping + "." + process.pid;
@@ -120,6 +129,19 @@ export function prepare(dir) {
   return generate(dir);
 }
 
+function onlyManualAdditions(base, remote) {
+  const manifest = path.join(repo, "data", "manual-images.json");
+  if (!fs.existsSync(manifest)) return false;
+  const { files } = JSON.parse(read(repo, "data/manual-images.json"));
+  const diff = git(repo, "diff", "--raw", "--no-abbrev", "--no-renames", "-z", base, remote, "--").split("\0");
+  if (diff.length < 3 || diff.at(-1) !== "") return false;
+  for (let i = 0; i < diff.length - 1; i += 2) {
+    const added = /^:000000 100644 0{40} ([a-f0-9]{40}) A$/.exec(diff[i]);
+    if (!added || files[diff[i + 1]]?.blob !== added[1]) return false;
+  }
+  return true;
+}
+
 async function main() {
   assert(process.argv.slice(2).every(arg => arg === "--preview"), "只支持 --preview");
   assert(fs.existsSync(mapping), "此入口仅用于已配置发布基线和编号表的维护者工作区。普通副本可使用 npm run sync。");
@@ -131,6 +153,11 @@ async function main() {
     if (remote !== base) {
       if (remote) {
         git(repo, "fetch", "--quiet", "origin", "main");
+        if (git(repo, "rev-parse", "FETCH_HEAD") === remote && onlyManualAdditions(base, remote)) {
+          git(repo, "merge", "--ff-only", remote);
+          console.log("已核对手动上传的图片，正在刷新文本预览。");
+          return await main();
+        }
         if (git(repo, "rev-parse", "FETCH_HEAD^{tree}") === tree && git(repo, "rev-parse", "FETCH_HEAD") === remote) {
           git(repo, "merge", "--ff-only", remote);
           console.log("远端内容与预览相同，已更新本地发布基线。");

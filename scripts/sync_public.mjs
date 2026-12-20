@@ -1,5 +1,5 @@
 // Regenerate the offline bundle and catalogue from the public data only.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
@@ -49,8 +49,8 @@ export function catalogue(atlas) {
     return "| " + id + " | " + [...item.works].join("<br>") + " | " + sources + " |";
   });
   return [
-    "# 未附图索引", "",
-    "以下 " + missing.size + " 张原图未随本版发布，对应的透明图、缩略图也未附带。项目尚未逐一确认再分发许可。原图在多个栏目出现时合并列出。", "",
+    "# 首批以外的作品索引", "",
+    "以下 " + missing.size + " 张原图按稳定编号归并。已核对的补充作品见[手动上传清单](MANUAL-IMAGES.md)，到位后沿用原编号显示。其余作品仅保留索引。", "",
     "来源沿用各条目记录，包括相关作品、视频和合集。同一张图的多条记录可能指向不同页面。标为“暂无公开链接”或“仅相关页面”的作品缺少独立来源。", "",
     "本表由公开数据生成。更正署名或链接时，请更新 [角色和作品数据](data/characters.json) 并运行同步脚本。", "",
     "| 图像编号 | 出现位置与署名 | 已有来源或相关页面 |",
@@ -58,8 +58,17 @@ export function catalogue(atlas) {
   ].join("\n");
 }
 
+export function localMedia(snapshot) {
+  const { credits, records, files } = JSON.parse(read("data/manual-images.json"));
+  const paths = Object.keys(files).filter(p => (!snapshot || snapshot.includes(p)) && existsSync(resolve(root, p)));
+  const present = records.filter(r => paths.includes(r.file));
+  const bundle = present.length ? { credits, records: present, paths } : null;
+  return "window.ATLAS_LOCAL_MEDIA = " + JSON.stringify(bundle) + ";\n";
+}
+
 export function outputs() {
   return {
+    "data/local-media.js": localMedia(),
     "data/characters.js": "window.ATLAS_DATA = " + JSON.stringify(data, null, 2) + ";\n",
     "MISSING.md": catalogue(data)
   };

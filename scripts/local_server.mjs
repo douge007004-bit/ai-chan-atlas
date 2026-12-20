@@ -1137,7 +1137,7 @@ function isPublicPath(relative, ext) {
   if (parts.some(part => !part || part.startsWith(".") || /[. ]$/.test(part))) return false;
   if (parts.length === 1 || parts[0] === "assets") return true;
   if (parts.length !== 2) return false;
-  if (parts[0] === "data") return ext === ".json" || parts[1] === "characters.js";
+  if (parts[0] === "data") return ext === ".json" || ["characters.js", "local-media.js", "media-files.txt"].includes(parts[1]);
   return parts[0] === "inbox_duplicates" && IMAGE_EXTS.has(ext);
 }
 
@@ -1166,6 +1166,20 @@ async function handleStatic(req, res, pathname) {
   if (path.relative(filename, real) !== "") return sendError(res, 403);
   const stat = await fs.promises.stat(real, { bigint: true });
   if (!stat.isFile()) return sendError(res, 404);
+  if (relative === "data/media-files.txt") {
+    // Serve the same inventory that GitHub Pages builds from site.static_files.
+    const listed = readJsonClean(path.join(ROOT, "data", "manual-images.json"))?.files || {};
+    const dirs = ["images", "thumbs", "cutouts"];
+    const groups = await Promise.all(dirs.map(async dir => {
+      const folder = path.join(ROOT, "assets", dir);
+      if (path.relative(folder, await fs.promises.realpath(folder)) !== "") return [];
+      const entries = await fs.promises.readdir(folder, { withFileTypes: true });
+      return entries.filter(e => e.isFile() && /^[a-z0-9-]+\.(?:jpg|png|webp)$/.test(e.name))
+        .map(e => "assets/" + dir + "/" + e.name);
+    }));
+    res.writeHead(200, { "Content-Type": MIME_TYPES[ext], "Cache-Control": "no-store" });
+    return res.end(groups.flat().filter(name => Object.hasOwn(listed, name)).join("\n"));
+  }
 
   const version = fileVersion(stat);
   const size = Number(stat.size);

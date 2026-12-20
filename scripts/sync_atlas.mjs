@@ -275,7 +275,8 @@ async function main() {
   fs.writeFileSync(jsonPath, serialized, "utf8");
   fs.writeFileSync(jsPath, `window.ATLAS_DATA = ${serialized.trimEnd()};\n`, "utf8");
   if (fs.existsSync(path.join(root, "assets", "UPSTREAM.tsv"))) {
-    const { catalogue } = await import("./sync_public.mjs");
+    const { catalogue, localMedia } = await import("./sync_public.mjs");
+    fs.writeFileSync(path.join(root, "data", "local-media.js"), localMedia());
     fs.writeFileSync(path.join(root, "MISSING.md"), catalogue(data));
   }
 

@@ -720,7 +720,7 @@
       const primarySrc = (Array.isArray(item.images) && item.images[0]) || item.cutoutFile || item.file;
       return {
         src: primarySrc,
-        sourceUrl: item.sourceUrl,
+        sourceUrl: item.originalSources?.[0] || item.originalSource || item.sourceUrl,
         workId: item.id,
         alt: item.title,
         caption: `${item.title}${creatorNote}${suffix}`,
@@ -1158,7 +1158,7 @@
       const isCutout = isBundled(src) && src.includes("/cutouts/");
       return {
         src,
-        sourceUrl: cp.sourceUrl,
+        sourceUrl: cp.originalSources?.[idx] || cp.sourceUrl,
         alt: `${cp.title} · ${cp.subtitle}`,
         caption: `${cp.title} · ${cp.subtitle}${suffix}`,
         isCutout
@@ -1703,9 +1703,10 @@
     renderRelatedCouples(character);
     renderRelatedPeers(character);
     renderRelatedMedia(character);
-    els.modalAttribution.textContent = character.attribution || (character.designSource
-      ? "随附图像和上方设定摘要来自 @甶丶，按 CC BY-NC-SA 4.0 共享。图谱摘编设定、去背并制作缩略图。其他条目仅列出处。"
-      : "此档案只列索引。署名和链接沿用作品记录，未确认图片或原作文字的再分发许可。");
+    const credits = new Set(character.variants.filter(v => v.licenseNote).map(v => v.creator + " · " + v.licenseNote));
+    if (character.designSource) credits.add("首批设计和设定摘要来自 @甶丶，按 CC BY-NC-SA 4.0 共享。图谱摘编设定、去背并制作缩略图。");
+    els.modalAttribution.textContent = character.attribution || [...credits].join(" ｜ ") ||
+      "此档案只列索引。署名和链接沿用作品记录。";
 
     els.modalVideos.replaceChildren();
     if (character.designSource) {
@@ -2470,6 +2471,7 @@
     document.getElementById("localCredits").hidden = publicEdition;
     try {
       const data = await loadData();
+      if (publicEdition) (await window.atlasMediaReady)?.(data);
       state.data = { ...data, characters: data.characters.map(prepareCharacter) };
       // Keep variant indices stable for existing deep links.
       state.data.characters.sort((a, b) => Number(isBundled(b.lead.file)) - Number(isBundled(a.lead.file)));

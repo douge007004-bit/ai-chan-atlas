@@ -866,6 +866,7 @@ async function refreshQaDataFromServer() {
       return res.json();
     }));
     if (request !== qaRequest || !Array.isArray(fresh?.records)) return;
+    (await window.atlasMediaReady)?.(atlas, fresh);
     indexVariants(atlas);
     const current = new Map(QA_DATA.records.map(r => [r.cutout, r]));
     QA_DATA.records = fresh.records.map(r => {
@@ -1394,11 +1395,18 @@ clearDupBtn.addEventListener("click", async () => {
   }
 });
 
-indexVariants(window.ATLAS_DATA);
-selectSegment("bgSwitch", "bg", document.body.className);
-selectSegment("methodFilter", "method", activeMethod);
-updateSummaryAndCounts();
-render();
+async function startWorkbench() {
+  (await window.atlasMediaReady)?.(window.ATLAS_DATA, QA_DATA);
+  for (const row of QA_DATA.records) {
+    if (row.method === "manual") manualSet.add(row.cutout.split("/").pop().toLowerCase());
+  }
+  indexVariants(window.ATLAS_DATA);
+  selectSegment("bgSwitch", "bg", document.body.className);
+  selectSegment("methodFilter", "method", activeMethod);
+  updateSummaryAndCounts();
+  render();
+}
+startWorkbench();
 const isLocalHostEnv =
   window.location.protocol !== "file:" &&
   (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");

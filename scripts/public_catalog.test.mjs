@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { projectCatalogue, publicQA } from "./public_catalog.mjs";
+import resolveMedia from "../manual-images.js";
 
 const first = { file: "assets/images/first.png", label: "立绘", creator: "作者",
   cutoutFile: "assets/cutouts/first.png", remoteUrl: "https://example.invalid/private",
@@ -11,6 +12,32 @@ const local = { meta: { updatedAt: "2026-12-18", private: true },
   comics: [{ id: "comic", cover: first.file, pages: [{ ...first, caption: "hidden" }] }],
   memes: [], derivatives: [], realistic3d: [] };
 const previous = { meta: {}, characters: [] };
+
+test("manual uploads activate only present files and preserve individual gallery slots", () => {
+  const id = "omitted-0001";
+  const row = { id, group: "art", file: first.file, cutoutFile: first.cutoutFile, thumbFile: "assets/thumbs/first.webp",
+    qa: { method: "manual" }, source: "https://example.org/original" };
+  const manifest = { credits: { art: { author: "作者", terms: "署名" } }, records: [row] };
+  const album = { file: id, images: [id, "omitted-0002"] };
+  const atlas = { characters: [{ name: "甲", variants: [{ file: id }] }], couples: [{ images: [id] }], memes: [album] };
+  const qa = { records: [], counts: {} };
+  const before = structuredClone(atlas);
+  resolveMedia(manifest, [row.thumbFile, row.cutoutFile])(atlas, qa);
+  assert.deepEqual(atlas, before);
+  resolveMedia(manifest, [row.file])(before, qa);
+  assert.equal(before.couples[0].images[0], row.file);
+  assert.equal(before.characters[0].variants[0].thumbFile, undefined);
+  assert.equal(qa.records.length, 0);
+  const apply = resolveMedia(manifest, [row.file, row.cutoutFile, row.thumbFile]);
+  apply(atlas, qa);
+  apply(atlas, qa);
+  assert.equal(qa.counts.manual, 1);
+  assert.equal(atlas.couples[0].images[0], row.cutoutFile);
+  assert.equal(atlas.couples[0].originalSources[0], row.source);
+  assert.deepEqual(album.images, [row.file, "omitted-0002"]);
+  assert.deepEqual(album.thumbFiles, [row.thumbFile, undefined]);
+  assert.equal(album.creator, "作者");
+});
 
 test("artwork, cutouts and comics share one stable index and exclude private fields", () => {
   const ids = {};
