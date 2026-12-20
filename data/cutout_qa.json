@@ -332,7 +332,7 @@
       "label": "红围巾 3D 全身立绘（GenderSwapAI 补全）",
       "method": "birefnet-general+pymatting",
       "cleaned_islands": 21,
-      "border_transparent_ratio": 1.0,
+      "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.2822551727294922,
       "transparent_ratio": 0.7137190500895182,
       "width": 1024,
@@ -2234,5 +2234,13 @@
       "label": "万粉贺图 薇拉塔希顿",
       "reason": "skip_list"
     }
-  ]
+  ],
+  "counts": {
+    "total": 125,
+    "birefnet": 96,
+    "native": 28,
+    "manual": 1,
+    "failed": 0,
+    "skipped": 101
+  }
 }

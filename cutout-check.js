@@ -173,15 +173,25 @@ function showToast(msg, type = "info", duration = 3600) {
 }
 
 function updateSummaryAndCounts() {
-  const c = QA_DATA.counts;
-  const manualCnt = QA_DATA.records.filter(isManualLocked).length;
-  const unlockedCnt = QA_DATA.records.length - manualCnt;
+  const records = Array.isArray(QA_DATA.records) ? QA_DATA.records : [];
+  const failed = Array.isArray(QA_DATA.failed) ? QA_DATA.failed : [];
+  const skipped = Array.isArray(QA_DATA.skipped) ? QA_DATA.skipped : [];
+  const c = QA_DATA.counts || {
+    total: records.length,
+    birefnet: records.filter(r => r.method && r.method.startsWith("birefnet")).length,
+    native: records.filter(r => r.method === "native-rgba").length,
+    manual: records.filter(r => r.method === "manual").length,
+    failed: failed.length,
+    skipped: skipped.length
+  };
+  const manualCnt = records.filter(isManualLocked).length;
+  const unlockedCnt = records.length - manualCnt;
   summary.textContent = `共 ${c.total} 张 · 原生透明 ${c.native} · 自动去背 ${c.birefnet} · 手动精修 ${manualCnt} · 排除 ${c.skipped} · 未通过 ${c.failed}`;
   filterUnlockedBtn.textContent = `未锁定 ${unlockedCnt}`;
   filterManualBtn.textContent = `已精修 ${manualCnt}`;
-  failedBox.hidden = !QA_DATA.failed.length;
+  failedBox.hidden = !failed.length;
   failedBox.innerHTML = failedBox.hidden ? "" : "<strong>未通过 Alpha 门禁，已回退原图</strong><ul>" +
-    QA_DATA.failed.map(f => `<li>${escapeHtml(f.file)}（${escapeHtml(f.label)}） ${escapeHtml(f.reasons.join("；"))}</li>`).join("") +
+    failed.map(f => `<li>${escapeHtml(f.file)}（${escapeHtml(f.label)}） ${escapeHtml(f.reasons.join("；"))}</li>`).join("") +
     "</ul>";
 }
 
