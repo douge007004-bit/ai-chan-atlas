@@ -80,14 +80,50 @@ function indexVariants(data) {
   }
 }
 
+function isLocalAssetEnv() {
+  const proto = window.location.protocol;
+  const host = (window.location.hostname || "").toLowerCase();
+  return (
+    proto === "file:" ||
+    host === "" ||
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "::1" ||
+    host === "[::1]"
+  );
+}
+
+function toWebpAsset(src) {
+  if (typeof src !== "string") return null;
+  const match = /^assets\/(images|thumbs|cutouts)\/(.+)\.(png|jpe?g|webp|gif|bmp)$/i.exec(src);
+  if (!match) return null;
+  return `assets_webp/${match[1]}/${match[2]}.webp`;
+}
+
 // The editor must only receive a full-resolution cutout, never a thumbnail or source background.
 function applyImageFallback(img, variant, preferThumb = false, onFailure = null) {
-  const chain = [
+  const localEnv = isLocalAssetEnv();
+  const rawChain = [
     preferThumb && variant.thumbFile,
     variant.cutoutFile,
     variant.file
   ].filter(Boolean);
+  const chain = [];
+  const seen = new Set();
+  for (const rawSrc of rawChain) {
+    const webpSrc = toWebpAsset(rawSrc);
+    const candidates = localEnv
+      ? [rawSrc, webpSrc]
+      : [webpSrc || rawSrc];
+    for (const candidate of candidates) {
+      if (candidate && !seen.has(candidate)) {
+        seen.add(candidate);
+        chain.push(candidate);
+      }
+    }
+  }
   const version = imageVersions[(variant.cutoutFile || "").split("/").pop()];
+  img.hidden = false;
   img.referrerPolicy = "no-referrer";
   img.decoding = "async";
   img.onerror = () => {
@@ -97,6 +133,8 @@ function applyImageFallback(img, variant, preferThumb = false, onFailure = null)
       return;
     }
     img.onerror = null;
+    img.removeAttribute("src");
+    img.hidden = true;
     if (onFailure) onFailure();
   };
   img.onerror();
@@ -861,7 +899,7 @@ async function refreshQaDataFromServer() {
   const request = ++qaRequest;
   try {
     const [fresh, atlas] = await Promise.all(["cutout_qa", "characters"].map(async name => {
-      const res = await fetch("/data/" + name + ".json", { cache: "no-store" });
+      const res = await fetch("./data/" + name + ".json", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     }));

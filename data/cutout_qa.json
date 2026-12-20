@@ -53,6 +53,708 @@
       "height": 1792
     },
     {
+      "file": "antigravity-portrait.jpg",
+      "cutout": "assets/cutouts/antigravity-portrait.png",
+      "character": "Antigravity 娘",
+      "label": "反重力虹彩猫娘单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 173,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.39939632072161857,
+      "transparent_ratio": 0.5875868845623865,
+      "width": 941,
+      "height": 1672
+    },
+    {
+      "file": "ascend-portrait.png",
+      "cutout": "assets/cutouts/ascend-portrait.png",
+      "character": "华为昇腾娘",
+      "label": "华为昇腾娘立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.43113284640842015,
+      "transparent_ratio": 0.5614395141601562,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "aws-portrait.jpg",
+      "cutout": "assets/cutouts/aws-portrait.png",
+      "character": "AWS 娘",
+      "label": "Lambda 橙狐单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 135,
+      "border_transparent_ratio": 0.9972622027534418,
+      "opaque_subject_ratio": 0.5035502115885416,
+      "transparent_ratio": 0.4848620096842448,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "azure-solo-design.png",
+      "cutout": "assets/cutouts/azure-solo-design.png",
+      "character": "Azure 娘 / Microsoft Azure",
+      "label": "银蓝水手服单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.279591222692419,
+      "transparent_ratio": 0.7092536078559027,
+      "width": 5760,
+      "height": 7680
+    },
+    {
+      "file": "claude-halloween.png",
+      "cutout": "assets/cutouts/claude-halloween.png",
+      "character": "Claude 娘",
+      "label": "万圣节中式僵尸",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 0.998357321652065,
+      "opaque_subject_ratio": 0.5511483086480035,
+      "transparent_ratio": 0.4275224473741319,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "claude-maid.png",
+      "cutout": "assets/cutouts/claude-maid.png",
+      "character": "Claude 娘",
+      "label": "被封号女仆装",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 184,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.54163572523329,
+      "transparent_ratio": 0.4530877007378472,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "claude-portrait.jpg",
+      "cutout": "assets/cutouts/claude-portrait.png",
+      "character": "Claude 娘",
+      "label": "初版立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 42,
+      "border_transparent_ratio": 0.9846885207652823,
+      "opaque_subject_ratio": 0.5546362233716388,
+      "transparent_ratio": 0.4365246203518653,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "cloudflare-portrait.jpg",
+      "cutout": "assets/cutouts/cloudflare-portrait.png",
+      "character": "Cloudflare 娘",
+      "label": "云端大祭司单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 27,
+      "border_transparent_ratio": 0.9705100125156445,
+      "opaque_subject_ratio": 0.5503188239203559,
+      "transparent_ratio": 0.4366166856553819,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "codex-portrait.png",
+      "cutout": "assets/cutouts/codex-portrait.png",
+      "character": "Codex 娘",
+      "label": "机械龙娘单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 775,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4969125032088307,
+      "transparent_ratio": 0.4962649712007445,
+      "width": 1696,
+      "height": 2352
+    },
+    {
+      "file": "comfyui-portrait.jpg",
+      "cutout": "assets/cutouts/comfyui-portrait.png",
+      "character": "ComfyUI 娘",
+      "label": "连线工程师单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 130,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3902337175660628,
+      "transparent_ratio": 0.5965378376866716,
+      "width": 941,
+      "height": 1672
+    },
+    {
+      "file": "copilot-github.png",
+      "cutout": "assets/cutouts/copilot-github.png",
+      "character": "Copilot 双子",
+      "label": "GitHub Copilot 飞行员",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4957711961534288,
+      "transparent_ratio": 0.49800025092230904,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "copilot-ms.png",
+      "cutout": "assets/cutouts/copilot-ms.png",
+      "character": "Copilot 双子",
+      "label": "Microsoft Copilot",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.44745975070529515,
+      "transparent_ratio": 0.5012520684136285,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "cursor-gothic-solo.png",
+      "cutout": "assets/cutouts/cursor-gothic-solo.png",
+      "character": "Cursor 娘",
+      "label": "白发哥特法师 · 原设",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.35186860261140046,
+      "transparent_ratio": 0.6338134991681135,
+      "width": 5760,
+      "height": 7680
+    },
+    {
+      "file": "cursor-solo-design.png",
+      "cutout": "assets/cutouts/cursor-solo-design.png",
+      "character": "Cursor 娘",
+      "label": "机能风皮肤",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 115,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3145260370562559,
+      "transparent_ratio": 0.6677979660775516,
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "file": "deepseek-flash.png",
+      "cutout": "assets/cutouts/deepseek-flash.png",
+      "character": "DeepSeek 娘",
+      "label": "V4.1 Flash 小肥鱼插画",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 0.9977315394242804,
+      "opaque_subject_ratio": 0.4417283799913194,
+      "transparent_ratio": 0.550927480061849,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "deepseek-halloween.png",
+      "cutout": "assets/cutouts/deepseek-halloween.png",
+      "character": "DeepSeek 娘",
+      "label": "万圣节女巫装",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.6073443094889323,
+      "transparent_ratio": 0.3770734998914931,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "deepseek-harness.png",
+      "cutout": "assets/cutouts/deepseek-harness.png",
+      "character": "DeepSeek 娘",
+      "label": "DeepSeek Harness",
+      "method": "birefnet-massive+pymatting",
+      "cleaned_islands": 322,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4028005176209774,
+      "transparent_ratio": 0.586480329894391,
+      "width": 941,
+      "height": 1672
+    },
+    {
+      "file": "deepseek-portrait-1.jpg",
+      "cutout": "assets/cutouts/deepseek-portrait-1.png",
+      "character": "DeepSeek 娘",
+      "label": "初版长裙女仆立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 368,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5013915167914497,
+      "transparent_ratio": 0.4920209248860677,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "deepseek-portrait-2.jpg",
+      "cutout": "assets/cutouts/deepseek-portrait-2.png",
+      "character": "DeepSeek 娘",
+      "label": "短裙女仆立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 596,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4332526155220446,
+      "transparent_ratio": 0.5616173559381056,
+      "width": 1536,
+      "height": 2752
+    },
+    {
+      "file": "deepseek-v4f.png",
+      "cutout": "assets/cutouts/deepseek-v4f.png",
+      "character": "DeepSeek 娘",
+      "label": "V4F 视觉模型单片眼镜",
+      "method": "birefnet-massive+pymatting",
+      "cleaned_islands": 310,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.43370735349675565,
+      "transparent_ratio": 0.5576466368078072,
+      "width": 937,
+      "height": 1678
+    },
+    {
+      "file": "docker-solo-design.png",
+      "cutout": "assets/cutouts/docker-solo-design.png",
+      "character": "Docker 娘",
+      "label": "蓝鲸船长单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.2854275173611111,
+      "transparent_ratio": 0.7027382405598959,
+      "width": 5760,
+      "height": 7680
+    },
+    {
+      "file": "doubao-genderswapai-3d.webp",
+      "cutout": "assets/cutouts/doubao-genderswapai-3d.png",
+      "character": "豆包娘",
+      "label": "红围巾 3D 全身立绘（GenderSwapAI 补全）",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 21,
+      "border_transparent_ratio": 1.0,
+      "opaque_subject_ratio": 0.2822551727294922,
+      "transparent_ratio": 0.7137190500895182,
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "file": "elevenlabs-portrait.jpg",
+      "cutout": "assets/cutouts/elevenlabs-portrait.png",
+      "character": "ElevenLabs 娘",
+      "label": "声纹读本耳机少女单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 181,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.34177864922417533,
+      "transparent_ratio": 0.6524264017740885,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "ergo-portrait.png",
+      "cutout": "assets/cutouts/ergo-portrait.png",
+      "character": "Amazon Ergo 娘",
+      "label": "磁浮星芒机能单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 377,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4184707330197704,
+      "transparent_ratio": 0.5717125717474489,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "ernie-portrait.webp",
+      "cutout": "assets/cutouts/ernie-portrait.png",
+      "character": "文心一言娘",
+      "label": "轮椅学究单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 203,
+      "border_transparent_ratio": 0.8719365206910406,
+      "opaque_subject_ratio": 0.6228702407614781,
+      "transparent_ratio": 0.35750139977603584,
+      "width": 893,
+      "height": 1600
+    },
+    {
+      "file": "gemini-argon.png",
+      "cutout": "assets/cutouts/gemini-argon.png",
+      "character": "Gemini 娘家族",
+      "label": "Gemini 4 Argon 氩",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.46552742852105033,
+      "transparent_ratio": 0.5102632310655382,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "gemini-carbon.png",
+      "cutout": "assets/cutouts/gemini-carbon.png",
+      "character": "Gemini 娘家族",
+      "label": "Gemini 4 Carbon 碳",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5760510762532552,
+      "transparent_ratio": 0.4151352776421441,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "gemini-fuzhu-gluon.png",
+      "cutout": "assets/cutouts/gemini-fuzhu-gluon.png",
+      "character": "Gemini 娘家族",
+      "label": "Gluon · 三色胶子",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 158,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3169314845078656,
+      "transparent_ratio": 0.6750085532259779,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "gemini-fuzhu-helium.png",
+      "cutout": "assets/cutouts/gemini-fuzhu-helium.png",
+      "character": "Gemini 娘家族",
+      "label": "Helium · 气球与金色裙摆",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 144,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3737319634885204,
+      "transparent_ratio": 0.6173207808514031,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "gemini-fuzhu-hydrogen.png",
+      "cutout": "assets/cutouts/gemini-fuzhu-hydrogen.png",
+      "character": "Gemini 娘家族",
+      "label": "Hydrogen · 蓝色原子轨道",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 185,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3685394079506803,
+      "transparent_ratio": 0.6238864198022959,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "gemini-fuzhu-titanium.png",
+      "cutout": "assets/cutouts/gemini-fuzhu-titanium.png",
+      "character": "Gemini 娘家族",
+      "label": "Titanium · 银甲长剑",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 175,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4478377776892007,
+      "transparent_ratio": 0.5405422911352041,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "gemini-galgame.webp",
+      "cutout": "assets/cutouts/gemini-galgame.png",
+      "character": "Gemini 娘家族",
+      "label": "双棱镜转译者 Galgame 立绘（JAdpp）",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3976593017578125,
+      "transparent_ratio": 0.5835793813069662,
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "file": "gemini-hydrogen.png",
+      "cutout": "assets/cutouts/gemini-hydrogen.png",
+      "character": "Gemini 娘家族",
+      "label": "Gemini 4 Hydrogen 氢",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.29229482014973956,
+      "transparent_ratio": 0.7015215555826823,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "gemini-portrait.jpg",
+      "cutout": "assets/cutouts/gemini-portrait.png",
+      "character": "Gemini 娘家族",
+      "label": "初代哈基米单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 15,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4305871771287548,
+      "transparent_ratio": 0.5579310572424601,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "gemini-pro-v1-sit.jpg",
+      "cutout": "assets/cutouts/gemini-pro-v1-sit.png",
+      "character": "Gemini 娘家族",
+      "label": "Gemini Pro ver1.00 坐姿差分",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 7,
+      "border_transparent_ratio": 0.9257605021728633,
+      "opaque_subject_ratio": 0.5233491821985545,
+      "transparent_ratio": 0.4676635602890833,
+      "width": 880,
+      "height": 1195
+    },
+    {
+      "file": "gemini-pro-v1-stand.jpg",
+      "cutout": "assets/cutouts/gemini-pro-v1-stand.png",
+      "character": "Gemini 娘家族",
+      "label": "Gemini Pro ver1.00 星空长袍立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 123,
+      "border_transparent_ratio": 0.9529400157853196,
+      "opaque_subject_ratio": 0.5325266096755984,
+      "transparent_ratio": 0.45739591332339974,
+      "width": 1076,
+      "height": 1462
+    },
+    {
+      "file": "gemma-portrait.png",
+      "cutout": "assets/cutouts/gemma-portrait.png",
+      "character": "Gemma 娘",
+      "label": "科技蓝图猫娘单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 252,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3694914733471514,
+      "transparent_ratio": 0.6230406469228317,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "git-gitee.png",
+      "cutout": "assets/cutouts/git-gitee.png",
+      "character": "Git 三姐妹",
+      "label": "Gitee 娘",
+      "method": "birefnet-massive+pymatting",
+      "cleaned_islands": 533,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4176839192708333,
+      "transparent_ratio": 0.5720854865180122,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "git-github.png",
+      "cutout": "assets/cutouts/git-github.png",
+      "character": "Git 三姐妹",
+      "label": "GitHub 娘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 245,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3613162570529514,
+      "transparent_ratio": 0.632409413655599,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "git-gitlab.png",
+      "cutout": "assets/cutouts/git-gitlab.png",
+      "character": "Git 三姐妹",
+      "label": "GitLab 娘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 167,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3633694118923611,
+      "transparent_ratio": 0.6311463250054253,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "glm-54.png",
+      "cutout": "assets/cutouts/glm-54.png",
+      "character": "GLM 娘",
+      "label": "GLM 5.4 戏剧主题",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4093187120225694,
+      "transparent_ratio": 0.581679450141059,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "glm-fuzhu-54.png",
+      "cutout": "assets/cutouts/glm-fuzhu-54.png",
+      "character": "GLM 娘",
+      "label": "GLM 5.4 · 托星狐娘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 139,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5244485245269983,
+      "transparent_ratio": 0.4658622482196003,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "glm-fuzhu-55.png",
+      "cutout": "assets/cutouts/glm-fuzhu-55.png",
+      "character": "GLM 娘",
+      "label": "GLM 5.5 · 摘下眼罩的狐娘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 290,
+      "border_transparent_ratio": 0.9974457215836526,
+      "opaque_subject_ratio": 0.5419523278061225,
+      "transparent_ratio": 0.4456953191432823,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "glm-fuzhu-flash.png",
+      "cutout": "assets/cutouts/glm-fuzhu-flash.png",
+      "character": "GLM 娘",
+      "label": "GLM Flash · 蓝色怀表与侧马尾",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 374,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.26889972297512754,
+      "transparent_ratio": 0.7235485258556548,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "glm-halloween.png",
+      "cutout": "assets/cutouts/glm-halloween.png",
+      "character": "GLM 娘",
+      "label": "万圣节皮肤",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5659031338161893,
+      "transparent_ratio": 0.4236649407280816,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "glm-portrait.jpg",
+      "cutout": "assets/cutouts/glm-portrait.png",
+      "character": "GLM 娘",
+      "label": "初版单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 260,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.46593136257595485,
+      "transparent_ratio": 0.5263548956976997,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "glm-zcode.png",
+      "cutout": "assets/cutouts/glm-zcode.png",
+      "character": "GLM 娘",
+      "label": "衍生角色 Zcode 工程师狐娘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 75,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4426625569661458,
+      "transparent_ratio": 0.5505337185329862,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "gpt-4th.png",
+      "cutout": "assets/cutouts/gpt-4th.png",
+      "character": "ChatGPT 娘",
+      "label": "GPT 四周年新装",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.6123572455512153,
+      "transparent_ratio": 0.3810933430989583,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "gpt-fuzhu-astra63.png",
+      "cutout": "assets/cutouts/gpt-fuzhu-astra63.png",
+      "character": "ChatGPT 娘",
+      "label": "Astra 6.3 · 紫翼白龙",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 259,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5942789713541666,
+      "transparent_ratio": 0.39454163012861393,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "gpt-halloween.png",
+      "cutout": "assets/cutouts/gpt-halloween.png",
+      "character": "ChatGPT 娘",
+      "label": "万圣节木乃伊",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5375188191731771,
+      "transparent_ratio": 0.45274904039171004,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "gpt-image2.webp",
+      "cutout": "assets/cutouts/gpt-image2.png",
+      "character": "ChatGPT 娘",
+      "label": "Image 2 黑龙娘单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 89,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5192091265397536,
+      "transparent_ratio": 0.470261758118701,
+      "width": 893,
+      "height": 1600
+    },
+    {
+      "file": "gpt-portrait.jpg",
+      "cutout": "assets/cutouts/gpt-portrait.png",
+      "character": "ChatGPT 娘",
+      "label": "初版白龙娘立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 19,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5892625557359799,
+      "transparent_ratio": 0.40011312795239823,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "grok-portrait.jpg",
+      "cutout": "assets/cutouts/grok-portrait.png",
+      "character": "Grok 娘",
+      "label": "初版巨斧立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 25,
+      "border_transparent_ratio": 0.9786805879608026,
+      "opaque_subject_ratio": 0.5557816379754118,
+      "transparent_ratio": 0.43328277824461,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "hermes-chan-happy.png",
+      "cutout": "assets/cutouts/hermes-chan-happy.png",
+      "character": "Hermes 娘",
+      "label": "官方终端伴随精灵 · 开心形态",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.37349759615384615,
+      "transparent_ratio": 0.6125050080128205,
+      "width": 192,
+      "height": 208
+    },
+    {
       "file": "hermes-fuzhu-chibi-a.png",
       "cutout": "assets/cutouts/hermes-fuzhu-chibi-a.png",
       "character": "Hermes 娘",
@@ -103,6 +805,123 @@
       "transparent_ratio": 0.5995666088701106,
       "width": 1344,
       "height": 1792
+    },
+    {
+      "file": "hf-portrait.png",
+      "cutout": "assets/cutouts/hf-portrait.png",
+      "character": "Hugging Face 娘",
+      "label": "金发笑脸背包单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4539053175184462,
+      "transparent_ratio": 0.5374599032931857,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "hunyuan-portrait.png",
+      "cutout": "assets/cutouts/hunyuan-portrait.png",
+      "character": "HY 混元娘",
+      "label": "富商之女单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 91,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5438173082139757,
+      "transparent_ratio": 0.44847191704644096,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "jev-portrait.png",
+      "cutout": "assets/cutouts/jev-portrait.png",
+      "character": "JEV 娘",
+      "label": "沉默裁判单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5136837429470487,
+      "transparent_ratio": 0.4806251525878906,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "kimi-fuzhu-k31-flash.png",
+      "cutout": "assets/cutouts/kimi-fuzhu-k31-flash.png",
+      "character": "Kimi 娘",
+      "label": "K3.1 Flash · 银色短笛",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 167,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.32071275775935376,
+      "transparent_ratio": 0.6702145946269132,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "kimi-fuzhu-k31-pro.png",
+      "cutout": "assets/cutouts/kimi-fuzhu-k31-pro.png",
+      "character": "Kimi 娘",
+      "label": "K3.1 Pro · 交响礼服与低音单簧管",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 162,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.48086111886160715,
+      "transparent_ratio": 0.5065610716943028,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "kimi-galgame.webp",
+      "cutout": "assets/cutouts/kimi-galgame.png",
+      "character": "Kimi 娘",
+      "label": "月读卷轴导航者 Galgame 立绘（JAdpp）",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.36884625752766925,
+      "transparent_ratio": 0.6217276255289713,
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "file": "kimi-halloween.png",
+      "cutout": "assets/cutouts/kimi-halloween.png",
+      "character": "Kimi 娘",
+      "label": "万圣节皮肤",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 0.9994524405506884,
+      "opaque_subject_ratio": 0.4191148546006944,
+      "transparent_ratio": 0.5696970621744791,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "kimi-portrait.jpg",
+      "cutout": "assets/cutouts/kimi-portrait.png",
+      "character": "Kimi 娘",
+      "label": "初版单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 160,
+      "border_transparent_ratio": 0.9848247809762203,
+      "opaque_subject_ratio": 0.5088200039333768,
+      "transparent_ratio": 0.48195436265733504,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "kiro-portrait.jpg",
+      "cutout": "assets/cutouts/kiro-portrait.png",
+      "character": "Kiro 娘",
+      "label": "紫发小幽灵单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 454,
+      "border_transparent_ratio": 0.7585200746965453,
+      "opaque_subject_ratio": 0.6980231233345445,
+      "transparent_ratio": 0.2973994765170785,
+      "width": 1536,
+      "height": 2752
     },
     {
       "file": "kling-fuzhu-chibi-a.png",
@@ -157,6 +976,292 @@
       "height": 1792
     },
     {
+      "file": "kling-solo-design.png",
+      "cutout": "assets/cutouts/kling-solo-design.png",
+      "character": "可灵娘",
+      "label": "翠色胶片单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 1,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.2564884622891744,
+      "transparent_ratio": 0.7336329221725464,
+      "width": 6144,
+      "height": 8192
+    },
+    {
+      "file": "ling-portrait.png",
+      "cutout": "assets/cutouts/ling-portrait.png",
+      "character": "蚂蚁百灵 Ling",
+      "label": "科技外骨骼单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 617,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.2814753605769231,
+      "transparent_ratio": 0.7131087624815089,
+      "width": 1664,
+      "height": 2496
+    },
+    {
+      "file": "llama-portrait.jpg",
+      "cutout": "assets/cutouts/llama-portrait.png",
+      "character": "Llama 娘",
+      "label": "初版立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.41779836018880206,
+      "transparent_ratio": 0.5736263186432594,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "llama-variant.jpg",
+      "cutout": "assets/cutouts/llama-variant.png",
+      "character": "Llama 娘",
+      "label": "服装差分",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 3,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.34781510700551116,
+      "transparent_ratio": 0.643846497055172,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "lobehub-portrait.png",
+      "cutout": "assets/cutouts/lobehub-portrait.png",
+      "character": "LobeHub 娘",
+      "label": "紫色长外套单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.38226064046223956,
+      "transparent_ratio": 0.6042751736111112,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "longcat-portrait.png",
+      "cutout": "assets/cutouts/longcat-portrait.png",
+      "character": "LongCat 娘",
+      "label": "科技配送风单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 443,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.43199604060374147,
+      "transparent_ratio": 0.5577546204028486,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "mai-portrait.png",
+      "cutout": "assets/cutouts/mai-portrait.png",
+      "character": "MAI 娘",
+      "label": "全息画师科研单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 287,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.43613106863839285,
+      "transparent_ratio": 0.5552239450467688,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "mercury-portrait.png",
+      "cutout": "assets/cutouts/mercury-portrait.png",
+      "character": "Mercury 娘",
+      "label": "极速扩散赛车骑手立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 383,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.42880394345238093,
+      "transparent_ratio": 0.5589296509619472,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "midjourney-portrait.jpg",
+      "cutout": "assets/cutouts/midjourney-portrait.png",
+      "character": "Midjourney 娘",
+      "label": "蓝海帆船舰长单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 99,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5429568820529513,
+      "transparent_ratio": 0.45165422227647567,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "mimo-portrait.png",
+      "cutout": "assets/cutouts/mimo-portrait.png",
+      "character": "小米 MiMo 娘",
+      "label": "初版单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.32356707255045575,
+      "transparent_ratio": 0.6640936533610026,
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "file": "minicpm-portrait.png",
+      "cutout": "assets/cutouts/minicpm-portrait.png",
+      "character": "面壁娘 MiniCPM",
+      "label": "冬日执剑人单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 220,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.34618061091624147,
+      "transparent_ratio": 0.647633662840136,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "minimax-fuzhu-fantasy.png",
+      "cutout": "assets/cutouts/minimax-fuzhu-fantasy.png",
+      "character": "MiniMax 娘",
+      "label": "奇幻形态 大档单人立绘（甶丶）",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 315,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5224572006536989,
+      "transparent_ratio": 0.4689393335459184,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "minimax-fuzhu-scifi.png",
+      "cutout": "assets/cutouts/minimax-fuzhu-scifi.png",
+      "character": "MiniMax 娘",
+      "label": "科幻导播形态 大档单人立绘（甶丶）",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 286,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.48195601482780615,
+      "transparent_ratio": 0.5093969228316326,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "minimax-m4.png",
+      "cutout": "assets/cutouts/minimax-m4.png",
+      "character": "MiniMax 娘",
+      "label": "Minimax M4 红章鱼新形象",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.389487796359592,
+      "transparent_ratio": 0.6045260959201388,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "minimax-portrait.jpg",
+      "cutout": "assets/cutouts/minimax-portrait.png",
+      "character": "MiniMax 娘",
+      "label": "初版海螺记者单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3372075871903767,
+      "transparent_ratio": 0.654191068900648,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "mistral-fuzhu-5-flash.png",
+      "cutout": "assets/cutouts/mistral-fuzhu-5-flash.png",
+      "character": "Mistral 娘",
+      "label": "Mistral 5 Flash · 法棍刺剑",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 137,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3367243137489371,
+      "transparent_ratio": 0.6536881842580783,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "mistral-fuzhu-5-nano.png",
+      "cutout": "assets/cutouts/mistral-fuzhu-5-nano.png",
+      "character": "Mistral 娘",
+      "label": "Mistral 5 Nano · 可颂双刀",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 143,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3890368403220663,
+      "transparent_ratio": 0.601275178039966,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "mistral-portrait.jpg",
+      "cutout": "assets/cutouts/mistral-portrait.png",
+      "character": "Mistral 娘",
+      "label": "法棍长剑单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 47,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5503504619436719,
+      "transparent_ratio": 0.4364369829510497,
+      "width": 941,
+      "height": 1672
+    },
+    {
+      "file": "moss-portrait.png",
+      "cutout": "assets/cutouts/moss-portrait.png",
+      "character": "MOSS 娘",
+      "label": "科技观测员单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 400,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.44759717399691357,
+      "transparent_ratio": 0.5465923461076817,
+      "width": 1728,
+      "height": 2592
+    },
+    {
+      "file": "muse-fuzhu-fantasy.png",
+      "cutout": "assets/cutouts/muse-fuzhu-fantasy.png",
+      "character": "Muse 娘",
+      "label": "Meta Muse 奇幻 Wonder Full 单人立绘（甶丶）",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 514,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5718084841358418,
+      "transparent_ratio": 0.41668867253932823,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "muse-fuzhu-scifi.png",
+      "cutout": "assets/cutouts/muse-fuzhu-scifi.png",
+      "character": "Muse 娘",
+      "label": "Meta Muse 科幻 Wonder Full 单人立绘（甶丶）",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 432,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4741053159545068,
+      "transparent_ratio": 0.5149702214870323,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "muse-portrait.png",
+      "cutout": "assets/cutouts/muse-portrait.png",
+      "character": "Muse 娘",
+      "label": "角色立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.37157948811848956,
+      "transparent_ratio": 0.62248780992296,
+      "width": 1152,
+      "height": 2048
+    },
+    {
       "file": "nanbeige-fuzhu-chibi-a.png",
       "cutout": "assets/cutouts/nanbeige-fuzhu-chibi-a.png",
       "character": "南北阁娘",
@@ -209,6 +1314,19 @@
       "height": 1792
     },
     {
+      "file": "nano-banana-cloak.png",
+      "cutout": "assets/cutouts/nano-banana-cloak.png",
+      "character": "Nano Banana 娘",
+      "label": "青绿披风版",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4673904267589389,
+      "transparent_ratio": 0.5156007304882737,
+      "width": 1530,
+      "height": 2720
+    },
+    {
       "file": "nano-banana-fuzhu-chibi-a.png",
       "cutout": "assets/cutouts/nano-banana-fuzhu-chibi-a.png",
       "character": "Nano Banana 娘",
@@ -259,16 +1377,862 @@
       "transparent_ratio": 0.6668530937765731,
       "width": 1344,
       "height": 1792
+    },
+    {
+      "file": "nano-banana-portrait.png",
+      "cutout": "assets/cutouts/nano-banana-portrait.png",
+      "character": "Nano Banana 娘",
+      "label": "常服立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 0.9999411210551107,
+      "opaque_subject_ratio": 0.3098483756247597,
+      "transparent_ratio": 0.6707876778162245,
+      "width": 1530,
+      "height": 2720
+    },
+    {
+      "file": "nemotron-portrait.png",
+      "cutout": "assets/cutouts/nemotron-portrait.png",
+      "character": "NVIDIA Nemotron 娘",
+      "label": "模块化涡轮架构师单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 257,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4916863473905187,
+      "transparent_ratio": 0.4986157060480442,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "novelai-portrait.png",
+      "cutout": "assets/cutouts/novelai-portrait.png",
+      "character": "NovelAI 娘",
+      "label": "原生透明背景立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5701272752549913,
+      "transparent_ratio": 0.42050933837890625,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "nvidia-solo-design.png",
+      "cutout": "assets/cutouts/nvidia-solo-design.png",
+      "character": "NVIDIA 娘",
+      "label": "黑皮衣与电路长裙 · 正比单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.2773466887297454,
+      "transparent_ratio": 0.7162394883897569,
+      "width": 5760,
+      "height": 7680
+    },
+    {
+      "file": "nvidia-sune67-gijinka.jpg",
+      "cutout": "assets/cutouts/nvidia-sune67-gijinka.png",
+      "character": "NVIDIA 娘",
+      "label": "Gijinka Nvidia 机甲拟人单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 39,
+      "border_transparent_ratio": 0.9818075117370892,
+      "opaque_subject_ratio": 0.3367169189453125,
+      "transparent_ratio": 0.6570343017578125,
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "file": "opencode-portrait.png",
+      "cutout": "assets/cutouts/opencode-portrait.png",
+      "character": "OpenCode 娘",
+      "label": "机能终端单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 382,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3971996768904321,
+      "transparent_ratio": 0.5960422694830247,
+      "width": 2160,
+      "height": 3840
+    },
+    {
+      "file": "perplexity-portrait.webp",
+      "cutout": "assets/cutouts/perplexity-portrait.png",
+      "character": "Perplexity 娘",
+      "label": "提灯考据单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 72,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4178534434490482,
+      "transparent_ratio": 0.5723614221724524,
+      "width": 893,
+      "height": 1600
+    },
+    {
+      "file": "qoder-portrait.png",
+      "cutout": "assets/cutouts/qoder-portrait.png",
+      "character": "Qoder 娘",
+      "label": "云绒架构鸭单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 99,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.2979105216305272,
+      "transparent_ratio": 0.6957380852731717,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "qwen-fuzhu-35b.png",
+      "cutout": "assets/cutouts/qwen-fuzhu-35b.png",
+      "character": "Qwen 千问娘",
+      "label": "Qwen4-35B-A3B · 海派小书童",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 64,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.22507565037733843,
+      "transparent_ratio": 0.7711484740380528,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "qwen-portrait.jpg",
+      "cutout": "assets/cutouts/qwen-portrait.png",
+      "character": "Qwen 千问娘",
+      "label": "初版原图立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 9,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.520243622535883,
+      "transparent_ratio": 0.4724980435630148,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "rwkv-zip-portrait.jpg",
+      "cutout": "assets/cutouts/rwkv-zip-portrait.png",
+      "character": "RWKV 娘",
+      "label": "暗紫乌鸦单人立绘（初版白底）",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 1262,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.460248722029321,
+      "transparent_ratio": 0.5290951726466049,
+      "width": 2160,
+      "height": 3840
+    },
+    {
+      "file": "seed-portrait.jpg",
+      "cutout": "assets/cutouts/seed-portrait.png",
+      "character": "Seed 娘",
+      "label": "初版单人立绘",
+      "method": "birefnet-massive+pymatting",
+      "cleaned_islands": 912,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.35379602003467175,
+      "transparent_ratio": 0.6382698236509811,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "sora-solo-design.png",
+      "cutout": "assets/cutouts/sora-solo-design.png",
+      "character": "Sora 娘",
+      "label": "流光梦蝶单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.46789039894386575,
+      "transparent_ratio": 0.5108113154658565,
+      "width": 5760,
+      "height": 7680
+    },
+    {
+      "file": "spark-portrait.png",
+      "cutout": "assets/cutouts/spark-portrait.png",
+      "character": "讯飞星火娘",
+      "label": "校园版单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 46,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.19155057271321616,
+      "transparent_ratio": 0.803277333577474,
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "file": "stepfun-portrait.png",
+      "cutout": "assets/cutouts/stepfun-portrait.png",
+      "character": "StepFun 娘",
+      "label": "踢踏舞单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.36496395534939235,
+      "transparent_ratio": 0.6257035997178819,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "suno-portrait.png",
+      "cutout": "assets/cutouts/suno-portrait.png",
+      "character": "Suno 娘",
+      "label": "霓虹歌姬单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4259355333116319,
+      "transparent_ratio": 0.5655860900878906,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "trae-solo-design.png",
+      "cutout": "assets/cutouts/trae-solo-design.png",
+      "character": "Trae 娘",
+      "label": "荧绿代码单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 0.9980090800833581,
+      "opaque_subject_ratio": 0.25677637170862266,
+      "transparent_ratio": 0.7221740044487848,
+      "width": 5760,
+      "height": 7680
+    },
+    {
+      "file": "wan-portrait.png",
+      "cutout": "assets/cutouts/wan-portrait.png",
+      "character": "通义万相 / HappyWan 娘",
+      "label": "全息奔马导演单人立绘",
+      "method": "manual",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5346085944143283,
+      "transparent_ratio": 0.4465165949192177,
+      "width": 1344,
+      "height": 1792
+    },
+    {
+      "file": "workbuddy-portrait.png",
+      "cutout": "assets/cutouts/workbuddy-portrait.png",
+      "character": "WorkBuddy 娘",
+      "label": "猫耳办公清单单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 141,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.29778720570259354,
+      "transparent_ratio": 0.6971701278167517,
+      "width": 1344,
+      "height": 1792
     }
   ],
   "failed": [],
-  "skipped": [],
-  "counts": {
-    "total": 20,
-    "birefnet": 20,
-    "native": 0,
-    "manual": 0,
-    "failed": 0,
-    "skipped": 0
-  }
+  "skipped": [
+    {
+      "file": "acemusic-fuzhu-sheet-a.png",
+      "character": "ACE Music 娘",
+      "label": "乐团指挥 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "acemusic-fuzhu-sheet-b.png",
+      "character": "ACE Music 娘",
+      "label": "录音室制作人 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "acemusic-fuzhu-sheet-design.png",
+      "character": "ACE Music 娘",
+      "label": "补充设定 · 配色、道具与造型对照",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "claude-akyuu-bouquet.png",
+      "character": "Claude 娘",
+      "label": "街角繁花与白鸽场景插画（稗田Akyuu）",
+      "reason": "non_white_bg(w=0.01,std=5.4)"
+    },
+    {
+      "file": "claude-akyuu-butterfly.png",
+      "character": "Claude 娘",
+      "label": "星光幻蝶礼服场景插画（稗田Akyuu）",
+      "reason": "non_white_bg(w=0.01,std=4.6)"
+    },
+    {
+      "file": "claude-akyuu-umbrella.png",
+      "character": "Claude 娘",
+      "label": "秋雨透明伞学院场景插画（稗田Akyuu）",
+      "reason": "non_white_bg(w=0.00,std=5.4)"
+    },
+    {
+      "file": "claude-crystal.png",
+      "character": "Claude 娘",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "claude-family-5-group.png",
+      "character": "Claude 娘",
+      "label": "多人同框群像 Claude 五档家族并排对比",
+      "reason": "name:group"
+    },
+    {
+      "file": "claude-forme.png",
+      "character": "Claude 娘",
+      "label": "FORME 时尚杂志封面 AUTUMN TAILORING",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "claude-print.png",
+      "character": "Claude 娘",
+      "label": "纸上诸形横幅海报 RADIAL THREAD",
+      "reason": "non_white_bg(w=0.00,std=5.8)"
+    },
+    {
+      "file": "claude-wallpaper.png",
+      "character": "Claude 娘",
+      "label": "抬头望天桌面壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "cp-claude-deepseek-lean.png",
+      "character": "DeepSeek 娘",
+      "label": "双人同框 依偎坐姿（与 Claude 娘）",
+      "reason": "label:双人"
+    },
+    {
+      "file": "cp-claude-deepseek-meadow.png",
+      "character": "DeepSeek 娘",
+      "label": "双人同框 暮光草坪小憩（与 Claude 娘） / 双人同框 暮光草坪小憩（与 DeepSeek 娘）",
+      "reason": "label:双人"
+    },
+    {
+      "file": "cp-glm-kimi-forehead.png",
+      "character": "Kimi 娘",
+      "label": "双人同框 额头轻抵（与 GLM 娘） / 双人同框 额头轻抵（与 Kimi 娘）",
+      "reason": "label:双人"
+    },
+    {
+      "file": "deepseek-chibi-sheet.png",
+      "character": "DeepSeek 娘",
+      "label": "社区 Q 版小鲸鱼三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "deepseek-community-sheet.png",
+      "character": "DeepSeek 娘",
+      "label": "社区补全长裙女仆三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "deepseek-court-sheet.png",
+      "character": "DeepSeek 娘",
+      "label": "宫廷侍女装三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "deepseek-crystal.png",
+      "character": "DeepSeek 娘",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "deepseek-flash-sheet.png",
+      "character": "DeepSeek 娘",
+      "label": "V4.1 Flash 小肥鱼画家装三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "deepseek-forme.png",
+      "character": "DeepSeek 娘",
+      "label": "FORME 时尚杂志封面 MARITIME COUTURE",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "deepseek-mowan-maid.png",
+      "character": "DeepSeek 娘",
+      "label": "吃白饭的蓝色大肥鱼 · 女仆抱鲸午睡",
+      "reason": "non_white_bg(w=0.70,std=0.4)"
+    },
+    {
+      "file": "deepseek-print.png",
+      "character": "DeepSeek 娘",
+      "label": "纸上诸形横幅海报 TIDAL TRACE",
+      "reason": "non_white_bg(w=0.06,std=5.6)"
+    },
+    {
+      "file": "deepseek-sheet-1.png",
+      "character": "DeepSeek 娘",
+      "label": "女仆装三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "deepseek-wallpaper.png",
+      "character": "DeepSeek 娘",
+      "label": "4K 浮水电脑壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "deepseek-winter.png",
+      "character": "DeepSeek 娘",
+      "label": "冬装肥鱼",
+      "reason": "skip_list"
+    },
+    {
+      "file": "dots-note-portrait.png",
+      "character": "Dots-Note 娘",
+      "label": "红白狼耳工兵单人立绘（原灰底）",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "doubao-avatar.png",
+      "character": "豆包娘",
+      "label": "豆包官方头像",
+      "reason": "skip_list"
+    },
+    {
+      "file": "doubao-family-4-group.png",
+      "character": "豆包娘",
+      "label": "多人同框群像 豆包四档姐妹并排对比",
+      "reason": "name:group"
+    },
+    {
+      "file": "doubao-fullbody.jpg",
+      "character": "豆包娘",
+      "label": "社区全身参考立绘",
+      "reason": "skip_list"
+    },
+    {
+      "file": "doubao-turnaround.jpg",
+      "character": "豆包娘",
+      "label": "社区参考三视图",
+      "reason": "name:turnaround"
+    },
+    {
+      "file": "ernie-fable-group.webp",
+      "character": "文心一言娘",
+      "label": "9000 粉贺图 往日种种合照",
+      "reason": "name:group"
+    },
+    {
+      "file": "ernie-wallpaper.png",
+      "character": "文心一言娘",
+      "label": "旧核桌面壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "gemini-ch4.png",
+      "character": "Gemini 娘家族",
+      "label": "CH4 甲烷双人壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "gemini-crystal.png",
+      "character": "Gemini 娘家族",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "gemini-family-12-group.png",
+      "character": "Gemini 娘家族",
+      "label": "多人同框群像 Gemini 十二档全员全家福",
+      "reason": "name:group"
+    },
+    {
+      "file": "gemini-family.png",
+      "character": "Gemini 娘家族",
+      "label": "5.5万粉贺图 哈基米们",
+      "reason": "skip_list"
+    },
+    {
+      "file": "gemini-forme.png",
+      "character": "Gemini 娘家族",
+      "label": "FORME 时尚杂志封面 ASTRAL GLAMOUR",
+      "reason": "non_white_bg(w=0.05,std=6.0)"
+    },
+    {
+      "file": "gemini-fuzhu-family-14.png",
+      "character": "Gemini 娘家族",
+      "label": "家族群像 · Gemini 十四档全家福",
+      "reason": "name:family"
+    },
+    {
+      "file": "gemini-print.png",
+      "character": "Gemini 娘家族",
+      "label": "纸上诸形横幅海报 PARALLAX",
+      "reason": "non_white_bg(w=0.00,std=5.0)"
+    },
+    {
+      "file": "generative-group.png",
+      "character": "NovelAI 娘",
+      "label": "2万粉贺图 生成式大模型群像",
+      "reason": "skip_list"
+    },
+    {
+      "file": "glm-crystal.png",
+      "character": "GLM 娘",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "glm-forme.png",
+      "character": "GLM 娘",
+      "label": "FORME 时尚杂志封面 MONOCHROME TAILORING",
+      "reason": "non_white_bg(w=0.00,std=6.0)"
+    },
+    {
+      "file": "glm-fuzhu-family-3.png",
+      "character": "GLM 娘",
+      "label": "家族群像 · GLM Flash · 5.4 · 5.5",
+      "reason": "name:family"
+    },
+    {
+      "file": "glm-popcorn.png",
+      "character": "GLM 娘",
+      "label": "牛来爆米花梗",
+      "reason": "skip_list"
+    },
+    {
+      "file": "glm-print.png",
+      "character": "GLM 娘",
+      "label": "纸上诸形横幅海报 HUSH SIGNAL",
+      "reason": "non_white_bg(w=0.06,std=5.3)"
+    },
+    {
+      "file": "glm-sheet.png",
+      "character": "GLM 娘",
+      "label": "Z.AI 狐狸娘三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "glm-wallpaper.png",
+      "character": "GLM 娘",
+      "label": "书房桌面壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "gpt-astra.png",
+      "character": "ChatGPT 娘",
+      "label": "GPT-6 Astra",
+      "reason": "skip_list"
+    },
+    {
+      "file": "gpt-crystal.png",
+      "character": "ChatGPT 娘",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "gpt-family-4-group.png",
+      "character": "ChatGPT 娘",
+      "label": "多人同框群像 GPT 四档龙娘家族并排对比",
+      "reason": "name:group"
+    },
+    {
+      "file": "gpt-forme.png",
+      "character": "ChatGPT 娘",
+      "label": "FORME 时尚杂志封面 PEARL SCULPTURE",
+      "reason": "non_white_bg(w=0.00,std=5.1)"
+    },
+    {
+      "file": "gpt-fuzhu-family-astra63.png",
+      "character": "ChatGPT 娘",
+      "label": "家族群像 · GPT 四档 · Astra 6.3 版",
+      "reason": "name:family"
+    },
+    {
+      "file": "gpt-print.png",
+      "character": "ChatGPT 娘",
+      "label": "纸上诸形横幅海报 INTERLACE",
+      "reason": "non_white_bg(w=0.51,std=3.6)"
+    },
+    {
+      "file": "gpt-sheet-1.png",
+      "character": "ChatGPT 娘",
+      "label": "龙娘三视图 GPT",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "gpt-sheet-2.png",
+      "character": "ChatGPT 娘",
+      "label": "龙娘三视图 Image 2",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "gpt-sheet-3.png",
+      "character": "ChatGPT 娘",
+      "label": "龙娘三视图 Codex",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "gpt-wallpaper.png",
+      "character": "ChatGPT 娘",
+      "label": "白龙娘 4K 立绘",
+      "reason": "skip_list"
+    },
+    {
+      "file": "grok-crystal.png",
+      "character": "Grok 娘",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "grok-forme.png",
+      "character": "Grok 娘",
+      "label": "FORME 时尚杂志封面 BLACK CHERRY VELVET",
+      "reason": "non_white_bg(w=0.08,std=6.2)"
+    },
+    {
+      "file": "grok-print.png",
+      "character": "Grok 娘",
+      "label": "纸上诸形横幅海报 OFF AXIS",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "grok-wallpaper.png",
+      "character": "Grok 娘",
+      "label": "桌面壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "hermes-fuzhu-sheet-a.png",
+      "character": "Hermes 娘",
+      "label": "神话信使 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "hermes-fuzhu-sheet-b.png",
+      "character": "Hermes 娘",
+      "label": "科幻信使 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "hermes-fuzhu-sheet-design.png",
+      "character": "Hermes 娘",
+      "label": "补充设定 · 配色、道具与造型对照",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "infra-group.png",
+      "character": "NVIDIA 娘",
+      "label": "5000 粉贺图 基础设施群像",
+      "reason": "skip_list"
+    },
+    {
+      "file": "kimi-crystal.png",
+      "character": "Kimi 娘",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=2.7)"
+    },
+    {
+      "file": "kimi-forme.png",
+      "character": "Kimi 娘",
+      "label": "FORME 时尚杂志封面 MIDNIGHT SATIN",
+      "reason": "non_white_bg(w=0.00,std=4.8)"
+    },
+    {
+      "file": "kimi-fuzhu-family-k31.png",
+      "character": "Kimi 娘",
+      "label": "家族群像 · K3.1 Flash 与 K3.1 Pro",
+      "reason": "name:family"
+    },
+    {
+      "file": "kimi-print.png",
+      "character": "Kimi 娘",
+      "label": "纸上诸形横幅海报 AFTERTONE",
+      "reason": "non_white_bg(w=0.43,std=4.5)"
+    },
+    {
+      "file": "kimi-sheet.png",
+      "character": "Kimi 娘",
+      "label": "星空非对称三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "kimi-wallpaper.png",
+      "character": "Kimi 娘",
+      "label": "月下吹笛桌面壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "kling-fuzhu-sheet-a.png",
+      "character": "可灵娘",
+      "label": "点灵画仙 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "kling-fuzhu-sheet-b.png",
+      "character": "可灵娘",
+      "label": "全息导演 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "kling-fuzhu-sheet-design.png",
+      "character": "可灵娘",
+      "label": "补充设定 · 配色、道具与造型对照",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "linux-portrait.jpg",
+      "character": "Linux 娘",
+      "label": "开源世界树精灵单人立绘",
+      "reason": "skip_list"
+    },
+    {
+      "file": "mimo-turnaround.png",
+      "character": "小米 MiMo 娘",
+      "label": "标准三视图",
+      "reason": "name:turnaround"
+    },
+    {
+      "file": "mistral-fuzhu-family-5.png",
+      "character": "Mistral 娘",
+      "label": "家族群像 · Mistral 5 Nano 与 Flash",
+      "reason": "name:family"
+    },
+    {
+      "file": "mistral-group.png",
+      "character": "Mistral 娘",
+      "label": "7000 粉贺图 小模型群像",
+      "reason": "skip_list"
+    },
+    {
+      "file": "muse-tim-chibi-sheet.jpg",
+      "character": "Muse 娘",
+      "label": "Q 版三视图与表情包设定页（Tim 二创）",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "muse-tim-sheet.jpg",
+      "character": "Muse 娘",
+      "label": "针织毛衣三视图（Tim 二创）",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "nanbeige-fuzhu-sheet-a.png",
+      "character": "南北阁娘",
+      "label": "玄幻阁主 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "nanbeige-fuzhu-sheet-b.png",
+      "character": "南北阁娘",
+      "label": "科幻阁主 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "nanbeige-fuzhu-sheet-design.png",
+      "character": "南北阁娘",
+      "label": "补充设定 · 配色、道具与造型对照",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "nano-banana-fuzhu-sheet-a.png",
+      "character": "Nano Banana 娘",
+      "label": "奇幻画师 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "nano-banana-fuzhu-sheet-b.png",
+      "character": "Nano Banana 娘",
+      "label": "数字画师 · 三视图",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "nano-banana-fuzhu-sheet-design.png",
+      "character": "Nano Banana 娘",
+      "label": "补充设定 · 配色、道具与造型对照",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "opencode-group.png",
+      "character": "OpenCode 娘",
+      "label": "2000 粉贺图 编程工具群像",
+      "reason": "skip_list"
+    },
+    {
+      "file": "pixiv-153097821-p00.png",
+      "character": "DeepSeek 娘",
+      "label": "4K 壁纸 · 开源之刃 · 雪夜拔刀",
+      "reason": "label:壁纸"
+    },
+    {
+      "file": "pixiv-153098179-p00.png",
+      "character": "DeepSeek 娘",
+      "label": "4K 壁纸 · 开源之刃（二）· 刀上流火",
+      "reason": "label:壁纸"
+    },
+    {
+      "file": "pixiv-153143916-p00.png",
+      "character": "DeepSeek 娘",
+      "label": "4K 壁纸 · 杭州西湖 · 端着一盆白米饭",
+      "reason": "label:壁纸"
+    },
+    {
+      "file": "qwen-crystal.png",
+      "character": "Qwen 千问娘",
+      "label": "AI娘·Crystal 晶钻礼服插画",
+      "reason": "non_white_bg(w=0.00,std=99.0)"
+    },
+    {
+      "file": "qwen-family-4-group.png",
+      "character": "Qwen 千问娘",
+      "label": "多人同框群像 Qwen 四档姐妹并排对比",
+      "reason": "name:group"
+    },
+    {
+      "file": "qwen-forme.png",
+      "character": "Qwen 千问娘",
+      "label": "FORME 时尚杂志封面 COBALT & PORCELAIN",
+      "reason": "non_white_bg(w=0.22,std=2.4)"
+    },
+    {
+      "file": "qwen-fuzhu-family-35b.png",
+      "character": "Qwen 千问娘",
+      "label": "家族群像 · Qwen 四档 · 35B-A3B 版",
+      "reason": "name:family"
+    },
+    {
+      "file": "qwen-print.png",
+      "character": "Qwen 千问娘",
+      "label": "纸上诸形横幅海报 WARP & WEFT",
+      "reason": "non_white_bg(w=0.03,std=5.2)"
+    },
+    {
+      "file": "qwen-wallpaper.png",
+      "character": "Qwen 千问娘",
+      "label": "竹窗折扇桌面壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "rwkv-portrait.png",
+      "character": "RWKV 娘",
+      "label": "海礁晚霞壁纸立绘",
+      "reason": "skip_list"
+    },
+    {
+      "file": "seed-wallpaper.png",
+      "character": "Seed 娘",
+      "label": "幕后演员桌面壁纸",
+      "reason": "skip_list"
+    },
+    {
+      "file": "trae-damond-sheet.jpg",
+      "character": "Trae 娘",
+      "label": "黑绿机能装 · 三视图与桌宠设定",
+      "reason": "name:sheet"
+    },
+    {
+      "file": "unisound-portrait.png",
+      "character": "云知声 U2-Flash 娘",
+      "label": "全息青蓝声波设定立绘",
+      "reason": "skip_list"
+    },
+    {
+      "file": "vera-agent.png",
+      "character": "薇拉塔希顿",
+      "label": "万粉贺图 薇拉塔希顿",
+      "reason": "skip_list"
+    }
+  ]
 }

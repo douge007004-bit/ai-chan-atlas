@@ -1135,7 +1135,7 @@ function isPublicPath(relative, ext) {
   if (!Object.hasOwn(MIME_TYPES, ext) || /[\\:\0]/.test(relative)) return false;
   const parts = relative.split("/");
   if (parts.some(part => !part || part.startsWith(".") || /[. ]$/.test(part))) return false;
-  if (parts.length === 1 || parts[0] === "assets") return true;
+  if (parts.length === 1 || parts[0] === "assets" || parts[0] === "assets_webp") return true;
   if (parts.length !== 2) return false;
   if (parts[0] === "data") return ext === ".json" || ["characters.js", "local-media.js", "media-files.txt"].includes(parts[1]);
   return parts[0] === "inbox_duplicates" && IMAGE_EXTS.has(ext);

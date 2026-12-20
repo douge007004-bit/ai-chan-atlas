@@ -53,6 +53,26 @@
     );
   }
 
+  function isLocalAssetEnv() {
+    const proto = window.location.protocol;
+    const host = (window.location.hostname || "").toLowerCase();
+    return (
+      proto === "file:" ||
+      host === "" ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host === "[::1]"
+    );
+  }
+
+  function toWebpAsset(src) {
+    if (typeof src !== "string") return null;
+    const match = /^assets\/(images|thumbs|cutouts)\/(.+)\.(png|jpe?g|webp|gif|bmp)$/i.exec(src);
+    if (!match) return null;
+    return `assets_webp/${match[1]}/${match[2]}.webp`;
+  }
+
   const publicEdition = Boolean(document.querySelector('meta[name="atlas-edition"][content="public"]'));
   const MEDIA_VIEWS = {
     memes: {
@@ -171,20 +191,33 @@
   };
 
   // Unpublished artwork has a catalogue ID, never a loadable URL.
-  const isBundled = src => /^assets\/(?:images|thumbs|cutouts)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:png|jpe?g|webp|bmp)$/i.test(src);
+  const isBundled = src => /^assets(?:_webp)?\/(?:images|thumbs|cutouts)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:png|jpe?g|webp|gif|bmp)$/i.test(src);
 
   function buildFallbackChain(variant, preferCutout = true, preferThumb = false) {
     const chain = [];
+    const localEnv = isLocalAssetEnv();
+    function pushAsset(stage, rawSrc) {
+      if (!rawSrc) return;
+      const webpSrc = toWebpAsset(rawSrc);
+      if (localEnv) {
+        chain.push({ stage, src: rawSrc });
+        if (webpSrc && webpSrc !== rawSrc) chain.push({ stage, src: webpSrc });
+      } else if (webpSrc) {
+        chain.push({ stage, src: webpSrc });
+      } else {
+        chain.push({ stage, src: rawSrc });
+      }
+    }
     if (preferThumb && variant.thumbFile) {
-      chain.push({ stage: "thumb", src: variant.thumbFile });
+      pushAsset("thumb", variant.thumbFile);
     }
     if (preferCutout && variant.cutoutFile) {
-      chain.push({ stage: "cutout", src: variant.cutoutFile });
+      pushAsset("cutout", variant.cutoutFile);
     }
     if (variant.file) {
-      chain.push({ stage: "file", src: variant.file });
+      pushAsset("file", variant.file);
     }
-    if (!publicEdition && variant.remoteUrl && /^https:\/\//i.test(variant.remoteUrl)) {
+    if (!publicEdition && localEnv && variant.remoteUrl && /^https:\/\//i.test(variant.remoteUrl)) {
       chain.push({ stage: "remoteUrl", src: variant.remoteUrl });
     }
     chain.push({ stage: "placeholder", src: "assets/placeholder.svg" });
@@ -197,6 +230,7 @@
   }
 
   function applyImageFallback(img, variant, preferCutout = true, preferThumb = false, onStageChange = null) {
+    img.hidden = false;
     img.referrerPolicy = "no-referrer";
     img.decoding = "async";
     img.classList.toggle("is-loading", preferThumb);
@@ -222,6 +256,7 @@
       if (++idx < chain.length) return showStage();
       img.onerror = null;
       img.removeAttribute("src");
+      img.hidden = true;
       img.alt = "本版未附图片 · " + img.alt;
     };
     showStage();
