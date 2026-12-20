@@ -63,3 +63,6 @@
 !/assets_webp/
 !/assets_webp/**/
 !/assets_webp/**/*.webp
+
+!/scripts/one_click_update.mjs
+!/一键更新.bat

@@ -9,7 +9,7 @@
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-18"
+    "updatedAt": "2026-12-20"
   },
   "characters": [
     {
@@ -516,6 +516,15 @@
           "file": "assets/images/gpt-fuzhu-family-astra63.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
           "thumbFile": "assets/thumbs/gpt-fuzhu-family-astra63.webp"
+        },
+        {
+          "label": "翠绿星象礼裙 · 权杖浑仪立绘",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/pixiv/variants/zipzippipe/gpt-zipzippipe-celestial-emerald.png",
+          "cutoutFile": "assets/cutouts/gpt-zipzippipe-celestial-emerald.png",
+          "sourceUrl": "",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/gpt-zipzippipe-celestial-emerald.webp"
         }
       ],
       "videos": [

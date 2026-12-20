@@ -191,7 +191,16 @@
   };
 
   // Unpublished artwork has a catalogue ID, never a loadable URL.
-  const isBundled = src => /^assets(?:_webp)?\/(?:images|thumbs|cutouts)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:png|jpe?g|webp|gif|bmp)$/i.test(src);
+  const isBundled = src =>
+    typeof src === "string" &&
+    /^assets(?:_webp)?\/(?:images|thumbs|cutouts)\//.test(src) &&
+    !/[\\?#\u0000-\u001f]/.test(src) &&
+    !src.split("/").some(seg => !seg || seg === "." || seg === "..") &&
+    /\.(?:png|jpe?g|webp|gif|bmp)$/i.test(src);
+
+  function encodeRelativeAsset(src) {
+    return /^https?:\/\//i.test(src) ? src : src.split("/").map(encodeURIComponent).join("/");
+  }
 
   function buildFallbackChain(variant, preferCutout = true, preferThumb = false) {
     const chain = [];
@@ -250,7 +259,7 @@
       img.dataset.fallbackStage = stage;
       if (stage === "placeholder") img.classList.remove("is-loading");
       if (typeof onStageChange === "function") onStageChange(stage, src);
-      img.src = src;
+      img.src = encodeRelativeAsset(src);
     }
     img.onerror = () => {
       if (++idx < chain.length) return showStage();

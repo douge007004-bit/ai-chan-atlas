@@ -8,17 +8,15 @@
     "test": "node --test scripts/local_server.test.mjs scripts/public_catalog.test.mjs",
     "github:preview": "node scripts/publish_github.mjs --preview",
     "github:sync": "node scripts/publish_github.mjs",
+    "update:all": "node scripts/one_click_update.mjs",
     "sync": "node scripts/sync_atlas.mjs",
     "serve": "node scripts/local_server.mjs",
     "watch:manual": "node scripts/watch_manual_cutouts.mjs",
     "ingest": "node scripts/ingest_inbox.mjs",
     "ingest:dry": "node scripts/ingest_inbox.mjs --dry-run",
-    "ingest:index": "node scripts/ingest_inbox.mjs --rebuild-index",
-    "sync:catalog": "node scripts/sync_public.mjs",
-    "check:release": "node scripts/check.mjs"
+    "ingest:index": "node scripts/ingest_inbox.mjs --rebuild-index"
   },
   "devDependencies": {
     "sharp": "^0.34.2"
-  },
-  "license": "SEE LICENSE IN LICENSE"
+  }
 }

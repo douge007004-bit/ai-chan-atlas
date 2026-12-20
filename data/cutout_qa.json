@@ -729,6 +729,19 @@
       "height": 5504
     },
     {
+      "file": "gpt-zipzippipe-celestial-emerald.png",
+      "cutout": "assets/cutouts/gpt-zipzippipe-celestial-emerald.png",
+      "character": "ChatGPT 娘",
+      "label": "翠绿星象礼裙 · 权杖浑仪立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.6263,
+      "transparent_ratio": 0.3479,
+      "width": 1152,
+      "height": 2048
+    },
+    {
       "file": "grok-portrait.jpg",
       "cutout": "assets/cutouts/grok-portrait.png",
       "character": "Grok 娘",
@@ -2236,9 +2249,9 @@
     }
   ],
   "counts": {
-    "total": 125,
+    "total": 126,
     "birefnet": 96,
-    "native": 28,
+    "native": 29,
     "manual": 1,
     "failed": 0,
     "skipped": 101
