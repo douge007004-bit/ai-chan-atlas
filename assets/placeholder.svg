@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280" role="img" aria-labelledby="title">
+  <title id="title">图谱索引 · 此版本未附图片</title>
+  <circle cx="200" cy="112" r="67" fill="#e4ebfc"/>
+  <g stroke="#607bb9" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M165 81h64v76h-64z" fill="#cfdbfa" transform="rotate(-13 197 119)"/>
+    <rect x="169" y="72" width="67" height="81" rx="7" fill="#fff"/>
+    <path d="M183 93h39m-39 14h30m-30 14h22" stroke-width="4"/>
+    <path fill="#2857dd" stroke="#2857dd" d="M217 132h10v26l-5-5-5 5z"/>
+  </g>
+  <text x="200" y="220" fill="#465b83" text-anchor="middle" font-size="24" font-family="system-ui, sans-serif" letter-spacing="2">本版未附图片</text>
+</svg>

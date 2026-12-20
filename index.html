@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="按角色、谱系、画师与作品名浏览 AI 娘角色档案、同框互动、表情包、衍生作品和同人漫画。">
+  <meta name="theme-color" content="#ffffff">
+  <title>AI 娘图谱 · 角色设定与作品索引</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/characters.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5.8a5.6 5.6 0 0 0-7.9 0l-.6.7-.6-.7a5.6 5.6 0 0 0-8 7.9l8.6 8 8.5-8a5.6 5.6 0 0 0 0-7.9Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M3 8v10a3 3 0 0 0 3 3h10M8 14l4-4 3 3 2-2 4 4"/><circle cx="16.5" cy="7.5" r=".7"/></symbol>
+    <symbol id="i-artist" viewBox="0 0 24 24"><path d="m13 6 5 5M4 15 16.5 2.5a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-7 2Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-compact" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M5 3v4m7-4v4m7-4v4M5 10v4m7-4v4m7-4v4M5 17v4m7-4v4m7-4v4"/></symbol>
+  </svg>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHome">
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
+          <path d="M2 9.5Q2 7 4.5 7Q11 7 16 11v21Q10 28 4 28Q2 28 2 26Z"/>
+          <path d="M19 15Q26 13 29 8l3-.5q2 0 2 2v16.7q0 2-2 2-7 0-13 4Z" opacity=".72"/>
+          <path d="M21 0q1.5 7 8 8-6.5 1-8 8-1.5-7-8-8 6.5-1 8-8Z" stroke="white" stroke-width="1.5"/>
+        </svg>AI 娘图谱
+      </a>
+
+      <nav class="header-nav" aria-label="视图切换">
+        <div class="segmented" role="tablist" aria-label="浏览视图">
+          <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-view="gallery" aria-label="图鉴画廊"><span>图鉴</span>画廊</button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="couples" aria-label="CP 互动">CP<span> 互动</span></button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="lineage" aria-label="谱系地图">谱系<span>地图</span></button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="memes" aria-label="表情包">表情<span>包</span></button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="derivatives" aria-label="AI衍生文化"><span>AI</span>衍生<span>文化</span></button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="realistic3d" aria-label="真人立体"><span>真人</span>立体</button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="comics" aria-label="同人漫画"><span>同人</span>漫画</button>
+        </div>
+        <a class="header-link" href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer">ZipZipPipe<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a class="header-link" href="https://github.com/douge007004-bit/ai-chan-atlas" target="_blank" rel="noopener noreferrer">项目仓库<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <button type="button" class="header-action-btn" id="openContributeBtn" aria-haspopup="dialog" aria-controls="contributeModal"><svg class="icon" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>投稿线索</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container main-shell">
+    <p class="edition-note">本版附有甶丶的五套角色设计和<a href="#tab=memes&amp;q=徽章头像">十张徽章头像</a>。其余作品仅列资料与已有出处。</p>
+    <section class="masthead" aria-labelledby="pageTitle">
+      <div class="masthead-top">
+        <h1 id="pageTitle">角色图鉴</h1>
+        <div class="results-bar">
+          <p id="resultsSummary" class="results-summary" role="status" aria-atomic="true">正在载入图谱数据…</p>
+          <button type="button" id="resetFilters" class="text-action" hidden>重置筛选</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="sr-only" for="searchInput">搜索角色、画师或作品标题</label>
+        <input id="searchInput" class="control-search" type="search" placeholder="搜索角色、画师或作品标题" autocomplete="off" aria-keyshortcuts="/" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="toolbar" id="filterToolbar" aria-label="筛选与搜索">
+        <div class="segmented" role="tablist" aria-label="角色分类" id="categoryTabs">
+          <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-category="all">全部<span>角色</span></button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-category="core-llm"><span>核心</span>大模型</button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-category="multimodal">多模态<span>与垂直</span></button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-category="dev-tools">开发工具<span>与生态</span></button>
+        </div>
+
+        <div class="toolbar-controls">
+          <label class="sr-only" for="lineageSelect">按谱系筛选</label>
+          <select id="lineageSelect" class="control-select">
+            <option value="all">全部谱系</option>
+          </select>
+
+          <button type="button" class="filter-favorites" id="favoriteFilter" aria-label="仅看收藏" aria-pressed="false" title="仅看收藏">
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>仅看收藏</span>
+          </button>
+          <div class="density-switch" role="group" id="densitySwitch" aria-label="图鉴布局">
+            <button type="button" data-density="standard" aria-pressed="true" aria-label="标准布局" title="标准布局"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+            <button type="button" data-density="compact" aria-pressed="false" aria-label="紧凑布局" title="紧凑布局"><svg class="icon" aria-hidden="true"><use href="#i-compact"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar media-toolbar" id="mediaFilterBar" aria-label="扩展分区筛选" hidden>
+        <div class="media-pills-stack">
+          <div class="media-char-pills" id="mediaCharPills" role="group" aria-label="按角色快速筛选"></div>
+        </div>
+        <div class="toolbar-controls">
+          <label class="sr-only" for="mediaStyleSelect">按风格筛选</label>
+          <select id="mediaStyleSelect" class="control-select" hidden>
+            <option value="all">全部风格</option>
+          </select>
+
+          <label class="sr-only" for="mediaCharSelect">按角色筛选</label>
+          <select id="mediaCharSelect" class="control-select">
+            <option value="all">全部关联角色</option>
+          </select>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="galleryView" class="gallery-grid" aria-label="角色图鉴列表"></section>
+
+    <section id="couplesView" class="couples-grid" aria-label="热门 CP 与互动图鉴" hidden></section>
+
+    <section id="lineageView" class="lineage-view" aria-label="角色谱系地图" hidden></section>
+
+    <section id="memesView" class="media-grid memes-grid" aria-label="AI 娘表情包" hidden></section>
+
+    <section id="derivativesView" class="media-grid derivatives-grid" aria-label="AI 衍生文化" hidden></section>
+
+    <section id="realistic3dView" class="media-grid realistic3d-grid" aria-label="真人与 3D 立体作品" hidden></section>
+
+    <section id="comicsView" class="comics-grid" aria-label="同人漫画" hidden></section>
+
+    <section id="emptyState" class="empty-state" hidden>
+      <h2>未找到匹配的角色</h2>
+      <p>可以尝试更换关键词，或切回全部角色查看完整图谱。</p>
+      <button type="button" class="text-action" id="emptyReset">清除筛选</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">随附插图与五份设定摘要取自 <a href="https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294" target="_blank" rel="noopener noreferrer">@甶丶的角色设计</a>，图谱摘编文字、去背并制作缩略图，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>。MIT 仅适用于自主代码。资料亦参考 ZipZipPipe、上善无形及 <a href="https://github.com/shuaizenge/ai-girls" target="_blank" rel="noopener noreferrer">ai-girls</a> 等来源。</p>
+      <p class="footer-meta" id="footerMeta"></p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel" id="modalPanel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title-row">
+            <span id="modalAccentDot" class="swatch-dot modal-swatch" aria-hidden="true"></span>
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <button type="button" id="modalFavorite" class="favorite-btn" aria-pressed="false" aria-label="收藏角色"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <button type="button" class="modal-share-btn" id="shareCharBtn" aria-label="复制当前角色分享链接">复制分享链接</button>
+          </div>
+          <p id="modalAliases" class="modal-aliases"></p>
+        </div>
+        <button type="button" class="icon-close" id="closeModal" aria-label="关闭档案">关闭</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <div class="artwork-stage">
+          <div class="artwork-frame" id="artworkFrame">
+            <img id="modalImage" alt="" loading="eager" referrerpolicy="no-referrer" tabindex="0" role="button" aria-label="查看作品与出处">
+            <div class="artwork-actions">
+              <div class="segmented segmented-compact" id="bgModeToggle" role="tablist" aria-label="背景模式" hidden>
+                <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-bgmode="cutout">去背透明</button>
+                <button type="button" class="segmented-item" role="tab" aria-selected="false" data-bgmode="original">原图</button>
+              </div>
+              <button type="button" class="zoom-trigger" id="openLightbox">查看大图</button>
+            </div>
+          </div>
+          <div class="artwork-caption-row">
+            <span id="variantCaption" class="variant-caption"></span>
+            <span class="variant-sources">
+              <button type="button" id="variantComicLink" class="text-action" hidden></button>
+              <a id="variantSourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer">查看原帖出处</a>
+              <span id="variantExtraSources" hidden></span>
+            </span>
+          </div>
+          <div id="variantGroups" class="segmented segmented-compact" role="tablist" aria-label="插画分组">
+            <button type="button" role="tab" id="officialTab" class="segmented-item" data-group="official" aria-controls="variantPanel">标准立绘 <span class="tab-count"></span></button>
+            <button type="button" role="tab" id="fanartTab" class="segmented-item" data-group="fanart" aria-controls="variantPanel">同人插画 / 换装 <span class="tab-count"></span></button>
+          </div>
+          <div id="variantPanel" role="tabpanel">
+            <div id="variantStrip" class="variant-strip" role="listbox" aria-label="切换立绘版本"></div>
+          </div>
+        </div>
+
+        <div class="dossier-pane">
+          <p id="modalSummary"></p>
+          <dl class="spec-grid" id="modalSpecs"></dl>
+
+          <div class="dossier-section">
+            <h3>外貌与造型</h3>
+            <p id="modalAppearance"></p>
+          </div>
+
+          <div class="dossier-section">
+            <h3>造型对照</h3>
+            <p id="modalComparison"></p>
+          </div>
+
+          <details class="dossier-section" id="modalCouplesSection" hidden>
+            <summary>关联 CP / 组合</summary>
+            <div id="modalCouplesList" class="related-couples"></div>
+          </details>
+
+          <div class="dossier-section" id="modalPeersSection" hidden>
+            <h3>同系 / 同厂角色</h3>
+            <div id="modalPeersList" class="peer-chips"></div>
+          </div>
+
+          <div class="dossier-section">
+            <h3>出处与授权</h3>
+            <p id="modalAttribution"></p>
+            <div id="modalVideos" class="video-links"></div>
+          </div>
+        </div>
+        <section class="dossier-section" id="modalMediaSection" hidden>
+          <h3 id="modalMediaTitle">TA 出镜的作品</h3>
+          <div class="work-filters" id="workFilters" role="group" aria-label="按作品类型筛选"></div>
+          <div id="modalMediaList" class="related-media-grid"></div>
+          <button type="button" class="text-action" id="moreWorks" hidden>查看更多作品</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="contributeModal" role="dialog" aria-modal="true" aria-labelledby="contributeModalTitle" hidden>
+    <div class="modal-panel contribute-modal-panel" id="contributeModalPanel">
+      <div class="modal-header">
+        <div>
+          <h2 id="contributeModalTitle" class="modal-title">投稿线索 / 补充角色</h2>
+          <p class="modal-aliases">欢迎补充急缺单人立绘、新角色人设、热门 CP 同框或原画师出处链接</p>
+        </div>
+        <button type="button" class="icon-close" id="closeContributeModal" aria-label="关闭投稿线索弹窗">关闭</button>
+      </div>
+
+      <div class="contribute-modal-body">
+        <section class="contribute-section" aria-labelledby="contributeGapHeading">
+          <div class="contribute-section-head">
+            <h3 id="contributeGapHeading">当前急缺独立单人立绘与待建档角色</h3>
+            <span class="contribute-section-tag">定向征集中</span>
+          </div>
+          <ul class="contribute-gap-list" id="contributeGaps"></ul>
+        </section>
+
+        <section class="contribute-section" aria-labelledby="contributeTemplateHeading">
+          <div class="contribute-section-head">
+            <h3 id="contributeTemplateHeading">投稿格式模板</h3>
+            <span class="contribute-section-hint">请附原作者署名、出处与再分发许可依据</span>
+          </div>
+          <pre class="contribute-template-box" id="contributeTemplateBox">【AI 娘图谱 · 投稿线索】
+- 角色名：
+- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / 真人立体 / 同人漫画）
+- 画师昵称：
+- 原始出处链接 sourceUrl：
+- 补充说明：（如是否纯白底单人立绘、授权协议、设定亮点或关联角色等）</pre>
+          <div class="contribute-actions">
+            <button type="button" class="contribute-copy-btn" id="copyContributeTemplateBtn">一键复制投稿格式模板</button>
+            <p class="contribute-note">本站仅作非商业社区整理与展示，投稿请优先提供原作者公开主页或开源仓库链接。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品与出处" hidden>
+    <div class="lightbox-top-controls">
+      <strong id="readerTitle"></strong>
+      <div class="segmented segmented-compact lightbox-bg-toggle" id="lightboxBgToggle" role="tablist" aria-label="预览背景" hidden>
+        <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-lbbg="float">透明悬浮</button>
+        <button type="button" class="segmented-item" role="tab" aria-selected="false" data-lbbg="checker">棋盘格</button>
+      </div>
+      <button type="button" class="lightbox-close" id="lightboxZoom" aria-pressed="false">放大细节</button>
+      <button type="button" class="lightbox-close" id="closeLightbox" aria-label="关闭预览" title="关闭预览 (Esc)">关闭</button>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张" hidden>‹</button>
+    <div class="lightbox-media" id="lightboxMedia">
+      <img id="lightboxImage" alt="" referrerpolicy="no-referrer" draggable="false">
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张" hidden>›</button>
+    <div class="lightbox-footer" id="lightboxFooter">
+      <p id="lightboxCaption" class="lightbox-caption" aria-live="polite" aria-atomic="true"></p>
+      <div class="lightbox-comic-controls" id="lightboxComicControls" hidden>
+        <select id="episodeSelect" aria-label="切换话数"></select>
+        <label class="lightbox-page-jumper">
+          <input id="lightboxPageSlider" class="lightbox-page-slider" type="range" min="1" aria-label="漫画阅读进度">
+          <input id="lightboxPageInput" class="lightbox-page-input" type="number" min="1" inputmode="numeric" aria-label="跳至页码">
+          <span>/ <span id="lightboxPageTotal"></span> 页</span>
+        </label>
+        <button type="button" class="lightbox-restart-btn" id="lightboxRestartBtn">重读</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="回到顶部" aria-hidden="true" tabindex="-1" title="回到顶部">↑</button>
+
+  <noscript>请启用 JavaScript 以浏览角色图谱和作品。</noscript>
+</body>
+</html>

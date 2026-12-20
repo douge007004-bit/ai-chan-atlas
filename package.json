@@ -1,0 +1,11 @@
+{
+  "name": "ai-chan-atlas",
+  "private": true,
+  "description": "AI 娘图谱的离线网页与作品索引",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "sync": "node scripts/sync_atlas.mjs",
+    "test": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
