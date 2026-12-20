@@ -1,0 +1,145 @@
+// Run with: node --test scripts/local_server.test.mjs
+// Test only a copy of the server and synthetic files on a free loopback port.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import http from "node:http";
+import { gunzipSync } from "node:zlib";
+
+async function fixture(t, readOnly = true) {
+  const tmp = await fs.realpath(os.tmpdir());
+  const root = await fs.mkdtemp(path.join(tmp, "atlas-test-"));
+  let child;
+  t.after(async () => {
+    if (child && child.exitCode === null && child.signalCode === null) {
+      const exit = once(child, "exit");
+      child.kill();
+      await exit;
+    }
+    if (path.dirname(root) === tmp && path.basename(root).startsWith("atlas-test-")) {
+      await fs.rm(root, { recursive: true, force: true, maxRetries: 3 });
+    }
+  });
+  await Promise.all(["scripts", "data", "assets/images"].map(dir =>
+    fs.mkdir(path.join(root, dir), { recursive: true })
+  ));
+  const server = path.join(root, "scripts", "local_server.mjs");
+  const write = (name, bytes) => fs.writeFile(path.join(root, name), bytes);
+  await Promise.all([
+    fs.copyFile(new URL("./local_server.mjs", import.meta.url), server),
+    write("index.html", "图谱".repeat(800)),
+    write("assets/images/sample.png", "test"),
+    write("data/characters.json", '{"characters":[{"name":"甲"}]}')
+  ]);
+  child = spawn(process.execPath, [server], {
+    env: { ...process.env, PORT: "0", ATLAS_PREVIEW_ONLY: readOnly ? "1" : "0" },
+    cwd: root,
+    stdio: ["ignore", "pipe", "inherit"],
+    windowsHide: true
+  });
+  const [output] = await once(child.stdout, "data", { signal: AbortSignal.timeout(5000) });
+  const url = output.toString().match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  assert.ok(url);
+  const request = (route, headers = {}, method = "GET", payload) => new Promise((resolve, reject) => {
+    const req = http.request(url + route, { headers, method }, async res => {
+      const chunks = [];
+      try {
+        for await (const chunk of res) chunks.push(chunk);
+        resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) });
+      } catch (err) {
+        reject(err);
+      }
+    });
+    req.on("error", reject);
+    req.end(JSON.stringify(payload));
+  });
+  return { root, request, write };
+}
+
+test("gzip, HEAD, revalidation and same-length file replacements", async t => {
+  const { request, write } = await fixture(t);
+  const gzip = { "Accept-Encoding": "deflate, gzip, br" };
+  const [raw, zipped, head, image] = await Promise.all([
+    request("/", { "Accept-Encoding": "*, gzip;q=0" }),
+    request("/?v=1", gzip),
+    request("/index.html", gzip, "HEAD"),
+    request("/assets/images/sample.png", gzip)
+  ]);
+  assert.equal(raw.status, 200);
+  assert.equal(raw.headers["content-encoding"], undefined);
+  assert.equal(zipped.headers["content-encoding"], "gzip");
+  assert.equal(zipped.headers.vary, "Accept-Encoding");
+  assert.deepEqual(gunzipSync(zipped.body), raw.body);
+  assert.equal(head.headers["content-length"], String(zipped.body.length));
+  assert.equal(head.body.length, 0);
+  assert.equal(image.headers["content-type"], "image/png");
+  assert.equal(image.body.toString(), "test");
+
+  const etag = { "If-None-Match": raw.headers.etag };
+  const date = { "If-Modified-Since": raw.headers["last-modified"] };
+  const unchanged = await request("/", etag);
+  assert.equal(unchanged.status, 304);
+  assert.equal(unchanged.body.length, 0);
+  assert.equal((await request("/", date)).status, 304);
+  assert.equal((await request("/assets/images/sample.png", { "If-None-Match": image.headers.etag })).status, 304);
+
+  await write("index.html", "更新".repeat(800));
+  const revised = await request("/", { ...gzip, ...etag, ...date });
+  assert.equal(revised.status, 200);
+  assert.notEqual(revised.headers.etag, raw.headers.etag);
+  assert.equal(gunzipSync(revised.body).toString(), "更新".repeat(800));
+});
+
+test("read-only preview and live status data without write side effects", async t => {
+  const { request, root, write } = await fixture(t);
+  const health = await request("/api/health");
+  assert.equal(JSON.parse(health.body).readOnly, true);
+  assert.match(health.headers["cache-control"], /no-store/);
+  assert.equal((await request("/api/sync", {}, "POST")).status, 403);
+  await assert.rejects(fs.stat(path.join(root, "inbox_raw")), { code: "ENOENT" });
+  const character = async () => JSON.parse((await request("/api/inbox/status")).body).characters[0].name;
+  assert.equal(await character(), "甲");
+  assert.equal(await character(), "甲");
+  await write("data/characters.json", '{"characters":[{"name":"乙"}]}');
+  assert.equal(await character(), "乙");
+});
+
+test("only public files and loopback API access, with pending-item validation", async t => {
+  const { request, root } = await fixture(t, false);
+  const results = await Promise.all([
+    request("/api/health", { Host: "example.org" }),
+    request("/api/health", { Origin: "https://example.org" }),
+    request("/scripts/local_server.mjs"),
+    request("/assets/%2e%2e%2fscripts/local_server.mjs"),
+    request("/%zz"),
+    request("/missing.html"),
+    request("/api/inbox/resolve-pending", {}, "POST", { file: "assets/images/sample.png", mode: "discard" })
+  ]);
+  assert.deepEqual(results.map(result => result.status), [403, 403, 403, 403, 400, 404, 409]);
+  assert.equal(await fs.readFile(path.join(root, "assets/images/sample.png"), "utf8"), "test");
+});
+
+test("concurrent uploads have independent ingestion results", async t => {
+  const { request, write } = await fixture(t, false);
+  // Stand-in for the image pipeline. Only the temporary test directory is used.
+  await write("scripts/ingest_inbox.mjs", `
+    import fs from "node:fs/promises";
+    await new Promise(resolve => setTimeout(resolve, 100));
+    const files = await fs.readdir("inbox_raw");
+    for (const file of files) await fs.rename("inbox_raw/" + file, file);
+    await fs.writeFile("data/inbox_last_run.json", JSON.stringify({ files }));
+  `);
+  const base64 = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, ...Array(24).fill(0)]).toString("base64");
+  const names = ["first.png", "second.png"];
+  const results = await Promise.all(names.map(filename =>
+    request("/api/inbox/upload", {}, "POST", { filename, base64 })
+  ));
+  results.forEach(({ status, body }, i) => {
+    assert.equal(status, 200);
+    assert.deepEqual(JSON.parse(body).ingest.summary.files, [names[i]]);
+  });
+});

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>去背质检与点修 · AI 娘图谱</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="cutout-check.css">
+  <script defer src="data/characters.js"></script>
+  <script defer src="cutout-check.js"></script>
+</head>
+<body class="bg-black">
+  <header class="bar">
+    <div class="bar-row">
+      <div class="bar-title-group">
+        <a class="nav-home-link" href="index.html">← 返回图谱</a>
+        <div>
+          <h1>去背质检与点修</h1>
+          <div class="bar-meta" id="summary"></div>
+        </div>
+      </div>
+      <div class="service-controls">
+        <span class="status-pill" id="serverStatus" title="正在检测本机 127.0.0.1:8765 服务">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="serverStatusText">检测本地服务中...</span>
+        </span>
+        <button type="button" class="action-btn inbox-toggle-btn" id="inboxToggleBtn" aria-controls="inboxPanel" aria-expanded="false" disabled>
+          <span>收件箱 / 待认领</span>
+          <span class="badge-count" id="inboxBadge" hidden>0</span>
+        </button>
+        <button type="button" class="action-btn" id="manualSyncBtn" title="同步 assets/cutouts-manual/ 中的精修图" disabled>同步精修图</button>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="controls filters">
+        <div class="seg" id="bgSwitch" role="group" aria-label="预览底色">
+          <button type="button" class="active" data-bg="bg-black">纯黑底</button>
+          <button type="button" data-bg="bg-checker">棋盘格</button>
+          <button type="button" data-bg="bg-white">纯白底</button>
+          <button type="button" data-bg="bg-studio">浅蓝底</button>
+        </div>
+        <div class="seg" id="methodFilter" role="group" aria-label="来源与锁定过滤">
+          <button type="button" class="active" data-method="all">全部</button>
+          <button type="button" data-method="unlocked" id="filterUnlockedBtn">仅未锁定</button>
+          <button type="button" data-method="manual" id="filterManualBtn">已手动精修</button>
+          <button type="button" data-method="birefnet">自动去背</button>
+          <button type="button" data-method="native-rgba">原生透明</button>
+        </div>
+        <div class="search-group">
+          <input type="search" id="search" aria-label="搜索角色、标签或文件名" aria-keyshortcuts="/" placeholder="搜索角色、标签或文件名">
+          <span id="resultCount" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inboxPanel" class="inbox-panel" hidden>
+      <div class="inbox-panel-head">
+        <div>
+          <h2>收件箱与查重</h2>
+          <p class="inbox-panel-meta" id="inboxPanelMeta">实时监听 inbox_raw/ · 自动执行 MD5 + 白底 dHash 视觉查重 · 仅纯白底单人立绘触发增量去背</p>
+        </div>
+        <div class="controls">
+          <button type="button" class="action-btn" id="inboxRefreshBtn">刷新收件箱状态</button>
+          <button type="button" class="action-btn" id="inboxCloseBtn">收起面板</button>
+        </div>
+      </div>
+
+      <div class="inbox-section">
+        <div class="inbox-section-head">
+          <h3>上传图片</h3>
+        </div>
+        <div id="inboxDropZone" class="drop-zone" tabindex="0" role="button" aria-label="拖拽图片到此处或点击选择图片上传">
+          <p class="drop-zone-title" id="dropZoneTitle" aria-live="polite">拖放到这里，或点击选择 PNG、JPG、WebP 图片</p>
+          <p class="drop-zone-sub">支持多选。系统按文件名识别角色，无法识别的新图进入待认领队列，疑似重复图会单独隔离。</p>
+          <input type="file" id="inboxFileInput" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple hidden>
+        </div>
+        <div id="uploadResultFeed" class="upload-feed" role="status" hidden></div>
+      </div>
+
+      <div class="inbox-section">
+        <div class="inbox-section-head">
+          <h3 id="pendingHeading">待认领队列 (0)</h3>
+        </div>
+        <div id="pendingList"></div>
+      </div>
+
+      <div class="inbox-section">
+        <div class="inbox-section-head">
+          <h3 id="duplicateHeading">重复图并排对比区 (0)</h3>
+          <button type="button" class="btn-danger-sm" id="clearDupBtn" disabled>清空重复隔离区</button>
+        </div>
+        <div id="duplicateList"></div>
+      </div>
+
+      <details class="watchlist-details" id="watchlistDetails">
+        <summary id="watchlistSummaryTitle">固定信源清单与空缺队列</summary>
+        <div id="watchlistContent"></div>
+      </details>
+    </section>
+
+    <div id="failedBox" class="alert-box" hidden></div>
+    <div id="grid" class="grid" aria-label="单人去背图"></div>
+    <div id="emptyState" class="inbox-empty" hidden>
+      <p>没有符合条件的立绘</p>
+      <button id="clearSearch" type="button" class="action-btn">清除筛选</button>
+    </div>
+  </main>
+
+  <div id="zoom" class="zoom" role="dialog" aria-label="高清预览与点修" aria-modal="true" hidden>
+    <div class="zoom-toolbar">
+      <div class="controls">
+        <div class="seg" id="toolSwitch" role="group" aria-label="点修工具">
+          <button type="button" class="active" data-tool="pan">浏览平移</button>
+          <button type="button" data-tool="wand">连续魔棒擦除</button>
+          <button type="button" data-tool="eraser">柔和橡皮擦</button>
+          <button type="button" data-tool="restore">还原画笔</button>
+        </div>
+
+        <label class="tool-param" id="wandParam" hidden>
+          <span>容差</span>
+          <input type="range" id="wandTol" min="5" max="80" value="28">
+          <span id="wandTolVal">28</span>
+        </label>
+
+        <label class="tool-param" id="brushParam" hidden>
+          <span>笔刷</span>
+          <input type="range" id="brushSize" min="4" max="120" value="24">
+          <span id="brushSizeVal">24px</span>
+        </label>
+
+        <div class="seg" id="zoomBgSwitch" role="group" aria-label="点修底色">
+          <button type="button" class="active" data-zbg="bg-black">纯黑底</button>
+          <button type="button" data-zbg="bg-checker">棋盘格</button>
+          <button type="button" data-zbg="bg-white">纯白底</button>
+          <button type="button" data-zbg="bg-studio">浅蓝底</button>
+        </div>
+
+        <div class="scale-controls">
+          <button type="button" class="zoom-btn" id="fitBtn">适应</button>
+          <button type="button" class="zoom-btn" id="zoomOut" aria-label="缩小">−</button>
+          <input type="range" id="zoomRange" aria-label="画布缩放百分比" min="1" max="600" step="1" value="100">
+          <button type="button" class="zoom-btn" id="zoomIn" aria-label="放大">+</button>
+          <span class="zoom-scale-badge" id="scaleBadge">100%</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="zoom-btn" id="undoBtn" title="撤销上一步 (Ctrl+Z)" disabled>撤销</button>
+        <button type="button" class="zoom-btn" id="resetEditBtn" disabled>重置</button>
+        <button type="button" class="zoom-btn" id="downloadBtn">下载 PNG</button>
+        <button type="button" class="zoom-btn zoom-btn-save" id="saveManualBtn" disabled title="检测本地服务状态中...">保存并同步</button>
+        <button type="button" class="zoom-btn" id="zoomClose">关闭</button>
+      </div>
+    </div>
+
+    <div class="zoom-viewport bg-black tool-pan" id="zoomViewport">
+      <canvas id="editCanvas" aria-label="高清点修画布"></canvas>
+    </div>
+    <p id="zoomCap" class="zoom-cap" role="status"></p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QA_DATA = {"records":[{"file":"acemusic-fuzhu-chibi-a.png","cutout":"assets/cutouts/acemusic-fuzhu-chibi-a.png","character":"ACE Music 娘","label":"Q 版 · 乐团指挥","method":"birefnet-general+pymatting","cleaned_islands":91,"border_transparent_ratio":1,"opaque_subject_ratio":0.4358354425754677,"transparent_ratio":0.5581806208811649,"width":1344,"height":1792},{"file":"acemusic-fuzhu-chibi-b.png","cutout":"assets/cutouts/acemusic-fuzhu-chibi-b.png","character":"ACE Music 娘","label":"Q 版 · 电子制作人","method":"birefnet-general+pymatting","cleaned_islands":145,"border_transparent_ratio":1,"opaque_subject_ratio":0.44636836668261054,"transparent_ratio":0.5473612052242772,"width":1344,"height":1792},{"file":"acemusic-fuzhu-fantasy.png","cutout":"assets/cutouts/acemusic-fuzhu-fantasy.png","character":"ACE Music 娘","label":"乐谱与音叉 · 奇幻指挥","method":"birefnet-general+pymatting","cleaned_islands":163,"border_transparent_ratio":1,"opaque_subject_ratio":0.37007359095982145,"transparent_ratio":0.6212452998777636,"width":1344,"height":1792},{"file":"acemusic-fuzhu-scifi.png","cutout":"assets/cutouts/acemusic-fuzhu-scifi.png","character":"ACE Music 娘","label":"合成器与监听耳机 · 科幻制作人","method":"birefnet-general+pymatting","cleaned_islands":164,"border_transparent_ratio":1,"opaque_subject_ratio":0.3919872880792942,"transparent_ratio":0.5994383104804422,"width":1344,"height":1792},{"file":"hermes-fuzhu-chibi-a.png","cutout":"assets/cutouts/hermes-fuzhu-chibi-a.png","character":"Hermes 娘","label":"Q 版 · 金色翼杖","method":"birefnet-general+pymatting","cleaned_islands":96,"border_transparent_ratio":1,"opaque_subject_ratio":0.3410812791739129,"transparent_ratio":0.652107313873667,"width":1343,"height":1469},{"file":"hermes-fuzhu-chibi-b.png","cutout":"assets/cutouts/hermes-fuzhu-chibi-b.png","character":"Hermes 娘","label":"Q 版 · 蓝翼耳机","method":"birefnet-general+pymatting","cleaned_islands":166,"border_transparent_ratio":1,"opaque_subject_ratio":0.3071524841765816,"transparent_ratio":0.682480876815315,"width":1343,"height":1469},{"file":"hermes-fuzhu-fantasy.png","cutout":"assets/cutouts/hermes-fuzhu-fantasy.png","character":"Hermes 娘","label":"翼杖与星球 · 神话信使","method":"birefnet-general+pymatting","cleaned_islands":141,"border_transparent_ratio":1,"opaque_subject_ratio":0.40878482740752553,"transparent_ratio":0.5812141262755102,"width":1344,"height":1792},{"file":"hermes-fuzhu-scifi.png","cutout":"assets/cutouts/hermes-fuzhu-scifi.png","character":"Hermes 娘","label":"全息地球 · 科幻信使","method":"birefnet-general+pymatting","cleaned_islands":208,"border_transparent_ratio":1,"opaque_subject_ratio":0.3897663557610544,"transparent_ratio":0.5995666088701106,"width":1344,"height":1792},{"file":"kling-fuzhu-chibi-a.png","cutout":"assets/cutouts/kling-fuzhu-chibi-a.png","character":"可灵娘","label":"Q 版 · 灵鸟与画笔","method":"birefnet-general+pymatting","cleaned_islands":188,"border_transparent_ratio":1,"opaque_subject_ratio":0.40995321468431123,"transparent_ratio":0.58321915191858,"width":1344,"height":1792},{"file":"kling-fuzhu-chibi-b.png","cutout":"assets/cutouts/kling-fuzhu-chibi-b.png","character":"可灵娘","label":"Q 版 · 胶片与光环","method":"birefnet-general+pymatting","cleaned_islands":221,"border_transparent_ratio":1,"opaque_subject_ratio":0.3718469321322279,"transparent_ratio":0.6207204805750425,"width":1344,"height":1792},{"file":"kling-fuzhu-fantasy.png","cutout":"assets/cutouts/kling-fuzhu-fantasy.png","character":"可灵娘","label":"水墨灵鸟 · 点灵画仙","method":"birefnet-general+pymatting","cleaned_islands":170,"border_transparent_ratio":1,"opaque_subject_ratio":0.5345342726934523,"transparent_ratio":0.45528821880314624,"width":1344,"height":1792},{"file":"kling-fuzhu-scifi.png","cutout":"assets/cutouts/kling-fuzhu-scifi.png","character":"可灵娘","label":"光影胶片 · 全息导演","method":"birefnet-general+pymatting","cleaned_islands":205,"border_transparent_ratio":1,"opaque_subject_ratio":0.48906017485119047,"transparent_ratio":0.49831426711309523,"width":1344,"height":1792},{"file":"nanbeige-fuzhu-chibi-a.png","cutout":"assets/cutouts/nanbeige-fuzhu-chibi-a.png","character":"南北阁娘","label":"Q 版 · 执笔阁主","method":"birefnet-general+pymatting","cleaned_islands":119,"border_transparent_ratio":1,"opaque_subject_ratio":0.4302819196631096,"transparent_ratio":0.5620971915491516,"width":1343,"height":1469},{"file":"nanbeige-fuzhu-chibi-b.png","cutout":"assets/cutouts/nanbeige-fuzhu-chibi-b.png","character":"南北阁娘","label":"Q 版 · 全息控制台","method":"birefnet-general+pymatting","cleaned_islands":143,"border_transparent_ratio":1,"opaque_subject_ratio":0.37358777859835457,"transparent_ratio":0.6192490421300574,"width":1343,"height":1469},{"file":"nanbeige-fuzhu-fantasy.png","cutout":"assets/cutouts/nanbeige-fuzhu-fantasy.png","character":"南北阁娘","label":"判官笔与楼阁 · 玄幻阁主","method":"birefnet-general+pymatting","cleaned_islands":291,"border_transparent_ratio":0.999441251596424,"opaque_subject_ratio":0.4796939772002551,"transparent_ratio":0.5090556242028061,"width":1344,"height":1792},{"file":"nanbeige-fuzhu-scifi.png","cutout":"assets/cutouts/nanbeige-fuzhu-scifi.png","character":"南北阁娘","label":"玻璃重檐 · 科幻阁主","method":"birefnet-general+pymatting","cleaned_islands":151,"border_transparent_ratio":1,"opaque_subject_ratio":0.4298361434417517,"transparent_ratio":0.5607515711362671,"width":1344,"height":1792},{"file":"nano-banana-fuzhu-chibi-a.png","cutout":"assets/cutouts/nano-banana-fuzhu-chibi-a.png","character":"Nano Banana 娘","label":"Q 版 · 彩墨画师","method":"birefnet-general+pymatting","cleaned_islands":86,"border_transparent_ratio":1,"opaque_subject_ratio":0.36726246624835834,"transparent_ratio":0.6248743579775018,"width":1343,"height":1469},{"file":"nano-banana-fuzhu-chibi-b.png","cutout":"assets/cutouts/nano-banana-fuzhu-chibi-b.png","character":"Nano Banana 娘","label":"Q 版 · 图层画师","method":"birefnet-general+pymatting","cleaned_islands":126,"border_transparent_ratio":1,"opaque_subject_ratio":0.39698976160075666,"transparent_ratio":0.5962920967302915,"width":1343,"height":1469},{"file":"nano-banana-fuzhu-fantasy.png","cutout":"assets/cutouts/nano-banana-fuzhu-fantasy.png","character":"Nano Banana 娘","label":"调色板与画布 · 奇幻画师","method":"birefnet-general+pymatting","cleaned_islands":141,"border_transparent_ratio":1,"opaque_subject_ratio":0.4600738732993197,"transparent_ratio":0.5293878049266582,"width":1344,"height":1792},{"file":"nano-banana-fuzhu-scifi.png","cutout":"assets/cutouts/nano-banana-fuzhu-scifi.png","character":"Nano Banana 娘","label":"悬浮画板 · 数字画师","method":"birefnet-general+pymatting","cleaned_islands":156,"border_transparent_ratio":1,"opaque_subject_ratio":0.3239538491177721,"transparent_ratio":0.6668530937765731,"width":1344,"height":1792}],"failed":[],"skipped":[],"counts":{"total":20,"birefnet":20,"native":0,"manual":0,"failed":0,"skipped":0}};
+  </script>
+</body>
+</html>

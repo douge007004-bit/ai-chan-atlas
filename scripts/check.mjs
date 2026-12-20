@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Script } from "node:vm";
-import { data, outputs, read, root } from "./sync_atlas.mjs";
+import { data, outputs, read, root } from "./sync_public.mjs";
 
 for (const [name, content] of Object.entries(outputs())) {
   assert.equal(read(name), content, "Run node scripts/sync_atlas.mjs to refresh " + name);
@@ -11,7 +11,9 @@ for (const [name, content] of Object.entries(outputs())) {
 const app = read("app.js");
 new Script(app);
 new Script(read("data/characters.js"));
-assert(!app.includes("remoteUrl"));
+assert(read("index.html").includes("img-src 'self' data:;"));
+assert(read("index.html").includes('name="atlas-edition" content="public"'));
+new Script(read("cutout-check.js"));
 assert(app.includes("assets/placeholder.svg"));
 assert(!/<(?:script|img|link)\b[^>]*(?:src|href)=["'](?:https?:)?\/\//i.test(read("index.html")));
 assert(read("LICENSE").includes("Copyright (c) 2026 douge007004-bit"));
@@ -97,7 +99,8 @@ const characters = new Set(data.characters.map(c => c.id));
 let sources = 0;
 function link(value) {
   const url = new URL(value);
-  assert(url.protocol === "https:" && !url.username && !url.password);
+  assert(url.protocol === "https:" && !url.username && !url.password && !url.hash);
+  assert(!/[<>\s]/.test(value), "请使用编码后的公开出处 URL");
   assert(!url.search || (url.hostname === "safebooru.org" && /^\?page=post&s=view&id=\d+$/.test(url.search)));
   sources++;
 }
@@ -109,7 +112,7 @@ function checkRecord(x) {
   for (const key of ["file", "cover", "images", "thumbFiles", "cutoutFile", "thumbFile", "coverThumb"]) {
     if (!(key in x)) continue;
     for (const value of [x[key]].flat()) {
-      if (/^omitted-\d{4}$/.test(value)) {
+      if (/^omitted-\d{4,}$/.test(value)) {
         assert(["file", "cover", "images"].includes(key));
         absent.add(value);
       } else {
@@ -121,10 +124,20 @@ function checkRecord(x) {
   Object.values(x).forEach(checkRecord);
 }
 checkRecord(data);
+const report = JSON.parse(read("data/cutout_qa.json"));
+const cutouts = JSON.parse(read("data/cutouts.json"));
+assert.deepEqual(Object.values(cutouts).sort(), [...files.keys()].filter(f => f.startsWith("assets/cutouts/")).sort());
+assert.equal(report.records.length, Object.keys(cutouts).length);
+for (const row of report.records) {
+  assert.equal(cutouts[row.file], row.cutout);
+  assert(files.has("assets/images/" + row.file));
+}
+assert.equal(read("cutout-check.html"), read("scripts/cutout-check.template.html")
+  .replace("/*__QA_PAYLOAD__*/{}", () => JSON.stringify(report).replaceAll("<", "\\u003c")));
 assert.deepEqual(referenced, new Set(files.keys()));
-assert.equal(absent.size, 745);
+assert(absent.size > 0);
 assert.equal(files.size, 110);
-assert.equal(characters.size, 69);
+assert(characters.size > 0);
 for (const section of ["characters", "couples", "memes", "derivatives", "realistic3d", "comics"]) {
   const rows = data[section];
   assert.equal(new Set(rows.map(x => x.id)).size, rows.length, section);

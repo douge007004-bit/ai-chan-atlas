@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>去背质检与点修 · AI 娘图谱</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="cutout-check.css">
+  <script defer src="data/characters.js"></script>
+  <script defer src="cutout-check.js"></script>
+</head>
+<body class="bg-black">
+  <header class="bar">
+    <div class="bar-row">
+      <div class="bar-title-group">
+        <a class="nav-home-link" href="index.html">← 返回图谱</a>
+        <div>
+          <h1>去背质检与点修</h1>
+          <div class="bar-meta" id="summary"></div>
+        </div>
+      </div>
+      <div class="service-controls">
+        <span class="status-pill" id="serverStatus" title="正在检测本机 127.0.0.1:8765 服务">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="serverStatusText">检测本地服务中...</span>
+        </span>
+        <button type="button" class="action-btn inbox-toggle-btn" id="inboxToggleBtn" aria-controls="inboxPanel" aria-expanded="false" disabled>
+          <span>收件箱 / 待认领</span>
+          <span class="badge-count" id="inboxBadge" hidden>0</span>
+        </button>
+        <button type="button" class="action-btn" id="manualSyncBtn" title="同步 assets/cutouts-manual/ 中的精修图" disabled>同步精修图</button>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="controls filters">
+        <div class="seg" id="bgSwitch" role="group" aria-label="预览底色">
+          <button type="button" class="active" data-bg="bg-black">纯黑底</button>
+          <button type="button" data-bg="bg-checker">棋盘格</button>
+          <button type="button" data-bg="bg-white">纯白底</button>
+          <button type="button" data-bg="bg-studio">浅蓝底</button>
+        </div>
+        <div class="seg" id="methodFilter" role="group" aria-label="来源与锁定过滤">
+          <button type="button" class="active" data-method="all">全部</button>
+          <button type="button" data-method="unlocked" id="filterUnlockedBtn">仅未锁定</button>
+          <button type="button" data-method="manual" id="filterManualBtn">已手动精修</button>
+          <button type="button" data-method="birefnet">自动去背</button>
+          <button type="button" data-method="native-rgba">原生透明</button>
+        </div>
+        <div class="search-group">
+          <input type="search" id="search" aria-label="搜索角色、标签或文件名" aria-keyshortcuts="/" placeholder="搜索角色、标签或文件名">
+          <span id="resultCount" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inboxPanel" class="inbox-panel" hidden>
+      <div class="inbox-panel-head">
+        <div>
+          <h2>收件箱与查重</h2>
+          <p class="inbox-panel-meta" id="inboxPanelMeta">实时监听 inbox_raw/ · 自动执行 MD5 + 白底 dHash 视觉查重 · 仅纯白底单人立绘触发增量去背</p>
+        </div>
+        <div class="controls">
+          <button type="button" class="action-btn" id="inboxRefreshBtn">刷新收件箱状态</button>
+          <button type="button" class="action-btn" id="inboxCloseBtn">收起面板</button>
+        </div>
+      </div>
+
+      <div class="inbox-section">
+        <div class="inbox-section-head">
+          <h3>上传图片</h3>
+        </div>
+        <div id="inboxDropZone" class="drop-zone" tabindex="0" role="button" aria-label="拖拽图片到此处或点击选择图片上传">
+          <p class="drop-zone-title" id="dropZoneTitle" aria-live="polite">拖放到这里，或点击选择 PNG、JPG、WebP 图片</p>
+          <p class="drop-zone-sub">支持多选。系统按文件名识别角色，无法识别的新图进入待认领队列，疑似重复图会单独隔离。</p>
+          <input type="file" id="inboxFileInput" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple hidden>
+        </div>
+        <div id="uploadResultFeed" class="upload-feed" role="status" hidden></div>
+      </div>
+
+      <div class="inbox-section">
+        <div class="inbox-section-head">
+          <h3 id="pendingHeading">待认领队列 (0)</h3>
+        </div>
+        <div id="pendingList"></div>
+      </div>
+
+      <div class="inbox-section">
+        <div class="inbox-section-head">
+          <h3 id="duplicateHeading">重复图并排对比区 (0)</h3>
+          <button type="button" class="btn-danger-sm" id="clearDupBtn" disabled>清空重复隔离区</button>
+        </div>
+        <div id="duplicateList"></div>
+      </div>
+
+      <details class="watchlist-details" id="watchlistDetails">
+        <summary id="watchlistSummaryTitle">固定信源清单与空缺队列</summary>
+        <div id="watchlistContent"></div>
+      </details>
+    </section>
+
+    <div id="failedBox" class="alert-box" hidden></div>
+    <div id="grid" class="grid" aria-label="单人去背图"></div>
+    <div id="emptyState" class="inbox-empty" hidden>
+      <p>没有符合条件的立绘</p>
+      <button id="clearSearch" type="button" class="action-btn">清除筛选</button>
+    </div>
+  </main>
+
+  <div id="zoom" class="zoom" role="dialog" aria-label="高清预览与点修" aria-modal="true" hidden>
+    <div class="zoom-toolbar">
+      <div class="controls">
+        <div class="seg" id="toolSwitch" role="group" aria-label="点修工具">
+          <button type="button" class="active" data-tool="pan">浏览平移</button>
+          <button type="button" data-tool="wand">连续魔棒擦除</button>
+          <button type="button" data-tool="eraser">柔和橡皮擦</button>
+          <button type="button" data-tool="restore">还原画笔</button>
+        </div>
+
+        <label class="tool-param" id="wandParam" hidden>
+          <span>容差</span>
+          <input type="range" id="wandTol" min="5" max="80" value="28">
+          <span id="wandTolVal">28</span>
+        </label>
+
+        <label class="tool-param" id="brushParam" hidden>
+          <span>笔刷</span>
+          <input type="range" id="brushSize" min="4" max="120" value="24">
+          <span id="brushSizeVal">24px</span>
+        </label>
+
+        <div class="seg" id="zoomBgSwitch" role="group" aria-label="点修底色">
+          <button type="button" class="active" data-zbg="bg-black">纯黑底</button>
+          <button type="button" data-zbg="bg-checker">棋盘格</button>
+          <button type="button" data-zbg="bg-white">纯白底</button>
+          <button type="button" data-zbg="bg-studio">浅蓝底</button>
+        </div>
+
+        <div class="scale-controls">
+          <button type="button" class="zoom-btn" id="fitBtn">适应</button>
+          <button type="button" class="zoom-btn" id="zoomOut" aria-label="缩小">−</button>
+          <input type="range" id="zoomRange" aria-label="画布缩放百分比" min="1" max="600" step="1" value="100">
+          <button type="button" class="zoom-btn" id="zoomIn" aria-label="放大">+</button>
+          <span class="zoom-scale-badge" id="scaleBadge">100%</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="zoom-btn" id="undoBtn" title="撤销上一步 (Ctrl+Z)" disabled>撤销</button>
+        <button type="button" class="zoom-btn" id="resetEditBtn" disabled>重置</button>
+        <button type="button" class="zoom-btn" id="downloadBtn">下载 PNG</button>
+        <button type="button" class="zoom-btn zoom-btn-save" id="saveManualBtn" disabled title="检测本地服务状态中...">保存并同步</button>
+        <button type="button" class="zoom-btn" id="zoomClose">关闭</button>
+      </div>
+    </div>
+
+    <div class="zoom-viewport bg-black tool-pan" id="zoomViewport">
+      <canvas id="editCanvas" aria-label="高清点修画布"></canvas>
+    </div>
+    <p id="zoomCap" class="zoom-cap" role="status"></p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QA_DATA = /*__QA_PAYLOAD__*/{};
+  </script>
+</body>
+</html>

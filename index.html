@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="atlas-edition" content="public">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,13 +47,14 @@
         </div>
         <a class="header-link" href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer">ZipZipPipe<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         <a class="header-link" href="https://github.com/douge007004-bit/ai-chan-atlas" target="_blank" rel="noopener noreferrer">项目仓库<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a class="header-link header-link-local" id="cutoutCheckLink" href="cutout-check.html" hidden>去背质检</a>
         <button type="button" class="header-action-btn" id="openContributeBtn" aria-haspopup="dialog" aria-controls="contributeModal"><svg class="icon" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>投稿线索</button>
       </nav>
     </div>
   </header>
 
   <main id="top" class="container main-shell">
-    <p class="edition-note">本版附有甶丶的五套角色设计和<a href="#tab=memes&amp;q=徽章头像">十张徽章头像</a>。其余作品仅列资料与已有出处。</p>
+    <p class="edition-note" hidden>本版附有甶丶的五套角色设计和<a href="#tab=memes&amp;q=徽章头像">十张徽章头像</a>。其余作品仅列资料与已有出处。</p>
     <section class="masthead" aria-labelledby="pageTitle">
       <div class="masthead-top">
         <h1 id="pageTitle">角色图鉴</h1>
@@ -134,7 +136,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-note">随附插图与五份设定摘要取自 <a href="https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294" target="_blank" rel="noopener noreferrer">@甶丶的角色设计</a>，图谱摘编文字、去背并制作缩略图，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>。MIT 仅适用于自主代码。资料亦参考 ZipZipPipe、上善无形及 <a href="https://github.com/shuaizenge/ai-girls" target="_blank" rel="noopener noreferrer">ai-girls</a> 等来源。</p>
+      <p class="footer-note" id="publicCredits" hidden>随附插图与五份设定摘要取自 <a href="https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294" target="_blank" rel="noopener noreferrer">@甶丶的角色设计</a>，图谱摘编文字、去背并制作缩略图，采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>。MIT 仅适用于自主代码。资料亦参考 ZipZipPipe、上善无形及 <a href="https://github.com/shuaizenge/ai-girls" target="_blank" rel="noopener noreferrer">ai-girls</a> 等来源。</p>
+      <p class="footer-note" id="localCredits">立绘与设定收录自 <a href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer">B站 ZipZipPipe</a>、画师 甶丶、上善无形、豆包官方及 GitHub 开源社区 <a href="https://github.com/shuaizenge/ai-girls" target="_blank" rel="noopener noreferrer">ai-girls</a>，各自遵循原作者授权或版权声明，本站仅作非商业社区整理与展示。</p>
       <p class="footer-meta" id="footerMeta"></p>
     </div>
   </footer>
@@ -192,6 +195,10 @@
             <p id="modalAppearance"></p>
           </div>
 
+          <div class="dossier-section">
+            <h3>性格与全网主流梗</h3>
+            <p id="modalPersonality"></p>
+          </div>
           <div class="dossier-section">
             <h3>造型对照</h3>
             <p id="modalComparison"></p>

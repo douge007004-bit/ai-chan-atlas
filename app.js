@@ -46,6 +46,14 @@
   let shareBtnTimer = null;
   let contributeCopyTimer = null;
 
+  function isLocalDevHost() {
+    return (
+      window.location.protocol !== "file:" &&
+      (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
+    );
+  }
+
+  const publicEdition = Boolean(document.querySelector('meta[name="atlas-edition"][content="public"]'));
   const MEDIA_VIEWS = {
     memes: {
       key: "memes",
@@ -125,6 +133,7 @@
     variantGroups: document.getElementById("variantGroups"),
     modalSpecs: document.getElementById("modalSpecs"),
     modalAppearance: document.getElementById("modalAppearance"),
+    modalPersonality: document.getElementById("modalPersonality"),
     modalComparison: document.getElementById("modalComparison"),
     modalCouplesSection: document.getElementById("modalCouplesSection"),
     modalCouplesList: document.getElementById("modalCouplesList"),
@@ -162,7 +171,7 @@
   };
 
   // Unpublished artwork has a catalogue ID, never a loadable URL.
-  const isBundled = src => /^assets\/(?:images|thumbs|cutouts)\/[a-z0-9-]+\.(?:png|webp)$/.test(src);
+  const isBundled = src => /^assets\/(?:images|thumbs|cutouts)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:png|jpe?g|webp|bmp)$/i.test(src);
 
   function buildFallbackChain(variant, preferCutout = true, preferThumb = false) {
     const chain = [];
@@ -175,10 +184,13 @@
     if (variant.file) {
       chain.push({ stage: "file", src: variant.file });
     }
+    if (!publicEdition && variant.remoteUrl && /^https:\/\//i.test(variant.remoteUrl)) {
+      chain.push({ stage: "remoteUrl", src: variant.remoteUrl });
+    }
     chain.push({ stage: "placeholder", src: "assets/placeholder.svg" });
     const seen = new Set();
     return chain.filter((entry) => {
-      if ((entry.stage !== "placeholder" && !isBundled(entry.src)) || seen.has(entry.src)) return false;
+      if ((entry.stage !== "placeholder" && entry.stage !== "remoteUrl" && !isBundled(entry.src)) || seen.has(entry.src)) return false;
       seen.add(entry.src);
       return true;
     });
@@ -383,6 +395,7 @@
         c.summary,
         c.appearance,
         c.comparison,
+        c.personality,
         ...(c.aliases || []),
         ...(c.variants || []).flatMap(v => [v.label, v.creator, ...(v.additionalSources || []).map(s => s.creator)])
       ]
@@ -399,7 +412,7 @@
         cp.title || "",
         cp.subtitle || "",
         cp.tag || "",
-        cp.sourceLabel || "",
+        cp.description || "",
         cp.creator || "",
         cp.sourceLabel || "",
         ...memberNames
@@ -598,7 +611,8 @@
     if (isCharacters) {
       const art = filtered.flatMap(c => c.variants);
       summary += " 组角色";
-      detail.textContent = ` · ${art.length} 条作品 · ${art.filter(v => isBundled(v.file)).length} 张附图`;
+      detail.textContent = publicEdition ? ` · ${art.length} 条作品 · ${art.filter(v => isBundled(v.file)).length} 张附图`
+        : ` · ${art.length} 张作品 · ${art.filter(v => v.cutoutFile).length} 张去背`;
       active ||= state.category !== "all" || state.lineage !== "all" || state.favoritesOnly;
     } else if (meta) {
       summary += " " + meta.summaryUnit;
@@ -751,7 +765,7 @@
     if (readBtn) {
       readBtn.textContent = safeIdx > 0
         ? `继续浏览（第 ${safeIdx + 1} / ${total} 页）`
-        : `查看页码与出处（共 ${total} 页）`;
+        : `${publicEdition ? "查看页码与出处" : "开始阅读"}（共 ${total} 页）`;
     }
     if (restartBtn) {
       restartBtn.hidden = safeIdx <= 0;
@@ -861,7 +875,8 @@
         ? {
             file: itemImages[0],
             thumbFile: (Array.isArray(item.thumbFiles) && item.thumbFiles[0]) || item.thumbFile,
-            cutoutFile: item.cutoutFile
+            cutoutFile: item.cutoutFile,
+            remoteUrl: item.remoteUrl
           }
         : item;
 
@@ -966,7 +981,7 @@
 
       const pageBadge = document.createElement("span");
       pageBadge.className = "comic-page-badge";
-      pageBadge.textContent = `共 ${pages.length || 1} 页 · 点击查看各页出处`;
+      pageBadge.textContent = `共 ${pages.length || 1} 页 · ${publicEdition ? "点击查看各页出处" : "点击顺序翻阅"}`;
       stage.appendChild(pageBadge);
 
       const body = document.createElement("div");
@@ -987,7 +1002,7 @@
 
       const summary = document.createElement("p");
       summary.className = "media-caption";
-      summary.textContent = "按页码查看作品出处与署名，本版未附漫画图像。";
+      summary.textContent = comic.summary || (publicEdition ? "按页码查看作品出处与署名，本版未附漫画图像。" : "");
 
       const actionsRow = document.createElement("div");
       actionsRow.className = "media-actions-row";
@@ -997,7 +1012,7 @@
       readBtn.dataset.comicReadBtn = comic.id;
       readBtn.textContent = savedIdx > 0
         ? `继续浏览（第 ${savedIdx + 1} / ${totalPages} 页）`
-        : `查看页码与出处（共 ${totalPages} 页）`;
+        : `${publicEdition ? "查看页码与出处" : "开始阅读"}（共 ${totalPages} 页）`;
       readBtn.addEventListener("click", () => openComicLightbox(comic));
       actionsRow.appendChild(readBtn);
 
@@ -1090,7 +1105,7 @@
       img.loading = index < 4 ? "eager" : "lazy";
       if (index < 2) img.fetchPriority = "high";
       applyImageFallback(img, lead, true, true, (stage) => {
-        if (hasCutout && (stage === "file" || stage === "placeholder")) {
+        if (hasCutout && (stage === "file" || stage === "remoteUrl" || stage === "placeholder")) {
           media.classList.remove("is-cutout");
         }
       });
@@ -1126,7 +1141,7 @@
       const foot = document.createElement("div");
       foot.className = "card-foot";
       const dev = document.createElement("span");
-      dev.textContent = lead.creator || c.creator || c.developer;
+      dev.textContent = (publicEdition && lead.creator) || c.creator || c.developer;
       dev.title = dev.textContent;
       foot.append(icon("artist"), dev);
       body.append(titleRow, subtitle, summary, foot);
@@ -1209,7 +1224,7 @@
 
       const desc = document.createElement("p");
       desc.className = "couple-desc";
-      desc.textContent = cp.creator ? "作品署名 · " + cp.creator : cp.sourceLabel || "出处见下方链接";
+      desc.textContent = cp.description || (cp.creator ? "作品署名 · " + cp.creator : cp.sourceLabel || "出处见下方链接");
 
       body.append(head, sub, desc, buildMediaFooter(cp));
       card.append(stage, body);
@@ -1330,7 +1345,7 @@
 
     els.modalImage.alt = `${c.name} ${v.label}`;
     applyImageFallback(els.modalImage, v, useCutout, false, (stage) => {
-      if (hasCutout && (stage === "file" || stage === "placeholder")) {
+      if (hasCutout && (stage === "file" || stage === "remoteUrl" || stage === "placeholder")) {
         if (useCutout) {
           els.artworkFrame.classList.remove("is-cutout");
           els.bgModeToggle.hidden = true;
@@ -1350,7 +1365,7 @@
     );
     els.variantComicLink.hidden = !comic;
     els.variantComicLink.onclick = comic ? () => openComicLightbox(comic) : null;
-    if (comic) els.variantComicLink.textContent = `漫画索引 · ${comic.pages.length} 页`;
+    if (comic) els.variantComicLink.textContent = `${publicEdition ? "漫画索引" : "连读漫画"} · ${comic.pages.length} 页`;
     const extraSources = v.additionalSources || [];
     els.variantSourceLink.textContent = extraSources.length ? `${v.creator} 原帖` : "查看原帖出处";
     els.variantExtraSources.hidden = !extraSources.length;
@@ -1494,7 +1509,7 @@
         avatar.alt = peer.name;
         avatar.loading = "lazy";
         applyImageFallback(avatar, lead, true, true, (stage) => {
-          if (stage === "file" || stage === "placeholder") {
+          if (stage === "file" || stage === "remoteUrl" || stage === "placeholder") {
             avatar.classList.remove("is-cutout");
           }
         });
@@ -1680,7 +1695,7 @@
       els.modalSpecs.appendChild(wrap);
     });
 
-    for (const [element, value] of [[els.modalAppearance, character.appearance], [els.modalComparison, character.comparison]]) {
+    for (const [element, value] of [[els.modalAppearance, character.appearance], [els.modalPersonality, character.personality], [els.modalComparison, character.comparison]]) {
       element.closest(".dossier-section").hidden = !value;
       element.textContent = value || "";
     }
@@ -1688,9 +1703,9 @@
     renderRelatedCouples(character);
     renderRelatedPeers(character);
     renderRelatedMedia(character);
-    els.modalAttribution.textContent = character.designSource
+    els.modalAttribution.textContent = character.attribution || (character.designSource
       ? "随附图像和上方设定摘要来自 @甶丶，按 CC BY-NC-SA 4.0 共享。图谱摘编设定、去背并制作缩略图。其他条目仅列出处。"
-      : "此档案只列索引。署名和链接沿用作品记录，未确认图片或原作文字的再分发许可。";
+      : "此档案只列索引。署名和链接沿用作品记录，未确认图片或原作文字的再分发许可。");
 
     els.modalVideos.replaceChildren();
     if (character.designSource) {
@@ -1949,7 +1964,7 @@
 
     if (item.variant) {
       applyImageFallback(els.lightboxImage, item.variant, Boolean(item.useCutout), false, (stage) => {
-        if (isCutout && (stage === "file" || stage === "placeholder")) {
+        if (isCutout && (stage === "file" || stage === "remoteUrl" || stage === "placeholder")) {
           els.lightboxMedia.classList.remove("is-cutout", "is-checker");
           els.lightboxBgToggle.hidden = true;
         }
@@ -2449,6 +2464,10 @@
   }
 
   async function init() {
+    document.getElementById("cutoutCheckLink").hidden = !isLocalDevHost();
+    document.querySelector(".edition-note").hidden = !publicEdition;
+    document.getElementById("publicCredits").hidden = !publicEdition;
+    document.getElementById("localCredits").hidden = publicEdition;
     try {
       const data = await loadData();
       state.data = { ...data, characters: data.characters.map(prepareCharacter) };

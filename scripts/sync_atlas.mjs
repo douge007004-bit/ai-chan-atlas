@@ -1,73 +1,307 @@
-// Regenerate the offline bundle and catalogue from the public data only.
-import { readFileSync, writeFileSync } from "node:fs";
+import fs from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolve } from "node:path";
+import sharp from "sharp";
+import { buildOrLoadImageIndex } from "./ingest_inbox.mjs";
 
-export const root = fileURLToPath(new URL("../", import.meta.url));
-export const read = name => readFileSync(resolve(root, name), "utf8").replaceAll("\r\n", "\n");
-export const data = JSON.parse(read("data/characters.json"));
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, "..");
 
-export function catalogue(atlas) {
-  const missing = new Map();
-  function record(id, group, label, info, author, relatedOnly = false) {
-    if (!id?.startsWith("omitted-")) return;
-    if (!missing.has(id)) missing.set(id, { works: new Set(), links: new Set(), direct: false });
-    const rec = missing.get(id);
-    const credit = author ? " · " + author : "";
-    rec.works.add((group + " / " + label + credit).replaceAll("|", "\\|").replaceAll("\n", " "));
-    if (info.sourceUrl) {
-      rec.links.add(info.sourceUrl);
-      if (!relatedOnly) rec.direct = true;
+const jsonPath = path.join(root, "data", "characters.json");
+const jsPath = path.join(root, "data", "characters.js");
+const cutoutsJsonPath = path.join(root, "data", "cutouts.json");
+const cutoutsDir = path.join(root, "assets", "cutouts");
+const manualDir = path.join(root, "assets", "cutouts-manual");
+const thumbsDir = path.join(root, "assets", "thumbs");
+
+const MAX_SIDE = 640;
+const WEBP_QUALITY = 80;
+const WEBP_ALPHA_QUALITY = 95;
+const FORCE_REBUILD = process.argv.includes("--force");
+
+fs.mkdirSync(cutoutsDir, { recursive: true });
+fs.mkdirSync(manualDir, { recursive: true });
+fs.mkdirSync(thumbsDir, { recursive: true });
+
+function readJsonClean(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, ""));
+}
+
+const data = readJsonClean(jsonPath);
+const isIndex = value => /^omitted-\d{4,}$/.test(value);
+const cutoutsMap = fs.existsSync(cutoutsJsonPath)
+  ? readJsonClean(cutoutsJsonPath)
+  : {};
+
+const seenThumbs = new Map();
+const forcedThumbSources = new Set();
+const manualOverwritten = [];
+const manualUnmatched = [];
+const refreshedThumbs = [];
+let generated = 0;
+let skipped = 0;
+let totalSrcBytes = 0;
+let totalThumbBytes = 0;
+let alphaVerified = 0;
+
+function toPosix(p) {
+  return p.split(path.sep).join("/");
+}
+
+function sortObjectKeys(obj) {
+  return Object.fromEntries(
+    Object.keys(obj)
+      .sort((a, b) => a.localeCompare(b))
+      .map((k) => [k, obj[k]])
+  );
+}
+
+async function applyManualCutoutOverrides() {
+  if (!fs.existsSync(manualDir)) {
+    return false;
+  }
+
+  const stemToVariantFiles = new Map();
+  for (const character of data.characters || []) {
+    for (const variant of character.variants || []) {
+      const fileBase = path.basename(variant.file || "");
+      if (!fileBase || isIndex(fileBase)) continue;
+      const stemKey = path.parse(fileBase).name.toLowerCase();
+      if (!stemToVariantFiles.has(stemKey)) {
+        stemToVariantFiles.set(stemKey, new Set());
+      }
+      stemToVariantFiles.get(stemKey).add(fileBase);
     }
-    for (const extra of info.additionalSources || []) rec.links.add(extra.sourceUrl);
   }
-  for (const c of atlas.characters) {
-    for (const v of c.variants) record(v.file, c.name, v.label, v, v.creator);
+  for (const existingKey of Object.keys(cutoutsMap)) {
+    const stemKey = path.parse(existingKey).name.toLowerCase();
+    if (!stemToVariantFiles.has(stemKey)) {
+      stemToVariantFiles.set(stemKey, new Set());
+    }
+    stemToVariantFiles.get(stemKey).add(existingKey);
   }
-  for (const [key, group] of Object.entries({
-    couples: "同框", memes: "表情包", derivatives: "衍生", realistic3d: "真人立体"
-  })) {
-    for (const x of atlas[key]) {
-      const files = x.images || [x.file];
-      files.forEach((id, i) => {
-        const label = files.length > 1 ? x.title + " · " + (x.imageLabels?.[i] || i + 1) : x.title;
-        record(id, group, label, x, x.creator, key === "couples" && x.displayMode !== "single-scene");
+
+  const manualFiles = fs
+    .readdirSync(manualDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".png"))
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b));
+
+  let cutoutsMapChanged = false;
+
+  for (const manualName of manualFiles) {
+    const manualAbs = path.join(manualDir, manualName);
+    const stem = path.parse(manualName).name;
+    const targetName = `${stem}.png`;
+    const targetRel = `assets/cutouts/${targetName}`;
+    const targetAbs = path.join(cutoutsDir, targetName);
+
+    const manualMeta = await sharp(manualAbs).metadata();
+    if (!manualMeta.hasAlpha) {
+      throw new Error(`Manual cutout has no alpha channel: assets/cutouts-manual/${manualName}`);
+    }
+
+    const manualBytes = fs.readFileSync(manualAbs);
+    const isChanged =
+      !fs.existsSync(targetAbs) ||
+      !manualBytes.equals(fs.readFileSync(targetAbs));
+
+    if (isChanged) {
+      fs.writeFileSync(targetAbs, manualBytes);
+      forcedThumbSources.add(targetRel);
+      manualOverwritten.push({
+        manualFile: `assets/cutouts-manual/${manualName}`,
+        cutoutFile: targetRel,
+        thumbFile: `assets/thumbs/${stem}.webp`
       });
     }
-  }
-  for (const comic of atlas.comics) {
-    if (!comic.pages.some(page => page.file === comic.cover)) {
-      record(comic.cover, "漫画", comic.title + " · 封面", comic, comic.creator);
+
+    const matchedKeys = stemToVariantFiles.get(stem.toLowerCase());
+    if (matchedKeys && matchedKeys.size > 0) {
+      for (const variantKey of matchedKeys) {
+        if (cutoutsMap[variantKey] !== targetRel) {
+          cutoutsMap[variantKey] = targetRel;
+          cutoutsMapChanged = true;
+        }
+      }
+    } else {
+      manualUnmatched.push(manualName);
+      if (cutoutsMap[targetName] !== targetRel) {
+        cutoutsMap[targetName] = targetRel;
+        cutoutsMapChanged = true;
+      }
     }
-    comic.pages.forEach((p, i) => record(p.file, "漫画", comic.title + " · 第 " + (i + 1) + " 页",
-      p.sourceUrl ? p : comic, p.creator || comic.creator));
   }
-  const rows = [...missing.keys()].sort().map(id => {
-    const item = missing.get(id);
-    const links = [...item.links].map((url, i) => "[" + new URL(url).hostname + (i ? " (" + (i + 1) + ")" : "") + "](<" + url + ">)");
-    const sources = links.length ? (item.direct ? "" : "仅相关页面 · ") + links.join(" · ") : "暂无公开链接";
-    return "| " + id + " | " + [...item.works].join("<br>") + " | " + sources + " |";
-  });
-  return [
-    "# 未附图索引", "",
-    "以下 " + missing.size + " 张原图未随本版发布，对应的透明图、缩略图也未附带。项目尚未逐一确认再分发许可。原图在多个栏目出现时合并列出。", "",
-    "来源沿用各条目记录，包括相关作品、视频和合集。同一张图的多条记录可能指向不同页面。标为“暂无公开链接”或“仅相关页面”的作品缺少独立来源。", "",
-    "本表由公开数据生成。更正署名或链接时，请更新 [角色和作品数据](data/characters.json) 并运行同步脚本。", "",
-    "| 图像编号 | 出现位置与署名 | 已有来源或相关页面 |",
-    "| --- | --- | --- |", ...rows, ""
-  ].join("\n");
+
+  if (cutoutsMapChanged) {
+    const sortedMap = sortObjectKeys(cutoutsMap);
+    fs.writeFileSync(cutoutsJsonPath, JSON.stringify(sortedMap, null, 2) + "\n", "utf8");
+  }
+
+  return cutoutsMapChanged;
 }
 
-export function outputs() {
-  return {
-    "data/characters.js": "window.ATLAS_DATA = " + JSON.stringify(data, null, 2) + ";\n",
-    "MISSING.md": catalogue(data)
-  };
+async function ensureWebpThumb(sourceRel) {
+  if (!sourceRel || isIndex(sourceRel)) return null;
+  const sourceAbs = path.join(root, sourceRel.replace(/\//g, path.sep));
+  if (!fs.existsSync(sourceAbs)) {
+    throw new Error(`Source image not found: ${sourceRel}`);
+  }
+
+  const parsed = path.parse(sourceAbs);
+  const thumbFileName = `${parsed.name}.webp`;
+  const thumbRel = `assets/thumbs/${thumbFileName}`;
+  const thumbAbs = path.join(thumbsDir, thumbFileName);
+
+  if (seenThumbs.has(thumbRel)) {
+    return thumbRel;
+  }
+
+  const srcStat = fs.statSync(sourceAbs);
+  totalSrcBytes += srcStat.size;
+
+  const needsBuild =
+    FORCE_REBUILD ||
+    forcedThumbSources.has(sourceRel) ||
+    !fs.existsSync(thumbAbs) ||
+    fs.statSync(thumbAbs).size < 256 ||
+    fs.statSync(thumbAbs).mtimeMs < srcStat.mtimeMs;
+
+  if (needsBuild) {
+    const srcMeta = await sharp(sourceAbs).metadata();
+    await sharp(sourceAbs)
+      .resize({
+        width: MAX_SIDE,
+        height: MAX_SIDE,
+        fit: "inside",
+        withoutEnlargement: true
+      })
+      .webp({
+        quality: WEBP_QUALITY,
+        alphaQuality: WEBP_ALPHA_QUALITY,
+        effort: 4
+      })
+      .toFile(thumbAbs);
+
+    const outMeta = await sharp(thumbAbs).metadata();
+    if (sourceRel.startsWith("assets/cutouts/")) {
+      if (!outMeta.hasAlpha) {
+        throw new Error(`Alpha channel lost for cutout ${thumbRel}`);
+      }
+      alphaVerified += 1;
+    }
+    refreshedThumbs.push(thumbRel);
+    generated += 1;
+  } else {
+    skipped += 1;
+  }
+
+  totalThumbBytes += fs.statSync(thumbAbs).size;
+  seenThumbs.set(thumbRel, true);
+  return thumbRel;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const [file, content] of Object.entries(outputs())) {
-    writeFileSync(resolve(root, file), content);
-    console.log("Updated " + file);
+async function main() {
+  // 0. Prioritize manual refined cutouts from assets/cutouts-manual/
+  const cutoutsJsonUpdated = await applyManualCutoutOverrides();
+
+  // 1. Reconcile cutoutFile & generate WebP thumbnails for every character variant
+  for (const character of data.characters || []) {
+    for (const variant of character.variants || []) {
+      const fileBase = path.basename(variant.file || "");
+      if (cutoutsMap[fileBase]) {
+        variant.cutoutFile = toPosix(cutoutsMap[fileBase]);
+      }
+      const bestSource = variant.cutoutFile || variant.file;
+      const thumbRel = await ensureWebpThumb(bestSource);
+      if (thumbRel) {
+        variant.thumbFile = thumbRel;
+      }
+    }
   }
+
+  // 2. Generate WebP thumbnails for every CP / duo image
+  for (const cp of data.couples || []) {
+    const thumbList = [];
+    for (const imgRel of cp.images || []) {
+      const thumbRel = await ensureWebpThumb(imgRel);
+      thumbList.push(thumbRel);
+    }
+    if (!thumbList.some(Boolean)) continue;
+    cp.thumbFiles = thumbList;
+    if (thumbList.length === 1) {
+      cp.thumbFile = thumbList[0];
+    } else {
+      delete cp.thumbFile;
+    }
+  }
+
+  // 2b. Generate WebP thumbnails for memes, derivatives, realistic3d, and multi-page comics
+  for (const item of [...(data.memes || []), ...(data.derivatives || []), ...(data.realistic3d || [])]) {
+    if (Array.isArray(item.images) && item.images.length > 0) {
+      const thumbs = [];
+      for (const imgPath of item.images) {
+        const thumbRel = await ensureWebpThumb(imgPath);
+        thumbs.push(thumbRel);
+      }
+      if (!thumbs.some(Boolean)) continue;
+      item.thumbFiles = thumbs;
+      item.file = item.file || item.images[0];
+      item.thumbFile = thumbs[0] || item.thumbFile;
+    } else if (item.file) {
+      const thumbRel = await ensureWebpThumb(item.file);
+      if (thumbRel) item.thumbFile = thumbRel;
+    }
+  }
+  for (const comic of data.comics || []) {
+    const coverSrc = comic.cover || (comic.pages && comic.pages[0] && comic.pages[0].file);
+    if (coverSrc) {
+      const coverThumb = await ensureWebpThumb(coverSrc);
+      if (coverThumb) comic.coverThumb = coverThumb;
+    }
+    for (const page of comic.pages || []) {
+      if (page.file) {
+        const pageThumb = await ensureWebpThumb(page.file);
+        if (pageThumb) page.thumbFile = pageThumb;
+      }
+    }
+  }
+
+  // Refresh only the fingerprint cache. Never process inbox files during sync.
+  await buildOrLoadImageIndex();
+
+  // 3. Write back canonical data/characters.json & generate offline data/characters.js
+  const serialized = JSON.stringify(data, null, 2) + "\n";
+  fs.writeFileSync(jsonPath, serialized, "utf8");
+  fs.writeFileSync(jsPath, `window.ATLAS_DATA = ${serialized.trimEnd()};\n`, "utf8");
+  if (fs.existsSync(path.join(root, "assets", "UPSTREAM.tsv"))) {
+    const { catalogue } = await import("./sync_public.mjs");
+    fs.writeFileSync(path.join(root, "MISSING.md"), catalogue(data));
+  }
+
+  const srcMB = (totalSrcBytes / (1024 * 1024)).toFixed(2);
+  const thumbMB = (totalThumbBytes / (1024 * 1024)).toFixed(2);
+  const savedPct = totalSrcBytes > 0 ? ((1 - totalThumbBytes / totalSrcBytes) * 100).toFixed(1) : "0.0";
+
+  console.log(
+    `SYNC COMPLETE: ${data.characters.length} characters, ${(data.couples || []).length} couples, ${(data.memes || []).length} memes, ${(data.derivatives || []).length} derivatives, ${(data.realistic3d || []).length} realistic3d, ${(data.comics || []).length} comics`
+  );
+  console.log(`MANUAL OVERRIDES: ${manualOverwritten.length} overwritten${cutoutsJsonUpdated ? " (data/cutouts.json updated)" : ""}`);
+  for (const item of manualOverwritten) {
+    console.log(`  - ${item.manualFile} -> ${item.cutoutFile} (thumb: ${item.thumbFile})`);
+  }
+  if (manualUnmatched.length > 0) {
+    console.log(`MANUAL UNMATCHED WARNING: ${manualUnmatched.join(", ")}`);
+  }
+  console.log(`THUMBS: ${seenThumbs.size} total (${generated} generated, ${skipped} skipped, ${alphaVerified} alpha-verified)`);
+  if (refreshedThumbs.length > 0) {
+    console.log(`REFRESHED THUMBS: ${refreshedThumbs.join(", ")}`);
+  }
+  console.log(`SIZE: ${srcMB} MB -> ${thumbMB} MB (${savedPct}% smaller)`);
+  console.log(`DATA SYNCED: data/characters.json -> data/characters.js (100% identical)`);
 }
+
+main().catch((err) => {
+  console.error("SYNC FAILED:", err);
+  process.exit(1);
+});

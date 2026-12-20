@@ -1,11 +1,24 @@
 {
-  "name": "ai-chan-atlas",
+  "name": "ai-girls-atlas",
+  "version": "1.0.0",
   "private": true,
-  "description": "AI 娘图谱的离线网页与作品索引",
-  "license": "SEE LICENSE IN LICENSE",
+  "description": "AI 娘交互式图谱与单一数据源构建工具",
   "scripts": {
+    "check": "node scripts/check_atlas.mjs",
+    "test": "node --test scripts/local_server.test.mjs scripts/public_catalog.test.mjs",
+    "github:preview": "node scripts/publish_github.mjs --preview",
+    "github:sync": "node scripts/publish_github.mjs",
     "sync": "node scripts/sync_atlas.mjs",
-    "test": "node scripts/check.mjs"
+    "serve": "node scripts/local_server.mjs",
+    "watch:manual": "node scripts/watch_manual_cutouts.mjs",
+    "ingest": "node scripts/ingest_inbox.mjs",
+    "ingest:dry": "node scripts/ingest_inbox.mjs --dry-run",
+    "ingest:index": "node scripts/ingest_inbox.mjs --rebuild-index",
+    "sync:catalog": "node scripts/sync_public.mjs",
+    "check:release": "node scripts/check.mjs"
   },
-  "engines": { "node": ">=18" }
+  "devDependencies": {
+    "sharp": "^0.34.2"
+  },
+  "license": "SEE LICENSE IN LICENSE"
 }
