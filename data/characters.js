@@ -534,6 +534,14 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "cutoutFile": "assets/cutouts/gpt-christmas.png",
           "thumbFile": "assets/thumbs/gpt-christmas.webp"
+        },
+        {
+          "label": "场景插画 · 秋天",
+          "creator": "auslese",
+          "sourceUrl": "https://www.pixiv.net/artworks/152046940",
+          "file": "assets/images/pixiv/variants/152046940/pixiv-152046940-p00.webp",
+          "thumbFile": "assets/thumbs/pixiv-152046940-p00.webp",
+          "group": "fanart"
         }
       ],
       "videos": [
@@ -1850,14 +1858,6 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152721104",
           "file": "assets/images/pixiv/variants/152721104/pixiv-152721104-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152721104-p02.webp",
-          "group": "fanart"
-        },
-        {
-          "label": "场景插画 · 秋天",
-          "creator": "auslese",
-          "sourceUrl": "https://www.pixiv.net/artworks/152046940",
-          "file": "assets/images/pixiv/variants/152046940/pixiv-152046940-p00.webp",
-          "thumbFile": "assets/thumbs/pixiv-152046940-p00.webp",
           "group": "fanart"
         }
       ],

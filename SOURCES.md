@@ -48,7 +48,7 @@
 | 角色 | 记录署名或相关来源 | 有链接 / 全部 | 资料范围 |
 | --- | --- | ---: | --- |
 | DeepSeek 娘 | 上善无形（原型）/ ZipZipPipe（女仆重塑）/ 社区补全 | 31 / 31 | 仅索引 |
-| ChatGPT 娘 | ZipZipPipe | 25 / 25 | 仅索引 |
+| ChatGPT 娘 | ZipZipPipe | 27 / 28 | 仅索引 |
 | Claude 娘 | ZipZipPipe / 社区二创 | 23 / 23 | 仅索引 |
 | Gemini 娘家族 | ZipZipPipe / 社区二创 | 32 / 32 | 仅索引 |
 | Gemma 娘 | 甶丶 | 1 / 1 | 仅索引 |
@@ -58,7 +58,7 @@
 | 小米 MiMo 娘 | 甶丶 | 2 / 2 | 仅索引 |
 | 豆包娘 | 豆包官方 / 社区参考补全 | 5 / 5 | 仅索引 |
 | Seed 娘 | ZipZipPipe | 2 / 2 | 仅索引 |
-| Grok 娘 | ZipZipPipe | 19 / 19 | 仅索引 |
+| Grok 娘 | ZipZipPipe | 18 / 18 | 仅索引 |
 | Llama 娘 | ZipZipPipe | 3 / 3 | 仅索引 |
 | Mistral 娘 | ZipZipPipe | 5 / 5 | 仅索引 |
 | Perplexity 娘 | ZipZipPipe | 2 / 2 | 仅索引 |

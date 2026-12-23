@@ -194,7 +194,7 @@
 | omitted-0184 | Grok 娘 / 女仆装Grok娘 · 1/3 · 极光StarrySkye | [www.pixiv.net](<https://www.pixiv.net/artworks/152721104>) |
 | omitted-0185 | Grok 娘 / 女仆装Grok娘 · 2/3 · 极光StarrySkye | [www.pixiv.net](<https://www.pixiv.net/artworks/152721104>) |
 | omitted-0186 | Grok 娘 / 女仆装Grok娘 · 3/3 · 极光StarrySkye | [www.pixiv.net](<https://www.pixiv.net/artworks/152721104>) |
-| omitted-0187 | Grok 娘 / 场景插画 · 秋天 · auslese | [www.pixiv.net](<https://www.pixiv.net/artworks/152046940>) |
+| omitted-0187 | ChatGPT 娘 / 场景插画 · 秋天 · auslese | [www.pixiv.net](<https://www.pixiv.net/artworks/152046940>) |
 | omitted-0188 | Llama 娘 / 初版立绘 · ZipZipPipe / ai-girls<br>同框 / 羊驼与小鸮姐妹 · 1 | [github.com](<https://github.com/shuaizenge/ai-girls>) · [www.bilibili.com (2)](<https://www.bilibili.com/opus/1275718047036866562>) |
 | omitted-0189 | Llama 娘 / 服装差分 · ZipZipPipe / ai-girls | [github.com](<https://github.com/shuaizenge/ai-girls>) |
 | omitted-0190 | Mistral 娘 / 法棍长剑单人立绘 · ZipZipPipe / ai-girls | [github.com](<https://github.com/shuaizenge/ai-girls>) |
