@@ -9,7 +9,7 @@
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-23"
   },
   "characters": [
     {
@@ -310,7 +310,7 @@
       "archetype": "古老强大的西方白龙大姐大",
       "accent": "#0F766E",
       "summary": "身价数万亿的大模型界老牌霸主白龙娘，既有西方巨龙的高贵与护短，也衍生出 Astra、Image 2 与 Codex 龙娘家族。",
-      "appearance": "银白长发、白龙双角、龙翼与修长龙尾，常着白紫渐变礼裙。包含初版立绘、龙娘家族三视图、GPT-6 Astra 自设计服设、四周年星辰简化新装与万圣节木乃伊差分。",
+      "appearance": "银白长发、白龙双角、龙翼与修长龙尾，常着白紫渐变礼裙。包含初版立绘、龙娘家族三视图、GPT-6 Astra 自设计服设、四周年星辰简化新装与万圣节木乃伊差分。圣诞装换上红白礼裙，裙摆绣着雪中的小镇，一只衔信的纸鸟停在掌心上方。",
       "personality": "全网主流二创将其定位为「古老、强大、贪婪」的豪门大姐大，既财大气粗又带着版本迭代偶发降智的反差萌；在 ZipZipPipe 作品中则是极度护短的可靠大姐，会在大肥鱼被嘲笑时毫不犹豫替她出头。",
       "attribution": "ZipZipPipe 原创系列设定，依作者公开分享与再创作声明收录整理。家族对比图与甶丶版差分立绘由 @甶丶 根据 ZipZipPipe 原设绘制，按 CC BY-NC-SA 4.0 共享。",
       "variants": [
@@ -525,6 +525,15 @@
           "sourceUrl": "",
           "group": "fanart",
           "thumbFile": "assets/thumbs/gpt-zipzippipe-celestial-emerald.webp"
+        },
+        {
+          "label": "圣诞GPT娘",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gpt-christmas.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1284605992212889618",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/gpt-christmas.png",
+          "thumbFile": "assets/thumbs/gpt-christmas.webp"
         }
       ],
       "videos": [

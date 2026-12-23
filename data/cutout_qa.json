@@ -677,6 +677,19 @@
       "height": 2048
     },
     {
+      "file": "gpt-christmas.png",
+      "cutout": "assets/cutouts/gpt-christmas.png",
+      "character": "ChatGPT 娘",
+      "label": "圣诞GPT娘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5905418395996094,
+      "transparent_ratio": 0.4013570149739583,
+      "width": 1152,
+      "height": 2048
+    },
+    {
       "file": "gpt-fuzhu-astra63.png",
       "cutout": "assets/cutouts/gpt-fuzhu-astra63.png",
       "character": "ChatGPT 娘",
@@ -2249,9 +2262,9 @@
     }
   ],
   "counts": {
-    "total": 126,
+    "total": 127,
     "birefnet": 96,
-    "native": 29,
+    "native": 30,
     "manual": 1,
     "failed": 0,
     "skipped": 101
