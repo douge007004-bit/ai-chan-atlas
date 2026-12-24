@@ -170,6 +170,19 @@
       "height": 5504
     },
     {
+      "file": "claude-zip-christmas.png",
+      "cutout": "assets/cutouts/claude-zip-christmas.png",
+      "character": "Claude 娘",
+      "label": "圣诞 Claude · 封号礼盒与糖果手杖",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.6456688774956597,
+      "transparent_ratio": 0.3457370334201389,
+      "width": 1152,
+      "height": 2048
+    },
+    {
       "file": "claude-zip-small.png",
       "cutout": "assets/cutouts/claude-zip-small.png",
       "character": "Claude 娘",
@@ -2587,9 +2600,9 @@
     }
   ],
   "counts": {
-    "total": 152,
+    "total": 153,
     "birefnet": 101,
-    "native": 39,
+    "native": 40,
     "manual": 12,
     "failed": 0,
     "skipped": 101

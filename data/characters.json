@@ -1182,6 +1182,15 @@
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
           "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
+        },
+        {
+          "label": "圣诞 Claude · 封号礼盒与糖果手杖",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/claude-zip-christmas.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1285362052507893762",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/claude-zip-christmas.png",
+          "thumbFile": "assets/thumbs/claude-zip-christmas.webp"
         }
       ],
       "videos": [
