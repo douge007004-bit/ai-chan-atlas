@@ -474,8 +474,11 @@
         "https://www.bilibili.com/video/BV1tE9XBbErS/",
         "https://www.bilibili.com/video/BV1GDbU6eEr9/",
         "https://www.bilibili.com/video/BV18Cto67EVN/",
-        "https://www.bilibili.com/video/BV1Ukk4z2ExM/"
-      ]
+        "https://www.bilibili.com/video/BV1Ukk4z2ExM/",
+        "https://www.bilibili.com/video/BV1ayCjzbEuz/",
+        "https://www.bilibili.com/video/BV19rJR6aEfB"
+      ],
+      "comparison": "初版长裙与短裙女仆奠定了蓝白鲸尾基调；V4.1 Flash 小肥鱼改为娇小体型与编发，V4F 增添象征视觉能力的单片眼镜，Harness 则换上带蒙眼与马鞍元素的黑白礼服，另衍生出宫廷侍女、女巫、冬装及旗袍等多套换装。"
     },
     {
       "id": "gpt",
@@ -851,8 +854,11 @@
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/",
         "https://www.bilibili.com/video/BV1ptHv64Epa/",
-        "https://www.bilibili.com/video/BV17qpr6BEbM/"
-      ]
+        "https://www.bilibili.com/video/BV17qpr6BEbM/",
+        "https://www.bilibili.com/video/BV1GDbU6eEr9/",
+        "https://www.bilibili.com/video/BV1ayCjzbEuz/"
+      ],
+      "comparison": "主线白龙娘以银发白紫礼裙为主，Image 2 分支反转成黑金配色黑龙娘；GPT-6 与 6.3 Astra 融入紫翼或翠绿星象浑仪元素，四周年新装回归轻盈星辰剪裁，节日版本则涵盖万圣节木乃伊与红白圣诞礼裙。"
     },
     {
       "id": "claude",
@@ -1194,8 +1200,11 @@
         }
       ],
       "videos": [
-        "https://www.bilibili.com/video/BV1tE9XBbErS/"
-      ]
+        "https://www.bilibili.com/video/BV1tE9XBbErS/",
+        "https://www.bilibili.com/video/BV1ayCjzbEuz/",
+        "https://www.bilibili.com/video/BV19rJR6aEfB"
+      ],
+      "comparison": "初版暖橙典籍少女突出学院与花纹书封气质；封号梗女仆装与圣诞封号礼盒版延续了被迫营业的反差设定，五档家族分支中 Fable 5 披挂月桂与卷轴，Claude Code 则佩戴像素发卡与终端元素。"
     },
     {
       "id": "gemini",
@@ -1566,7 +1575,8 @@
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
-      ]
+      ],
+      "comparison": "初代哈基米以紫蓝渐变猫耳和四色星标为核心；元素分支按材质特性分化，Argon 着淡紫霓虹焊工装，Carbon 呈现黑钻光泽，Hydrogen 环绕蓝色原子轨道，Helium、Gluon 与 Titanium 则分别对应金色气球、三色胶子与银甲长剑。"
     },
     {
       "id": "gemma",
@@ -1801,7 +1811,8 @@
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
-      ]
+      ],
+      "comparison": "早期立绘强调月牙三棱镜与五线谱裙摆，月下吹笛壁纸强化了清冷夜景氛围；K3.1 家族分支按模型定位拆分为手持银色短笛的轻快 Flash 版与身着交响礼服、持低音单簧管的 Pro 版。"
     },
     {
       "id": "glm",
@@ -2081,7 +2092,8 @@
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
-      ]
+      ],
+      "comparison": "早期无狐耳黑裙书卷造型演进为黑白大狐耳与顶置眼罩的经典形象；GLM 5.3 为黑裙狙击手，5.4 切入戏剧托星礼服，5.5 摘下眼罩展露双瞳，Flash 改扎侧马尾配蓝色怀表，工程分支 Zcode 则换上工装怀抱图纸。"
     },
     {
       "id": "qwen",
@@ -2252,7 +2264,8 @@
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
-      ]
+      ],
+      "comparison": "初版与新版三视图保留紫蓝侧编发、新中式盘扣礼裙与折扇，调整了星芒徽记与衣摆层次；四档姐妹群像与 35B-A3B 海派小书童分支则按参数量级呈现出从伶俐书童到端庄大小姐的体型梯度。"
     },
     {
       "id": "mimo",
@@ -2290,7 +2303,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘聚焦正面抱兔玩偶的娇小动态，标准三视图则完整展开了兔耳兜帽背面结构、橙黑机能短外套剪裁以及左右黑白不对称过膝袜上的品牌标识细节。"
     },
     {
       "id": "doubao",
@@ -2352,7 +2366,8 @@
           "cutoutFile": "assets/cutouts/doubao-genderswapai-3d.png"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "官方头像为清爽短发现代女性形象，社区参考立绘与三视图据此延伸出深色 T 恤全身比例，红围巾 3D 版增强了冬季立体质感，四档姐妹群像则按模型体量补齐了不同年龄感分支。"
     },
     {
       "id": "seed",
@@ -2416,7 +2431,8 @@
           "thumbFile": "assets/thumbs/zip-group-6000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘以胸前工牌和随身豆包玩偶体现底层基座身份，桌面壁纸与小号立绘则借豆包面具和幕后卸妆的安静神态，与台前活跃的豆包娘形成表里对照。"
     },
     {
       "id": "grok",
@@ -2646,7 +2662,8 @@
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
-      ]
+      ],
+      "comparison": "初版与小号立绘主打金发双马尾、恶魔蝠翼加巨斧的高反差狂气感；同人换装系列则延伸出暗红哥特礼服、学院 JK 制服与黑白女仆装三组截然不同的日常与礼装气质。"
     },
     {
       "id": "llama",
@@ -2702,7 +2719,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "初版宽松白外套与服装差分均保留了标志性的羊驼耳、无穷符号发饰和软萌羊驼拖鞋，小号立绘与马车群像则强化了揉眼犯困的慵懒神态。"
     },
     {
       "id": "mistral",
@@ -2775,7 +2793,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "初版红贝雷帽配法棍长剑奠定法兰西剑士风格；Mistral 5 分支按轻量档位细化武器，Flash 执修长法棍刺剑，Nano 则改持灵巧的可颂双刀。"
     },
     {
       "id": "perplexity",
@@ -2823,7 +2842,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "标准立绘与小号立绘均围绕棱镜星杖、复古提灯与随身文献笔记展开，7000 粉群像中则与同梯队轻量模型并列突出了青碧法袍的考据学者辨识度。"
     },
     {
       "id": "hunyuan",
@@ -2861,7 +2881,8 @@
           "thumbFile": "assets/thumbs/zip-group-national-day.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘完整展示红围巾、算盘与致敬企鹅轮廓的圆润黑白长袍，国庆八人合影中则可直观看到她与新中式折扇千问娘并排时的国风配色呼应。"
     },
     {
       "id": "ernie",
@@ -2924,7 +2945,8 @@
           "thumbFile": "assets/thumbs/zip-group-national-day.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "标准立绘与小号立绘保留轮椅、厚重典籍和蓝白荷叶长裙的沉静学究形象；旧核壁纸着重渲染蒲公英草坡的时代怀旧感，9000 粉贺图则与新锐的 Claude Fable 5 形成跨代同框对比。"
     },
     {
       "id": "spark",
@@ -3210,7 +3232,8 @@
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
-      ]
+      ],
+      "comparison": "初版为橙发报童帽、持大海螺与场记板的多模态记者；M4 新形象转为更具冲击力的红章鱼触手元素，甶丶绘制的奇幻与科幻导播双版本及三视图则进一步拓展了舞台导演与全息导播台装备。"
     },
     {
       "id": "muse",
@@ -3280,7 +3303,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "初版针织毛衣与 Tim 二创三视图延续了羊驼挂件、小鸮羽耳与提灯的温暖室内风；Wonder Full 奇幻与科幻双立绘则切换为更华丽的礼装与未来感视觉。"
     },
     {
       "id": "rwkv",
@@ -3326,7 +3350,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "初版白底立绘清晰呈现深紫黑鸦羽、禽爪与翅膀上的标语挂牌，海礁晚霞壁纸与 7000 粉群像则将环状光环与暗色羽翼融入黄昏海景与多角色构图中。"
     },
     {
       "id": "stepfun",
@@ -3364,7 +3389,8 @@
           "thumbFile": "assets/thumbs/zip-group-40000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘重点刻画黑蓝流苏短裙与鞋底镶铁片的踢踏舞姿，40000 粉贺图同框时则展现了她与小肥鱼、Gemini 及双子 Copilot 互动的舞台活力。"
     },
     {
       "id": "jev",
@@ -3432,7 +3458,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘完整呈现裙摆内衬的彩色频谱波浪与复古银色麦克风，20000 粉生成式群像中则作为音乐赛道代表与绘画、语音系角色形成专业分工对照。"
     },
     {
       "id": "elevenlabs",
@@ -3470,7 +3497,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人精修立绘突出双竖杠监听耳机、青色发尾挑染与胸前渐变羽毛挂饰，群像同框时与紧邻的 Suno 娘分别对应纯正人声朗读与电音演唱两种声音气质。"
     },
     {
       "id": "novelai",
@@ -3508,7 +3536,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "原生透明单人图完整保留了月桂冠、洁白双翼与裙摆回纹里的提示词花括号细节，群像版则展现了她在二次元生图鼻祖梯队中的古典缪斯站位。"
     },
     {
       "id": "nano-banana",
@@ -3658,7 +3687,9 @@
           "thumbFile": "assets/thumbs/nano-banana-fuzhu-sheet-design.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanobanana/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "常服与青绿披风版突出香蕉猫耳渔夫帽和数位板；奇幻与数字画师两套立绘及三视图则清晰呈现了绘画工具从传统调色板画布向全息悬浮画板的演进。"
     },
     {
       "id": "midjourney",
@@ -3696,7 +3727,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘展现藏蓝海军船长礼服与裙摆内衬的星光扬帆海浪，20000 粉群像中则以沉稳舰长姿态统领视觉生成阵营。"
     },
     {
       "id": "wan",
@@ -3779,7 +3811,8 @@
           "thumbFile": "assets/thumbs/zip-group-4000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘凸显安全帽、反光连体工装与成捆黄色节点线缆的硬核基建风；在 4000 粉与 35000 粉两幅贺图中，紫色龙角鳞尾使她与同场龙娘自然衔接。"
     },
     {
       "id": "git-sisters",
@@ -3834,7 +3867,8 @@
           "thumbFile": "assets/thumbs/zip-group-15000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "三张单人立绘按平台吉祥物区分视觉重心，GitHub 为黑紫章鱼猫、GitLab 为暖橙狐耳、Gitee 为朱红国风配饰，15000 粉贺图则将三姐妹聚齐同框。"
     },
     {
       "id": "opencode",
@@ -3880,7 +3914,8 @@
           "thumbFile": "assets/thumbs/zip-group-35000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘刻画冷色终端机能装与机械龙尾细节，2000 粉编程工具群像与 35000 粉乘龙贺图则分别展示了她在 IDE 阵营和跨界合影中的干练气场。"
     },
     {
       "id": "pi",
@@ -3919,7 +3954,8 @@
           "thumbFile": "assets/thumbs/zip-group-25000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人白裙立绘完整展露肩肘腕处的球形人偶关节与黑底方形胸牌，25000 粉贺图正中持牌形象则印证了同一关节结构与徽章设定。"
     },
     {
       "id": "antigravity",
@@ -3972,7 +4008,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘聚焦半透明彩光连帽外套、彩虹信号发夹与咖啡杯；55000 粉哈基米全家福与 2000 粉编程群像分别体现了她在 Google 猫娘家族和开发工具圈的双重归属。"
     },
     {
       "id": "cursor",
@@ -4017,7 +4054,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "白发哥特法师原设突出猩红双瞳与六边形光标法杖的神秘感，机能风皮肤改为利落的现代暗色战斗装束，2000 粉贺图则呈现了社区早期编程工具同框形象。"
     },
     {
       "id": "kiro",
@@ -4055,7 +4093,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘展现半空漂浮的白色小幽灵兜帽与紫蝶结纱裙，2000 粉编程工具群像中则与其他冷峻机能风编辑器形成软萌幽灵系的鲜明反差。"
     },
     {
       "id": "codex",
@@ -4119,7 +4158,8 @@
           "sourceUrl": "https://t.bilibili.com/1236581050888486921"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "机械龙娘立绘与三视图强调电子护目镜和分节机械翼尾；冰蓝小白龙补绘与 4000 粉贺图呼应了终端便笺萌感，搭档三视图则展示了她与白龙娘的协同比例。"
     },
     {
       "id": "qoder",
@@ -4195,7 +4235,8 @@
           "thumbFile": "assets/thumbs/zip-group-40000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "GitHub Copilot 采用复古飞行员护目镜与机师夹克，Microsoft Copilot 换用流光彩带现代制服，40000 粉贺图将两位同源双子并列同框。"
     },
     {
       "id": "huggingface",
@@ -4264,7 +4305,8 @@
           "thumbFile": "assets/thumbs/zip-group-25000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘完整展示黑粉渐变长发、青线紫色长外套与头顶彩色小团子，25000 粉贺图中则与酒馆、终端系前端宿主角色并肩登场。"
     },
     {
       "id": "sillytavern",
@@ -4304,7 +4346,8 @@
           "thumbFile": "assets/thumbs/zip-group-25000.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "25000 粉贺图确立了兽耳、红绳流苏与黑红刺绣长裙的酒馆老板娘轮廓，单人补绘在此基础上补齐了手持故事书与系带长靴的全身细节。"
     },
     {
       "id": "nvidia",
@@ -4351,7 +4394,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "黑皮衣电路长裙版突出绿眼发卡与 PCB 金手指纹样，机甲拟人版强化了重装显卡装甲结构，5000 粉底层算力贺图中则重点刻画了她与 Linux 娘斗嘴的傲娇神态。"
     },
     {
       "id": "nemotron",
@@ -4421,7 +4465,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘展现高耸日光白金冠冕与祥云橙白祭司长袍的庄严感，5000 粉基础设施贺图中则稳居画面中央守护两侧算力与系统角色。"
     },
     {
       "id": "linux",
@@ -4458,7 +4503,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘突出电路银纹法师斗篷与腰间成串的权限钥匙，5000 粉贺图同框时则通过鼓脸斜睨英伟达娘的互动细节强化了开源守护者性格。"
     },
     {
       "id": "aws",
@@ -4496,7 +4542,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "单人立绘完整呈现亮橙高马尾狐耳、Lambda 吊饰与斜挎工具包，5000 粉基础设施贺图中与白金长袍的 Cloudflare 娘形成鲜明的机能与神官风格对比。"
     },
     {
       "id": "azure",
@@ -4574,7 +4621,8 @@
           "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "5000 粉与 65000 粉两幅群像均以醒目的四色方格发卡和银蓝双马尾标示身份，单人补绘据此还原了水手领、深蓝百褶裙与腰间密钥吊坠。"
     },
     {
       "id": "ascend",
@@ -4675,7 +4723,8 @@
           "thumbFile": "assets/thumbs/vera-zip-tea.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "万粉贺图与银龙形态展示了修长白绿变色龙鳞与粉翼巨龙本体；人形态系列则涵盖绿裙与双翼女仆相拥、灰底全身女仆装及桌前小憩等多组日常切面。"
     },
     {
       "id": "mai",
@@ -4905,7 +4954,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "红黑金霓虹主立绘突出舞台动感与胶片光带，繁体设定卡梳理了配色与能力标签，校园风三视图人设则提供了更便于二创参考的制服正侧背结构。"
     },
     {
       "id": "stable-diffusion",
@@ -4944,7 +4994,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "主立绘着重表现紫蓝虹彩长发与潜空间光晕的艺术感，配套繁体设定卡则将代表性的扩散光效与服饰配件做了图文拆解。"
     },
     {
       "id": "phi",
@@ -4983,7 +5034,8 @@
           "group": "fanart"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "主立绘呈现清爽蓝白学院科技装与几何黄金比例饰件，角色设定卡进一步标注了端侧小模型轻巧精炼的视觉符号。"
     },
     {
       "id": "rust",
@@ -5147,7 +5199,9 @@
           "thumbFile": "assets/thumbs/hermes-fuzhu-sheet-design.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/hermes/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "官方终端精灵为黑发蓝高光、戴白耳机的像素风制服少女；甶丶设计的两套立绘、Q 版与三视图则分出执金色翼杖的神话信使和托全息地球的科幻信使。"
     },
     {
       "id": "docker",
@@ -5193,7 +5247,8 @@
           "sourceUrl": "https://t.bilibili.com/1235705036499058692"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "蓝鲸船长版采用水手服集装箱口袋与怀抱小蓝鲸的设计；3000 粉贺图及对应单人补绘则切换为更贴近运维现场的蓝鲸工装与集装箱搬运造型。"
     },
     {
       "id": "sora",
@@ -5353,7 +5408,9 @@
           "thumbFile": "assets/thumbs/kling-fuzhu-sheet-design.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/kling/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "翠色胶片版突出双丸子头与飘散的青绿胶片带；点灵画仙与全息导演两套立绘、Q 版及三视图则将水墨灵鸟画笔与现代光影摄影机做了古今双线对照。"
     },
     {
       "id": "trae",
@@ -5390,7 +5447,8 @@
           "thumbFile": "assets/thumbs/trae-damond-sheet.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "comparison": "荧绿代码单人立绘聚焦黑白短夹克、百褶裙与黑白异色长袜的轻快造型，黑绿机能装设定页则补充了完整正侧背三视图与桌面伴侣Q版姿态。"
     },
     {
       "id": "acemusic",
@@ -5514,7 +5572,9 @@
           "thumbFile": "assets/thumbs/acemusic-fuzhu-sheet-design.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/acemusic/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "奇幻指挥与科幻制作人两套立绘共享音叉发夹与蓝金挑染，前者将黑白琴键化入指挥礼服裙褶，后者则把琴键移至手持合成器与监听耳机装备上。"
     },
     {
       "id": "nanbeige",
@@ -5638,7 +5698,9 @@
           "thumbFile": "assets/thumbs/nanbeige-fuzhu-sheet-design.webp"
         }
       ],
-      "videos": []
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanbeige/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "玄幻与科幻两版共享白发、墨玉弯角与颈间牛铃；玄幻阁主披深青大氅执判官笔，科幻阁主则将古典重檐转化为肩甲结构并以光笔操控全息控制台。"
     }
   ],
   "couples": [
@@ -8691,7 +8753,8 @@
         "deepseek"
       ],
       "file": "assets/images/fumo-deepseek.png",
-      "thumbFile": "assets/thumbs/fumo-deepseek.webp"
+      "thumbFile": "assets/thumbs/fumo-deepseek.webp",
+      "caption": "标志性的蓝白女仆装与圆润鲸鱼尾化作软萌坐姿毛绒玩偶，呆毛与鲸鱼耳鳍细节完整保留。"
     },
     {
       "id": "fumo-gpt",
@@ -8702,7 +8765,8 @@
         "gpt"
       ],
       "file": "assets/images/fumo-gpt.png",
-      "thumbFile": "assets/thumbs/fumo-gpt.webp"
+      "thumbFile": "assets/thumbs/fumo-gpt.webp",
+      "caption": "银发双角与白紫渐变礼裙浓缩为团坐毛绒造型，背后小巧白龙翼更显乖巧。"
     },
     {
       "id": "fumo-claude",
@@ -8713,7 +8777,8 @@
         "claude"
       ],
       "file": "assets/images/fumo-claude.png",
-      "thumbFile": "assets/thumbs/fumo-claude.webp"
+      "thumbFile": "assets/thumbs/fumo-claude.webp",
+      "caption": "暖橙长发搭配米白花纹衣领与太阳花饰件，还原出安静乖巧的书卷系坐姿玩偶质感。"
     },
     {
       "id": "fumo-gemini",
@@ -8724,7 +8789,8 @@
         "gemini"
       ],
       "file": "assets/images/fumo-gemini.png",
-      "thumbFile": "assets/thumbs/fumo-gemini.webp"
+      "thumbFile": "assets/thumbs/fumo-gemini.webp",
+      "caption": "紫蓝渐变猫耳与四色四角星发饰点缀在蓬松短发间，呈现元气满满的哈基米毛绒形态。"
     },
     {
       "id": "fumo-grok",
@@ -8735,7 +8801,8 @@
         "grok"
       ],
       "file": "assets/images/fumo-grok.png",
-      "thumbFile": "assets/thumbs/fumo-grok.webp"
+      "thumbFile": "assets/thumbs/fumo-grok.webp",
+      "caption": "金色双马尾与迷你恶魔蝠翼搭配黑红哥特裙装，在软萌 FUMO 比例下保留了一丝傲娇酷感。"
     },
     {
       "id": "figure-deepseek",
@@ -8746,7 +8813,8 @@
         "deepseek"
       ],
       "file": "assets/images/figure-deepseek.png",
-      "thumbFile": "assets/thumbs/figure-deepseek.webp"
+      "thumbFile": "assets/thumbs/figure-deepseek.webp",
+      "caption": "按 1/7 比例精雕细琢的提裙礼装造型，深蓝鲸尾与浪花底座相呼应，展现灵动涂装层次。"
     },
     {
       "id": "figure-gpt",
@@ -8757,7 +8825,8 @@
         "gpt"
       ],
       "file": "assets/images/figure-gpt.png",
-      "thumbFile": "assets/thumbs/figure-gpt.webp"
+      "thumbFile": "assets/thumbs/figure-gpt.webp",
+      "caption": "舒展银白龙翼与修长龙尾的立体手办企划，半透明礼裙裙摆与星芒地台凸显优雅神圣感。"
     },
     {
       "id": "figure-claude",
@@ -8768,7 +8837,8 @@
         "claude"
       ],
       "file": "assets/images/figure-claude.png",
-      "thumbFile": "assets/thumbs/figure-claude.webp"
+      "thumbFile": "assets/thumbs/figure-claude.webp",
+      "caption": "手捧烫金典籍立于花砖底座之上，暖橘发丝与米白礼裙褶皱呈现出温润细腻的学院风质感。"
     },
     {
       "id": "figure-gemini",
@@ -8779,7 +8849,8 @@
         "gemini"
       ],
       "file": "assets/images/figure-gemini.png",
-      "thumbFile": "assets/thumbs/figure-gemini.webp"
+      "thumbFile": "assets/thumbs/figure-gemini.webp",
+      "caption": "跃动猫尾配炫彩星芒特效件的立体手办造型，紫蓝渐变涂装还原多模态双子灵动神采。"
     },
     {
       "id": "figure-grok",
@@ -8790,7 +8861,8 @@
         "grok"
       ],
       "file": "assets/images/figure-grok.png",
-      "thumbFile": "assets/thumbs/figure-grok.webp"
+      "thumbFile": "assets/thumbs/figure-grok.webp",
+      "caption": "单手执巨斧驻立的暗黑哥特风比例手办，黑红礼裙与金属斧刃形成强烈材质对比。"
     },
     {
       "id": "room-deepseek",
@@ -8816,7 +8888,8 @@
         "assets/thumbs/comic-galgame-p1-deepseek.webp",
         "assets/thumbs/room-deepseek.webp"
       ],
-      "thumbFile": "assets/thumbs/comic-galgame-p1-deepseek.webp"
+      "thumbFile": "assets/thumbs/comic-galgame-p1-deepseek.webp",
+      "caption": "面朝碧海落地窗的静谧书房空间，书桌、鲸鱼抱枕与海风窗景共同烘托大肥鱼的日常办公氛围。"
     },
     {
       "id": "room-claude",
@@ -8842,7 +8915,8 @@
         "assets/thumbs/comic-galgame-p2-claude.webp",
         "assets/thumbs/room-claude.webp"
       ],
-      "thumbFile": "assets/thumbs/comic-galgame-p2-claude.webp"
+      "thumbFile": "assets/thumbs/comic-galgame-p2-claude.webp",
+      "caption": "洒满午后暖阳的古典木质书斋，满墙藏书、稿纸与茶具映衬出文学少女的沉静创作时光。"
     },
     {
       "id": "room-gpt",
@@ -8868,7 +8942,8 @@
         "assets/thumbs/comic-galgame-p3-gpt.webp",
         "assets/thumbs/room-gpt.webp"
       ],
-      "thumbFile": "assets/thumbs/comic-galgame-p3-gpt.webp"
+      "thumbFile": "assets/thumbs/comic-galgame-p3-gpt.webp",
+      "caption": "通透明亮的现代化智能协作工坊，全息屏与整洁案台展现全能白龙助手的理性秩序感。"
     },
     {
       "id": "room-gemini",
@@ -8894,7 +8969,8 @@
         "assets/thumbs/comic-galgame-p4-gemini.webp",
         "assets/thumbs/room-gemini.webp"
       ],
-      "thumbFile": "assets/thumbs/comic-galgame-p4-gemini.webp"
+      "thumbFile": "assets/thumbs/comic-galgame-p4-gemini.webp",
+      "caption": "融合霓虹星芒灯饰与多屏工作台的双子创意空间，兼顾艺术灵感碰撞与多模态实验气息。"
     },
     {
       "id": "room-kimi",
@@ -8908,7 +8984,8 @@
       "file": "assets/images/comic-galgame-p5-kimi.webp",
       "sourceLabel": "查看 Galgame 仓库",
       "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
-      "thumbFile": "assets/thumbs/comic-galgame-p5-kimi.webp"
+      "thumbFile": "assets/thumbs/comic-galgame-p5-kimi.webp",
+      "caption": "月光透过高窗洒入深蓝调书房，乐谱架、银笛与星象摆件营造出清冷悠远的夜读意境。"
     },
     {
       "id": "room-grok",
@@ -8934,7 +9011,8 @@
         "assets/thumbs/comic-galgame-p6-grok.webp",
         "assets/thumbs/room-grok.webp"
       ],
-      "thumbFile": "assets/thumbs/comic-galgame-p6-grok.webp"
+      "thumbFile": "assets/thumbs/comic-galgame-p6-grok.webp",
+      "caption": "暗色工业风混搭霓虹灯带的赛博电子实验室，满室屏幕与改装器材彰显特立独行的极客气场。"
     },
     {
       "id": "trae-damond-pet",
@@ -9027,7 +9105,7 @@
   "realistic3d": [
     {
       "id": "r3d-gpt-white-dragon",
-      "title": "「ChatGPT 白龙娘 · 真人电影定妆照」",
+      "title": "ChatGPT 白龙娘 · 真人电影定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9046,11 +9124,12 @@
       "imageLabels": [
         "夕照晶宫定妆照",
         "月下圣殿定妆照"
-      ]
+      ],
+      "caption": "银白长发与精致龙角在夕照晶宫和月下圣殿双场景光影中呈现电影级写实礼装质感。"
     },
     {
       "id": "r3d-claude-amber-salon",
-      "title": "「Claude 娘 · 琥珀沙龙定妆照」",
+      "title": "Claude 娘 · 琥珀沙龙定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9066,11 +9145,12 @@
       ],
       "imageLabels": [
         "琥珀沙龙定妆照"
-      ]
+      ],
+      "caption": "暖琥珀色壁灯映照古典欧式沙龙，橘发少女手捧书卷展现出温柔知性的真人摄影氛围。"
     },
     {
       "id": "r3d-deepseek-starlit-pool",
-      "title": "「DeepSeek 鲸鱼娘 · 星夜泳池定妆照」",
+      "title": "DeepSeek 鲸鱼娘 · 星夜泳池定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9086,11 +9166,12 @@
       ],
       "imageLabels": [
         "星夜泳池定妆照"
-      ]
+      ],
+      "caption": "星夜水波与清透蓝光交织，还原蓝发女仆在池畔夜色中的静谧写实人像光影。"
     },
     {
       "id": "r3d-gemini-neon-starlight",
-      "title": "「Gemini 哈基米 · 霓虹星辉定妆照」",
+      "title": "Gemini 哈基米 · 霓虹星辉定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9106,11 +9187,12 @@
       ],
       "imageLabels": [
         "霓虹星辉定妆照"
-      ]
+      ],
+      "caption": "冷暖霓虹星辉勾勒紫蓝猫耳与星芒配饰，兼具都市时尚大片与未来赛博摄影质感。"
     },
     {
       "id": "r3d-grok-crimson-gothic",
-      "title": "「Grok 娘 · 暗红哥特定妆照」",
+      "title": "Grok 娘 · 暗红哥特定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9126,11 +9208,12 @@
       ],
       "imageLabels": [
         "暗红哥特定妆照"
-      ]
+      ],
+      "caption": "暗红丝绒与哥特建筑阴影衬托金色双马尾和黑红礼裙，营造凌厉冷艳的暗黑大片气场。"
     },
     {
       "id": "r3d-kimi-moonlit-flute",
-      "title": "「Kimi 娘 · 月下星辉长笛定妆照」",
+      "title": "Kimi 娘 · 月下星辉长笛定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9146,11 +9229,12 @@
       "thumbFiles": [
         "assets/thumbs/r3d-kimi-moonlit-flute.webp"
       ],
-      "thumbFile": "assets/thumbs/r3d-kimi-moonlit-flute.webp"
+      "thumbFile": "assets/thumbs/r3d-kimi-moonlit-flute.webp",
+      "caption": "清冷月华洒在深蓝星空礼裙与银色长笛之上，定格如古典乐手般的静谧夜曲瞬间。"
     },
     {
       "id": "r3d-glm-gothic-eyepatch",
-      "title": "「GLM 娘 · 暗夜眼罩哥特定妆照」",
+      "title": "GLM 娘 · 暗夜眼罩哥特定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9166,11 +9250,12 @@
       "thumbFiles": [
         "assets/thumbs/r3d-glm-gothic-eyepatch.webp"
       ],
-      "thumbFile": "assets/thumbs/r3d-glm-gothic-eyepatch.webp"
+      "thumbFile": "assets/thumbs/r3d-glm-gothic-eyepatch.webp",
+      "caption": "黑白狐耳与标志性眼罩融入暗夜哥特室内布光，冷峻视线凸显智谱狐娘的神秘戏剧感。"
     },
     {
       "id": "r3d-mimo-orange-bunny",
-      "title": "「小米 MiMo 娘 · 橙焰兔耳定妆照」",
+      "title": "小米 MiMo 娘 · 橙焰兔耳定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9186,11 +9271,12 @@
       "thumbFiles": [
         "assets/thumbs/r3d-mimo-orange-bunny.webp"
       ],
-      "thumbFile": "assets/thumbs/r3d-mimo-orange-bunny.webp"
+      "thumbFile": "assets/thumbs/r3d-mimo-orange-bunny.webp",
+      "caption": "鲜明小米橙黑机能装搭配毛绒兔耳兜帽，在写实棚拍布光下展现青春灵动的少女活力。"
     },
     {
       "id": "r3d-qwen-guofeng-salon",
-      "title": "「Qwen 千问娘 · 青蓝国风沙龙定妆照」",
+      "title": "Qwen 千问娘 · 青蓝国风沙龙定妆照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9206,11 +9292,12 @@
       "thumbFiles": [
         "assets/thumbs/r3d-qwen-guofeng-salon.webp"
       ],
-      "thumbFile": "assets/thumbs/r3d-qwen-guofeng-salon.webp"
+      "thumbFile": "assets/thumbs/r3d-qwen-guofeng-salon.webp",
+      "caption": "青蓝新中式立领盘扣礼裙配雅致折扇，在东方美学室内光影中呈现温婉端庄的名门气质。"
     },
     {
       "id": "r3d-bigfive-candlelight-salon",
-      "title": "「AI娘五巨头 · 星夜烛光沙龙同框剧照」",
+      "title": "AI娘五巨头 · 星夜烛光沙龙同框剧照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9231,11 +9318,12 @@
       ],
       "imageLabels": [
         "星夜烛光沙龙同框剧照"
-      ]
+      ],
+      "caption": "五位顶流大模型拟人角色齐聚摇曳烛光沙龙，晚礼服同框定格极具故事感的电影群像剧照。"
     },
     {
       "id": "r3d-deepseek-gpt-moonlit-duo",
-      "title": "「DeepSeek 鲸鱼娘 × ChatGPT 白龙娘 · 月夜沙龙双人剧照」",
+      "title": "DeepSeek 鲸鱼娘 × ChatGPT 白龙娘 · 月夜沙龙双人剧照",
       "styleType": "写实人像",
       "creator": "站长自制企划",
       "members": [
@@ -9253,7 +9341,8 @@
       "thumbFiles": [
         "assets/thumbs/r3d-deepseek-gpt-moonlit-duo.webp"
       ],
-      "thumbFile": "assets/thumbs/r3d-deepseek-gpt-moonlit-duo.webp"
+      "thumbFile": "assets/thumbs/r3d-deepseek-gpt-moonlit-duo.webp",
+      "caption": "蓝发女仆与银发白龙在月夜露台沙龙并肩对坐，冷色月光勾勒出龙鲸双人同框的静谧张力。"
     },
     {
       "id": "r3d-zip-cafe",

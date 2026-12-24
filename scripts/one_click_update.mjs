@@ -287,12 +287,11 @@ function registerNewLocalImages(data, unindexedRelPaths) {
       data.derivatives.push({
         id,
         title: stem,
-        subtitle: "本地新增作品",
-        tag: "新增收录",
+        styleType: "新增收录",
         creator: "本地新增",
         characters: [],
         file: rel,
-        description: "通过一键更新脚本自动收录的本地新增图片。",
+        caption: "通过一键更新脚本自动收录的本地新增衍生作品。",
         sourceLabel: "本地原图",
         sourceUrl: ""
       });
