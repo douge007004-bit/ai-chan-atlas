@@ -35,6 +35,38 @@ export function walkImageFiles(dir) {
   return out.sort((a, b) => a.localeCompare(b));
 }
 
+function removeEmptyDirs(dir, stopAt) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      removeEmptyDirs(path.join(dir, entry.name), stopAt);
+    }
+  }
+  if (path.resolve(dir) !== path.resolve(stopAt) && fs.readdirSync(dir).length === 0) {
+    fs.rmdirSync(dir);
+  }
+}
+
+export function cleanupOrphanWebpFiles(outRoot, expectedOutAbsList) {
+  const expectedRel = new Set(
+    expectedOutAbsList.map(abs => toPosix(path.relative(outRoot, abs)))
+  );
+  const removed = [];
+  for (const sub of ["images", "thumbs", "cutouts"]) {
+    const subRoot = path.join(outRoot, sub);
+    if (!fs.existsSync(subRoot)) continue;
+    for (const fileAbs of walkImageFiles(subRoot)) {
+      const rel = toPosix(path.relative(outRoot, fileAbs));
+      if (!expectedRel.has(rel)) {
+        fs.unlinkSync(fileAbs);
+        removed.push(rel);
+      }
+    }
+    removeEmptyDirs(subRoot, subRoot);
+  }
+  return removed.sort((a, b) => a.localeCompare(b));
+}
+
 async function convertOne(job, force) {
   const { srcAbs, outAbs, maxSide, quality, alphaQuality, requireAlpha } = job;
   fs.mkdirSync(path.dirname(outAbs), { recursive: true });
@@ -138,10 +170,12 @@ async function runPool(jobs, label, { concurrency, force, log }) {
 }
 
 export async function buildWebpAssets(options = {}) {
+  sharp.cache(false);
   const srcRoot = path.resolve(options.srcRoot || defaultRoot);
   const outRoot = path.resolve(options.outRoot || path.join(srcRoot, ".atlas-publish", "repo", "assets_webp"));
   const concurrency = Math.max(2, Math.min(6, Number(options.concurrency) || 4));
   const force = Boolean(options.force);
+  const cleanOrphans = options.cleanOrphans !== false;
   const log = options.log === undefined ? console.log : options.log;
 
   const imagesDir = path.join(srcRoot, "assets", "images");
@@ -203,11 +237,33 @@ export async function buildWebpAssets(options = {}) {
       alphaQuality: CUTOUT_ALPHA_QUALITY,
       requireAlpha: true
     });
+    const thumbKey = parsed.name.toLowerCase();
+    if (!seenThumbTargets.has(thumbKey)) {
+      seenThumbTargets.add(thumbKey);
+      thumbJobs.push({
+        srcAbs: abs,
+        outAbs: path.join(outRoot, "thumbs", `${parsed.name}.webp`),
+        maxSide: THUMB_MAX_SIDE,
+        quality: THUMB_QUALITY,
+        alphaQuality: THUMB_ALPHA_QUALITY,
+        requireAlpha: true
+      });
+    }
   }
 
   const rCutouts = await runPool(cutoutJobs, "cutouts", { concurrency, force, log });
   const rThumbs = await runPool(thumbJobs, "thumbs", { concurrency, force, log });
   const rImages = await runPool(imageJobs, "images", { concurrency, force, log });
+
+  const expectedOutputs = [
+    ...cutoutJobs.map(j => j.outAbs),
+    ...thumbJobs.map(j => j.outAbs),
+    ...imageJobs.map(j => j.outAbs)
+  ];
+  const removedOrphans = cleanOrphans ? cleanupOrphanWebpFiles(outRoot, expectedOutputs) : [];
+  if (log && removedOrphans.length > 0) {
+    log(`[cleanup] 已清理 ${removedOrphans.length} 个历史孤儿 WebP 文件`);
+  }
 
   const totalOutBytes = rCutouts.outBytes + rThumbs.outBytes + rImages.outBytes;
   const totalSrcBytes = rCutouts.srcBytes + rImages.srcBytes;
@@ -219,6 +275,7 @@ export async function buildWebpAssets(options = {}) {
     cutouts: rCutouts,
     thumbs: rThumbs,
     images: rImages,
+    removedOrphans,
     totalFiles,
     totalConverted,
     totalSkipped,
@@ -247,6 +304,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`cutouts: ${res.cutouts.total} files (converted ${res.cutouts.converted}, skipped ${res.cutouts.skipped}), ${mb(res.cutouts.outBytes)} MB`);
       console.log(`thumbs:  ${res.thumbs.total} files (converted ${res.thumbs.converted}, skipped ${res.thumbs.skipped}), ${mb(res.thumbs.outBytes)} MB`);
       console.log(`images:  ${res.images.total} files (converted ${res.images.converted}, skipped ${res.images.skipped}), ${mb(res.images.outBytes)} MB`);
+      if (res.removedOrphans.length > 0) {
+        console.log(`orphans: removed ${res.removedOrphans.length} stale WebP files`);
+      }
       console.log(`TOTAL assets_webp: ${res.totalFiles} files, ${mb(res.totalOutBytes)} MB`);
     })
     .catch(err => {

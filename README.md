@@ -1,62 +1,50 @@
-# AI 娘图谱
+# AI 娘图谱 (AI Girls Atlas)
 
-通过角色、谱系和作品来源浏览 AI 拟人创作。仓库同时提供离线网站、本机服务、图片收件箱、查重、去背、点修和发布工具。随附 @甶丶 的五套角色设计和徽章头像，其他作品保留可检索的资料与已有出处。
+面向中文开源与二次元社区的 **AI 娘交互式角色图谱**，按角色、谱系、画师与作品名浏览主流大模型、多模态工具与 AI 开发生态的拟人化角色档案、透明去背立绘、热门 CP 互动、表情包、AI 衍生文化、真人立体创作与同人漫画。
 
-**[MIT 许可](LICENSE)仅覆盖 douge007004-bit 的自主代码。** 素材、角色资料、数据和索引均不在 MIT 授权内。
+- 线上浏览地址：https://douge007004-bit.github.io/ai-chan-atlas/
+- 项目源码与索引仓库：https://github.com/douge007004-bit/ai-chan-atlas
 
-首批角色设计与视觉制作由 [@甶丶](https://space.bilibili.com/1758596086) 负责。素材来自 [ai-chan-designs 原创主库](https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294)。首批 45 张原图、20 张透明图、45 张缩略图和五份设定摘编采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。请保留作者、出处和许可链接，标明修改，限非商业使用，改编后以相同许可分享。
+**[MIT 许可](LICENSE) 仅覆盖 douge007004-bit 编写的自主前端代码与维护脚本。** 仓库内的图像资源、角色设定、编目文本、品牌名称与生成的数据文件均不在 MIT 授权范围内，各自遵循原作者授权条款与权利边界。
 
-图谱对原图统一命名，为部分立绘与 Q 版去背，制作 WebP 缩略图，并摘编五份设定。45 张原图已逐一核对固定版本中的路径、Git blob ID、字节数和 SHA-256。原始文件清单、处理方法和授权依据见[素材说明](ASSETS.md)和[核验表](assets/UPSTREAM.tsv)。
+## 当前收录规模
 
-补充图片由维护者手动上传，详见[逐图清单、署名与许可](MANUAL-IMAGES.md)。同名角色的其他作品、第三方文字、品牌和商标不因并列收录而获得上述许可。详情见[首批资料来源及数据边界](SOURCES.md)。
+以下统计与 [data/characters.json](data/characters.json) 实时同步：
 
-## 离线浏览
+<!-- atlas-stats:start -->
+| 分区 | 收录规模 | 说明 |
+| --- | --- | --- |
+| 角色图鉴 | **72** 组角色 / **371** 张不同图片 | 共 455 条档案记录，覆盖 13 个谱系，多角色共用图片在总数中只计一次 |
+| 去背透明立绘 | **151** 张 | 角色档案使用的原生透明图与纯白底精修去背图，保留完整 Alpha 通道 |
+| CP 互动 | **35** 组 | 热门双人同框、家族组合与社区联动档案 |
+| 表情包 | **134** 组 / **172** 张 | 支持按关联角色与关键词快速筛选 |
+| AI 衍生文化 | **20** 件 | 包括 FUMO 周边、桌宠、手办与角色空间 |
+| 真人立体 | **12** 组 | 写实人像、Cosplay 与 3D 渲染作品 |
+| 同人漫画 | **20** 部 / **286** 页 | 支持分话阅读、键盘翻页与阅读进度记忆 |
+<!-- atlas-stats:end -->
 
-将目录完整保存在一起，用现代浏览器打开 [index.html](index.html) 即可。无需安装依赖、启动服务或配置密钥。
+## 核心浏览特性
 
-- 有附图的角色优先显示。点击角色可切换立绘、设定图和可用的透明版。
-- 在表情包分区搜索“徽章头像”，可打开五组双图头像。用方向键翻页，按 Esc 关闭预览。
-- 未附图的作品显示“本版未附图片”。点击详情或页码，可查看已有出处。页面不自动请求站外图片，手动打开来源、视频或仓库链接需要联网。
-- 收藏、视图偏好及漫画浏览进度保存在当前浏览器允许的本机存储中。直接打开文件时，分享按钮只复制以 `index.html#` 开头的相对链接，接收者需要同一份图谱。
+- **七大视图与全字段检索**：涵盖图鉴画廊、CP 互动、谱系地图、表情包、AI 衍生文化、真人立体与同人漫画。按 `/` 聚焦搜索框，支持按角色别名、模型名、研发方、画师或作品标题多词组合筛选。
+- **去背悬浮立绘与出处直达**：单人透明立绘支持在角色档案中切换「去背透明 / 原图」，在大图预览中切换「透明悬浮 / 棋盘格」，并在作品下方直接跳转原作者发布页。
+- **收藏、布局与漫画阅读记忆**：支持浏览器本地收藏筛选、标准与紧凑画廊切换、角色指定立绘深链分享，以及多页同人漫画的分话跳转、键盘方向键翻页与阅读页码自动保存。
+- **纯静态零外部请求**：线上页面启用严格的 `Content-Security-Policy`（`default-src 'none'; img-src 'self' data:`），全部展示图像均由仓内 `assets_webp/` 提供高画质 WebP 与保留 Alpha 通道的透明立绘，浏览过程不自动请求第三方图床。
 
-## 收录范围
+## 架构说明与本地运行
 
-下表记录首批收录规模，跨栏目引用与重复出现的作品不能直接相加。最新数据见[图谱索引](data/characters.json)和[首批以外的作品索引](MISSING.md)。
+本仓库采用纯静态前端架构，同时内置完整的本地维护、去背质检与增量构建脚本：
 
-| 分区 | 索引内容 | 首批原图 |
-| --- | --- | ---: |
-| 图鉴画廊 | 69 组角色，332 条作品记录 | 35 |
-| 谱系地图 | 13 个谱系，共用角色档案 | 共用画廊 |
-| CP 互动 | 35 组同框与组合 | 0 |
-| 表情包 | 94 组 | 10 |
-| AI 衍生文化 | 18 组 | 0 |
-| 真人立体 | 11 组 | 0 |
-| 同人漫画 | 20 部，286 页页码和出处索引 | 0 |
-
-原始资料共指向 790 张不同原图。本版随附 45 张，以及 20 张去背 PNG 和 45 张 WebP 缩略图。作者为 @甶丶，角色为南北阁、Hermes、Nano Banana、可灵和 ACE Music。每个文件及其处理方式见[逐图清单](ASSETS.md)。
-
-首批之外的 745 张原图中，108 张已列入[手动上传清单](MANUAL-IMAGES.md)，含站长确认可公开的 30 张自制企划和按各自条款收录的 78 张作者作品。全部上传后可展示 153 张原图。剩余 637 张仅列索引，继续保留已有出处。
-
-### 手动补充图片
-
-1. 在公开仓库的本地副本中按清单保留 `assets/images/`、`assets/thumbs/`、`assets/cutouts/` 的相对路径。只添加清单内的文件。可分批提交，先上传缩略图和去背图，再上传原图。
-2. 运行 `node scripts/check.mjs` 校验已有图片的字节数和哈希。GitHub Pages 每次构建时生成文件列表。页面仅启用已有原图的作品，缺缩略图或透明版时使用现有版本。原图缺失时保留作品索引。
-3. 本机服务会直接识别补充文件。若要双击 HTML 离线查看新上传的图片，在公开仓库副本中运行 `npm run sync:catalog` 刷新离线清单。此命令仅生成文本，无需安装依赖。
-
-## 源码与维护
-
-| 文件 | 用途 |
+| 目录或文件 | 用途 |
 | --- | --- |
-| `index.html`、`styles.css`、`app.js` | 页面、样式、交互和本地图片回退 |
-| `data/characters.json` | 角色、作品、出处及引用的唯一可编辑数据源 |
-| `data/characters.js` | 同步生成的离线数据，随数据适用相同的权利边界 |
-| `assets/` | 图像、界面图标、缺图提示、上游核验表与图像校验清单 |
-| `scripts/` | 本机服务、入库、查重、去背、缩略图、发布与测试脚本 |
-| `cutout-check.html`、`cutout-check.css`、`cutout-check.js` | 透明图质检、点修和收件箱 |
+| `index.html`、`styles.css`、`app.js` | 主站页面、响应式样式、路由状态与本地/线上双层图片回退逻辑 |
+| `data/characters.json`、`data/characters.js` | 唯一可编辑角色与作品数据源，以及同步生成的离线脚本包 |
+| `assets_webp/` | 线上静态部署使用的优化 WebP 资源（含 `images/`、`cutouts/` 与 `thumbs/`） |
+| `cutout-check.html`、`cutout-check.css`、`cutout-check.js` | 去背透明立绘 Alpha 门禁质检台、画笔/魔棒精修器与本机收件箱面板 |
+| `scripts/` | 本机回环服务、收件箱查重入库、AI 去背管线、缩略图同步、WebP 构建与测试脚本 |
 
-### 本机工作台
+### 克隆后本地预览与校验
 
-离线看图无需安装依赖。使用维护工具时建议安装 Node.js 22 或更新的 LTS 版本，在仓库根目录执行以下命令。
+仅浏览网页时可直接用浏览器打开 `index.html`（离线环境下通过本地服务或本机原图目录浏览效果最佳）。如需运行校验、测试或本机预览服务，请安装 Node.js 22 或更新的 LTS 版本后执行：
 
 ```sh
 npm ci
@@ -65,37 +53,26 @@ npm run check
 npm run serve
 ```
 
-在浏览器打开 `http://127.0.0.1:8765/`，从「去背质检」进入点修台。也可直接访问 `http://127.0.0.1:8765/cutout-check.html`。Windows 安装依赖后可双击启动和停止脚本。本机服务只监听回环地址，请勿将写入接口暴露到公网。
+启动后在浏览器访问 `http://127.0.0.1:8765/`，或访问 `http://127.0.0.1:8765/cutout-check.html` 查看去背质检台。Windows 环境也可双击 `启动AI娘图谱.bat` 与 `停止AI娘图谱.bat`。本机服务仅绑定 `127.0.0.1` 回环地址；只需静态只读预览时可设置环境变量 `ATLAS_PREVIEW_ONLY=1`。
 
-1. 在「收件箱 / 待认领」上传自己的图片，或将文件放入 `inbox_raw/`。服务会监听目录，查重后隔离重复项，未识别的作品可手动认领。只需预览时先将环境变量 `ATLAS_PREVIEW_ONLY` 设为 `1`。
-2. 点修台支持画笔、魔棒和撤销。保存精修 PNG 后会更新本地透明图和缩略图。原图、收件箱和处理记录仅保存在自己的工作副本。
-3. 编辑 `data/characters.json` 后运行 `npm run sync`，更新本地图像缩略图、离线数据和未附图索引。仅更新索引可用 `npm run sync:catalog`，它不需要安装依赖。未附图编号不会触发下载。
+### 可选的自动去背环境
 
-### 可选的自动去背
-
-使用 Python 创建名为 `.venv-cutout` 的虚拟环境，安装 [Python 依赖](scripts/requirements-cutout.txt)。以下为 Windows 命令。
+维护完整原图工作区时，可在项目根目录创建 `.venv-cutout` Python 虚拟环境并安装 [scripts/requirements-cutout.txt](scripts/requirements-cutout.txt)：
 
 ```powershell
 python -m venv .venv-cutout
 .venv-cutout\Scripts\python.exe -m pip install -r scripts/requirements-cutout.txt
 ```
 
-其他系统使用 `.venv-cutout/bin/python`。首次 AI 去背时 rembg 可能需要联网下载模型。仅处理原生透明或纯白底单人立绘，跳过设定表、头像、场景图和合照。如需重新处理单张图，请使用 `scripts/cutout_anime.py --only 文件名主干`，避免全库重跑。
+去背管线严格限制在原生透明单人图（直接无损保留）与纯白底单人立绘（BiRefNet + PyMatting + 发丝封闭白洞清理），跳过三视图、壁纸、群像与有色场景图。对新增单图可运行 `.venv-cutout\Scripts\python.exe scripts\cutout_anime.py --only <文件名主干>` 进行增量处理。
 
-### 发布检查
+## 画师署名与版权致谢规范
 
-维护者在完整图库工作区使用 `同步到GitHub.bat` 或 `npm run github:sync`。脚本依赖维护者本地的公开仓库副本和编号表，普通克隆无需配置它们。脚本只复制列入清单的代码，沿用已核验的图片，生成公开索引与点修台，再运行测试和逐图校验。确认预览后输入 `PUSH` 才会推送。运行本机服务、入库和同步缩略图均不会上传内容。
+本站所有角色立绘、设定参考与同人作品均整理自公开社区，仅作**非商业社区归档、索引与交流展示**，各自遵循原作者的授权协议或版权声明：
 
-在全新的公开版副本中，可先运行 `node scripts/check.mjs` 校验发布文件清单、图像哈希、署名和数据一致性。这项严格检查要求目录内没有其他文件，应在安装依赖前运行。日常开发使用 `npm test` 和 `npm run check`。校验不会核实外部网页或自动授予发布许可。
-
-## 补充和更正
-
-请在 [项目仓库](https://github.com/douge007004-bit/ai-chan-atlas) 提交作品名称、原作者、原始页面、许可依据和涉及的图像编号。署名修正、来源纠错与下架请求也可通过此渠道提出。请勿在公开讨论中附上私人联系方式、授权私信原文或未获再分发授权的文件。
-
-- 新的索引记录可以使用 `omitted-0001` 形式的唯一编号代替图像路径。同一原图应复用编号。没有可靠出处时留空，相关视频或合集只作为参考。
-- 新增图片前先确认原件与处理版的许可，检查元数据，更新 [ASSETS.md](ASSETS.md)、[校验清单](assets/SHA256SUMS) 和测试中的批次范围。当前发布规则仅接受已核对的文件。
-- `.gitignore` 默认排除新文件。需要发布新文件时，逐项审阅并加入允许清单。保持 `data/characters.js` 和 `MISSING.md` 由同步脚本生成。
-
-## 权利边界
-
-自主的 HTML、CSS、JavaScript 程序和维护脚本依 [MIT](LICENSE) 授权。图像、界面图形、作品文字、角色资料、商标、索引及生成的数据文件均不在该授权内。各项许可见[首批素材说明](ASSETS.md)、[补充素材说明](MANUAL-IMAGES.md)和[数据来源](SOURCES.md)。各作者和权利人保留各自权利。
+- **核心画师与原创设定致谢**：
+  - **ZipZipPipe**（[B站主页](https://space.bilibili.com/4168597) / [Pixiv](https://www.pixiv.net/users/18604994/artworks)）
+  - **@甶丶**（[B站主页](https://space.bilibili.com/1758596086) / [fuzhu-ai-chan/ai-chan-designs](https://github.com/fuzhu-ai-chan/ai-chan-designs)，角色立绘、家族差分及南北阁、Hermes、Nano Banana、可灵、ACE Music 五份设定摘编遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)，本站进行了统一命名、去背与 WebP 缩略转换并保留署名与原链接）
+  - **上善无形**（DeepSeek 鲸鱼娘原型设计，遵循 CC BY-NC-SA 4.0）、**极光StarrySkye**、**InEEdMorETokEn**、**稗田Akyuu**、**Cirnumia**、豆包官方等创作者。
+- **开源社区整理与参考项目致谢**：[shuaizenge/ai-girls](https://github.com/shuaizenge/ai-girls)、[JAdpp/dsh-whale-galgame](https://github.com/JAdpp/dsh-whale-galgame)、[saya-ch/model-muses](https://github.com/saya-ch/model-muses)、[lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)、[lmy414/ai-girl-stickers](https://github.com/lmy414/ai-girl-stickers)、[ObeyYourHeart/ai-girl-fumo](https://github.com/ObeyYourHeart/ai-girl-fumo)、[larcgpt/ai-model-musume](https://github.com/larcgpt/ai-model-musume)、[lshhhhhhh/ai-school-op](https://github.com/lshhhhhhh/ai-school-op)。
+- **使用边界与反馈渠道**：每条角色变体与作品记录均在 `data/characters.json` 及网页界面中标注创作者与原始出处链接（`sourceUrl`）。请勿将站内图像、角色设计或衍生素材用于任何商业用途。如您是作品原作者，希望修正署名、更新链接或申请下架相关作品，欢迎在 [GitHub Issues](https://github.com/douge007004-bit/ai-chan-atlas/issues) 提交说明，我们将第一时间响应处理。

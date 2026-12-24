@@ -299,13 +299,7 @@ async function main() {
   const serialized = JSON.stringify(data, null, 2) + "\n";
   fs.writeFileSync(jsonPath, serialized, "utf8");
   fs.writeFileSync(jsPath, `window.ATLAS_DATA = ${serialized.trimEnd()};\n`, "utf8");
-  if (fs.existsSync(path.join(root, "assets", "UPSTREAM.tsv"))) {
-    const { catalogue, localMedia } = await import("./sync_public.mjs");
-    fs.writeFileSync(path.join(root, "data", "local-media.js"), localMedia());
-    fs.writeFileSync(path.join(root, "MISSING.md"), catalogue(data));
-  } else {
-    syncOfflineWorkbench();
-  }
+  syncOfflineWorkbench();
 
   const srcMB = (totalSrcBytes / (1024 * 1024)).toFixed(2);
   const thumbMB = (totalThumbBytes / (1024 * 1024)).toFixed(2);

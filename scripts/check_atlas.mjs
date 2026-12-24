@@ -11,7 +11,14 @@ const assets = new Map();
 const alphaThumbs = new Set();
 const errors = [];
 const publicEdition = existsSync(path.join(root, "assets", "UPSTREAM.tsv"));
+const webpOnlyEdition = existsSync(path.join(root, "assets_webp", "images"));
 const isIndex = file => publicEdition && /^omitted-\d{4,}$/.test(file);
+
+function resolveDiskAsset(file) {
+  if (!webpOnlyEdition) return file;
+  const match = /^assets\/(images|thumbs|cutouts)\/(.+)\.(png|jpe?g|webp|gif|bmp)$/i.exec(file);
+  return match ? `assets_webp/${match[1]}/${match[2]}.webp` : file;
+}
 
 function register(file, where, folder) {
   const validPath = typeof file === "string" && !file.includes("\\") && path.posix.normalize(file) === file;
@@ -82,17 +89,21 @@ function collectAssets(data) {
 }
 
 async function inspect(file) {
+  const diskFile = resolveDiskAsset(file);
   try {
-    const meta = await sharp(path.join(root, file)).metadata();
-    if (!meta.width || !meta.height) errors.push(`${file} 无有效尺寸`);
+    const meta = await sharp(path.join(root, diskFile)).metadata();
+    if (!meta.width || !meta.height) errors.push(`${diskFile} 无有效尺寸`);
     if (file.startsWith("assets/thumbs/") && (meta.format !== "webp" || Math.max(meta.width, meta.height) > 640)) {
-      errors.push(`${file} 缩略图应为最长边不超过 640px 的 WebP，实际为 ${meta.format} ${meta.width}×${meta.height}`);
+      errors.push(`${diskFile} 缩略图应为最长边不超过 640px 的 WebP，实际为 ${meta.format} ${meta.width}×${meta.height}`);
+    }
+    if (webpOnlyEdition && meta.format !== "webp") {
+      errors.push(`${diskFile} 线上资源应为 WebP 格式，实际为 ${meta.format}`);
     }
     if ((file.startsWith("assets/cutouts/") || alphaThumbs.has(file)) && !meta.hasAlpha) {
-      errors.push(`${file} 缺少 Alpha 通道`);
+      errors.push(`${diskFile} 缺少 Alpha 通道`);
     }
   } catch (error) {
-    errors.push(`${assets.get(file)} 无法读取 ${file}：${error.message}`);
+    errors.push(`${assets.get(file)} 无法读取 ${diskFile}：${error.message}`);
   }
 }
 
@@ -114,7 +125,8 @@ async function main() {
   }));
   if (errors.length) throw new Error(`发现 ${errors.length} 个问题\n${errors.sort().join("\n")}`);
   const thumbs = [...assets.keys()].filter(file => file.startsWith("assets/thumbs/")).length;
-  console.log(`检查通过。离线数据一致，已核验 ${assets.size} 个图片文件的元数据。共 ${thumbs} 张 WebP 缩略图，其中 ${alphaThumbs.size} 张去背缩略图保留了 Alpha 通道。`);
+  const modeLabel = webpOnlyEdition ? "线上 WebP 资源" : "本地图片文件";
+  console.log(`检查通过。离线数据一致，已核验 ${assets.size} 个${modeLabel}的元数据。共 ${thumbs} 张 WebP 缩略图，其中 ${alphaThumbs.size} 张去背缩略图保留了 Alpha 通道。`);
 }
 
 main().catch(error => {

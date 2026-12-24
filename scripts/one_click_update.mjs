@@ -28,24 +28,97 @@ const CSP_META =
   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; connect-src \'self\'; base-uri \'none\'; form-action \'none\'">';
 
 const CODE_COPY_LIST = [
+  "LICENSE",
   "app.js",
   "styles.css",
   "cutout-check.css",
   "cutout-check.js",
   "package.json",
   "package-lock.json",
+  "assets/icon.svg",
+  "assets/placeholder.svg",
   "启动AI娘图谱.bat",
   "停止AI娘图谱.bat",
-  "同步到GitHub.bat",
   "一键更新.bat",
   "scripts/local_server.mjs",
   "scripts/local_server.test.mjs",
+  "scripts/watch_manual_cutouts.mjs",
+  "scripts/ingest_inbox.mjs",
+  "scripts/ingest_inbox.py",
+  "scripts/cutout_anime.py",
+  "scripts/cutout-check.template.html",
+  "scripts/requirements-cutout.txt",
+  "scripts/crop_memes.py",
+  "scripts/cleanup_orphans.mjs",
   "scripts/sync_atlas.mjs",
   "scripts/sync_atlas.ps1",
   "scripts/check_atlas.mjs",
   "scripts/build_webp_assets.mjs",
+  "scripts/build_webp_assets.test.mjs",
   "scripts/one_click_update.mjs"
 ];
+
+const LEGACY_PUBLIC_REMOVE_LIST = [
+  "同步到GitHub.bat",
+  "MISSING.md",
+  "MANUAL-IMAGES.md",
+  "ASSETS.md",
+  "SOURCES.md",
+  "manual-images.js",
+  "assets/UPSTREAM.tsv",
+  "assets/SHA256SUMS",
+  "data/local-media.js",
+  "data/manual-images.json",
+  "data/media-files.txt",
+  "scripts/check.mjs",
+  "scripts/publish_github.mjs",
+  "scripts/sync_public.mjs",
+  "scripts/public_catalog.mjs",
+  "scripts/public_catalog.test.mjs"
+];
+
+const STATS_START_MARKER = "<!-- atlas-stats:start -->";
+const STATS_END_MARKER = "<!-- atlas-stats:end -->";
+
+function buildAtlasStatsTable(data) {
+  const characters = data.characters || [];
+  const allVariants = characters.flatMap(c => c.variants || []);
+  const uniqArtCount = new Set(allVariants.map(v => v.file).filter(Boolean)).size;
+  const uniqCutoutCount = new Set(allVariants.map(v => v.cutoutFile).filter(Boolean)).size;
+  const lineageCount = new Set(characters.map(c => c.lineage).filter(Boolean)).size;
+  const couplesCount = (data.couples || []).length;
+  const memes = data.memes || [];
+  const memeImagesCount = memes.flatMap(m => (Array.isArray(m.images) && m.images.length ? m.images : [m.file])).filter(Boolean).length;
+  const derivativesCount = (data.derivatives || []).length;
+  const realistic3dCount = (data.realistic3d || []).length;
+  const comics = data.comics || [];
+  const comicPagesCount = comics.reduce((sum, c) => sum + ((c.pages && c.pages.length) || 0), 0);
+
+  return [
+    STATS_START_MARKER,
+    "| 分区 | 收录规模 | 说明 |",
+    "| --- | --- | --- |",
+    `| 角色图鉴 | **${characters.length}** 组角色 / **${uniqArtCount}** 张不同图片 | 共 ${allVariants.length} 条档案记录，覆盖 ${lineageCount} 个谱系，多角色共用图片在总数中只计一次 |`,
+    `| 去背透明立绘 | **${uniqCutoutCount}** 张 | 角色档案使用的原生透明图与纯白底精修去背图，保留完整 Alpha 通道 |`,
+    `| CP 互动 | **${couplesCount}** 组 | 热门双人同框、家族组合与社区联动档案 |`,
+    `| 表情包 | **${memes.length}** 组 / **${memeImagesCount}** 张 | 支持按关联角色与关键词快速筛选 |`,
+    `| AI 衍生文化 | **${derivativesCount}** 件 | 包括 FUMO 周边、桌宠、手办与角色空间 |`,
+    `| 真人立体 | **${realistic3dCount}** 组 | 写实人像、Cosplay 与 3D 渲染作品 |`,
+    `| 同人漫画 | **${comics.length}** 部 / **${comicPagesCount}** 页 | 支持分话阅读、键盘翻页与阅读进度记忆 |`,
+    STATS_END_MARKER
+  ].join("\n");
+}
+
+function injectStatsTable(markdownText, statsBlock) {
+  const startIdx = markdownText.indexOf(STATS_START_MARKER);
+  const endIdx = markdownText.indexOf(STATS_END_MARKER);
+  if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) return markdownText;
+  return (
+    markdownText.slice(0, startIdx) +
+    statsBlock +
+    markdownText.slice(endIdx + STATS_END_MARKER.length)
+  );
+}
 
 function toPosix(p) {
   return p.split(path.sep).join("/");
@@ -245,6 +318,10 @@ function scanPendingChanges() {
 
   const unindexedImages = [];
   const needWebpImages = [];
+  const expectedWebpRel = new Set();
+  const cutoutStemSet = new Set(localCutouts.map(abs => path.parse(abs).name.toLowerCase()));
+  const seenThumbs = new Set();
+
   for (const abs of localImages) {
     const relFromRoot = toPosix(path.relative(root, abs));
     if (!indexed.has(relFromRoot)) unindexedImages.push(relFromRoot);
@@ -252,6 +329,12 @@ function scanPendingChanges() {
     const relFromImages = toPosix(path.relative(imagesDir, abs));
     const parsed = path.posix.parse(relFromImages);
     const webpRel = parsed.dir ? `${parsed.dir}/${parsed.name}.webp` : `${parsed.name}.webp`;
+    expectedWebpRel.add(`images/${webpRel}`);
+    const thumbKey = parsed.name.toLowerCase();
+    if (!seenThumbs.has(thumbKey)) {
+      seenThumbs.add(thumbKey);
+      expectedWebpRel.add(`thumbs/${parsed.name}.webp`);
+    }
     const webpAbs = path.join(webpRoot, "images", webpRel.replace(/\//g, path.sep));
     const srcStat = fs.statSync(abs);
     if (!fs.existsSync(webpAbs) || fs.statSync(webpAbs).size < 128 || fs.statSync(webpAbs).mtimeMs < srcStat.mtimeMs) {
@@ -262,10 +345,25 @@ function scanPendingChanges() {
   const needWebpCutouts = [];
   for (const abs of localCutouts) {
     const stem = path.parse(abs).name;
+    expectedWebpRel.add(`cutouts/${stem}.webp`);
+    if (!cutoutStemSet.has(stem.toLowerCase()) || !seenThumbs.has(stem.toLowerCase())) {
+      seenThumbs.add(stem.toLowerCase());
+      expectedWebpRel.add(`thumbs/${stem}.webp`);
+    }
     const webpAbs = path.join(webpRoot, "cutouts", `${stem}.webp`);
     const srcStat = fs.statSync(abs);
     if (!fs.existsSync(webpAbs) || fs.statSync(webpAbs).size < 128 || fs.statSync(webpAbs).mtimeMs < srcStat.mtimeMs) {
       needWebpCutouts.push(toPosix(path.relative(root, abs)));
+    }
+  }
+
+  const orphanWebpFiles = [];
+  for (const sub of ["images", "thumbs", "cutouts"]) {
+    const subRoot = path.join(webpRoot, sub);
+    if (!fs.existsSync(subRoot)) continue;
+    for (const fileAbs of walkImageFiles(subRoot)) {
+      const rel = toPosix(path.relative(webpRoot, fileAbs));
+      if (!expectedWebpRel.has(rel)) orphanWebpFiles.push(rel);
     }
   }
 
@@ -278,11 +376,19 @@ function scanPendingChanges() {
     unindexedImages,
     needWebpImages,
     needWebpCutouts,
+    orphanWebpFiles,
     inboxCount: inboxFiles.length
   };
 }
 
 function syncPublicRepoFiles() {
+  for (const rel of LEGACY_PUBLIC_REMOVE_LIST) {
+    const obsolete = path.join(repo, rel);
+    if (fs.existsSync(obsolete)) {
+      fs.rmSync(obsolete, { force: true });
+    }
+  }
+
   for (const rel of CODE_COPY_LIST) {
     const src = path.join(root, rel);
     if (!fs.existsSync(src)) continue;
@@ -305,6 +411,26 @@ function syncPublicRepoFiles() {
   const pubCharsJson = JSON.stringify(pubChars, null, 2) + "\n";
   fs.writeFileSync(path.join(repo, "data", "characters.json"), pubCharsJson, "utf8");
   fs.writeFileSync(path.join(repo, "data", "characters.js"), `window.ATLAS_DATA = ${pubCharsJson.trimEnd()};\n`, "utf8");
+
+  // Refresh live statistics block in local README.md & README.public.md -> public repo README.md
+  const statsTable = buildAtlasStatsTable(localChars);
+  const localReadmePath = path.join(root, "README.md");
+  if (fs.existsSync(localReadmePath)) {
+    const origLocalReadme = fs.readFileSync(localReadmePath, "utf8").replaceAll("\r\n", "\n");
+    const updatedLocalReadme = injectStatsTable(origLocalReadme, statsTable);
+    if (updatedLocalReadme !== origLocalReadme) {
+      fs.writeFileSync(localReadmePath, updatedLocalReadme, "utf8");
+    }
+  }
+  const publicReadmeSrcPath = path.join(root, "README.public.md");
+  if (fs.existsSync(publicReadmeSrcPath)) {
+    const origPubReadme = fs.readFileSync(publicReadmeSrcPath, "utf8").replaceAll("\r\n", "\n");
+    const updatedPubReadme = injectStatsTable(origPubReadme, statsTable);
+    if (updatedPubReadme !== origPubReadme) {
+      fs.writeFileSync(publicReadmeSrcPath, updatedPubReadme, "utf8");
+    }
+    fs.writeFileSync(path.join(repo, "README.md"), updatedPubReadme, "utf8");
+  }
 
   // cutouts.json & cutout_qa.json (with counts) & cutout-check.html
   const cutoutsRaw = fs.readFileSync(path.join(root, "data", "cutouts.json"), "utf8").replaceAll("\r\n", "\n");
@@ -347,34 +473,47 @@ function syncPublicRepoFiles() {
     );
   }
 
-  // Ensure .gitignore preserves raw-asset exclusion and allows assets_webp + helper scripts
+  // Deterministic public .gitignore: allow reviewed public code/data/assets_webp, block raw originals
   const giPath = path.join(repo, ".gitignore");
-  const giLines = fs.readFileSync(giPath, "utf8").replaceAll("\r\n", "\n").split("\n");
-  const requiredAllow = [
-    "!/scripts/build_webp_assets.mjs",
-    "!/scripts/one_click_update.mjs",
-    "!/一键更新.bat",
+  const allowFiles = [
+    ...CODE_COPY_LIST,
+    "README.md",
+    "index.html",
+    "cutout-check.html",
+    "data/characters.json",
+    "data/characters.js",
+    "data/cutouts.json",
+    "data/cutout_qa.json"
+  ].sort((a, b) => a.localeCompare(b));
+  const giContent = [
+    "# Only explicitly reviewed release files belong in the public tree.",
+    "*",
+    "!/assets/",
+    "!/scripts/",
+    "!/data/",
+    "!/.gitattributes",
+    "!/.gitignore",
+    ...allowFiles.map(rel => `!/${rel}`),
+    "",
+    "# Keep original high-res assets local only (never tracked in Git)",
+    "/assets/images/",
+    "/assets/cutouts/",
+    "/assets/thumbs/",
+    "/assets/cutouts-manual/",
+    "",
+    "# Allow optimized WebP assets for GitHub Pages",
     "!/assets_webp/",
     "!/assets_webp/**/",
-    "!/assets_webp/**/*.webp"
-  ];
-  const existingSet = new Set(giLines);
-  let giChanged = false;
-  for (const rule of requiredAllow) {
-    if (!existingSet.has(rule)) {
-      giLines.push(rule);
-      existingSet.add(rule);
-      giChanged = true;
-    }
-  }
-  if (giChanged) {
-    fs.writeFileSync(giPath, giLines.join("\n").replace(/\n+$/, "\n"), "utf8");
-  }
+    "!/assets_webp/**/*.webp",
+    ""
+  ].join("\n");
+  fs.writeFileSync(giPath, giContent, "utf8");
 
-  // Quick syntax verification on frontend scripts
+  // Syntax & full data/WebP integrity verification on the public repository
   for (const jsFile of ["app.js", "cutout-check.js"]) {
     runCmd(repo, process.execPath, ["--check", jsFile]);
   }
+  runCmd(repo, process.execPath, ["scripts/check_atlas.mjs"]);
 }
 
 function measurePublicRepoSize() {
@@ -545,7 +684,7 @@ async function main() {
   console.log("[1/5] 正在扫描本地原图目录（只读，绝不修改或删除原图）...");
   const scan = scanPendingChanges();
   console.log(`  本地原图：${scan.totalLocalImages} 张 | 去背图：${scan.totalLocalCutouts} 张`);
-  console.log(`  待入库新图：${scan.unindexedImages.length} 张 | 待转 WebP 正图：${scan.needWebpImages.length} 张 | 待转去背图：${scan.needWebpCutouts.length} 张`);
+  console.log(`  待入库新图：${scan.unindexedImages.length} 张 | 待转 WebP 正图：${scan.needWebpImages.length} 张 | 待转去背图：${scan.needWebpCutouts.length} 张 | 待清理孤儿 WebP：${scan.orphanWebpFiles.length} 个`);
   if (scan.inboxCount > 0) {
     console.log(`  提示：inbox_raw 目录中还有 ${scan.inboxCount} 张待处理图片，如需查重入库可打开网页端「收件箱 / 待认领」。`);
   }
@@ -584,11 +723,12 @@ async function main() {
       force: false,
       log: msg => console.log("  " + msg)
     });
+    const orphanNote = webpRes.removedOrphans.length > 0 ? `，清理孤儿 ${webpRes.removedOrphans.length} 个` : "";
     console.log(
-      `  WebP 增量完成：新转换 ${webpRes.totalConverted} 个（正图 ${webpRes.images.converted}、去背 ${webpRes.cutouts.converted}、缩略图 ${webpRes.thumbs.converted}），跳过 ${webpRes.totalSkipped} 个，当前总大小 ${mb(webpRes.totalOutBytes)} MB。`
+      `  WebP 增量完成：新转换 ${webpRes.totalConverted} 个（正图 ${webpRes.images.converted}、去背 ${webpRes.cutouts.converted}、缩略图 ${webpRes.thumbs.converted}），跳过 ${webpRes.totalSkipped} 个${orphanNote}，当前总大小 ${mb(webpRes.totalOutBytes)} MB。`
     );
     syncPublicRepoFiles();
-    console.log("  线上索引、质检页与前端代码已同步至发布仓库。");
+    console.log("  线上索引、README、质检页与前端代码已同步并通过元数据校验。");
   } else {
     console.log("");
     console.log("[3/5] 演练模式：跳过 WebP 转换与线上文件写入。");
