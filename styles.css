@@ -994,6 +994,8 @@ img[data-fallback-stage="placeholder"] { object-fit: contain !important; filter:
 
 #variantGroups {
   align-self: flex-start;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
 
 .tab-count {
@@ -1016,6 +1018,7 @@ img[data-fallback-stage="placeholder"] { object-fit: contain !important; filter:
 .variant-btn.is-active { outline: 2px solid var(--char-accent); outline-offset: -2px; }
 
 .variant-strip {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   max-height: 244px;

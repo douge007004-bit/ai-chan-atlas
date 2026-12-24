@@ -141,6 +141,31 @@ async function applyManualCutoutOverrides() {
   return cutoutsMapChanged;
 }
 
+// The offline workbench has no /api/health. Reflect manual overrides in its
+// embedded snapshot while retaining the original QA measurements on disk.
+function syncOfflineWorkbench() {
+  const reportPath = path.join(root, "data", "cutout_qa.json");
+  if (!fs.existsSync(reportPath)) return;
+  const report = readJsonClean(reportPath);
+  const manual = new Set(fs.readdirSync(manualDir, { withFileTypes: true })
+    .filter(e => e.isFile() && /\.png$/i.test(e.name)).map(e => e.name.toLowerCase()));
+  const counts = { total: report.records.length, birefnet: 0, native: 0, manual: 0,
+    failed: report.failed.length, skipped: report.skipped.length };
+  for (const row of report.records) {
+    if (manual.has(path.basename(row.cutout).toLowerCase())) row.method = "manual";
+    if (row.method === "manual") counts.manual++;
+    else if (row.method === "native-rgba") counts.native++;
+    else counts.birefnet++;
+  }
+  report.counts = counts;
+  const template = fs.readFileSync(path.join(__dirname, "cutout-check.template.html"), "utf8");
+  const marker = "/*__QA_PAYLOAD__*/{}";
+  if (template.split(marker).length !== 2) throw new Error("点修台模板缺少唯一的 QA 数据位置");
+  const html = template.replace(marker, () => JSON.stringify(report).replaceAll("<", "\\u003c"));
+  const target = path.join(root, "cutout-check.html");
+  if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== html) fs.writeFileSync(target, html);
+}
+
 async function ensureWebpThumb(sourceRel) {
   if (!sourceRel || isIndex(sourceRel)) return null;
   const sourceAbs = path.join(root, sourceRel.replace(/\//g, path.sep));
@@ -278,6 +303,8 @@ async function main() {
     const { catalogue, localMedia } = await import("./sync_public.mjs");
     fs.writeFileSync(path.join(root, "data", "local-media.js"), localMedia());
     fs.writeFileSync(path.join(root, "MISSING.md"), catalogue(data));
+  } else {
+    syncOfflineWorkbench();
   }
 
   const srcMB = (totalSrcBytes / (1024 * 1024)).toFixed(2);

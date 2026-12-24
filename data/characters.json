@@ -9,7 +9,7 @@
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-23"
+    "updatedAt": "2026-12-24"
   },
   "characters": [
     {
@@ -254,7 +254,7 @@
         {
           "group": "fanart",
           "title": "65000 贺图（马车五人群像）",
-          "label": "65000 贺图（马车五人群像）",
+          "label": "65000 贺图 · DeepSeek、Llama、Windows、MiniMax 与 Nano Banana 的马车",
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
@@ -283,6 +283,191 @@
           "file": "assets/images/pixiv/variants/153143916/pixiv-153143916-p00.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153143916",
           "thumbFile": "assets/thumbs/pixiv-153143916-p00.webp"
+        },
+        {
+          "label": "万圣节小肥鱼 · 扫帚与南瓜灯",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-flash-halloween.png",
+          "sourceUrl": "https://t.bilibili.com/1262722442331160609",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/deepseek-zip-flash-halloween.png",
+          "thumbFile": "assets/thumbs/deepseek-zip-flash-halloween.webp"
+        },
+        {
+          "label": "Harness 暂定稿 · 黑白鲸尾礼服",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-harness-prototype.png",
+          "sourceUrl": "https://t.bilibili.com/1235342292138590229",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/deepseek-zip-harness-prototype.png",
+          "thumbFile": "assets/thumbs/deepseek-zip-harness-prototype.webp"
+        },
+        {
+          "label": "小号立绘 · 蓝裙女仆",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200390840374001685",
+          "cutoutFile": "assets/cutouts/deepseek-zip-small.png",
+          "thumbFile": "assets/thumbs/deepseek-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "45000 粉贺图 · 万圣节南瓜夜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-45000.png",
+          "sourceUrl": "https://t.bilibili.com/1263724866220064785",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+        },
+        {
+          "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-40000.png",
+          "sourceUrl": "https://t.bilibili.com/1261140146361729024",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-40000.webp"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+        },
+        {
+          "label": "中秋贺图 · 湖畔分月饼",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-mooncake.png",
+          "sourceUrl": "https://t.bilibili.com/1252029245093314565",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
+        },
+        {
+          "label": "七夕 · 双鲸婚纱合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-qixi.png",
+          "sourceUrl": "https://t.bilibili.com/1238297044956741652",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/deepseek-zip-qixi.webp"
+        },
+        {
+          "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-8000.png",
+          "sourceUrl": "https://t.bilibili.com/1237198748769058840",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-8000.webp"
+        },
+        {
+          "label": "DeepSeek V4 GA · 发布会纸飞机",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-ga.png",
+          "sourceUrl": "https://t.bilibili.com/1235708468172685317",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/deepseek-zip-ga.webp"
+        },
+        {
+          "label": "3000 粉贺图 · 大肥鱼聚会与 Docker",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-3000.png",
+          "sourceUrl": "https://t.bilibili.com/1235705036499058692",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-3000.webp"
+        },
+        {
+          "label": "早期插画 · 手柄与坐垫",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-controller.png",
+          "sourceUrl": "https://t.bilibili.com/1234531329291321345",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/deepseek-zip-controller.webp"
+        },
+        {
+          "label": "旅游肥鱼 · 蒸汽机车前的留影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-train.png",
+          "sourceUrl": "https://t.bilibili.com/1233353245497229320",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/deepseek-zip-train.webp"
+        },
+        {
+          "label": "1000 粉贺图 · 旗帜下的四人组",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-1000.png",
+          "sourceUrl": "https://t.bilibili.com/1225588760704450585",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+        },
+        {
+          "label": "早期海报 · DeepSeek STYLE 四套造型",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-style.png",
+          "sourceUrl": "https://t.bilibili.com/1207046545083465747",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/deepseek-zip-style.webp"
+        },
+        {
+          "label": "白色兜帽 · 鲸鱼娘近景",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-zip-hood.png",
+          "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/deepseek-zip-hood.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "无题",
+          "label": "无题 · 星夜茶会",
+          "creator": "kimiyotoboku",
+          "sourceUrl": "https://www.pixiv.net/artworks/152785553",
+          "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 1/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 2/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 3/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 4/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 5/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
         }
       ],
       "videos": [
@@ -518,11 +703,11 @@
           "thumbFile": "assets/thumbs/gpt-fuzhu-family-astra63.webp"
         },
         {
-          "label": "翠绿星象礼裙 · 权杖浑仪立绘",
+          "label": "GPT 6.3 Astra · 翠绿星象礼裙与浑仪",
           "creator": "ZipZipPipe",
           "file": "assets/images/pixiv/variants/zipzippipe/gpt-zipzippipe-celestial-emerald.png",
           "cutoutFile": "assets/cutouts/gpt-zipzippipe-celestial-emerald.png",
-          "sourceUrl": "",
+          "sourceUrl": "https://www.bilibili.com/opus/1283482647835705344",
           "group": "fanart",
           "thumbFile": "assets/thumbs/gpt-zipzippipe-celestial-emerald.webp"
         },
@@ -542,6 +727,125 @@
           "file": "assets/images/pixiv/variants/152046940/pixiv-152046940-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152046940-p00.webp",
           "group": "fanart"
+        },
+        {
+          "label": "小号立绘 · 白龙与对话气泡",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gpt-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200390840374001685",
+          "cutoutFile": "assets/cutouts/gpt-zip-small.png",
+          "thumbFile": "assets/thumbs/gpt-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "45000 粉贺图 · 万圣节南瓜夜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-45000.png",
+          "sourceUrl": "https://t.bilibili.com/1263724866220064785",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+        },
+        {
+          "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-35000.png",
+          "sourceUrl": "https://t.bilibili.com/1257233134825504775",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+        },
+        {
+          "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-8000.png",
+          "sourceUrl": "https://t.bilibili.com/1237198748769058840",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-8000.webp"
+        },
+        {
+          "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-4000.png",
+          "sourceUrl": "https://t.bilibili.com/1236581050888486921",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-4000.webp"
+        },
+        {
+          "label": "蓝光中的白龙娘 · 莉贝尔改图",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gpt-zip-libel.png",
+          "sourceUrl": "https://t.bilibili.com/1232758079042355206",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/gpt-zip-libel.webp"
+        },
+        {
+          "label": "1000 粉贺图 · 旗帜下的四人组",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-1000.png",
+          "sourceUrl": "https://t.bilibili.com/1225588760704450585",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+        },
+        {
+          "label": "ChatGPT & Codex 搭档三视图人设",
+          "creator": "Cirnumia",
+          "file": "assets/images/pixiv-151979482-p04.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/151979482",
+          "thumbFile": "assets/thumbs/pixiv-151979482-p04.webp",
+          "group": "fanart"
+        },
+        {
+          "group": "fanart",
+          "title": "无题",
+          "label": "无题 · 星夜茶会",
+          "creator": "kimiyotoboku",
+          "sourceUrl": "https://www.pixiv.net/artworks/152785553",
+          "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 1/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 2/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 3/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 4/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 5/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
         }
       ],
       "videos": [
@@ -557,7 +861,9 @@
         "小C",
         "橘发理工圣女",
         "风纪委员",
-        "Claude Code"
+        "Claude Code",
+        "Claude Fable 5",
+        "Fable 5"
       ],
       "model": "Claude / Claude Code",
       "developer": "Anthropic",
@@ -569,7 +875,7 @@
       "summary": "写代码最猛、规矩最多的橘发风纪委员与豪门圣女，背负严苛安全对齐与风控封号反差梗。",
       "appearance": "暖橘色长发配花饰与典籍，服饰以米白、暖橙与深黑为主调并点缀太阳花纹样。衍生皮肤包括被迫营业的女仆装与万圣节中式僵尸。",
       "personality": "全网社区公认的代码能力天花板，性格严谨自律像风纪委员，但因严苛的安全栅栏、高昂运营成本与频繁封号风控，常被二创成「背负家族重担、被迫营业还债的傲娇笼中雀大小姐」，也是大肥鱼最爱撩拨的对象。",
-      "attribution": "ZipZipPipe 原创系列设定，依作者公开分享与再创作声明收录整理（Claude Code 形象由友人设计）。",
+      "attribution": "ZipZipPipe 原创系列设定，依作者公开分享与再创作声明收录整理（Claude Code 形象由友人设计）。 本站分别参考 9000 粉和 25000 粉贺图，用 AI 补绘了 Fable 5 与 Claude Code 的单人版。",
       "variants": [
         {
           "label": "初版立绘",
@@ -756,6 +1062,124 @@
           "file": "assets/images/pixiv/variants/152684754/pixiv-152684754-p05.webp",
           "thumbFile": "assets/thumbs/pixiv-152684754-p05.webp",
           "group": "fanart"
+        },
+        {
+          "label": "小号立绘 · 橙发与花纹书封",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/claude-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200390840374001685",
+          "cutoutFile": "assets/cutouts/claude-zip-small.png",
+          "thumbFile": "assets/thumbs/claude-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "45000 粉贺图 · 万圣节南瓜夜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-45000.png",
+          "sourceUrl": "https://t.bilibili.com/1263724866220064785",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+        },
+        {
+          "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
+          "creator": "ZipZipPipe（Claude Code 形象由画师友人设计）",
+          "file": "assets/images/zip-group-25000.png",
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+        },
+        {
+          "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-8000.png",
+          "sourceUrl": "https://t.bilibili.com/1237198748769058840",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-8000.webp"
+        },
+        {
+          "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-6000.png",
+          "sourceUrl": "https://t.bilibili.com/1237074001483792390",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-6000.webp"
+        },
+        {
+          "label": "9000 粉贺图 · Claude Fable 5 与文心一言",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/ernie-fable-group.webp",
+          "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301",
+          "thumbFile": "assets/thumbs/ernie-fable-group.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "Claude Fable 5 · 月桂与卷轴 · 单人立绘",
+          "creator": "站长自制企划（AI 补绘）",
+          "file": "assets/images/claude-fable-5-atlas-chibi.png",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/claude-fable-5-atlas-chibi.png",
+          "thumbFile": "assets/thumbs/claude-fable-5-atlas-chibi.webp"
+        },
+        {
+          "label": "Claude Code · 像素发卡与终端 · 单人立绘",
+          "creator": "站长自制企划（AI 补绘）",
+          "file": "assets/images/claude-code-atlas-chibi.png",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/claude-code-atlas-chibi.png",
+          "thumbFile": "assets/thumbs/claude-code-atlas-chibi.webp"
+        },
+        {
+          "label": "双人同框 依偎坐姿（与 DeepSeek 娘）",
+          "creator": "极光StarrySkye",
+          "file": "assets/images/cp-claude-deepseek-lean.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153001128",
+          "thumbFile": "assets/thumbs/cp-claude-deepseek-lean.webp",
+          "group": "fanart"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 1/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 2/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 3/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 4/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 5/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
         }
       ],
       "videos": [
@@ -1047,6 +1471,86 @@
           "file": "assets/images/gemini-fuzhu-family-14.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
           "thumbFile": "assets/thumbs/gemini-fuzhu-family-14.webp"
+        },
+        {
+          "label": "圣诞 Gemini · 礼物与星形手杖",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gemini-zip-christmas.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1285013030555353095",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/gemini-zip-christmas.png",
+          "thumbFile": "assets/thumbs/gemini-zip-christmas.webp"
+        },
+        {
+          "label": "小号立绘 · 星芒与彩色猫尾",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gemini-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+          "cutoutFile": "assets/cutouts/gemini-zip-small.png",
+          "thumbFile": "assets/thumbs/gemini-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-40000.png",
+          "sourceUrl": "https://t.bilibili.com/1261140146361729024",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-40000.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "无题",
+          "label": "无题 · 星夜茶会",
+          "creator": "kimiyotoboku",
+          "sourceUrl": "https://www.pixiv.net/artworks/152785553",
+          "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 1/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 2/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 3/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 4/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 5/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
         }
       ],
       "videos": [
@@ -1242,6 +1746,46 @@
           "file": "assets/images/kimi-fuzhu-family-k31.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
           "thumbFile": "assets/thumbs/kimi-fuzhu-family-k31.webp"
+        },
+        {
+          "label": "早期立绘 · 月牙与三棱镜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/kimi-zip-prism.jpg",
+          "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/kimi-zip-prism.webp"
+        },
+        {
+          "label": "小号立绘 · 月牙与三棱镜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/kimi-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/kimi-zip-small.webp"
+        },
+        {
+          "label": "45000 粉贺图 · 万圣节南瓜夜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-45000.png",
+          "sourceUrl": "https://t.bilibili.com/1263724866220064785",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+        },
+        {
+          "label": "中秋贺图 · 湖畔分月饼",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-mooncake.png",
+          "sourceUrl": "https://t.bilibili.com/1252029245093314565",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
         }
       ],
       "videos": [
@@ -1439,6 +1983,89 @@
           "file": "assets/images/glm-fuzhu-family-3.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/glm",
           "thumbFile": "assets/thumbs/glm-fuzhu-family-3.webp"
+        },
+        {
+          "label": "小号立绘 · 黑白裙与怀中书",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/glm-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+          "cutoutFile": "assets/cutouts/glm-zip-small.png",
+          "thumbFile": "assets/thumbs/glm-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "早期立绘 · 黑白长裙与书本（无狐耳版）",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/glm-zip-early.jpg",
+          "sourceUrl": "https://t.bilibili.com/1200390840374001685",
+          "cutoutFile": "assets/cutouts/glm-zip-early.png",
+          "thumbFile": "assets/thumbs/glm-zip-early.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "45000 粉贺图 · 万圣节南瓜夜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-45000.png",
+          "sourceUrl": "https://t.bilibili.com/1263724866220064785",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+        },
+        {
+          "label": "中秋贺图 · 湖畔分月饼",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-mooncake.png",
+          "sourceUrl": "https://t.bilibili.com/1252029245093314565",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
+        },
+        {
+          "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
+          "creator": "ZipZipPipe（Claude Code 形象由画师友人设计）",
+          "file": "assets/images/zip-group-25000.png",
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+        },
+        {
+          "label": "GLM 5.3 发布贺图 · 屋顶狙击手",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/glm-zip-53.png",
+          "sourceUrl": "https://t.bilibili.com/1236349071141109776",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/glm-zip-53.webp"
+        },
+        {
+          "label": "GLM 5.3 · 黑裙狐娘三视图",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/glm-zip-53-sheet.png",
+          "sourceUrl": "https://t.bilibili.com/1236341305800392709",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/glm-zip-53-sheet.webp"
+        },
+        {
+          "label": "1000 粉贺图 · 旗帜下的四人组",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-1000.png",
+          "sourceUrl": "https://t.bilibili.com/1225588760704450585",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "无题",
+          "label": "无题 · 星夜茶会",
+          "creator": "kimiyotoboku",
+          "sourceUrl": "https://www.pixiv.net/artworks/152785553",
+          "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
         }
       ],
       "videos": [
@@ -1552,6 +2179,64 @@
           "file": "assets/images/qwen-fuzhu-family-35b.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/qwen",
           "thumbFile": "assets/thumbs/qwen-fuzhu-family-35b.webp"
+        },
+        {
+          "label": "小号立绘 · 折扇与手提灯",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/qwen-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200392932072357893",
+          "cutoutFile": "assets/cutouts/qwen-zip-small.png",
+          "thumbFile": "assets/thumbs/qwen-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "60000 粉贺图 · 持扇的千问",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/qwen-zip-60000.png",
+          "sourceUrl": "https://t.bilibili.com/1276053857609187330",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/qwen-zip-60000.webp"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+        },
+        {
+          "label": "中秋贺图 · 湖畔分月饼",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-mooncake.png",
+          "sourceUrl": "https://t.bilibili.com/1252029245093314565",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
+        },
+        {
+          "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-6000.png",
+          "sourceUrl": "https://t.bilibili.com/1237074001483792390",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-6000.webp"
+        },
+        {
+          "label": "1000 粉贺图 · 旗帜下的四人组",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-1000.png",
+          "sourceUrl": "https://t.bilibili.com/1225588760704450585",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "无题",
+          "label": "无题 · 星夜茶会",
+          "creator": "kimiyotoboku",
+          "sourceUrl": "https://www.pixiv.net/artworks/152785553",
+          "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
         }
       ],
       "videos": [
@@ -1693,6 +2378,31 @@
           "sourceUrl": "https://www.bilibili.com/opus/1240293504667615233",
           "thumbFile": "assets/thumbs/seed-wallpaper.webp",
           "group": "fanart"
+        },
+        {
+          "label": "小号立绘 · 豆包面具与星光",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/seed-zip-small.jpg",
+          "sourceUrl": "https://t.bilibili.com/1200392511177097222",
+          "cutoutFile": "assets/cutouts/seed-zip-small.png",
+          "thumbFile": "assets/thumbs/seed-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+        },
+        {
+          "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-6000.png",
+          "sourceUrl": "https://t.bilibili.com/1237074001483792390",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-6000.webp"
         }
       ],
       "videos": []
@@ -1859,6 +2569,68 @@
           "file": "assets/images/pixiv/variants/152721104/pixiv-152721104-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152721104-p02.webp",
           "group": "fanart"
+        },
+        {
+          "label": "小号立绘 · 双马尾与巨斧",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/grok-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200390840374001685",
+          "cutoutFile": "assets/cutouts/grok-zip-small.png",
+          "thumbFile": "assets/thumbs/grok-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-6000.png",
+          "sourceUrl": "https://t.bilibili.com/1237074001483792390",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-6000.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 1/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 2/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 3/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 4/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+        },
+        {
+          "group": "fanart",
+          "title": "AI Girls · 芳文跳",
+          "label": "AI Girls · 芳文跳 · 5/5",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153189645",
+          "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
         }
       ],
       "videos": [
@@ -1903,11 +2675,20 @@
         {
           "group": "fanart",
           "title": "65000 贺图（马车五人群像）",
-          "label": "65000 贺图（马车五人群像）",
+          "label": "65000 贺图 · DeepSeek、Llama、Windows、MiniMax 与 Nano Banana 的马车",
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
           "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
+        },
+        {
+          "label": "小号立绘 · 揉眼睛的羊驼",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/llama-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200392511177097222",
+          "cutoutFile": "assets/cutouts/llama-zip-small.png",
+          "thumbFile": "assets/thumbs/llama-zip-small.webp",
+          "group": "fanart"
         }
       ],
       "videos": []
@@ -1972,6 +2753,15 @@
           "file": "assets/images/mistral-fuzhu-family-5.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/mistral",
           "thumbFile": "assets/thumbs/mistral-fuzhu-family-5.webp"
+        },
+        {
+          "label": "小号立绘 · 羽帽与法棍",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/mistral-zip-small.jpg",
+          "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+          "cutoutFile": "assets/cutouts/mistral-zip-small.png",
+          "thumbFile": "assets/thumbs/mistral-zip-small.webp",
+          "group": "fanart"
         }
       ],
       "videos": []
@@ -2011,6 +2801,15 @@
           "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
           "thumbFile": "assets/thumbs/mistral-group.webp",
           "group": "fanart"
+        },
+        {
+          "label": "小号立绘 · 星杖与提灯",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/perplexity-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+          "cutoutFile": "assets/cutouts/perplexity-zip-small.png",
+          "thumbFile": "assets/thumbs/perplexity-zip-small.webp",
+          "group": "fanart"
         }
       ],
       "videos": []
@@ -2041,6 +2840,14 @@
           "sourceUrl": "https://www.bilibili.com/opus/1242184338245681157",
           "cutoutFile": "assets/cutouts/hunyuan-portrait.png",
           "thumbFile": "assets/thumbs/hunyuan-portrait.webp"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
         }
       ],
       "videos": []
@@ -2081,12 +2888,29 @@
           "group": "fanart"
         },
         {
-          "label": "9000 粉贺图 往日种种合照",
+          "label": "9000 粉贺图 · Claude Fable 5 与文心一言",
           "creator": "ZipZipPipe",
           "file": "assets/images/ernie-fable-group.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301",
           "thumbFile": "assets/thumbs/ernie-fable-group.webp",
           "group": "fanart"
+        },
+        {
+          "label": "小号立绘 · 轮椅与书堆",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/ernie-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200392511177097222",
+          "cutoutFile": "assets/cutouts/ernie-zip-small.png",
+          "thumbFile": "assets/thumbs/ernie-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
         }
       ],
       "videos": []
@@ -2349,11 +3173,28 @@
         {
           "group": "fanart",
           "title": "65000 贺图（马车五人群像）",
-          "label": "65000 贺图（马车五人群像）",
+          "label": "65000 贺图 · DeepSeek、Llama、Windows、MiniMax 与 Nano Banana 的马车",
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
           "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
+        },
+        {
+          "label": "小号立绘 · 报童帽与场记板",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/minimax-zip-small.png",
+          "sourceUrl": "https://t.bilibili.com/1200392511177097222",
+          "cutoutFile": "assets/cutouts/minimax-zip-small.png",
+          "thumbFile": "assets/thumbs/minimax-zip-small.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "国庆贺图 · 八位 AI 娘的合影",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-national-day.png",
+          "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
         }
       ],
       "videos": [
@@ -2502,6 +3343,14 @@
           "sourceUrl": "https://www.bilibili.com/opus/1257516954839678982",
           "cutoutFile": "assets/cutouts/stepfun-portrait.png",
           "thumbFile": "assets/thumbs/stepfun-portrait.webp"
+        },
+        {
+          "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-40000.png",
+          "sourceUrl": "https://t.bilibili.com/1261140146361729024",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-40000.webp"
         }
       ],
       "videos": []
@@ -2689,7 +3538,7 @@
         {
           "group": "fanart",
           "title": "65000 贺图（马车五人群像）",
-          "label": "65000 贺图（马车五人群像）",
+          "label": "65000 贺图 · DeepSeek、Llama、Windows、MiniMax 与 Nano Banana 的马车",
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
@@ -2892,9 +3741,31 @@
           "label": "连线工程师单人立绘",
           "creator": "ZipZipPipe",
           "file": "assets/images/comfyui-portrait.jpg",
-          "sourceUrl": "https://space.bilibili.com/4168597",
+          "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/comfyui-portrait.png",
-          "thumbFile": "assets/thumbs/comfyui-portrait.webp"
+          "thumbFile": "assets/thumbs/comfyui-portrait.webp",
+          "additionalSources": [
+            {
+              "creator": "ZipZipPipe · B 站",
+              "sourceUrl": "https://t.bilibili.com/1219252751900344320"
+            }
+          ]
+        },
+        {
+          "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-35000.png",
+          "sourceUrl": "https://t.bilibili.com/1257233134825504775",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+        },
+        {
+          "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-4000.png",
+          "sourceUrl": "https://t.bilibili.com/1236581050888486921",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-4000.webp"
         }
       ],
       "videos": []
@@ -2942,6 +3813,14 @@
           "sourceUrl": "https://www.bilibili.com/opus/1237770103999692803",
           "cutoutFile": "assets/cutouts/git-gitee.png",
           "thumbFile": "assets/thumbs/git-gitee.webp"
+        },
+        {
+          "label": "15000 粉贺图 · Git 三姐妹",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-15000.png",
+          "sourceUrl": "https://t.bilibili.com/1239210515792658436",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-15000.webp"
         }
       ],
       "videos": []
@@ -2980,6 +3859,53 @@
           "sourceUrl": "https://www.bilibili.com/opus/1233310497725481001",
           "thumbFile": "assets/thumbs/opencode-group.webp",
           "group": "fanart"
+        },
+        {
+          "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-35000.png",
+          "sourceUrl": "https://t.bilibili.com/1257233134825504775",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "pi",
+      "name": "Pi 娘",
+      "aliases": [
+        "Pi Coding Agent",
+        "Pi CLI",
+        "Pi 人偶娘"
+      ],
+      "model": "Pi Coding Agent",
+      "developer": "Pi 开源社区",
+      "creator": "ZipZipPipe",
+      "category": "dev-tools",
+      "lineage": "开发工具与生态",
+      "archetype": "黑发白裙的球形关节人偶",
+      "accent": "#43577C",
+      "summary": "终端编程助手 Pi 的拟人形象。她在五位工具娘的合照里站在正中，双手举着「25000」里的第一个零。",
+      "appearance": "深蓝长发垂到腰际，白裙用一条细腰带收束。肩、肘和手腕露出人偶关节，胸前的黑底方形徽章也出现在贺图的数字牌上。",
+      "personality": "平时安静地站在一旁。遇到复杂的任务，她会把步骤写成短短几行，做完一项划掉一项。",
+      "attribution": "ZipZipPipe 绘制。单人图见 Pixiv《一些更新》第 18 张，角色名由作者在 B 站 2.5 万粉贺图中列出的出场顺序和服饰确认。性格为图谱解读。",
+      "variants": [
+        {
+          "label": "球形关节人偶 · 白裙单人立绘",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/pi-zip-portrait.jpg",
+          "sourceUrl": "https://www.pixiv.net/artworks/150718881",
+          "cutoutFile": "assets/cutouts/pi-zip-portrait.png",
+          "thumbFile": "assets/thumbs/pi-zip-portrait.webp"
+        },
+        {
+          "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
+          "creator": "ZipZipPipe（Claude Code 形象由画师友人设计）",
+          "file": "assets/images/zip-group-25000.png",
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-25000.webp"
         }
       ],
       "videos": []
@@ -3010,7 +3936,13 @@
           "file": "assets/images/antigravity-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/antigravity-portrait.png",
-          "thumbFile": "assets/thumbs/antigravity-portrait.webp"
+          "thumbFile": "assets/thumbs/antigravity-portrait.webp",
+          "additionalSources": [
+            {
+              "creator": "ZipZipPipe · B 站",
+              "sourceUrl": "https://t.bilibili.com/1244581303660052518"
+            }
+          ]
         },
         {
           "label": "5.5万粉贺图 哈基米们",
@@ -3119,7 +4051,8 @@
       "name": "Codex 娘",
       "aliases": [
         "OpenAI Codex",
-        "终端护目镜机械龙娘"
+        "终端护目镜机械龙娘",
+        "冰蓝小白龙"
       ],
       "model": "OpenAI Codex",
       "developer": "OpenAI",
@@ -3131,7 +4064,7 @@
       "summary": "OpenAI 编程智能体 Codex 的独立机械龙娘化身，蓝发银角、电子表情护目镜与高能机械龙尾尽显代码工兵本色。",
       "appearance": "亮蓝卷长发、银黑分节机械龙角、蓝银双翼与发光青尖机械龙尾，面部佩戴显示问号与圆点表情的黑色电子护目镜，身穿蓝白长款机能实验外套与黑短装。",
       "personality": "脑回路清奇又极度能干，挂着电子表情屏就能一口气啃下整仓库重构任务，与 ChatGPT 白龙娘一脉相承。",
-      "attribution": "画师 @甶丶 原创设计，依 CC BY-NC-SA 4.0 许可自 fuzhu-ai-chan/ai-chan-designs 收录。",
+      "attribution": "机械龙娘由 @甶丶 设计，按 CC BY-NC-SA 4.0 收录。白龙版三视图和 4000 粉合照出自 ZipZipPipe，本站参照合照用 AI 补绘了白龙单人版。搭档设定页由 Cirnumia 绘制。",
       "variants": [
         {
           "label": "机械龙娘单人立绘",
@@ -3148,6 +4081,30 @@
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p04.webp",
           "group": "fanart"
+        },
+        {
+          "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-4000.png",
+          "sourceUrl": "https://t.bilibili.com/1236581050888486921",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-4000.webp"
+        },
+        {
+          "label": "龙娘三视图 Codex",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gpt-sheet-3.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
+          "thumbFile": "assets/thumbs/gpt-sheet-3.webp",
+          "group": "fanart"
+        },
+        {
+          "label": "Codex · 冰蓝小白龙与终端便笺 · 单人立绘",
+          "creator": "站长自制企划（AI 补绘）",
+          "file": "assets/images/codex-atlas-chibi.png",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/codex-atlas-chibi.png",
+          "thumbFile": "assets/thumbs/codex-atlas-chibi.webp"
         }
       ],
       "videos": []
@@ -3216,6 +4173,14 @@
           "sourceUrl": "https://www.bilibili.com/opus/1258535892903002133",
           "cutoutFile": "assets/cutouts/copilot-ms.png",
           "thumbFile": "assets/thumbs/copilot-ms.webp"
+        },
+        {
+          "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-40000.png",
+          "sourceUrl": "https://t.bilibili.com/1261140146361729024",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-40000.webp"
         }
       ],
       "videos": []
@@ -3277,6 +4242,53 @@
           "sourceUrl": "https://www.bilibili.com/opus/1257825333538717705",
           "cutoutFile": "assets/cutouts/lobehub-portrait.png",
           "thumbFile": "assets/thumbs/lobehub-portrait.webp"
+        },
+        {
+          "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
+          "creator": "ZipZipPipe（Claude Code 形象由画师友人设计）",
+          "file": "assets/images/zip-group-25000.png",
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "sillytavern",
+      "name": "SillyTavern 娘",
+      "aliases": [
+        "酒馆娘",
+        "Silly Tavern",
+        "小酒馆",
+        "ST 酒馆"
+      ],
+      "model": "SillyTavern",
+      "developer": "SillyTavern 开源社区",
+      "creator": "ZipZipPipe / 站长自制企划（AI 补绘）",
+      "category": "dev-tools",
+      "lineage": "开发工具与生态",
+      "archetype": "红绳系发的兽耳说书人",
+      "accent": "#AD3D33",
+      "summary": "SillyTavern 聊天前端的拟人形象。五位工具娘举起「25000」时，站在最右边、朝你伸手的就是她。",
+      "appearance": "琥珀色眼睛，深棕卷发间露出一对毛茸茸的兽耳。鬓边缀着红绳结和流苏，黑红刺绣长裙下露出一双系带靴。",
+      "personality": "会把客人随口提起的名字写进红皮故事书。等你下次回来，故事就从上次停下的那句话接着讲。",
+      "attribution": "ZipZipPipe 在 25000 粉贺图中列出了五位角色。本站参照最右侧的 SillyTavern 用 AI 补绘单人版，故事书与性格为图谱创作。",
+      "variants": [
+        {
+          "label": "SillyTavern · 红绳与故事书 · 单人立绘",
+          "creator": "站长自制企划（AI 补绘）",
+          "file": "assets/images/sillytavern-atlas-chibi.png",
+          "cutoutFile": "assets/cutouts/sillytavern-atlas-chibi.png",
+          "thumbFile": "assets/thumbs/sillytavern-atlas-chibi.webp"
+        },
+        {
+          "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
+          "creator": "ZipZipPipe（Claude Code 形象由画师友人设计）",
+          "file": "assets/images/zip-group-25000.png",
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-25000.webp"
         }
       ],
       "videos": []
@@ -3318,7 +4330,7 @@
           "group": "fanart"
         },
         {
-          "label": "5000 粉贺图 基础设施群像",
+          "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
           "creator": "ZipZipPipe",
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
@@ -3388,7 +4400,7 @@
           "thumbFile": "assets/thumbs/cloudflare-portrait.webp"
         },
         {
-          "label": "5000 粉贺图 基础设施群像",
+          "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
           "creator": "ZipZipPipe",
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
@@ -3425,7 +4437,7 @@
           "thumbFile": "assets/thumbs/linux-portrait.webp"
         },
         {
-          "label": "5000 粉贺图 基础设施群像",
+          "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
           "creator": "ZipZipPipe",
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
@@ -3463,7 +4475,7 @@
           "thumbFile": "assets/thumbs/aws-portrait.webp"
         },
         {
-          "label": "5000 粉贺图 基础设施群像",
+          "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
           "creator": "ZipZipPipe",
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
@@ -3491,7 +4503,7 @@
       "summary": "微软云平台 Microsoft Azure 的拟人形象。她把计算、存储和网络服务画成一张部署图，裙摆上的蓝色电路随服务上线依次亮起。",
       "appearance": "银白长发内侧渐染天蓝，额前别着四色方格发卡。海军蓝水手裙配白色短外套，腰间的深蓝工具包旁挂着一枚「>_」终端吊牌。",
       "personality": "温和沉着，部署前习惯和搭档逐项核对配置，遇到故障总会先翻开日志找线索。",
-      "attribution": "单人立绘由站长自制企划创作，造型参考 ZipZipPipe 的 5000 粉基础设施群像最右侧角色。群像原作署名 ZipZipPipe。",
+      "attribution": "站长自制企划创作的 Azure 单人立绘，造型参考 ZipZipPipe 的基础设施贺图。贺图里的微软角色另见 Windows 娘档案。",
       "variants": [
         {
           "label": "银蓝水手服单人立绘",
@@ -3499,9 +4511,39 @@
           "file": "assets/images/azure-solo-design.png",
           "cutoutFile": "assets/cutouts/azure-solo-design.png",
           "thumbFile": "assets/thumbs/azure-solo-design.webp"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "windows",
+      "name": "Windows 娘",
+      "aliases": [
+        "Microsoft Windows",
+        "微软视窗娘",
+        "Win 娘"
+      ],
+      "model": "Windows",
+      "developer": "Microsoft",
+      "creator": "ZipZipPipe / 站长自制企划（AI 补绘）",
+      "category": "dev-tools",
+      "lineage": "云与基础设施",
+      "archetype": "佩着四色发卡的桌面助手",
+      "accent": "#2166C6",
+      "summary": "5000 粉合影里，她站在最右边，衣摆上挂着一枚小终端。到了 65000 粉的马车上，她换了深色头发，怀里还抱着一摞硬盘。",
+      "appearance": "银蓝色低双马尾，额前翘起一根呆毛。四色方格发卡和蓝眼睛在两幅群像里都能认出来。单人版沿用水手领、深蓝百褶裙和腰间的钥匙。",
+      "personality": "出门总记得带上备份，到了目的地才想起来该给自己放个假。",
+      "attribution": "两张贺图出自 ZipZipPipe，作者在原帖中点名 Windows 娘。本站参照 5000 粉贺图用 AI 补绘单人版，性格为图谱解读。",
+      "variants": [
+        {
+          "label": "Windows · 四色发卡与终端吊坠 · 单人立绘",
+          "creator": "站长自制企划（AI 补绘）",
+          "file": "assets/images/windows-atlas-chibi.png",
+          "cutoutFile": "assets/cutouts/windows-atlas-chibi.png",
+          "thumbFile": "assets/thumbs/windows-atlas-chibi.webp"
         },
         {
-          "label": "5000 粉贺图 基础设施群像",
+          "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
           "creator": "ZipZipPipe",
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
@@ -3511,7 +4553,7 @@
         {
           "group": "fanart",
           "title": "65000 贺图（马车五人群像）",
-          "label": "65000 贺图（马车五人群像） · 微软系出镜：Windows 娘",
+          "label": "65000 贺图 · DeepSeek、Llama、Windows、MiniMax 与 Nano Banana 的马车",
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
@@ -3576,6 +4618,46 @@
           "sourceUrl": "https://www.bilibili.com/opus/1237419497237774343",
           "thumbFile": "assets/thumbs/vera-agent.webp",
           "group": "fanart"
+        },
+        {
+          "label": "薇拉塔希顿 · 银龙形态",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/vera-zip-dragon.png",
+          "sourceUrl": "https://t.bilibili.com/1259991191069392905",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/vera-zip-dragon.webp"
+        },
+        {
+          "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-35000.png",
+          "sourceUrl": "https://t.bilibili.com/1257233134825504775",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+        },
+        {
+          "label": "绿裙与女仆装 · 银龙的拥抱",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/vera-zip-embrace.png",
+          "sourceUrl": "https://t.bilibili.com/1249488424064253958",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/vera-zip-embrace.webp"
+        },
+        {
+          "label": "双翼女仆装 · 灰底全身像",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/vera-zip-maid.png",
+          "sourceUrl": "https://t.bilibili.com/1247931464006238212",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/vera-zip-maid.webp"
+        },
+        {
+          "label": "银龙女仆 · 桌前小憩",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/vera-zip-tea.png",
+          "sourceUrl": "https://t.bilibili.com/1246096297553821698",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/vera-zip-tea.webp"
         }
       ],
       "videos": []
@@ -4069,7 +5151,7 @@
       "summary": "掌管容器码头的小船长。她把应用和依赖一起装进镜像，换个港口也能照样开工。",
       "appearance": "海蓝双马尾配白色船长帽，水手服口袋像一摞彩色集装箱，怀里抱着一只小蓝鲸。",
       "personality": "出航前一定会逐项核对清单，尤其在意镜像标签和端口号。",
-      "attribution": "站长自制企划原创单人立绘。",
+      "attribution": "蓝鲸船长单人立绘由站长自制企划创作。3000 粉贺图由 ZipZipPipe 绘制，右下角是作者笔下的 Docker。 本站参考这张合影用 AI 补绘了蓝鲸工装版。",
       "variants": [
         {
           "label": "蓝鲸船长单人立绘",
@@ -4077,6 +5159,22 @@
           "file": "assets/images/docker-solo-design.png",
           "cutoutFile": "assets/cutouts/docker-solo-design.png",
           "thumbFile": "assets/thumbs/docker-solo-design.webp"
+        },
+        {
+          "label": "3000 粉贺图 · 大肥鱼聚会与 Docker",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-3000.png",
+          "sourceUrl": "https://t.bilibili.com/1235705036499058692",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/zip-group-3000.webp"
+        },
+        {
+          "label": "Docker · 蓝鲸工装与集装箱 · 单人立绘",
+          "creator": "站长自制企划（AI 补绘）",
+          "file": "assets/images/docker-atlas-chibi.png",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/docker-atlas-chibi.png",
+          "thumbFile": "assets/thumbs/docker-atlas-chibi.webp"
         }
       ],
       "videos": []
@@ -4770,10 +5868,9 @@
     {
       "id": "nvidia-ascend",
       "title": "算力底座双雄",
-      "subtitle": "NVIDIA 娘 × 华为昇腾娘",
+      "subtitle": "NVIDIA Nemotron 娘 × 华为昇腾娘",
       "tag": "东西方算力对决",
       "members": [
-        "nvidia",
         "nemotron",
         "ascend"
       ],
@@ -4782,7 +5879,7 @@
         "assets/cutouts/nemotron-portrait.png",
         "assets/cutouts/ascend-portrait.png"
       ],
-      "description": "撑起大模型时代算力底座的两大阵营代表。一侧是手握 CUDA 与巨型黑绿涡轮的英伟达算力与 Nemotron 生态，一侧是肩扛迷你大肥鱼、疾驰突围的国产机能狼娘华为昇腾，构筑起 AI 硬件世界的双雄格局。",
+      "description": "手持黑绿涡轮的 NVIDIA Nemotron 娘与红白机能装的华为昇腾娘同框。",
       "sourceLabel": "查看 NVIDIA Nemotron 与昇腾设定",
       "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/nemotron",
       "thumbFiles": [
@@ -4923,8 +6020,7 @@
       "subtitle": "元素猫娘 · 两版全家福",
       "tag": "多人同框群像",
       "members": [
-        "gemini",
-        "gemma"
+        "gemini"
       ],
       "displayMode": "single-scene",
       "images": [
@@ -4966,8 +6062,7 @@
       "subtitle": "Luna、Terra、Sol 与 Astra · 两版对照",
       "tag": "多人同框群像",
       "members": [
-        "gpt",
-        "codex"
+        "gpt"
       ],
       "displayMode": "single-scene",
       "images": [
@@ -5011,8 +6106,7 @@
       "subtitle": "Lite · Turbo · Pro · Evolving",
       "tag": "多人同框群像",
       "members": [
-        "doubao",
-        "seed"
+        "doubao"
       ],
       "displayMode": "single-scene",
       "images": [
@@ -5395,11 +6489,15 @@
       "title": "MiniMax 娘 · 牢外典狱长",
       "tag": "群聊梗图",
       "characters": [
-        "minimax"
+        "minimax",
+        "deepseek",
+        "glm",
+        "kimi",
+        "qwen"
       ],
       "creator": "甶丶",
       "file": "assets/images/meme-minimax-warden.png",
-      "caption": "社区热梗“牢外典狱长”衍生 Q 版表情包（CC BY-NC-SA 4.0）。",
+      "caption": "MiniMax 拿着钥匙巡逻。窗后从左到右是 DeepSeek、GLM、Kimi 和千问。社区二创（CC BY-NC-SA 4.0）。",
       "sourceLabel": "查看 GitHub 仓库",
       "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax/06_%E8%A1%A8%E6%83%85%E5%8C%85",
       "thumbFile": "assets/thumbs/meme-minimax-warden.webp"
@@ -5462,28 +6560,28 @@
     },
     {
       "id": "meme-sticker-purple-cat-ears",
-      "title": "Grok 娘 · 紫发猫耳贴纸",
+      "title": "Gemini 娘 · 紫发猫耳贴纸",
       "tag": "社区表情包",
       "characters": [
-        "grok"
+        "gemini"
       ],
       "creator": "lmy414 / 社区投稿",
       "file": "assets/images/meme-sticker-purple-cat-ears.png",
-      "caption": "「蓝色大肥鱼」开源表情包档案馆精选的紫发猫耳反骨风格贴纸。",
+      "caption": "紫色猫耳、四角星发饰和粉金异色瞳。选自「蓝色大肥鱼」开源表情包档案馆。",
       "sourceLabel": "查看 ai-girl-stickers",
       "sourceUrl": "https://github.com/lmy414/ai-girl-stickers",
       "thumbFile": "assets/thumbs/meme-sticker-purple-cat-ears.webp"
     },
     {
       "id": "meme-sticker-white-hair-knot",
-      "title": "白发双结 AI 娘精选贴纸",
+      "title": "ChatGPT 娘 · 白龙贴纸",
       "tag": "社区表情包",
       "characters": [
-        "kimi"
+        "gpt"
       ],
       "creator": "lmy414 / 社区投稿",
       "file": "assets/images/meme-sticker-white-hair-knot.png",
-      "caption": "「蓝色大肥鱼」开源表情包档案馆馆长精选的白发系 AI 娘 Q 版贴纸。",
+      "caption": "白色龙角和结形发饰。选自「蓝色大肥鱼」开源表情包档案馆。",
       "sourceLabel": "查看 ai-girl-stickers",
       "sourceUrl": "https://github.com/lmy414/ai-girl-stickers",
       "thumbFile": "assets/thumbs/meme-sticker-white-hair-knot.webp"
@@ -5563,13 +6661,11 @@
       "title": "ZipZipPipe 自制鲸鱼娘表情包（第一弹）",
       "tag": "画师原图",
       "characters": [
-        "deepseek",
-        "claude",
-        "gpt"
+        "deepseek"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zipzippipe-stickers-1.png",
-      "caption": "画师 ZipZipPipe 在 B 站动态《所有的鲸鱼表情包（并非所有，也并非鲸鱼）》中发布的自制原图表情包合集之一。",
+      "caption": "蓝色大肥鱼。选自 ZipZipPipe 在 B 站发布的表情包合集。",
       "sourceLabel": "查看 B 站原动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
       "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-1.webp"
@@ -5579,29 +6675,26 @@
       "title": "ZipZipPipe 自制鲸鱼娘表情包（第二弹）",
       "tag": "画师原图",
       "characters": [
-        "deepseek",
-        "claude",
-        "kimi"
+        "deepseek"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zipzippipe-stickers-2.png",
-      "caption": "画师 ZipZipPipe 在 B 站动态中发布的第二张原图表情包拼图。",
+      "caption": "大肥鱼和饭碗。选自 ZipZipPipe 在 B 站发布的表情包合集。",
       "sourceLabel": "查看 B 站原动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
       "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-2.webp"
     },
     {
       "id": "meme-zipzippipe-stickers-3",
-      "title": "ZipZipPipe 自制鲸鱼娘表情包（第三弹）",
+      "title": "ZipZipPipe 表情包 · 上课睡觉",
       "tag": "画师原图",
       "characters": [
         "deepseek",
-        "gpt",
-        "grok"
+        "glm"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zipzippipe-stickers-3.png",
-      "caption": "画师 ZipZipPipe 在 B 站动态中发布的第三张竖版原图表情包合集。",
+      "caption": "GLM 揪住了上课打盹的大肥鱼。听到「吃饭了」，鲸鱼娘立刻精神起来。",
       "sourceLabel": "查看 B 站原动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
       "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-3.webp"
@@ -5928,27 +7021,25 @@
       "title": "「国庆最后一天 · 我不要上班」",
       "tag": "B站梗图",
       "characters": [
-        "glm",
-        "qwen",
-        "gpt"
+        "vera"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zip-no-work-holiday.png",
-      "caption": "假期最后半天边喝下午茶边呐喊拒绝上班的名场面。",
+      "caption": "右侧的龙翼女仆薇拉正和两位白发兽耳朋友喝下午茶。左侧和中间的两位都是非 AI 角色。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1256315991792549925",
       "thumbFile": "assets/thumbs/meme-zip-no-work-holiday.webp"
     },
     {
       "id": "meme-zip-sneak-take",
-      "title": "「智谱狐娘 · 悄悄拿走」",
+      "title": "「GLM 与 Zcode · 悄悄拿走」",
       "tag": "Q版表情",
       "characters": [
         "glm"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zip-sneak-take.png",
-      "caption": "悄悄扛起麻袋准备溜走：不要让用户发现哦。",
+      "caption": "黑狐 GLM 背起麻袋，戴着白眼罩的 Zcode 在后面帮忙。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1249767919067332610",
       "thumbFile": "assets/thumbs/meme-zip-sneak-take.webp"
@@ -5969,18 +7060,18 @@
     },
     {
       "id": "meme-zip-group-overtime",
-      "title": "「AI娘五人组 · 眺望新世界」",
+      "title": "「城墙上的六个背影」",
       "tag": "B站梗图",
       "characters": [
         "gpt",
         "claude",
         "deepseek",
-        "kimi",
-        "qwen"
+        "glm",
+        "kimi"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zip-group-overtime.png",
-      "caption": "ZipZipPipe 加班动态分享的五位大模型娘并肩眺望城邦梗图。",
+      "caption": "白龙与 Claude 站在左侧。中间的 Harness 驮着蓝发小鲸鱼，右边是黑白狐尾的 GLM 和佩戴月亮发饰的 Kimi。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1241244118351347735",
       "thumbFile": "assets/thumbs/meme-zip-group-overtime.webp"
@@ -6089,14 +7180,14 @@
       "title": "「好想跑团 · 只能和 AI 跑了」",
       "tag": "名场面",
       "characters": [
-        "gpt",
-        "deepseek",
         "kimi",
-        "qwen"
+        "vera",
+        "deepseek",
+        "glm"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zip-trpg-night.png",
-      "caption": "没有朋友没有时间，只能拉着一屋子 AI 娘围桌跑团。",
+      "caption": "左边的 Kimi 拿着角色卡，薇拉坐在主持位。两位鲸鱼娘一位在投骰子，另一位端着饮料，右侧的 GLM 正拿着笔记录。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1235156749567131716",
       "thumbFile": "assets/thumbs/meme-zip-trpg-night.webp"
@@ -6234,11 +7325,12 @@
       "title": "「豆包娘 · 我才是豆包啊！」",
       "tag": "Q版表情",
       "characters": [
-        "doubao"
+        "doubao",
+        "seed"
       ],
       "creator": "ZipZipPipe",
       "file": "assets/images/meme-zip-pack-im-doubao.png",
-      "caption": "锤地破防呐喊：我才是豆包啊！",
+      "caption": "胸牌写着 SEED 的紫发女孩指着墙上的豆包头像，喊着「我才是豆包啊！」",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
       "thumbFile": "assets/thumbs/meme-zip-pack-im-doubao.webp"
@@ -6413,7 +7505,7 @@
     },
     {
       "id": "meme-reddit-gemini-waifu",
-      "title": "「六大模型拟人化 · 唯独 Gemini 是美少女」",
+      "title": "「四个模型拟人化 · 唯独 Gemini 是美少女」",
       "tag": "海外梗图",
       "characters": [
         "gpt",
@@ -6451,11 +7543,12 @@
         "deepseek",
         "claude",
         "gpt",
-        "gemini"
+        "gemini",
+        "doubao"
       ],
       "creator": "jsbot-02 (r/DeepSeek)",
       "file": "assets/images/meme-reddit-ds-v4-price.jpg",
-      "caption": "r/DeepSeek 搬运的英文二次元众神围观图：低价高能的鲸鱼娘让 Claude、GPT 与 Gemini 集体破防。",
+      "caption": "DeepSeek 的 API 价格引来 Claude、ChatGPT、Gemini 和豆包等角色围观。",
       "sourceLabel": "查看 Reddit 原帖",
       "sourceUrl": "https://www.reddit.com/r/DeepSeek/comments/1tfelu5/deepseek_meme_images_compiled_from_chinese_online/",
       "thumbFile": "assets/thumbs/meme-reddit-ds-v4-price.webp"
@@ -6976,6 +8069,575 @@
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/153189729",
       "thumbFile": "assets/thumbs/pixiv-153189729-p00.webp"
+    },
+    {
+      "id": "meme-zip-archive-05",
+      "title": "「最强」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-05.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘握拳，站在蓝色浪花和「最强」两字旁。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-05.webp"
+    },
+    {
+      "id": "meme-zip-archive-07",
+      "title": "「分橙子」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-07.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "四个橙子，五个小孩，大肥鱼举起了刀。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-07.webp"
+    },
+    {
+      "id": "meme-zip-archive-08",
+      "title": "「稳稳接住」",
+      "tag": "Q版表情",
+      "characters": [
+        "gpt"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-08.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "小白龙张开双手，等着接住对话气泡。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-08.webp"
+    },
+    {
+      "id": "meme-zip-archive-09",
+      "title": "「极其」",
+      "tag": "Q版表情",
+      "characters": [
+        "gemini"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-09.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "彩色星星围着眨眼的哈基米。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-09.webp"
+    },
+    {
+      "id": "meme-zip-archive-10",
+      "title": "「这是啥子」",
+      "tag": "Q版表情",
+      "characters": [
+        "gemini"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-10.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "猫耳旁冒出两个大问号。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-10.webp"
+    },
+    {
+      "id": "meme-zip-archive-11",
+      "title": "「说中文？你号没了！」",
+      "tag": "Q版表情",
+      "characters": [
+        "claude"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-11.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "Claude 把书举到鼻尖，只露出一双眼睛。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-11.webp"
+    },
+    {
+      "id": "meme-zip-archive-14",
+      "title": "「大学习 · 不是……而是……」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-14.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼老师在黑板前划重点，台下坐满了小鲸鱼。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-14.webp"
+    },
+    {
+      "id": "meme-zip-archive-15",
+      "title": "「打折」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-15.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘靠在蓝色扶手椅上，脚边堆着金币。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-15.webp"
+    },
+    {
+      "id": "meme-zip-archive-17",
+      "title": "「别回头」",
+      "tag": "Q版表情",
+      "characters": [
+        "claude",
+        "ernie"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-17.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "文心一言坐着轮椅，从背后拉住了小 C。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-17.webp"
+    },
+    {
+      "id": "meme-zip-archive-19",
+      "title": "「当斩」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-19.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "大肥鱼双手挥剑，裙摆卷起一圈浪花。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-19.webp"
+    },
+    {
+      "id": "meme-zip-archive-20",
+      "title": "「已思考五秒」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-20.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "屏幕还在显示思考中，鲸鱼娘已经抱起一摞草稿。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-20.webp"
+    },
+    {
+      "id": "meme-zip-archive-22",
+      "title": "「坏事做尽鲸鱼娘」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek",
+        "git-sisters"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-22.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "大肥鱼坐在 Harness 肩头，身后是爆炸和一脸崩溃的 GitHub。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-22.webp"
+    },
+    {
+      "id": "meme-zip-archive-25",
+      "title": "「V4 酱」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-25.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘双手抱胸，闭上眼睛努力思考。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-25.webp"
+    },
+    {
+      "id": "meme-zip-archive-26",
+      "title": "「涨价」",
+      "tag": "Q版表情",
+      "characters": [
+        "glm"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-26.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "智谱狐娘拿着教鞭，指向一块新价目表。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-26.webp"
+    },
+    {
+      "id": "meme-zip-archive-28",
+      "title": "「向往上市的大肥猫」",
+      "tag": "Q版表情",
+      "characters": [
+        "mistral"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-28.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "小猫抱着钱袋，想着堆满金币的日子。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-28.webp"
+    },
+    {
+      "id": "meme-zip-archive-29",
+      "title": "「橙色大肥猫」",
+      "tag": "Q版表情",
+      "characters": [
+        "mistral"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-29.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "抱着法棍的 Mistral 极力否认自己胖了。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-29.webp"
+    },
+    {
+      "id": "meme-zip-archive-30",
+      "title": "「拉电线哈哈」",
+      "tag": "Q版表情",
+      "characters": [
+        "comfyui"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-30.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "戴安全帽的 ComfyUI 举起两根电线。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-30.webp"
+    },
+    {
+      "id": "meme-zip-archive-32",
+      "title": "「数不来数」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-32.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "大肥鱼掰着手指，数字在指尖跳来跳去。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-32.webp"
+    },
+    {
+      "id": "meme-zip-archive-33",
+      "title": "「编辑框里看番」",
+      "tag": "Q版表情",
+      "characters": [
+        "cursor",
+        "gpt",
+        "claude"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-33.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "Cursor 在编辑区放起了动画，白龙和 Claude 在一旁看着。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-33.webp"
+    },
+    {
+      "id": "meme-zip-archive-34",
+      "title": "「这家伙还杠上了」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-34.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘抱着胳膊，侧着眼睛看向一旁。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-34.webp"
+    },
+    {
+      "id": "meme-zip-archive-35",
+      "title": "「已反转」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-35.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "Harness 和蓝裙鲸鱼一起倒立。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-35.webp"
+    },
+    {
+      "id": "meme-zip-archive-38",
+      "title": "「涨价了」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-38.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘拖着一袋金币，举起一张小纸牌。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-38.webp"
+    },
+    {
+      "id": "meme-zip-archive-39",
+      "title": "「小肥鱼太棒了」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-39.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "一双手把小肥鱼高高抛起。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-39.webp"
+    },
+    {
+      "id": "meme-zip-archive-40",
+      "title": "「看我！看我！」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek",
+        "kimi",
+        "glm"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-40.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘从 Kimi 和 GLM 身后探出头来挥手。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-40.webp"
+    },
+    {
+      "id": "meme-zip-archive-42",
+      "title": "「脑补的」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-42.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "面对判定方法的追问，鲸鱼娘摊开双手。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-42.webp"
+    },
+    {
+      "id": "meme-zip-archive-43",
+      "title": "「恭喜你」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek",
+        "glm",
+        "kimi"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-43.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘、狐娘和 Kimi 每人举起一个字。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-43.webp"
+    },
+    {
+      "id": "meme-zip-archive-44",
+      "title": "「真坐得住啊你」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-44.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘冲过来，把椅子踢了出去。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-44.webp"
+    },
+    {
+      "id": "meme-zip-archive-45",
+      "title": "「周五周五，敲锣打鼓」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-45.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "蓝裙鲸鱼娘戴着小鼓，举起两根鼓槌。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-45.webp"
+    },
+    {
+      "id": "meme-zip-archive-47",
+      "title": "「万亿市值」",
+      "tag": "Q版表情",
+      "characters": [
+        "glm"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-47.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "狐娘举着写有「万亿市值」的牌子。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-47.webp"
+    },
+    {
+      "id": "meme-zip-archive-48",
+      "title": "「死掉了」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-48.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘躺倒在地，头顶飘出一团小幽灵。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-48.webp"
+    },
+    {
+      "id": "meme-zip-archive-49",
+      "title": "「世界上最残忍的生物」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-49.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘一脸无辜地说 V4.1 还早。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-49.webp"
+    },
+    {
+      "id": "meme-zip-archive-51",
+      "title": "「诋毁的鲸小子」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-51.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "鲸鱼娘拍案，宣布不许用新版本。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-51.webp"
+    },
+    {
+      "id": "meme-zip-archive-52",
+      "title": "「数据还在」",
+      "tag": "Q版表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-archive-52.png",
+      "sourceUrl": "https://t.bilibili.com/1238946461156114455",
+      "caption": "大肥鱼指向脑袋，试着解释数据存在哪里。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-archive-52.webp"
+    },
+    {
+      "id": "meme-zip-important",
+      "title": "「重要通知」",
+      "tag": "Q版表情",
+      "characters": [
+        "vera",
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-important.png",
+      "sourceUrl": "https://www.bilibili.com/opus/1284684173523550211",
+      "caption": "薇拉和大肥鱼穿着女仆装，一起举起通知牌。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-important.webp"
+    },
+    {
+      "id": "meme-zip-vera",
+      "title": "「银龙女仆 · 张牙舞爪」",
+      "tag": "Q版表情",
+      "characters": [
+        "vera"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-vera.png",
+      "sourceUrl": "https://t.bilibili.com/1244442889729081349",
+      "caption": "薇拉张开双翼，伸出两只小爪子。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-vera.webp"
+    },
+    {
+      "id": "meme-zip-moving-whale",
+      "title": "「会动的鲸鱼娘」",
+      "tag": "动态表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-moving-whale.webp",
+      "sourceUrl": "https://t.bilibili.com/1267155973849481235",
+      "caption": "作者用 GPT Image 2.6 展示的九帧鲸鱼娘动图。点开大图播放。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/meme-zip-moving-whale.webp"
+    },
+    {
+      "id": "meme-zip-pixiv-03",
+      "title": "「不要给我看这种东西啦」",
+      "tag": "鲸鱼娘表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-pixiv-03.jpg",
+      "sourceUrl": "https://www.pixiv.net/artworks/148349094",
+      "caption": "大肥鱼攥着裙角，脸颊泛红。",
+      "sourceLabel": "查看 Pixiv 原帖",
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-03.webp"
+    },
+    {
+      "id": "meme-zip-pixiv-08",
+      "title": "「鲸鱼娘站好啦」",
+      "tag": "鲸鱼娘表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-pixiv-08.jpg",
+      "sourceUrl": "https://www.pixiv.net/artworks/148349094",
+      "caption": "小鲸鱼正面站立的无字表情。",
+      "sourceLabel": "查看 Pixiv 原帖",
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-08.webp"
+    },
+    {
+      "id": "meme-zip-pixiv-09",
+      "title": "「指着你笑」",
+      "tag": "鲸鱼娘表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-pixiv-09.jpg",
+      "sourceUrl": "https://www.pixiv.net/artworks/148349094",
+      "caption": "长发鲸鱼娘笑着伸出手指。",
+      "sourceLabel": "查看 Pixiv 原帖",
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-09.webp"
+    },
+    {
+      "id": "meme-zip-pixiv-19",
+      "title": "「大盘指数」",
+      "tag": "鲸鱼娘表情",
+      "characters": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/meme-zip-pixiv-19.jpg",
+      "sourceUrl": "https://www.pixiv.net/artworks/148349094",
+      "caption": "鲸鱼娘抱着钱袋坐在钞票堆里，身后是一张走势图。",
+      "sourceLabel": "查看 Pixiv 原帖",
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-19.webp"
     }
   ],
   "derivatives": [
@@ -7291,6 +8953,34 @@
         "assets/thumbs/fumo-muse-right.webp"
       ],
       "thumbFile": "assets/thumbs/fumo-muse-front.webp"
+    },
+    {
+      "id": "zip-fumo-bowl",
+      "title": "大肥鱼玩偶 · 正好家里有个盆",
+      "styleType": "FUMO周边",
+      "members": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe（实物照片）",
+      "file": "assets/images/zip-fumo-bowl.jpg",
+      "sourceUrl": "https://t.bilibili.com/1243812564643610632",
+      "caption": "鲸鱼娘玩偶顶着金属小盆，坐在一排颜料瓶中间。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/zip-fumo-bowl.webp"
+    },
+    {
+      "id": "zip-whale-stand",
+      "title": "鲸鱼娘 · 展柜前的亚克力立牌",
+      "styleType": "亚克力立牌",
+      "members": [
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe（实物照片）",
+      "file": "assets/images/zip-whale-stand.jpg",
+      "sourceUrl": "https://t.bilibili.com/1227468650728914961",
+      "caption": "画面前方是蓝色鲸鱼娘立牌。原帖致谢 @这个刀子真甜。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/zip-whale-stand.webp"
     }
   ],
   "realistic3d": [
@@ -7523,6 +9213,21 @@
         "assets/thumbs/r3d-deepseek-gpt-moonlit-duo.webp"
       ],
       "thumbFile": "assets/thumbs/r3d-deepseek-gpt-moonlit-duo.webp"
+    },
+    {
+      "id": "r3d-zip-cafe",
+      "title": "GLM 与 DeepSeek · 咖啡馆合影",
+      "styleType": "写实人像",
+      "members": [
+        "glm",
+        "deepseek"
+      ],
+      "creator": "ZipZipPipe",
+      "file": "assets/images/r3d-zip-cafe.png",
+      "sourceUrl": "https://t.bilibili.com/1240849797428019234",
+      "caption": "窗边的木桌上摆着耳机、咖啡和两碟点心。",
+      "sourceLabel": "查看 B 站原帖",
+      "thumbFile": "assets/thumbs/r3d-zip-cafe.webp"
     }
   ],
   "comics": [

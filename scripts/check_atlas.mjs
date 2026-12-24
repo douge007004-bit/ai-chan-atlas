@@ -45,8 +45,11 @@ function collectAssets(data) {
       ids.add(item.id);
       if (key === "characters") {
         if (!item.variants?.length) errors.push(`${where} 缺少立绘`);
+        const variantFiles = new Set();
         for (const [n, variant] of (item.variants ?? []).entries()) {
           const label = `${where}.variants[${n}]`;
+          if (variantFiles.has(variant.file)) errors.push(`${label} 重复引用同一角色的图片：${variant.file}`);
+          variantFiles.add(variant.file);
           if (variant.cutoutFile) register(variant.file, label, "images");
           imagePair(variant.cutoutFile || variant.file, variant.thumbFile, label, variant.cutoutFile ? "cutouts" : "images");
         }

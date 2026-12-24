@@ -156,6 +156,12 @@ function isManualLocked(r) {
   return r.method === "manual" || manualSet.has(getCutoutFilename(r).toLowerCase());
 }
 
+// A saved manual override supersedes the method recorded at initial extraction.
+function displayedMethod(r) {
+  if (isManualLocked(r)) return "manual";
+  return r.method === "native-rgba" ? "native-rgba" : "birefnet";
+}
+
 function formatLocalTime(isoStr) {
   if (!isoStr) return "";
   const dt = new Date(isoStr);
@@ -176,17 +182,11 @@ function updateSummaryAndCounts() {
   const records = Array.isArray(QA_DATA.records) ? QA_DATA.records : [];
   const failed = Array.isArray(QA_DATA.failed) ? QA_DATA.failed : [];
   const skipped = Array.isArray(QA_DATA.skipped) ? QA_DATA.skipped : [];
-  const c = QA_DATA.counts || {
-    total: records.length,
-    birefnet: records.filter(r => r.method && r.method.startsWith("birefnet")).length,
-    native: records.filter(r => r.method === "native-rgba").length,
-    manual: records.filter(r => r.method === "manual").length,
-    failed: failed.length,
-    skipped: skipped.length
-  };
-  const manualCnt = records.filter(isManualLocked).length;
+  const counts = { manual: 0, "native-rgba": 0, birefnet: 0 };
+  for (const r of records) counts[displayedMethod(r)]++;
+  const manualCnt = counts.manual;
   const unlockedCnt = records.length - manualCnt;
-  summary.textContent = `共 ${c.total} 张 · 原生透明 ${c.native} · 自动去背 ${c.birefnet} · 手动精修 ${manualCnt} · 排除 ${c.skipped} · 未通过 ${c.failed}`;
+  summary.textContent = `共 ${records.length} 张 · 原生透明 ${counts["native-rgba"]} · 自动去背 ${counts.birefnet} · 手动精修 ${manualCnt} · 排除 ${skipped.length} · 未通过 ${failed.length}`;
   filterUnlockedBtn.textContent = `未锁定 ${unlockedCnt}`;
   filterManualBtn.textContent = `已精修 ${manualCnt}`;
   failedBox.hidden = !failed.length;
@@ -639,7 +639,8 @@ function render() {
   let matches = 0;
   let next = grid.firstElementChild;
   for (const r of QA_DATA.records) {
-    const locked = isManualLocked(r);
+    const method = displayedMethod(r);
+    const locked = method === "manual";
     const version = imageVersions[getCutoutFilename(r)];
     let cached = cardByRecord.get(r);
     if (!cached || cached.locked !== locked || cached.version !== version) {
@@ -649,11 +650,11 @@ function render() {
       old?.remove();
     }
     const variant = variantByCutout.get(r.cutout);
-    const searchable = `${r.character} ${r.label} ${r.file} ${r.cutout} ${variant?.label || ""} ${r.method} ${locked ? "manual 手动 精修" : "未锁定"} ${r.method.startsWith("birefnet") ? "自动去背" : "原生透明"}`.toLowerCase();
-    const visible = (activeMethod === "all" ||
-      (activeMethod === "manual" && locked) ||
-      (activeMethod === "unlocked" && !locked) ||
-      r.method.startsWith(activeMethod)) && terms.every(term => searchable.includes(term));
+    const status = locked ? "manual 手动精修 已精修" :
+      `${r.method} 未锁定 ${method === "birefnet" ? "自动去背" : "原生透明"}`;
+    const searchable = `${r.character} ${r.label} ${r.file} ${r.cutout} ${variant?.label || ""} ${status}`.toLowerCase();
+    const visible = (activeMethod === "all" || activeMethod === method ||
+      (activeMethod === "unlocked" && !locked)) && terms.every(term => searchable.includes(term));
     if (visible) matches++;
     cached.card.hidden = !visible;
     // Preserve card identity and loaded images when filters change.
@@ -923,14 +924,6 @@ async function refreshQaDataFromServer() {
     });
     QA_DATA.failed = fresh.failed || [];
     QA_DATA.skipped = fresh.skipped || [];
-    QA_DATA.counts = {
-      total: fresh.records.length,
-      birefnet: fresh.records.filter(r => r.method.startsWith("birefnet")).length,
-      native: fresh.records.filter(r => r.method === "native-rgba").length,
-      manual: fresh.records.filter(r => r.method === "manual").length,
-      failed: QA_DATA.failed.length,
-      skipped: QA_DATA.skipped.length
-    };
     updateSummaryAndCounts();
     render();
   } catch {

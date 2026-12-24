@@ -314,6 +314,16 @@ function syncPublicRepoFiles() {
   const records = Array.isArray(qa.records) ? qa.records : [];
   const failed = Array.isArray(qa.failed) ? qa.failed : [];
   const skipped = Array.isArray(qa.skipped) ? qa.skipped : [];
+  // Pages has no local API. Mirror the offline workbench's manual overrides
+  // in the public snapshot without changing the local extraction report.
+  const manualDir = path.join(root, "assets", "cutouts-manual");
+  if (fs.existsSync(manualDir)) {
+    const manual = new Set(fs.readdirSync(manualDir, { withFileTypes: true })
+      .filter(e => e.isFile() && /\.png$/i.test(e.name)).map(e => e.name.toLowerCase()));
+    for (const row of records) {
+      if (manual.has(path.basename(row.cutout).toLowerCase())) row.method = "manual";
+    }
+  }
   qa.counts = {
     total: records.length,
     birefnet: records.filter(r => r.method && r.method.startsWith("birefnet")).length,

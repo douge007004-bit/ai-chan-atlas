@@ -414,6 +414,15 @@
     return { ...character, summary, variants, lead: variants[leadIndex], leadIndex };
   }
 
+  // Shared artwork appears in several dossiers but counts once in a selection.
+  function distinctArt(characters) {
+    return [...new Map(characters.flatMap(c => c.variants.map(v => [v.file, v]))).values()];
+  }
+
+  function artCount(variants) {
+    return variants.length + (variants.every(v => isBundled(v.file)) ? " 张" : " 条");
+  }
+
   // Keep field boundaries while accepting full-width forms and optional spaces/hyphens.
   function normalizeTerm(value) {
     return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\s_\-·]+/g, "");
@@ -653,10 +662,10 @@
     detail.className = "summary-detail";
     let active = state.query.trim() !== "";
     if (isCharacters) {
-      const art = filtered.flatMap(c => c.variants);
+      const art = distinctArt(filtered);
       summary += " 组角色";
-      detail.textContent = publicEdition ? ` · ${art.length} 条作品 · ${art.filter(v => isBundled(v.file)).length} 张附图`
-        : ` · ${art.length} 张作品 · ${art.filter(v => v.cutoutFile).length} 张去背`;
+      detail.textContent = publicEdition ? ` · ${art.length} 条去重记录 · ${art.filter(v => isBundled(v.file)).length} 张附图`
+        : ` · ${art.length} 张作品（已去重） · ${art.filter(v => v.cutoutFile).length} 张去背`;
       active ||= state.category !== "all" || state.lineage !== "all" || state.favoritesOnly;
     } else if (meta) {
       summary += " " + meta.summaryUnit;
@@ -1168,7 +1177,7 @@
       title.className = "card-title";
       const count = document.createElement("span");
       count.className = "card-count";
-      count.append(icon("stack"), `${c.variants.length} 条`);
+      count.append(icon("stack"), artCount(c.variants));
       titleRow.append(dot, title, count);
 
       const subtitle = document.createElement("p");
@@ -1324,7 +1333,7 @@
         title.textContent = c.name;
         const meta = document.createElement("p");
         meta.className = "lineage-item-meta";
-        meta.textContent = `${c.archetype} · ${c.variants.length} 条`;
+        meta.textContent = `${c.archetype} · ${artCount(c.variants)}`;
         info.append(title, meta);
 
         btn.append(thumb, info);
@@ -1431,25 +1440,16 @@
       els.variantSourceLink.hidden = true;
     }
 
-    els.variantStrip.querySelectorAll(".variant-btn").forEach(btn => {
-      const indices = btn.dataset.indices.split(",").map(Number);
-      const position = indices.indexOf(state.activeVariantIndex);
-      const active = position >= 0;
-      selectTab(btn, active);
-      if (active || !btn.dataset.current) {
-        const index = active ? state.activeVariantIndex : indices[0];
-        if (btn.dataset.current === String(index)) return;
-        btn.dataset.current = String(index);
-        const variant = state.activeVariants[index];
-        const img = btn.querySelector("img");
-        img.alt = variant.label;
-        img.className = variant.cutoutFile ? "is-cutout" : "";
-        applyImageFallback(img, variant, true, true);
-        const hint = indices.length > 1
-          ? `${Math.max(0, position) + 1}/${indices.length} · 点击切换 · ` : "";
-        btn.querySelector("span").textContent = hint + variant.label;
-        btn.title = hint + variant.label;
-      }
+    const strip = els.variantStrip;
+    strip.querySelectorAll(".variant-btn").forEach((btn, i) => selectTab(btn, i === state.activeVariantIndex));
+    // Reveal the selection without scrolling the whole modal away from the artwork.
+    requestAnimationFrame(() => {
+      const selected = strip.children[state.activeVariantIndex];
+      if (!selected || !strip.clientHeight) return;
+      const top = selected.offsetTop;
+      const bottom = top + selected.offsetHeight;
+      if (top < strip.scrollTop) strip.scrollTop = top;
+      else if (bottom > strip.scrollTop + strip.clientHeight) strip.scrollTop = bottom - strip.clientHeight;
     });
   }
 
@@ -1776,10 +1776,11 @@
       });
     }
 
-    const groups = { official: [], fanart: [] };
-    const selections = { official: 0, fanart: 0 };
+    const groups = { all: character.variants, official: [], fanart: [] };
+    const selections = { all: 0, official: 0, fanart: 0 };
     let currentGroup;
     character.variants.forEach(v => groups[v.group === "fanart" ? "fanart" : "official"].push(v));
+    const mixed = groups.official.length && groups.fanart.length;
     els.variantGroups.hidden = false;
     const buttons = els.variantGroups.querySelectorAll("button");
     function selectGroup(group, initial) {
@@ -1799,17 +1800,18 @@
     }
     buttons.forEach(btn => {
       const key = btn.dataset.group;
-      btn.hidden = !groups[key].length;
+      btn.hidden = !groups[key].length || (key === "all" && !mixed);
       btn.querySelector(".tab-count").textContent = groups[key].length;
       btn.onclick = () => {
         if (groups[key].length && state.activeVariants !== groups[key]) {
-          selectGroup(key);
+          const selected = state.activeVariants[state.activeVariantIndex];
+          selectGroup(key, groups[key].includes(selected) ? selected : undefined);
           syncUrlState(true);
         }
       };
     });
     const initial = character.variants[variantIdx] || character.lead;
-    selectGroup(initial?.group === "fanart" || !groups.official.length ? "fanart" : "official", initial);
+    selectGroup(mixed ? "all" : groups.official.length ? "official" : "fanart", initial);
     finishOpenModal();
   }
 
@@ -1817,30 +1819,28 @@
     els.variantStrip.innerHTML = "";
     els.variantPanel.hidden = els.variantStrip.hidden = state.activeVariants.length < 2;
     if (els.variantStrip.hidden) return;
-    const albums = new Map();
+    // A multi-page post still has one independently selectable thumbnail per image.
     state.activeVariants.forEach((v, idx) => {
-      const key = postKey(v) || v.file || idx;
-      if (!albums.has(key)) albums.set(key, []);
-      albums.get(key).push(idx);
-    });
-    for (const indices of albums.values()) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "variant-btn";
       btn.role = "option";
-      btn.dataset.indices = indices.join(",");
+      btn.title = v.label;
       const img = document.createElement("img");
       img.loading = "lazy";
-      btn.append(img, document.createElement("span"));
+      img.alt = "";
+      if (v.cutoutFile) img.className = "is-cutout";
+      applyImageFallback(img, v, true, true);
+      const label = document.createElement("span");
+      label.textContent = v.label;
+      btn.append(img, label);
       btn.addEventListener("click", () => {
-        const position = indices.indexOf(state.activeVariantIndex);
-        state.activeVariantIndex = position < 0 ? Number(btn.dataset.current)
-          : indices[(position + 1) % indices.length];
+        state.activeVariantIndex = idx;
         renderModalVariant();
         syncUrlState(true);
       });
       els.variantStrip.appendChild(btn);
-    }
+    });
     els.variantStrip.scrollTop = 0;
   }
 
@@ -2440,7 +2440,18 @@
     const hash = new URLSearchParams(location.hash.slice(1));
     const params = hash.size ? hash : new URLSearchParams(location.search);
     const find = (list, key) => list?.find(item => item.id.toLowerCase() === params.get(key)?.toLowerCase());
-    const character = find(state.data.characters, "char");
+    let character = find(state.data.characters, "char");
+    let variantIndex = Number(params.get("variant")) - 1;
+    // Older links used Azure as a temporary home for two Windows group pictures.
+    if (character?.id === "azure" && !character.variants[variantIndex]) {
+      const post = [null, "1236832504051138582", "1281244437288058884"][variantIndex];
+      const windows = state.charMap.get("windows");
+      const moved = post && windows?.variants.findIndex(v => v.sourceUrl?.endsWith("/" + post));
+      if (moved != null && moved >= 0) {
+        character = windows;
+        variantIndex = moved;
+      }
+    }
     const comic = find(state.data.comics, "comic");
     const cp = find(state.data.couples, "cp");
     const page = Number(params.get("page"));
@@ -2462,7 +2473,7 @@
         cpId: cp?.id, mediaChar: params.get("mediaChar") || "all",
         mediaStyle: params.get("mediaStyle") || "all"
       });
-      if (character) openModal(character, Number(params.get("variant")) - 1, params.get("bg") === "original" ? "original" : "cutout");
+      if (character) openModal(character, variantIndex, params.get("bg") === "original" ? "original" : "cutout");
       if (comic) openComicLightbox(comic, pageIndex);
       else if (cp && hash.has("cp")) openCoupleLightbox(cp, pageIndex);
       else if (character && params.has("zoom")) openModalLightbox();
@@ -2528,10 +2539,10 @@
       renderContributionGaps(state.data.characters);
       updateAvailableViewTabs();
       populateLineages(state.data.characters);
-      const totalArt = state.data.characters.reduce((acc, c) => acc + c.variants.length, 0);
+      const totalArt = distinctArt(state.data.characters);
       const footerParts = [
         `收录 ${state.data.characters.length} 组角色`,
-        `${totalArt} 条角色作品`
+        `${artCount(totalArt)}角色作品（已去重）`
       ];
       const optionalFooterLabels = [
         ["couples", "组 CP"],

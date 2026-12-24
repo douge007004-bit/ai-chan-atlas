@@ -96,13 +96,39 @@
       "cutout": "assets/cutouts/azure-solo-design.png",
       "character": "Azure 娘 / Microsoft Azure",
       "label": "银蓝水手服单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 0,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.279591222692419,
       "transparent_ratio": 0.7092536078559027,
       "width": 5760,
       "height": 7680
+    },
+    {
+      "file": "claude-code-atlas-chibi.png",
+      "cutout": "assets/cutouts/claude-code-atlas-chibi.png",
+      "character": "Claude 娘",
+      "label": "Claude Code · 像素发卡与终端 · 单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3802254994710286,
+      "transparent_ratio": 0.6086902618408203,
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "file": "claude-fable-5-atlas-chibi.png",
+      "cutout": "assets/cutouts/claude-fable-5-atlas-chibi.png",
+      "character": "Claude 娘",
+      "label": "Claude Fable 5 · 月桂与卷轴 · 单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5209280649820963,
+      "transparent_ratio": 0.46993128458658856,
+      "width": 1024,
+      "height": 1536
     },
     {
       "file": "claude-halloween.png",
@@ -144,6 +170,19 @@
       "height": 5504
     },
     {
+      "file": "claude-zip-small.png",
+      "cutout": "assets/cutouts/claude-zip-small.png",
+      "character": "Claude 娘",
+      "label": "小号立绘 · 橙发与花纹书封",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 21,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.47942100686941,
+      "transparent_ratio": 0.5129500582196482,
+      "width": 941,
+      "height": 1672
+    },
+    {
       "file": "cloudflare-portrait.jpg",
       "cutout": "assets/cutouts/cloudflare-portrait.png",
       "character": "Cloudflare 娘",
@@ -155,6 +194,19 @@
       "transparent_ratio": 0.4366166856553819,
       "width": 1152,
       "height": 2048
+    },
+    {
+      "file": "codex-atlas-chibi.png",
+      "cutout": "assets/cutouts/codex-atlas-chibi.png",
+      "character": "Codex 娘",
+      "label": "Codex · 冰蓝小白龙与终端便笺 · 单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4981282552083333,
+      "transparent_ratio": 0.4925791422526042,
+      "width": 1024,
+      "height": 1536
     },
     {
       "file": "codex-portrait.png",
@@ -313,11 +365,63 @@
       "height": 1678
     },
     {
+      "file": "deepseek-zip-flash-halloween.png",
+      "cutout": "assets/cutouts/deepseek-zip-flash-halloween.png",
+      "character": "DeepSeek 娘",
+      "label": "万圣节小肥鱼 · 扫帚与南瓜灯",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5090709262424045,
+      "transparent_ratio": 0.47975921630859375,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "deepseek-zip-harness-prototype.png",
+      "cutout": "assets/cutouts/deepseek-zip-harness-prototype.png",
+      "character": "DeepSeek 娘",
+      "label": "Harness 暂定稿 · 黑白鲸尾礼服",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 214,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4201236300998264,
+      "transparent_ratio": 0.5743946499294705,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "deepseek-zip-small.png",
+      "cutout": "assets/cutouts/deepseek-zip-small.png",
+      "character": "DeepSeek 娘",
+      "label": "小号立绘 · 蓝裙女仆",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 171,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.36905346038267345,
+      "transparent_ratio": 0.6229070163574331,
+      "width": 941,
+      "height": 1672
+    },
+    {
+      "file": "docker-atlas-chibi.png",
+      "cutout": "assets/cutouts/docker-atlas-chibi.png",
+      "character": "Docker 娘",
+      "label": "Docker · 蓝鲸工装与集装箱 · 单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4720779683172648,
+      "transparent_ratio": 0.5167950540549476,
+      "width": 1043,
+      "height": 1508
+    },
+    {
       "file": "docker-solo-design.png",
       "cutout": "assets/cutouts/docker-solo-design.png",
       "character": "Docker 娘",
       "label": "蓝鲸船长单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 0,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.2854275173611111,
@@ -343,7 +447,7 @@
       "cutout": "assets/cutouts/elevenlabs-portrait.png",
       "character": "ElevenLabs 娘",
       "label": "声纹读本耳机少女单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 181,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.34177864922417533,
@@ -356,7 +460,7 @@
       "cutout": "assets/cutouts/ergo-portrait.png",
       "character": "Amazon Ergo 娘",
       "label": "磁浮星芒机能单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 377,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.4184707330197704,
@@ -376,6 +480,19 @@
       "transparent_ratio": 0.35750139977603584,
       "width": 893,
       "height": 1600
+    },
+    {
+      "file": "ernie-zip-small.png",
+      "cutout": "assets/cutouts/ernie-zip-small.png",
+      "character": "文心一言娘",
+      "label": "小号立绘 · 轮椅与书堆",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 248,
+      "border_transparent_ratio": 0.9509390571100038,
+      "opaque_subject_ratio": 0.55988551830741,
+      "transparent_ratio": 0.4243405162989592,
+      "width": 941,
+      "height": 1672
     },
     {
       "file": "gemini-argon.png",
@@ -486,7 +603,7 @@
       "cutout": "assets/cutouts/gemini-portrait.png",
       "character": "Gemini 娘家族",
       "label": "初代哈基米单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 15,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.4305871771287548,
@@ -519,6 +636,32 @@
       "transparent_ratio": 0.45739591332339974,
       "width": 1076,
       "height": 1462
+    },
+    {
+      "file": "gemini-zip-christmas.png",
+      "cutout": "assets/cutouts/gemini-zip-christmas.png",
+      "character": "Gemini 娘家族",
+      "label": "圣诞 Gemini · 礼物与星形手杖",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 0.9974968710888611,
+      "opaque_subject_ratio": 0.46647220187717015,
+      "transparent_ratio": 0.5204395718044705,
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "file": "gemini-zip-small.png",
+      "cutout": "assets/cutouts/gemini-zip-small.png",
+      "character": "Gemini 娘家族",
+      "label": "小号立绘 · 星芒与彩色猫尾",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 203,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3998977978227377,
+      "transparent_ratio": 0.5903554957822534,
+      "width": 941,
+      "height": 1672
     },
     {
       "file": "gemma-portrait.png",
@@ -664,6 +807,32 @@
       "height": 2048
     },
     {
+      "file": "glm-zip-early.jpg",
+      "cutout": "assets/cutouts/glm-zip-early.png",
+      "character": "GLM 娘",
+      "label": "早期立绘 · 黑白长裙与书本（无狐耳版）",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 25,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5067845425864522,
+      "transparent_ratio": 0.481188929358194,
+      "width": 3072,
+      "height": 5504
+    },
+    {
+      "file": "glm-zip-small.png",
+      "cutout": "assets/cutouts/glm-zip-small.png",
+      "character": "GLM 娘",
+      "label": "小号立绘 · 黑白裙与怀中书",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 76,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3924163187894381,
+      "transparent_ratio": 0.5991303916733192,
+      "width": 941,
+      "height": 1672
+    },
+    {
       "file": "gpt-4th.png",
       "cutout": "assets/cutouts/gpt-4th.png",
       "character": "ChatGPT 娘",
@@ -742,6 +911,19 @@
       "height": 5504
     },
     {
+      "file": "gpt-zip-small.png",
+      "cutout": "assets/cutouts/gpt-zip-small.png",
+      "character": "ChatGPT 娘",
+      "label": "小号立绘 · 白龙与对话气泡",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 109,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.49850828041023243,
+      "transparent_ratio": 0.49222932948253156,
+      "width": 941,
+      "height": 1672
+    },
+    {
       "file": "gpt-zipzippipe-celestial-emerald.png",
       "cutout": "assets/cutouts/gpt-zipzippipe-celestial-emerald.png",
       "character": "ChatGPT 娘",
@@ -766,6 +948,19 @@
       "transparent_ratio": 0.43328277824461,
       "width": 3072,
       "height": 5504
+    },
+    {
+      "file": "grok-zip-small.png",
+      "cutout": "assets/cutouts/grok-zip-small.png",
+      "character": "Grok 娘",
+      "label": "小号立绘 · 双马尾与巨斧",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 92,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.47328188479119737,
+      "transparent_ratio": 0.5166777682298684,
+      "width": 941,
+      "height": 1672
     },
     {
       "file": "hermes-chan-happy.png",
@@ -850,7 +1045,7 @@
       "cutout": "assets/cutouts/hunyuan-portrait.png",
       "character": "HY 混元娘",
       "label": "富商之女单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 91,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.5438173082139757,
@@ -928,7 +1123,7 @@
       "cutout": "assets/cutouts/kimi-portrait.png",
       "character": "Kimi 娘",
       "label": "初版单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 160,
       "border_transparent_ratio": 0.9848247809762203,
       "opaque_subject_ratio": 0.5088200039333768,
@@ -1052,6 +1247,19 @@
       "transparent_ratio": 0.643846497055172,
       "width": 3072,
       "height": 5504
+    },
+    {
+      "file": "llama-zip-small.png",
+      "cutout": "assets/cutouts/llama-zip-small.png",
+      "character": "Llama 娘",
+      "label": "小号立绘 · 揉眼睛的羊驼",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 9,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4195914201017954,
+      "transparent_ratio": 0.5711258510492249,
+      "width": 941,
+      "height": 1672
     },
     {
       "file": "lobehub-portrait.png",
@@ -1197,6 +1405,19 @@
       "height": 5504
     },
     {
+      "file": "minimax-zip-small.png",
+      "cutout": "assets/cutouts/minimax-zip-small.png",
+      "character": "MiniMax 娘",
+      "label": "小号立绘 · 报童帽与场记板",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 48,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.30644000833888413,
+      "transparent_ratio": 0.6860416486584058,
+      "width": 941,
+      "height": 1672
+    },
+    {
       "file": "mistral-fuzhu-5-flash.png",
       "cutout": "assets/cutouts/mistral-fuzhu-5-flash.png",
       "character": "Mistral 娘",
@@ -1234,6 +1455,19 @@
       "transparent_ratio": 0.4364369829510497,
       "width": 941,
       "height": 1672
+    },
+    {
+      "file": "mistral-zip-small.jpg",
+      "cutout": "assets/cutouts/mistral-zip-small.png",
+      "character": "Mistral 娘",
+      "label": "小号立绘 · 羽帽与法棍",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 3,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4915013867755269,
+      "transparent_ratio": 0.4968047622562379,
+      "width": 3072,
+      "height": 5504
     },
     {
       "file": "moss-portrait.png",
@@ -1448,7 +1682,7 @@
       "cutout": "assets/cutouts/nvidia-solo-design.png",
       "character": "NVIDIA 娘",
       "label": "黑皮衣与电路长裙 · 正比单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 0,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.2773466887297454,
@@ -1474,7 +1708,7 @@
       "cutout": "assets/cutouts/opencode-portrait.png",
       "character": "OpenCode 娘",
       "label": "机能终端单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 382,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.3971996768904321,
@@ -1494,6 +1728,32 @@
       "transparent_ratio": 0.5723614221724524,
       "width": 893,
       "height": 1600
+    },
+    {
+      "file": "perplexity-zip-small.png",
+      "cutout": "assets/cutouts/perplexity-zip-small.png",
+      "character": "Perplexity 娘",
+      "label": "小号立绘 · 星杖与提灯",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 122,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.3622520580264302,
+      "transparent_ratio": 0.6290887226761717,
+      "width": 941,
+      "height": 1672
+    },
+    {
+      "file": "pi-zip-portrait.jpg",
+      "cutout": "assets/cutouts/pi-zip-portrait.png",
+      "character": "Pi 娘",
+      "label": "球形关节人偶 · 白裙单人立绘",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 101,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4692043728298611,
+      "transparent_ratio": 0.5236375596788194,
+      "width": 1152,
+      "height": 2048
     },
     {
       "file": "qoder-portrait.png",
@@ -1535,6 +1795,19 @@
       "height": 5504
     },
     {
+      "file": "qwen-zip-small.png",
+      "cutout": "assets/cutouts/qwen-zip-small.png",
+      "character": "Qwen 千问娘",
+      "label": "小号立绘 · 折扇与手提灯",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 109,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.44471421525507326,
+      "transparent_ratio": 0.5491924248356376,
+      "width": 941,
+      "height": 1672
+    },
+    {
       "file": "rwkv-zip-portrait.jpg",
       "cutout": "assets/cutouts/rwkv-zip-portrait.png",
       "character": "RWKV 娘",
@@ -1552,13 +1825,39 @@
       "cutout": "assets/cutouts/seed-portrait.png",
       "character": "Seed 娘",
       "label": "初版单人立绘",
-      "method": "birefnet-massive+pymatting",
+      "method": "manual",
       "cleaned_islands": 912,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.35379602003467175,
       "transparent_ratio": 0.6382698236509811,
       "width": 3072,
       "height": 5504
+    },
+    {
+      "file": "seed-zip-small.jpg",
+      "cutout": "assets/cutouts/seed-zip-small.png",
+      "character": "Seed 娘",
+      "label": "小号立绘 · 豆包面具与星光",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 343,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.34713697803112886,
+      "transparent_ratio": 0.6469440312348596,
+      "width": 1536,
+      "height": 2752
+    },
+    {
+      "file": "sillytavern-atlas-chibi.png",
+      "cutout": "assets/cutouts/sillytavern-atlas-chibi.png",
+      "character": "SillyTavern 娘",
+      "label": "SillyTavern · 红绳与故事书 · 单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.5275503794352213,
+      "transparent_ratio": 0.4624176025390625,
+      "width": 1024,
+      "height": 1536
     },
     {
       "file": "sora-solo-design.png",
@@ -1578,7 +1877,7 @@
       "cutout": "assets/cutouts/spark-portrait.png",
       "character": "讯飞星火娘",
       "label": "校园版单人立绘",
-      "method": "birefnet-general+pymatting",
+      "method": "manual",
       "cleaned_islands": 46,
       "border_transparent_ratio": 1,
       "opaque_subject_ratio": 0.19155057271321616,
@@ -1637,6 +1936,19 @@
       "transparent_ratio": 0.4465165949192177,
       "width": 1344,
       "height": 1792
+    },
+    {
+      "file": "windows-atlas-chibi.png",
+      "cutout": "assets/cutouts/windows-atlas-chibi.png",
+      "character": "Windows 娘",
+      "label": "Windows · 四色发卡与终端吊坠 · 单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.40644264221191406,
+      "transparent_ratio": 0.5839220682779948,
+      "width": 1024,
+      "height": 1536
     },
     {
       "file": "workbuddy-portrait.png",
@@ -2262,10 +2574,10 @@
     }
   ],
   "counts": {
-    "total": 127,
-    "birefnet": 96,
-    "native": 30,
-    "manual": 1,
+    "total": 151,
+    "birefnet": 101,
+    "native": 38,
+    "manual": 12,
     "failed": 0,
     "skipped": 101
   }
