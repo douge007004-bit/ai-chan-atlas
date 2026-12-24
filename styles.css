@@ -24,6 +24,21 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #131c2e;
+  --surface-subtle: #1c273d;
+  --studio-mat: linear-gradient(180deg, #162033 0%, #0f172a 100%);
+  --ink: #eef2ff;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --line: #24324a;
+  --line-strong: #374967;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+}
+
 *,
 *::before,
 *::after {
@@ -145,6 +160,28 @@ html { scroll-padding-top: 82px; }
   transition: background-color 160ms ease-out;
 }
 .header-action-btn:hover { background: var(--accent-hover); }
+.theme-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+}
+.theme-toggle-btn:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-subtle);
+  color: var(--accent);
+}
+.footer-special-link {
+  font-weight: 500;
+  white-space: nowrap;
+}
 
 /* Connected segmented control */
 .segmented {
@@ -2076,6 +2113,21 @@ img[data-fallback-stage="placeholder"] { object-fit: contain !important; filter:
   color: var(--ink-muted);
 }
 
+.contribute-gap-jump {
+  margin-top: 6px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.contribute-gap-jump:hover {
+  text-decoration: underline;
+}
+
 .contribute-template-box {
   margin: 0 0 14px;
   padding: 14px 16px;
@@ -2213,8 +2265,8 @@ img.is-loading {
   html { scroll-padding-top: 108px; }
   .header-inner {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 0 14px;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 0 10px;
     padding-top: 6px;
   }
   .brand { height: 44px; font-size: 1.2rem; gap: 7px; }
@@ -2285,10 +2337,11 @@ img.is-loading {
   .media-grid .couple-foot { gap: 4px; }
   .media-count-badge { top: auto; bottom: 6px; right: 6px; }
   .media-pill, .member-jump, .comic-page-btn, .comic-read-btn, .comic-restart-btn,
-  .header-action-btn, .header-link-local, .icon-close, .peer-chip, .modal-share-btn,
+  .header-action-btn, .header-link-local, .theme-toggle-btn, .icon-close, .peer-chip, .modal-share-btn,
   .text-action, .zoom-trigger, .segmented-item, .back-to-top, .control-select, .control-search {
     min-height: 44px;
   }
+  .theme-toggle-btn { width: 44px; }
   .back-to-top { width: 44px; }
   .member-jump { text-align: left; }
   .artwork-actions { right: 6px; bottom: 4px; gap: 4px; }
@@ -2336,4 +2389,91 @@ img.is-loading {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Dark theme overrides preserving transparent floating cutouts */
+html[data-theme="dark"] .site-header.is-scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .header-action-btn,
+html[data-theme="dark"] .comic-read-btn,
+html[data-theme="dark"] .contribute-copy-btn,
+html[data-theme="dark"] .media-pill.is-active,
+html[data-theme="dark"] .modal-share-btn.is-copied {
+  color: #0b1120;
+}
+html[data-theme="dark"] #categoryTabs {
+  background: var(--surface-subtle);
+}
+html[data-theme="dark"] #categoryTabs .is-active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .control-select,
+html[data-theme="dark"] .control-search,
+html[data-theme="dark"] .filter-favorites,
+html[data-theme="dark"] .density-switch {
+  border-color: var(--line);
+}
+html[data-theme="dark"] .control-select {
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 10px center no-repeat;
+}
+html[data-theme="dark"] .control-search::placeholder {
+  color: var(--ink-muted);
+}
+html[data-theme="dark"] .filter-favorites[aria-pressed="true"],
+html[data-theme="dark"] .density-switch button[aria-pressed="true"],
+html[data-theme="dark"] .density-switch button:hover {
+  color: var(--accent);
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(96, 165, 250, 0.14);
+}
+html[data-theme="dark"] .favorite-btn:hover {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fb7185;
+}
+html[data-theme="dark"] .favorite-btn[aria-pressed="true"] {
+  color: #fb7185;
+}
+html[data-theme="dark"] .card-media:not(.is-cutout) ~ .favorite-btn {
+  background: rgba(19, 28, 46, 0.86);
+}
+html[data-theme="dark"] .card-media.is-cutout img,
+html[data-theme="dark"] .artwork-frame.is-cutout img,
+html[data-theme="dark"] .couple-stage.is-single-cutout img,
+html[data-theme="dark"] .couple-stage.is-duo img,
+html[data-theme="dark"] .couple-stage.is-trio img {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.15)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+}
+html[data-theme="dark"] .zoom-trigger,
+html[data-theme="dark"] .back-to-top {
+  background: rgba(19, 28, 46, 0.92);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+html[data-theme="dark"] .zoom-trigger:hover {
+  background: var(--surface-subtle);
+}
+html[data-theme="dark"] .tab-count {
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+html[data-theme="dark"] #variantGroups .is-active .tab-count {
+  color: #0b1120;
+  background: var(--accent);
+}
+html[data-theme="dark"] .variant-btn.is-active {
+  background: color-mix(in srgb, var(--char-accent) 18%, var(--surface));
+}
+html[data-theme="dark"] :is(.card-media, .comic-cover-stage, .media-stage, .couple-stage, .artwork-frame):has(img[data-fallback-stage="placeholder"]),
+html[data-theme="dark"] .shared-work {
+  background: linear-gradient(145deg, #162033, #1d2a42);
+}
+html[data-theme="dark"] img.is-loading {
+  background: linear-gradient(110deg, #1e293b80 25%, #33415590 45%, #1e293b80 65%) center / 210% 100%;
+}
+html[data-theme="dark"] .gap-badge.is-high {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
 }

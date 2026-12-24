@@ -1925,6 +1925,19 @@
       "height": 7680
     },
     {
+      "file": "vera-zip-dragon.png",
+      "cutout": "assets/cutouts/vera-zip-dragon.png",
+      "character": "薇拉塔希顿",
+      "label": "薇拉塔希顿 · 银龙形态",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.41003968980577254,
+      "transparent_ratio": 0.5792973836263021,
+      "width": 2048,
+      "height": 1152
+    },
+    {
       "file": "wan-portrait.png",
       "cutout": "assets/cutouts/wan-portrait.png",
       "character": "通义万相 / HappyWan 娘",
@@ -2574,9 +2587,9 @@
     }
   ],
   "counts": {
-    "total": 151,
+    "total": 152,
     "birefnet": 101,
-    "native": 38,
+    "native": 39,
     "manual": 12,
     "failed": 0,
     "skipped": 101

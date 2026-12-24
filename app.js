@@ -32,10 +32,11 @@
   const OPTIONAL_DATA_VIEWS = ["couples", "memes", "derivatives", "realistic3d", "comics"];
   const FAVORITES_KEY = "ai_girls_atlas_favorites_v1";
   const DENSITY_KEY = "ai_girls_atlas_density";
+  const THEME_KEY = "ai_girls_atlas_theme";
   const CONTRIBUTE_TEMPLATE = [
     "【AI 娘图谱 · 投稿线索】",
     "- 角色名：",
-    "- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / 真人立体 / 同人漫画）",
+    "- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / AI 衍生文化 / 真人立体 / 同人漫画）",
     "- 画师昵称：",
     "- 原始出处链接 sourceUrl：",
     "- 补充说明：（如是否纯白底单人立绘、授权协议、设定亮点或关联角色等）"
@@ -110,6 +111,10 @@
   const els = {
     header: document.getElementById("siteHeader"),
     brandHome: document.getElementById("brandHome"),
+    themeToggleBtn: document.getElementById("themeToggleBtn"),
+    themeToggleIcon: document.getElementById("themeToggleIcon"),
+    themeColorMeta: document.getElementById("themeColorMeta"),
+    zzpSpecialLink: document.getElementById("zzpSpecialLink"),
     openContributeBtn: document.getElementById("openContributeBtn"),
     filterToolbar: document.getElementById("filterToolbar"),
     categoryTabs: document.getElementById("categoryTabs"),
@@ -354,7 +359,9 @@
       const current = state.lightboxItems[state.lightboxIndex];
       params.set("media", state.lightboxSource);
       params.set("work", current.workId);
-      if (current.album) params.set("page", state.lightboxIndex + 1);
+      if (current.album || current.albumPage > 0) {
+        params.set("page", (current.albumPage ?? state.lightboxIndex) + 1);
+      }
     }
     if (state.query) params.set("q", state.query);
     if (state.favoritesOnly && !els.filterToolbar.hidden) params.set("saved", "1");
@@ -522,6 +529,32 @@
     return svg;
   }
 
+  function setTheme(mode) {
+    const isDark = mode === "dark";
+    if (isDark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    if (els.themeColorMeta) {
+      els.themeColorMeta.setAttribute("content", isDark ? "#0b1120" : "#ffffff");
+    }
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      const label = isDark ? "切换浅色模式" : "切换深色模式";
+      els.themeToggleBtn.setAttribute("aria-label", label);
+      els.themeToggleBtn.title = label;
+    }
+    if (els.themeToggleIcon) {
+      els.themeToggleIcon.setAttribute("href", isDark ? "#i-sun" : "#i-moon");
+    }
+  }
+
+  function restoreEarlyTheme() {
+    try {
+      setTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
+    } catch {
+      setTheme("light");
+    }
+  }
+
   function setDensity(mode) {
     els.galleryView.classList.toggle("is-compact", mode === "compact");
     for (const button of els.densitySwitch.children) {
@@ -645,11 +678,26 @@
     return results;
   }
 
+  function getCoupleCategory(cp) {
+    const count = (cp.members || []).length;
+    if (count >= 3) return "多角色联动群像";
+    if (count === 1) return "同系家族多形态";
+    return "跨角色双人 CP";
+  }
+
+  function isOriginalSiteCreator(creator) {
+    return typeof creator === "string" && /(站长自制|本站)/.test(creator);
+  }
+
   function getFilteredCouples() {
     const couples = state.data.couples || [];
     const q = searchWords();
-    if (!q.length) return couples;
-    return couples.filter(cp => matchesSearch(cp, q));
+    return couples.filter((cp) => {
+      const charIds = getMediaCharacterIds(cp);
+      if (state.mediaChar !== "all" && !charIds.includes(state.mediaChar)) return false;
+      if (state.mediaStyle !== "all" && getCoupleCategory(cp) !== state.mediaStyle) return false;
+      return !q.length || matchesSearch(cp, q);
+    });
   }
 
   function updateSummary(filtered) {
@@ -675,6 +723,7 @@
       active ||= state.mediaChar !== "all" || state.mediaStyle !== "all";
     } else {
       summary += " 组 CP 与同框作品";
+      active ||= state.mediaChar !== "all" || state.mediaStyle !== "all";
     }
     els.resultsSummary.replaceChildren(summary, detail);
     els.resetFilters.hidden = !active;
@@ -696,23 +745,27 @@
 
   function renderMediaFilterBar(viewKey) {
     const { mediaFilterBar, mediaCharPills, mediaCharSelect, mediaStyleSelect } = els;
+    const isCouplesView = viewKey === "couples";
+    const hasStyleFilter = isCouplesView || Boolean(MEDIA_VIEWS[viewKey]?.hasStyleFilter);
     // Only rebuild available options when the source collection changes.
     if (mediaFilterBar.dataset.section !== viewKey) {
       mediaFilterBar.dataset.section = viewKey;
-      const items = state.data[viewKey];
+      const items = state.data[viewKey] || [];
       const counts = new Map();
       const styles = new Map();
       for (const item of items) {
         for (const id of getMediaCharacterIds(item)) {
           if (state.charMap.has(id)) counts.set(id, (counts.get(id) || 0) + 1);
         }
-        const style = item.styleType || item.tag || item.medium;
-        if (MEDIA_VIEWS[viewKey].hasStyleFilter && style) styles.set(style, (styles.get(style) || 0) + 1);
+        const style = isCouplesView
+          ? getCoupleCategory(item)
+          : (item.styleType || item.tag || item.medium);
+        if (hasStyleFilter && style) styles.set(style, (styles.get(style) || 0) + 1);
       }
       const name = id => state.charMap.get(id).name;
       const chars = [...counts].sort(([a, n], [b, m]) => m - n || name(a).localeCompare(name(b), "zh-CN"));
       mediaStyleSelect.hidden = styles.size < 2;
-      mediaStyleSelect.replaceChildren(new Option("全部风格", "all"));
+      mediaStyleSelect.replaceChildren(new Option(isCouplesView ? "全部组合类型" : "全部风格", "all"));
       for (const [style, count] of styles) mediaStyleSelect.add(new Option(`${style}（${count}）`, style));
       mediaCharSelect.hidden = !chars.length;
       mediaCharSelect.replaceChildren(new Option("全部关联角色", "all"));
@@ -754,9 +807,11 @@
       const label = labels[idx] && labels[idx] !== item.title ? ` · ${labels[idx]}` : "";
       return {
         src,
+        creator: item.creator,
         sourceUrl: item.originalSources?.[idx] || item.sourceUrl,
         workId: item.id,
         album: true,
+        albumPage: idx,
         alt: labels[idx] ? `${item.title} · ${labels[idx]}` : item.title,
         caption: `${item.title}${label}${creatorNote}（${idx + 1} / ${total}）`,
         isCutout: false
@@ -766,21 +821,48 @@
   }
 
   function openMediaLightbox(items, startIdx, viewKey) {
-    const total = items.length;
-    const lbItems = items.map((item, idx) => {
+    const lbItems = [];
+    let resolvedStart = 0;
+    items.forEach((item, itemIdx) => {
+      if (itemIdx === (startIdx || 0)) resolvedStart = lbItems.length;
       const creatorNote = item.creator ? ` · ${item.creator}` : "";
-      const suffix = total > 1 ? `（${idx + 1} / ${total}）` : "";
-      const primarySrc = (Array.isArray(item.images) && item.images[0]) || item.cutoutFile || item.file;
-      return {
-        src: primarySrc,
-        sourceUrl: item.originalSources?.[0] || item.originalSource || item.sourceUrl,
-        workId: item.id,
-        alt: item.title,
-        caption: `${item.title}${creatorNote}${suffix}`,
-        isCutout: Boolean(item.cutoutFile)
-      };
+      const imgs = Array.isArray(item.images) && item.images.length > 1 ? item.images : null;
+      if (imgs) {
+        const labels = Array.isArray(item.imageLabels) ? item.imageLabels : [];
+        imgs.forEach((src, subIdx) => {
+          const label = labels[subIdx] && labels[subIdx] !== item.title ? ` · ${labels[subIdx]}` : "";
+          lbItems.push({
+            src,
+            creator: item.creator,
+            sourceUrl: item.originalSources?.[subIdx] || item.originalSource || item.sourceUrl,
+            workId: item.id,
+            albumPage: subIdx,
+            alt: labels[subIdx] ? `${item.title} · ${labels[subIdx]}` : item.title,
+            caption: `${item.title}${label}${creatorNote}（组图 ${subIdx + 1} / ${imgs.length}）`,
+            isCutout: false
+          });
+        });
+      } else {
+        const primarySrc = (Array.isArray(item.images) && item.images[0]) || item.cutoutFile || item.file;
+        lbItems.push({
+          src: primarySrc,
+          creator: item.creator,
+          sourceUrl: item.originalSources?.[0] || item.originalSource || item.sourceUrl,
+          workId: item.id,
+          albumPage: 0,
+          alt: item.title,
+          caption: `${item.title}${creatorNote}`,
+          isCutout: Boolean(item.cutoutFile)
+        });
+      }
     });
-    openLightboxWithItems(lbItems, startIdx || 0, viewKey);
+    const total = lbItems.length;
+    if (total > 1) {
+      lbItems.forEach((entry, idx) => {
+        entry.caption += ` · ${idx + 1} / ${total}`;
+      });
+    }
+    openLightboxWithItems(lbItems, resolvedStart, viewKey);
   }
 
   function loadComicProgressMap() {
@@ -897,7 +979,7 @@
       srcLink.textContent = item.sourceLabel || "查看原帖";
       foot.appendChild(srcLink);
     } else {
-      foot.append("暂无公开链接");
+      foot.append(isOriginalSiteCreator(item.creator) ? "本站原创企划" : "暂无公开链接");
     }
     return foot;
   }
@@ -1352,10 +1434,10 @@
     els.filterToolbar.hidden = !isCharacters;
     els.densitySwitch.hidden = view !== "gallery";
     els.favoriteFilter.setAttribute("aria-pressed", String(state.favoritesOnly));
-    els.mediaFilterBar.hidden = !meta;
+    els.mediaFilterBar.hidden = !meta && !isCouples;
     els.searchInput.placeholder = isCouples ? "搜索 CP、角色或画师" : "搜索角色、画师或作品";
     if (els.searchInput.value !== state.query) els.searchInput.value = state.query;
-    if (meta) renderMediaFilterBar(view);
+    if (meta || isCouples) renderMediaFilterBar(view);
     if (isCharacters) {
       els.lineageSelect.value = state.lineage;
       for (const btn of els.categoryTabs.children) selectTab(btn, btn.dataset.category === state.category);
@@ -1410,7 +1492,9 @@
     els.variantCaption.textContent = `${v.label}${creatorNote}（${state.activeVariantIndex + 1} / ${state.activeVariants.length}）`;
 
     const cleanSourceUrl = (v.originalSource || v.sourceUrl || "").trim();
-    if (!cleanSourceUrl) els.variantCaption.append(" · 暂无公开链接");
+    if (!cleanSourceUrl) {
+      els.variantCaption.append(isOriginalSiteCreator(v.creator) ? " · 本站原创企划" : " · 暂无公开链接");
+    }
     // Keep the reader reachable when the same work already has a variant preview.
     const post = postKey(v);
     const comic = post && (state.data.comics || []).find(item =>
@@ -1500,7 +1584,7 @@
       goBtn.addEventListener("click", () => {
         closeModal();
         if (!matchesSearch(cp, searchWords())) state.query = "";
-        switchView("couples", { cpId: cp.id });
+        switchView("couples", { cpId: cp.id, mediaChar: "all", mediaStyle: "all" });
         requestAnimationFrame(() => {
           const targetEl = document.getElementById(`couple-${cp.id}`);
           highlightAndScrollCard(targetEl);
@@ -1980,6 +2064,8 @@
       link.target = "_blank";
       link.textContent = "作品出处 ↗";
       els.lightboxCaption.appendChild(link);
+    } else if (!isComic && isOriginalSiteCreator(item.creator || item.variant?.creator)) {
+      els.lightboxCaption.append(" · 本站原创企划");
     } else if (!isComic && !hasImage) {
       els.lightboxCaption.append(" · 暂无公开链接");
     }
@@ -2158,6 +2244,14 @@
         window.scrollTo({ top: 0 });
       });
       updateBackToTopVisibility();
+    }
+
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch { /* session only */ }
+      });
     }
 
     els.brandHome.addEventListener("click", (e) => {
@@ -2484,7 +2578,7 @@
             : getFilteredMediaItems(section);
           const index = items.findIndex(item => item.id === params.get("work"));
           if (index >= 0) {
-            if (items[index].images?.length > 1 && pageIndex !== undefined) openItemImagesLightbox(items[index], section, pageIndex);
+            if (items[index].images?.length > 1) openItemImagesLightbox(items[index], section, pageIndex ?? 0);
             else openMediaLightbox(items, index, section);
           }
         }
@@ -2499,28 +2593,75 @@
 
   function renderContributionGaps(characters) {
     const list = document.getElementById("contributeGaps");
-    const archived = new Set(characters.map(c => c.id.toLowerCase()));
-    const candidates = [
-      ["Windsurf", "AI 编程工具"],
-      ["Vidu", "视频生成模型"],
-      ["Manus", "通用 AI 智能体"],
-      ["Ollama", "本地模型运行工具"]
+    const archived = new Map(characters.map(c => [c.id.toLowerCase(), c]));
+    const targetedOriginalGaps = [
+      ["cursor", "Cursor 娘", "已收录两款单人图，继续征集画师发布的公开白底单人原画与三视图。"],
+      ["nvidia", "NVIDIA 娘", "已有自制及社区单人版，继续征集 ZipZipPipe 系高清单人立绘原帖。"],
+      ["trae", "Trae 娘", "已有单人图与社区桌宠，继续征集独立画师发布的高清单人原图。"],
+      ["sora", "Sora 娘", "已有自制单人立绘，征集画师公开发布的独立设定原画。"],
+      ["docker", "Docker 娘", "已有船长版与贺图补绘，继续征集独立单人原画或与 DeepSeek 的双人同框。"]
+    ];
+    const unarchivedCandidates = [
+      ["windsurf", "Windsurf 娘", "征集 AI 编程工具角色设定与单人立绘。"],
+      ["vidu", "Vidu 娘", "征集视频生成模型角色设定与单人立绘。"],
+      ["manus", "Manus 娘", "征集通用 AI 智能体角色设定与单人立绘。"],
+      ["ollama", "Ollama 娘", "征集本地模型运行工具角色设定与单人立绘。"],
+      ["seedream", "即梦 Seedream 娘", "征集图像生成模型角色设定与单人立绘。"]
     ];
     list.replaceChildren();
-    for (const [name, category] of candidates) {
-      if (archived.has(name.toLowerCase())) continue;
+    for (const [id, name, desc] of targetedOriginalGaps) {
+      const targetChar = archived.get(id);
+      if (!targetChar) continue;
       const item = document.createElement("li");
       item.className = "contribute-gap-item";
-      item.innerHTML = `<div class="contribute-gap-title">
-        <strong>${name} 娘</strong><span class="gap-badge">待建档</span>
-      </div><p>征集${category}角色设定与单人立绘。</p>`;
+      const titleRow = document.createElement("div");
+      titleRow.className = "contribute-gap-title";
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      const badge = document.createElement("span");
+      badge.className = "gap-badge is-high";
+      badge.textContent = "征集原画";
+      titleRow.append(strong, badge);
+      const p = document.createElement("p");
+      p.textContent = desc;
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.className = "contribute-gap-jump";
+      jump.textContent = "查看现存档案 ›";
+      jump.addEventListener("click", () => {
+        if (els.contributeModal && !els.contributeModal.hidden) {
+          els.contributeModal.hidden = true;
+          syncDialogState();
+        }
+        openModal(targetChar);
+      });
+      item.append(titleRow, p, jump);
+      list.append(item);
+    }
+    for (const [id, name, desc] of unarchivedCandidates) {
+      if (archived.has(id)) continue;
+      const item = document.createElement("li");
+      item.className = "contribute-gap-item";
+      const titleRow = document.createElement("div");
+      titleRow.className = "contribute-gap-title";
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      const badge = document.createElement("span");
+      badge.className = "gap-badge";
+      badge.textContent = "待建档";
+      titleRow.append(strong, badge);
+      const p = document.createElement("p");
+      p.textContent = desc;
+      item.append(titleRow, p);
       list.append(item);
     }
     list.closest("section").hidden = !list.childElementCount;
   }
 
   async function init() {
+    restoreEarlyTheme();
     document.getElementById("cutoutCheckLink").hidden = !isLocalDevHost();
+    if (els.zzpSpecialLink) els.zzpSpecialLink.hidden = !isLocalAssetEnv();
     document.querySelector(".edition-note").hidden = !publicEdition;
     document.getElementById("publicCredits").hidden = !publicEdition;
     document.getElementById("localCredits").hidden = publicEdition;

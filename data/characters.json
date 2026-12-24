@@ -51,6 +51,30 @@
           "thumbFile": "assets/thumbs/deepseek-portrait-2.webp"
         },
         {
+          "label": "V4.1 Flash 小肥鱼插画",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-flash.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1260500926350753799",
+          "cutoutFile": "assets/cutouts/deepseek-flash.png",
+          "thumbFile": "assets/thumbs/deepseek-flash.webp"
+        },
+        {
+          "label": "V4F 视觉模型单片眼镜",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-v4f.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1238966548739129366",
+          "cutoutFile": "assets/cutouts/deepseek-v4f.png",
+          "thumbFile": "assets/thumbs/deepseek-v4f.webp"
+        },
+        {
+          "label": "DeepSeek Harness",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/deepseek-harness.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1236362986801594377",
+          "cutoutFile": "assets/cutouts/deepseek-harness.png",
+          "thumbFile": "assets/thumbs/deepseek-harness.webp"
+        },
+        {
           "label": "4K 浮水电脑壁纸",
           "creator": "ZipZipPipe",
           "file": "assets/images/deepseek-wallpaper.png",
@@ -97,30 +121,6 @@
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "thumbFile": "assets/thumbs/deepseek-chibi-sheet.webp",
           "group": "fanart"
-        },
-        {
-          "label": "V4.1 Flash 小肥鱼插画",
-          "creator": "ZipZipPipe",
-          "file": "assets/images/deepseek-flash.png",
-          "sourceUrl": "https://www.bilibili.com/opus/1260500926350753799",
-          "cutoutFile": "assets/cutouts/deepseek-flash.png",
-          "thumbFile": "assets/thumbs/deepseek-flash.webp"
-        },
-        {
-          "label": "V4F 视觉模型单片眼镜",
-          "creator": "ZipZipPipe",
-          "file": "assets/images/deepseek-v4f.png",
-          "sourceUrl": "https://www.bilibili.com/opus/1238966548739129366",
-          "cutoutFile": "assets/cutouts/deepseek-v4f.png",
-          "thumbFile": "assets/thumbs/deepseek-v4f.webp"
-        },
-        {
-          "label": "DeepSeek Harness",
-          "creator": "ZipZipPipe",
-          "file": "assets/images/deepseek-harness.png",
-          "sourceUrl": "https://www.bilibili.com/opus/1236362986801594377",
-          "cutoutFile": "assets/cutouts/deepseek-harness.png",
-          "thumbFile": "assets/thumbs/deepseek-harness.webp"
         },
         {
           "label": "万圣节女巫装",
@@ -508,20 +508,20 @@
           "thumbFile": "assets/thumbs/gpt-portrait.webp"
         },
         {
-          "label": "白龙娘 4K 立绘",
-          "creator": "ZipZipPipe",
-          "file": "assets/images/gpt-wallpaper.png",
-          "sourceUrl": "https://www.bilibili.com/opus/1238293905347182642",
-          "thumbFile": "assets/thumbs/gpt-wallpaper.webp",
-          "group": "fanart"
-        },
-        {
           "label": "Image 2 黑龙娘单人立绘",
           "creator": "ZipZipPipe",
           "file": "assets/images/gpt-image2.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
           "cutoutFile": "assets/cutouts/gpt-image2.png",
           "thumbFile": "assets/thumbs/gpt-image2.webp"
+        },
+        {
+          "label": "白龙娘 4K 立绘",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gpt-wallpaper.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1238293905347182642",
+          "thumbFile": "assets/thumbs/gpt-wallpaper.webp",
+          "group": "fanart"
         },
         {
           "label": "龙娘三视图 GPT",
@@ -577,7 +577,7 @@
           "label": "多人同框群像 GPT 四档龙娘家族并排对比",
           "creator": "甶丶",
           "file": "assets/images/gpt-family-4-group.png",
-          "sourceUrl": "https://www.pixiv.net/users/72492206/artworks",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt/03_%E6%97%A7%E7%89%88Astra%E5%BD%92%E6%A1%A3_1125/%E9%A2%84%E8%A7%88_GPT%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%88_1125.png",
           "thumbFile": "assets/thumbs/gpt-family-4-group.webp",
           "group": "fanart"
         },
@@ -947,7 +947,7 @@
           "label": "多人同框群像 Claude 五档家族并排对比",
           "creator": "甶丶",
           "file": "assets/images/claude-family-5-group.png",
-          "sourceUrl": "https://www.pixiv.net/users/72492206/artworks",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/claude/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_Claude%E4%BA%94%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
           "thumbFile": "assets/thumbs/claude-family-5-group.webp",
           "group": "fanart"
         },
@@ -1118,7 +1118,8 @@
           "file": "assets/images/claude-fable-5-atlas-chibi.png",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/claude-fable-5-atlas-chibi.png",
-          "thumbFile": "assets/thumbs/claude-fable-5-atlas-chibi.webp"
+          "thumbFile": "assets/thumbs/claude-fable-5-atlas-chibi.webp",
+          "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301"
         },
         {
           "label": "Claude Code · 像素发卡与终端 · 单人立绘",
@@ -1126,7 +1127,8 @@
           "file": "assets/images/claude-code-atlas-chibi.png",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/claude-code-atlas-chibi.png",
-          "thumbFile": "assets/thumbs/claude-code-atlas-chibi.webp"
+          "thumbFile": "assets/thumbs/claude-code-atlas-chibi.webp",
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376"
         },
         {
           "label": "双人同框 依偎坐姿（与 DeepSeek 娘）",
@@ -1218,14 +1220,6 @@
           "thumbFile": "assets/thumbs/gemini-portrait.webp"
         },
         {
-          "label": "5.5万粉贺图 哈基米们",
-          "creator": "ZipZipPipe",
-          "file": "assets/images/gemini-family.png",
-          "sourceUrl": "https://www.bilibili.com/opus/1273349110528737288",
-          "thumbFile": "assets/thumbs/gemini-family.webp",
-          "group": "fanart"
-        },
-        {
           "label": "Gemini 4 Argon 氩",
           "creator": "ZipZipPipe",
           "file": "assets/images/gemini-argon.png",
@@ -1250,6 +1244,14 @@
           "thumbFile": "assets/thumbs/gemini-hydrogen.webp"
         },
         {
+          "label": "5.5万粉贺图 哈基米们",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gemini-family.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1273349110528737288",
+          "thumbFile": "assets/thumbs/gemini-family.webp",
+          "group": "fanart"
+        },
+        {
           "label": "CH4 甲烷双人壁纸",
           "creator": "ZipZipPipe",
           "file": "assets/images/gemini-ch4.png",
@@ -1261,7 +1263,7 @@
           "label": "多人同框群像 Gemini 十二档全员全家福",
           "creator": "甶丶",
           "file": "assets/images/gemini-family-12-group.png",
-          "sourceUrl": "https://www.pixiv.net/users/72492206/artworks",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini/03_%E6%97%A7%E7%89%88Hydrogen%E5%BD%92%E6%A1%A3_1125/%E9%A2%84%E8%A7%88_Gemini%E5%8D%81%E4%BA%8C%E6%A1%A3%E5%85%A8%E5%91%98%E5%85%A8%E5%AE%B6%E7%A6%8F%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%88_1125.png",
           "thumbFile": "assets/thumbs/gemini-family-12-group.webp",
           "group": "fanart"
         },
@@ -1821,6 +1823,22 @@
           "thumbFile": "assets/thumbs/glm-portrait.webp"
         },
         {
+          "label": "GLM 5.4 戏剧主题",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/glm-54.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1273891088199843843",
+          "cutoutFile": "assets/cutouts/glm-54.png",
+          "thumbFile": "assets/thumbs/glm-54.webp"
+        },
+        {
+          "label": "衍生角色 Zcode 工程师狐娘",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/glm-zcode.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1240327263126290448",
+          "cutoutFile": "assets/cutouts/glm-zcode.png",
+          "thumbFile": "assets/thumbs/glm-zcode.webp"
+        },
+        {
           "label": "书房桌面壁纸",
           "creator": "ZipZipPipe",
           "file": "assets/images/glm-wallpaper.png",
@@ -1835,14 +1853,6 @@
           "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
           "thumbFile": "assets/thumbs/glm-sheet.webp",
           "group": "fanart"
-        },
-        {
-          "label": "GLM 5.4 戏剧主题",
-          "creator": "ZipZipPipe",
-          "file": "assets/images/glm-54.png",
-          "sourceUrl": "https://www.bilibili.com/opus/1273891088199843843",
-          "cutoutFile": "assets/cutouts/glm-54.png",
-          "thumbFile": "assets/thumbs/glm-54.webp"
         },
         {
           "label": "万圣节皮肤",
@@ -1860,14 +1870,6 @@
           "sourceUrl": "https://www.bilibili.com/opus/1240872504895995939",
           "thumbFile": "assets/thumbs/glm-popcorn.webp",
           "group": "fanart"
-        },
-        {
-          "label": "衍生角色 Zcode 工程师狐娘",
-          "creator": "ZipZipPipe",
-          "file": "assets/images/glm-zcode.png",
-          "sourceUrl": "https://www.bilibili.com/opus/1240327263126290448",
-          "cutoutFile": "assets/cutouts/glm-zcode.png",
-          "thumbFile": "assets/thumbs/glm-zcode.webp"
         },
         {
           "label": "双人同框 额头轻抵（与 Kimi 娘）",
@@ -2119,7 +2121,7 @@
           "label": "多人同框群像 Qwen 四档姐妹并排对比",
           "creator": "甶丶",
           "file": "assets/images/qwen-family-4-group.png",
-          "sourceUrl": "https://www.pixiv.net/users/72492206/artworks",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/qwen/03_%E6%97%A7%E7%89%8827B%E4%B8%8E%E6%97%A7%E5%9B%9B%E6%A1%A3%E5%AF%B9%E6%AF%94%E5%BD%92%E6%A1%A3_1216/%E9%A2%84%E8%A7%88_Qwen%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%881125.png",
           "thumbFile": "assets/thumbs/qwen-family-4-group.webp",
           "group": "fanart"
         },
@@ -2327,7 +2329,7 @@
           "label": "多人同框群像 豆包四档姐妹并排对比",
           "creator": "甶丶",
           "file": "assets/images/doubao-family-4-group.png",
-          "sourceUrl": "https://www.pixiv.net/users/72492206/artworks",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/doubao/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_%E8%B1%86%E5%8C%85%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
           "thumbFile": "assets/thumbs/doubao-family-4-group.webp",
           "group": "fanart"
         },
@@ -4104,7 +4106,8 @@
           "file": "assets/images/codex-atlas-chibi.png",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/codex-atlas-chibi.png",
-          "thumbFile": "assets/thumbs/codex-atlas-chibi.webp"
+          "thumbFile": "assets/thumbs/codex-atlas-chibi.webp",
+          "sourceUrl": "https://t.bilibili.com/1236581050888486921"
         }
       ],
       "videos": []
@@ -4280,7 +4283,8 @@
           "creator": "站长自制企划（AI 补绘）",
           "file": "assets/images/sillytavern-atlas-chibi.png",
           "cutoutFile": "assets/cutouts/sillytavern-atlas-chibi.png",
-          "thumbFile": "assets/thumbs/sillytavern-atlas-chibi.webp"
+          "thumbFile": "assets/thumbs/sillytavern-atlas-chibi.webp",
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -4540,7 +4544,8 @@
           "creator": "站长自制企划（AI 补绘）",
           "file": "assets/images/windows-atlas-chibi.png",
           "cutoutFile": "assets/cutouts/windows-atlas-chibi.png",
-          "thumbFile": "assets/thumbs/windows-atlas-chibi.webp"
+          "thumbFile": "assets/thumbs/windows-atlas-chibi.webp",
+          "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -4625,7 +4630,8 @@
           "file": "assets/images/vera-zip-dragon.png",
           "sourceUrl": "https://t.bilibili.com/1259991191069392905",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/vera-zip-dragon.webp"
+          "thumbFile": "assets/thumbs/vera-zip-dragon.webp",
+          "cutoutFile": "assets/cutouts/vera-zip-dragon.png"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -5174,7 +5180,8 @@
           "file": "assets/images/docker-atlas-chibi.png",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/docker-atlas-chibi.png",
-          "thumbFile": "assets/thumbs/docker-atlas-chibi.webp"
+          "thumbFile": "assets/thumbs/docker-atlas-chibi.webp",
+          "sourceUrl": "https://t.bilibili.com/1235705036499058692"
         }
       ],
       "videos": []
@@ -5646,7 +5653,8 @@
       "thumbFiles": [
         "assets/thumbs/gpt-portrait.webp",
         "assets/thumbs/deepseek-portrait-1.webp"
-      ]
+      ],
+      "creator": "ZipZipPipe"
     },
     {
       "id": "whale-claude",
@@ -5667,7 +5675,8 @@
       "thumbFiles": [
         "assets/thumbs/cp-claude-deepseek-lean.webp"
       ],
-      "thumbFile": "assets/thumbs/cp-claude-deepseek-lean.webp"
+      "thumbFile": "assets/thumbs/cp-claude-deepseek-lean.webp",
+      "creator": "极光StarrySkye"
     },
     {
       "id": "deepseek-qwen",
@@ -5689,7 +5698,8 @@
       "thumbFiles": [
         "assets/thumbs/deepseek-portrait-2.webp",
         "assets/thumbs/qwen-portrait.webp"
-      ]
+      ],
+      "creator": "ZipZipPipe"
     },
     {
       "id": "whale-rabbit",
@@ -5711,7 +5721,8 @@
       "thumbFiles": [
         "assets/thumbs/deepseek-portrait-2.webp",
         "assets/thumbs/mimo-portrait.webp"
-      ]
+      ],
+      "creator": "ZipZipPipe / 甶丶"
     },
     {
       "id": "doubao-seed",
@@ -5733,7 +5744,8 @@
       "thumbFiles": [
         "assets/thumbs/doubao-fullbody.webp",
         "assets/thumbs/seed-portrait.webp"
-      ]
+      ],
+      "creator": "豆包官方 / ZipZipPipe"
     },
     {
       "id": "llama-muse",
@@ -5755,7 +5767,8 @@
       "thumbFiles": [
         "assets/thumbs/llama-portrait.webp",
         "assets/thumbs/muse-portrait.webp"
-      ]
+      ],
+      "creator": "ZipZipPipe"
     },
     {
       "id": "ch4-methane",
@@ -5775,7 +5788,8 @@
       "thumbFiles": [
         "assets/thumbs/gemini-ch4.webp"
       ],
-      "thumbFile": "assets/thumbs/gemini-ch4.webp"
+      "thumbFile": "assets/thumbs/gemini-ch4.webp",
+      "creator": "ZipZipPipe"
     },
     {
       "id": "ascend-whale",
@@ -5797,7 +5811,8 @@
       "thumbFiles": [
         "assets/thumbs/ascend-portrait.webp",
         "assets/thumbs/deepseek-portrait-1.webp"
-      ]
+      ],
+      "creator": "ZipZipPipe"
     },
     {
       "id": "qwen-hunyuan",
@@ -5819,7 +5834,8 @@
       "thumbFiles": [
         "assets/thumbs/qwen-portrait.webp",
         "assets/thumbs/hunyuan-portrait.webp"
-      ]
+      ],
+      "creator": "ZipZipPipe"
     },
     {
       "id": "hakimi-family",
@@ -5840,7 +5856,8 @@
       "thumbFiles": [
         "assets/thumbs/gemini-family.webp"
       ],
-      "thumbFile": "assets/thumbs/gemini-family.webp"
+      "thumbFile": "assets/thumbs/gemini-family.webp",
+      "creator": "ZipZipPipe"
     },
     {
       "id": "git-trio",
@@ -5863,7 +5880,8 @@
         "assets/thumbs/git-github.webp",
         "assets/thumbs/git-gitlab.webp",
         "assets/thumbs/git-gitee.webp"
-      ]
+      ],
+      "creator": "ZipZipPipe"
     },
     {
       "id": "nvidia-ascend",
@@ -5885,7 +5903,8 @@
       "thumbFiles": [
         "assets/thumbs/nemotron-portrait.webp",
         "assets/thumbs/ascend-portrait.webp"
-      ]
+      ],
+      "creator": "甶丶 / ZipZipPipe"
     },
     {
       "id": "cursor-claude",
@@ -5907,7 +5926,8 @@
       "thumbFiles": [
         "assets/thumbs/cursor-gothic-solo.webp",
         "assets/thumbs/claude-portrait.webp"
-      ]
+      ],
+      "creator": "站长自制企划 / ZipZipPipe"
     },
     {
       "id": "glm-kimi",
@@ -5928,7 +5948,8 @@
       "thumbFiles": [
         "assets/thumbs/cp-glm-kimi-forehead.webp"
       ],
-      "thumbFile": "assets/thumbs/cp-glm-kimi-forehead.webp"
+      "thumbFile": "assets/thumbs/cp-glm-kimi-forehead.webp",
+      "creator": "极光StarrySkye"
     },
     {
       "id": "glm-kimi-cheek",
@@ -5949,7 +5970,8 @@
       "thumbFiles": [
         "assets/thumbs/cp-glm-kimi-cheek.webp"
       ],
-      "thumbFile": "assets/thumbs/cp-glm-kimi-cheek.webp"
+      "thumbFile": "assets/thumbs/cp-glm-kimi-cheek.webp",
+      "creator": "极光StarrySkye"
     },
     {
       "id": "claude-deepseek-cheek",
@@ -5970,7 +5992,8 @@
       "thumbFiles": [
         "assets/thumbs/cp-claude-deepseek-cheek.webp"
       ],
-      "thumbFile": "assets/thumbs/cp-claude-deepseek-cheek.webp"
+      "thumbFile": "assets/thumbs/cp-claude-deepseek-cheek.webp",
+      "creator": "极光StarrySkye"
     },
     {
       "id": "claude-deepseek-meadow",
@@ -5991,7 +6014,8 @@
       "thumbFiles": [
         "assets/thumbs/cp-claude-deepseek-meadow.webp"
       ],
-      "thumbFile": "assets/thumbs/cp-claude-deepseek-meadow.webp"
+      "thumbFile": "assets/thumbs/cp-claude-deepseek-meadow.webp",
+      "creator": "稗田Akyuu"
     },
     {
       "id": "claude-deepseek-chibi",
@@ -6012,7 +6036,8 @@
       "thumbFiles": [
         "assets/thumbs/cp-claude-deepseek-chibi.webp"
       ],
-      "thumbFile": "assets/thumbs/cp-claude-deepseek-chibi.webp"
+      "thumbFile": "assets/thumbs/cp-claude-deepseek-chibi.webp",
+      "creator": "极光StarrySkye"
     },
     {
       "id": "gemini-twelve-sisters",
@@ -6049,12 +6074,13 @@
         "assets/images/claude-family-5-group.png"
       ],
       "description": "画师 甶丶 绘制的 Claude 五档全家族并排同框群像，从娇小灵动的 Haiku 俳句、少女气质的 Sonnet 十四行诗，到端庄优雅的 Opus、Fable 与 Mythos 五位橘发姐妹一次看全。",
-      "sourceLabel": "查看画师 甶丶 Pixiv 主页",
-      "sourceUrl": "https://www.pixiv.net/users/72492206/artworks",
+      "sourceLabel": "查看 GitHub 设定原文件",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/claude/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_Claude%E4%BA%94%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
       "thumbFiles": [
         "assets/thumbs/claude-family-5-group.webp"
       ],
-      "thumbFile": "assets/thumbs/claude-family-5-group.webp"
+      "thumbFile": "assets/thumbs/claude-family-5-group.webp",
+      "creator": "甶丶"
     },
     {
       "id": "gpt-four-sisters",
@@ -6113,12 +6139,13 @@
         "assets/images/doubao-family-4-group.png"
       ],
       "description": "画师 甶丶 绘制的豆包四档姐妹并排群像，呈现从抱玩偶的元气少女 Lite、街头活力 Turbo，到干练职场 Pro 与气场御姐 Evolving 的四阶红围巾造型演变。",
-      "sourceLabel": "查看画师 甶丶 Pixiv 主页",
-      "sourceUrl": "https://www.pixiv.net/users/72492206/artworks",
+      "sourceLabel": "查看 GitHub 设定原文件",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/doubao/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_%E8%B1%86%E5%8C%85%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
       "thumbFiles": [
         "assets/thumbs/doubao-family-4-group.webp"
       ],
-      "thumbFile": "assets/thumbs/doubao-family-4-group.webp"
+      "thumbFile": "assets/thumbs/doubao-family-4-group.webp",
+      "creator": "甶丶"
     },
     {
       "id": "gpt-qwen",
@@ -6139,7 +6166,8 @@
       "thumbFiles": [
         "assets/thumbs/cp-gpt-qwen-ineed.webp"
       ],
-      "thumbFile": "assets/thumbs/cp-gpt-qwen-ineed.webp"
+      "thumbFile": "assets/thumbs/cp-gpt-qwen-ineed.webp",
+      "creator": "InEEdMorETokEn"
     },
     {
       "id": "cirnumia-clauseek-distill",
@@ -6160,7 +6188,8 @@
       "thumbFiles": [
         "assets/thumbs/pixiv-150482901-p04.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-150482901-p04.webp"
+      "thumbFile": "assets/thumbs/pixiv-150482901-p04.webp",
+      "creator": "Cirnumia"
     },
     {
       "id": "cirnumia-claugpt-distill",
@@ -6181,7 +6210,8 @@
       "thumbFiles": [
         "assets/thumbs/pixiv-150482901-p05.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-150482901-p05.webp"
+      "thumbFile": "assets/thumbs/pixiv-150482901-p05.webp",
+      "creator": "Cirnumia"
     },
     {
       "id": "cirnumia-deepgpt-distill",
@@ -6202,7 +6232,8 @@
       "thumbFiles": [
         "assets/thumbs/pixiv-150482901-p00.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-150482901-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-150482901-p00.webp",
+      "creator": "Cirnumia"
     },
     {
       "id": "cirnumia-cn-jk-glm-ds",
@@ -6223,7 +6254,8 @@
       "thumbFiles": [
         "assets/thumbs/pixiv-152253590-p05.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152253590-p05.webp"
+      "thumbFile": "assets/thumbs/pixiv-152253590-p05.webp",
+      "creator": "Cirnumia"
     },
     {
       "id": "pixiv-150396897",
@@ -6450,7 +6482,7 @@
       "thumbFile": "assets/thumbs/cp-claude-deepseek-chibi.webp",
       "caption": "极光StarrySkye 绘制的大肥鱼与小C Q版双人贴贴表情图。",
       "sourceLabel": "查看 Pixiv 原帖",
-      "sourceUrl": "https://www.pixiv.net/users/96366861/artworks"
+      "sourceUrl": "https://www.pixiv.net/artworks/152635407"
     },
     {
       "id": "meme-minimax-takeoff-5",

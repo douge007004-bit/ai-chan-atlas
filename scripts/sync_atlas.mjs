@@ -158,6 +158,10 @@ function syncOfflineWorkbench() {
     else counts.birefnet++;
   }
   report.counts = counts;
+  const serializedReport = JSON.stringify(report, null, 2) + "\n";
+  if (fs.readFileSync(reportPath, "utf8").replaceAll("\r\n", "\n") !== serializedReport) {
+    fs.writeFileSync(reportPath, serializedReport, "utf8");
+  }
   const template = fs.readFileSync(path.join(__dirname, "cutout-check.template.html"), "utf8");
   const marker = "/*__QA_PAYLOAD__*/{}";
   if (template.split(marker).length !== 2) throw new Error("点修台模板缺少唯一的 QA 数据位置");
@@ -230,8 +234,11 @@ async function main() {
   // 0. Prioritize manual refined cutouts from assets/cutouts-manual/
   const cutoutsJsonUpdated = await applyManualCutoutOverrides();
 
-  // 1. Reconcile cutoutFile & generate WebP thumbnails for every character variant
+  // 1. Reconcile cutoutFile, persist official-before-fanart order & generate WebP thumbnails
   for (const character of data.characters || []) {
+    if (Array.isArray(character.variants)) {
+      character.variants.sort((a, b) => Number(a.group === "fanart") - Number(b.group === "fanart"));
+    }
     for (const variant of character.variants || []) {
       const fileBase = path.basename(variant.file || "");
       if (cutoutsMap[fileBase]) {
