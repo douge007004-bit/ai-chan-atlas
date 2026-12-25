@@ -2538,9 +2538,9 @@
     let variantIndex = Number(params.get("variant")) - 1;
     // Older links used Azure as a temporary home for two Windows group pictures.
     if (character?.id === "azure" && !character.variants[variantIndex]) {
-      const post = [null, "1236832504051138582", "1281244437288058884"][variantIndex];
+      const file = [null, "assets/images/infra-group.png", "assets/images/groups/bilibili-1281244437288058884.webp"][variantIndex];
       const windows = state.charMap.get("windows");
-      const moved = post && windows?.variants.findIndex(v => v.sourceUrl?.endsWith("/" + post));
+      const moved = file && windows?.variants.findIndex(v => v.file === file);
       if (moved != null && moved >= 0) {
         character = windows;
         variantIndex = moved;
