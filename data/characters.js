@@ -9,7 +9,7 @@ window.ATLAS_DATA = {
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-24"
+    "updatedAt": "2026-12-26"
   },
   "characters": [
     {
@@ -1571,12 +1571,22 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
           "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
+        },
+        {
+          "label": "Gemini 初设 · 夜深人静",
+          "title": "夜深人静",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gemini-zip-early.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1285835473846009864",
+          "group": "fanart",
+          "cutoutFile": "assets/cutouts/gemini-zip-early.png",
+          "thumbFile": "assets/thumbs/gemini-zip-early.webp"
         }
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
-      "comparison": "初代哈基米以紫蓝渐变猫耳和四色星标为核心；元素分支按材质特性分化，Argon 着淡紫霓虹焊工装，Carbon 呈现黑钻光泽，Hydrogen 环绕蓝色原子轨道，Helium、Gluon 与 Titanium 则分别对应金色气球、三色胶子与银甲长剑。"
+      "comparison": "《夜深人静》中的 Gemini 初设扎着双丸子头，双眼都是紫色。初代哈基米保留了蓝紫渐变长发和四色星标，添了猫耳、猫尾，双眼也改成一粉一金。元素分支中，Argon 着淡紫霓虹焊工装，Carbon 呈现黑钻光泽，Hydrogen 环绕蓝色原子轨道，Helium、Gluon 与 Titanium 则分别对应金色气球、三色胶子与银甲长剑。"
     },
     {
       "id": "gemma",

@@ -664,6 +664,19 @@
       "height": 2048
     },
     {
+      "file": "gemini-zip-early.png",
+      "cutout": "assets/cutouts/gemini-zip-early.png",
+      "character": "Gemini 娘家族",
+      "label": "Gemini 初设 · 夜深人静",
+      "method": "birefnet-general+pymatting",
+      "cleaned_islands": 276,
+      "border_transparent_ratio": 0.9501724798773477,
+      "opaque_subject_ratio": 0.4505520697212067,
+      "transparent_ratio": 0.5375370546451144,
+      "width": 941,
+      "height": 1672
+    },
+    {
       "file": "gemini-zip-small.png",
       "cutout": "assets/cutouts/gemini-zip-small.png",
       "character": "Gemini 娘家族",
@@ -2600,8 +2613,8 @@
     }
   ],
   "counts": {
-    "total": 153,
-    "birefnet": 101,
+    "total": 154,
+    "birefnet": 102,
     "native": 40,
     "manual": 12,
     "failed": 0,
