@@ -24,19 +24,23 @@
     suppressUrlSync: false,
     modalTriggerEl: null,
     contributeTriggerEl: null,
-    lightboxTriggerEl: null
+    lightboxTriggerEl: null,
+    videoList: [],
+    videoIndex: 0,
+    activeVideoId: null,
+    videoTriggerEl: null
   };
 
   const COMIC_PROGRESS_STORAGE_KEY = "ai_girls_atlas_comic_progress_v1";
-  const VALID_VIEWS = new Set(["gallery", "couples", "lineage", "memes", "derivatives", "realistic3d", "comics"]);
-  const OPTIONAL_DATA_VIEWS = ["couples", "memes", "derivatives", "realistic3d", "comics"];
+  const VALID_VIEWS = new Set(["gallery", "couples", "lineage", "memes", "derivatives", "realistic3d", "comics", "videos"]);
+  const OPTIONAL_DATA_VIEWS = ["couples", "memes", "derivatives", "realistic3d", "comics", "videos"];
   const FAVORITES_KEY = "ai_girls_atlas_favorites_v1";
   const DENSITY_KEY = "ai_girls_atlas_density";
   const THEME_KEY = "ai_girls_atlas_theme";
   const CONTRIBUTE_TEMPLATE = [
     "【AI 娘图谱 · 投稿线索】",
     "- 角色名：",
-    "- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / AI 衍生文化 / 真人立体 / 同人漫画）",
+    "- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / AI 衍生文化 / 真人立体 / 同人漫画 / AI 娘视频）",
     "- 画师昵称：",
     "- 原始出处链接 sourceUrl：",
     "- 补充说明：（如是否纯白底单人立绘、授权协议、设定亮点或关联角色等）"
@@ -105,6 +109,14 @@
       summaryUnit: "部同人漫画",
       emptyTitle: "未找到匹配的同人漫画",
       emptyCopy: "请尝试其他关键词，或清除筛选查看全部作品。"
+    },
+    videos: {
+      key: "videos",
+      label: "AI 娘视频",
+      summaryUnit: "部视频",
+      hasStyleFilter: true,
+      emptyTitle: "未找到匹配的视频",
+      emptyCopy: "可以切换合集分类、筛选角色或清空关键词查看全部视频。"
     }
   };
 
@@ -133,6 +145,7 @@
     derivativesView: document.getElementById("derivativesView"),
     realistic3dView: document.getElementById("realistic3dView"),
     comicsView: document.getElementById("comicsView"),
+    videosView: document.getElementById("videosView"),
     emptyState: document.getElementById("emptyState"),
     resultsSummary: document.getElementById("resultsSummary"),
     resetFilters: document.getElementById("resetFilters"),
@@ -172,6 +185,19 @@
     contributeModal: document.getElementById("contributeModal"),
     closeContributeModal: document.getElementById("closeContributeModal"),
     copyContributeTemplateBtn: document.getElementById("copyContributeTemplateBtn"),
+    videoModal: document.getElementById("videoModal"),
+    videoModalTitle: document.getElementById("videoModalTitle"),
+    videoModalTag: document.getElementById("videoModalTag"),
+    videoModalMeta: document.getElementById("videoModalMeta"),
+    closeVideoModal: document.getElementById("closeVideoModal"),
+    videoPlayerFrame: document.getElementById("videoPlayerFrame"),
+    videoPlayerFallback: document.getElementById("videoPlayerFallback"),
+    videoFallbackLink: document.getElementById("videoFallbackLink"),
+    videoModalCaption: document.getElementById("videoModalCaption"),
+    videoModalMembers: document.getElementById("videoModalMembers"),
+    videoModalPrev: document.getElementById("videoModalPrev"),
+    videoModalNext: document.getElementById("videoModalNext"),
+    videoModalSource: document.getElementById("videoModalSource"),
     openLightbox: document.getElementById("openLightbox"),
     lightbox: document.getElementById("lightbox"),
     lightboxBgToggle: document.getElementById("lightboxBgToggle"),
@@ -341,7 +367,7 @@
   function syncUrlState(replace = false) {
     if (state.suppressUrlSync || !state.data) return;
     const url = new URL(location.href);
-    for (const key of ["view", "tab", "char", "comic", "cp", "page", "q", "category", "lineage",
+    for (const key of ["view", "tab", "char", "comic", "cp", "video", "page", "q", "category", "lineage",
       "mediaChar", "mediaStyle", "variant", "zoom", "bg", "media", "work", "saved"]) url.searchParams.delete(key);
     const params = new URLSearchParams();
     if (state.view !== "gallery") params.set("tab", state.view);
@@ -351,6 +377,7 @@
       if (index !== state.activeChar.leadIndex) params.set("variant", index + 1);
       if (state.bgMode === "original") params.set("bg", "original");
     }
+    if (state.activeVideoId) params.set("video", state.activeVideoId);
     if (state.lightboxComicId) params.set("comic", state.lightboxComicId);
     if (state.lightboxSource === "modal") params.set("zoom", "1");
     if (state.lightboxSource === "couple") params.set("cp", state.activeCoupleId);
@@ -489,6 +516,8 @@
         const pageCaptions = (item.pages || []).flatMap(p => [p.caption, p.creator]);
         item._searchIndex = [
           item.id || "",
+          item.bvid || "",
+          item.publishedAt || "",
           item.title || "",
           item.styleType || "",
           item.tag || "",
@@ -765,7 +794,8 @@
       const name = id => state.charMap.get(id).name;
       const chars = [...counts].sort(([a, n], [b, m]) => m - n || name(a).localeCompare(name(b), "zh-CN"));
       mediaStyleSelect.hidden = styles.size < 2;
-      mediaStyleSelect.replaceChildren(new Option(isCouplesView ? "全部组合类型" : "全部风格", "all"));
+      const styleAllLabel = isCouplesView ? "全部组合类型" : viewKey === "videos" ? "全部分类" : "全部风格";
+      mediaStyleSelect.replaceChildren(new Option(styleAllLabel, "all"));
       for (const [style, count] of styles) mediaStyleSelect.add(new Option(`${style}（${count}）`, style));
       mediaCharSelect.hidden = !chars.length;
       mediaCharSelect.replaceChildren(new Option("全部关联角色", "all"));
@@ -1072,6 +1102,202 @@
       caption.hidden = !caption.textContent;
 
       body.append(head, meta, caption, buildMediaFooter(item));
+      card.append(stage, body);
+      return card;
+    });
+  }
+
+  function formatVideoViews(views) {
+    const num = Number(views);
+    if (!Number.isFinite(num) || num <= 0) return "";
+    if (num >= 10000) return `${(num / 10000).toFixed(1).replace(/\.0$/, "")}万播放`;
+    return `${num} 播放`;
+  }
+
+  function formatVideoMetaLine(item) {
+    const parts = [];
+    if (item.creator) parts.push(`UP 主：${item.creator}`);
+    if (item.publishedAt) parts.push(item.publishedAt);
+    const viewsText = formatVideoViews(item.views);
+    if (viewsText) parts.push(viewsText);
+    if (item.duration) parts.push(`时长 ${item.duration}`);
+    return parts.join(" · ");
+  }
+
+  function buildBiliEmbedUrl(item) {
+    if (!item || !item.bvid) return "";
+    return `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(item.bvid)}&page=1&high_quality=1&danmaku=0&autoplay=0`;
+  }
+
+  function renderVideoModal() {
+    const item = state.videoList[state.videoIndex];
+    if (!item || !els.videoModal) return;
+    state.activeVideoId = item.id;
+    els.videoModalTitle.textContent = item.title;
+    els.videoModalTag.textContent = item.styleType || "AI 娘视频";
+    els.videoModalMeta.textContent = formatVideoMetaLine(item);
+    els.videoModalCaption.textContent = item.caption || "";
+    els.videoModalCaption.hidden = !els.videoModalCaption.textContent;
+
+    const cleanUrl = (item.sourceUrl || "").trim();
+    els.videoModalSource.href = cleanUrl || "#";
+    els.videoModalSource.hidden = !cleanUrl;
+    els.videoFallbackLink.href = cleanUrl || "#";
+
+    const isFileProto = window.location.protocol === "file:";
+    const embedUrl = buildBiliEmbedUrl(item);
+    if (!embedUrl || isFileProto) {
+      els.videoPlayerFrame.hidden = true;
+      els.videoPlayerFrame.src = "about:blank";
+      els.videoPlayerFallback.hidden = false;
+    } else {
+      els.videoPlayerFallback.hidden = true;
+      els.videoPlayerFrame.hidden = false;
+      els.videoPlayerFrame.title = `${item.title} · B 站视频播放器`;
+      els.videoPlayerFrame.src = embedUrl;
+    }
+
+    els.videoModalMembers.replaceChildren();
+    getMediaCharacterIds(item).forEach((cid) => {
+      const targetChar = state.charMap.get(cid);
+      if (!targetChar) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "member-jump";
+      const prefix = document.createElement("span");
+      prefix.textContent = "查看 ";
+      btn.append(prefix, targetChar.name);
+      btn.setAttribute("aria-label", "查看 " + targetChar.name);
+      btn.addEventListener("click", () => {
+        closeVideoModal(true);
+        openModal(targetChar);
+      });
+      els.videoModalMembers.appendChild(btn);
+    });
+
+    const multi = state.videoList.length > 1;
+    els.videoModalPrev.hidden = !multi;
+    els.videoModalNext.hidden = !multi;
+  }
+
+  function openVideoModal(list, index = 0) {
+    if (!els.videoModal || !Array.isArray(list) || !list.length) return;
+    if (els.videoModal.hidden && document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+      state.videoTriggerEl = document.activeElement;
+    }
+    state.videoList = list;
+    state.videoIndex = Math.max(0, Math.min(list.length - 1, index));
+    els.videoModal.hidden = false;
+    renderVideoModal();
+    syncDialogState();
+    syncUrlState();
+    els.closeVideoModal?.focus();
+  }
+
+  function stepVideoModal(delta) {
+    const len = state.videoList.length;
+    if (len <= 1) return;
+    state.videoIndex = (state.videoIndex + delta + len) % len;
+    renderVideoModal();
+    syncUrlState(true);
+  }
+
+  function closeVideoModal(skipFocus = false) {
+    if (!els.videoModal || els.videoModal.hidden) return;
+    els.videoModal.hidden = true;
+    els.videoPlayerFrame.src = "about:blank";
+    state.videoList = [];
+    state.videoIndex = 0;
+    state.activeVideoId = null;
+    syncDialogState();
+    syncUrlState();
+    const trigger = state.videoTriggerEl;
+    state.videoTriggerEl = null;
+    if (skipFocus || state.suppressUrlSync) return;
+    const target = trigger?.isConnected && trigger.getClientRects().length ? trigger
+      : !els.detailModal.hidden ? els.closeModal : document.querySelector("[data-view].is-active");
+    target?.focus({ preventScroll: true });
+  }
+
+  function renderVideos(items) {
+    reconcileCards(els.videosView, items, item => {
+      const card = document.createElement("article");
+      card.className = "media-card video-card";
+      card.id = `media-videos-${item.id}`;
+
+      const triggerPlay = () => {
+        const visible = getFilteredMediaItems("videos");
+        const idx = visible.indexOf(item);
+        openVideoModal(idx >= 0 ? visible : [item], Math.max(0, idx));
+      };
+
+      const stage = document.createElement("div");
+      stage.className = "video-cover-stage";
+      const img = document.createElement("img");
+      img.alt = `${item.title} 视频封面`;
+      img.loading = "lazy";
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `站内播放视频：${item.title}`);
+      applyImageFallback(img, item, false, true);
+      img.addEventListener("click", triggerPlay);
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerPlay();
+        }
+      });
+      stage.appendChild(img);
+
+      const playOverlay = document.createElement("span");
+      playOverlay.className = "video-play-overlay";
+      playOverlay.setAttribute("aria-hidden", "true");
+      playOverlay.appendChild(icon("play"));
+      stage.appendChild(playOverlay);
+
+      if (item.duration) {
+        const durBadge = document.createElement("span");
+        durBadge.className = "video-duration-badge";
+        durBadge.textContent = item.duration;
+        stage.appendChild(durBadge);
+      }
+
+      const body = document.createElement("div");
+      body.className = "media-body";
+
+      const head = document.createElement("div");
+      head.className = "media-head";
+      const h2 = document.createElement("h2");
+      h2.textContent = item.title;
+      const tag = document.createElement("span");
+      tag.className = "couple-tag";
+      tag.textContent = item.styleType || "AI 娘视频";
+      head.append(h2, tag);
+
+      const meta = document.createElement("p");
+      meta.className = "media-meta";
+      const metaParts = [];
+      if (item.creator) metaParts.push(item.creator);
+      if (item.publishedAt) metaParts.push(item.publishedAt);
+      const viewsText = formatVideoViews(item.views);
+      if (viewsText) metaParts.push(viewsText);
+      meta.textContent = metaParts.join(" · ");
+
+      const caption = document.createElement("p");
+      caption.className = "media-caption";
+      caption.textContent = item.caption || "";
+      caption.hidden = !caption.textContent;
+
+      const actionsRow = document.createElement("div");
+      actionsRow.className = "media-actions-row";
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "comic-read-btn video-play-btn";
+      playBtn.append(icon("play"), document.createTextNode(" 站内播放"));
+      playBtn.addEventListener("click", triggerPlay);
+      actionsRow.appendChild(playBtn);
+
+      body.append(head, meta, caption, actionsRow, buildMediaFooter(item));
       card.append(stage, body);
       return card;
     });
@@ -1435,7 +1661,7 @@
     els.densitySwitch.hidden = view !== "gallery";
     els.favoriteFilter.setAttribute("aria-pressed", String(state.favoritesOnly));
     els.mediaFilterBar.hidden = !meta && !isCouples;
-    els.searchInput.placeholder = isCouples ? "搜索 CP、角色或画师" : "搜索角色、画师或作品";
+    els.searchInput.placeholder = isCouples ? "搜索 CP、角色或画师" : view === "videos" ? "搜索视频标题、UP 主、角色或 BV 号" : "搜索角色、画师或作品";
     if (els.searchInput.value !== state.query) els.searchInput.value = state.query;
     if (meta || isCouples) renderMediaFilterBar(view);
     if (isCharacters) {
@@ -1460,6 +1686,7 @@
     else if (view === "lineage") renderLineage(filtered);
     else if (isCouples) renderCouples(filtered);
     else if (view === "comics") renderComics(filtered);
+    else if (view === "videos") renderVideos(filtered);
     else renderSimpleMediaView(els[view + "View"], filtered, view);
   }
 
@@ -1669,7 +1896,7 @@
     if (!els.modalMediaSection || !els.modalMediaList) return;
     els.modalMediaList.innerHTML = "";
 
-    const types = { comics: "漫画", memes: "表情包", couples: "CP 互动", derivatives: "衍生文化", realistic3d: "真人立体" };
+    const types = { videos: "视频", comics: "漫画", memes: "表情包", couples: "CP 互动", derivatives: "衍生文化", realistic3d: "真人立体" };
     const works = [];
     const byView = new Map();
     for (const [viewKey, label] of Object.entries(types)) {
@@ -1779,7 +2006,8 @@
       info.append(title, sub);
       card.append(thumbWrap, info);
       card.addEventListener("click", () => {
-        if (viewKey === "comics") openComicLightbox(item);
+        if (viewKey === "videos") openVideoModal(byView.get(viewKey), index);
+        else if (viewKey === "comics") openComicLightbox(item);
         else if (viewKey === "couples") openCoupleLightbox(item, 0);
         else if (item.images?.length > 1) openItemImagesLightbox(item, viewKey, 0);
         else openMediaLightbox(byView.get(viewKey), index, viewKey);
@@ -1848,14 +2076,17 @@
       }
     }
     if (character.videos && character.videos.length > 0) {
+      const videoByBv = new Map((state.data.videos || []).map(v => [v.bvid, v]));
       character.videos.forEach((url, idx) => {
         const cleanVideoUrl = (url || "").trim();
         if (!cleanVideoUrl) return;
+        const bvMatch = /BV[0-9A-Za-z]+/.exec(cleanVideoUrl);
+        const matchedVideo = bvMatch && videoByBv.get(bvMatch[0]);
         const a = document.createElement("a");
         a.href = cleanVideoUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = `相关 B站视频 ${idx + 1}`;
+        a.textContent = matchedVideo ? `▶ ${matchedVideo.title}` : `相关 B站视频 ${idx + 1}`;
         els.modalVideos.appendChild(a);
       });
     }
@@ -2203,15 +2434,15 @@
   }
 
   function activeDialog() {
-    return [els.lightbox, els.contributeModal, els.detailModal].find(dialog => !dialog.hidden);
+    return [els.lightbox, els.videoModal, els.contributeModal, els.detailModal].find(dialog => dialog && !dialog.hidden);
   }
 
   function syncDialogState() {
     const current = activeDialog();
     document.body.style.overflow = current ? "hidden" : "";
     for (const element of [els.header, document.querySelector("main"), document.querySelector("footer"),
-      els.backToTop, els.detailModal, els.contributeModal]) {
-      element.inert = Boolean(current && element !== current);
+      els.backToTop, els.detailModal, els.contributeModal, els.videoModal]) {
+      if (element) element.inert = Boolean(current && element !== current);
     }
   }
 
@@ -2257,6 +2488,7 @@
     els.brandHome.addEventListener("click", (e) => {
       e.preventDefault();
       if (!els.lightbox.hidden) closeLightbox();
+      if (els.videoModal && !els.videoModal.hidden) closeVideoModal();
       if (!els.detailModal.hidden) closeModal();
       if (els.contributeModal && !els.contributeModal.hidden) closeContributeModal();
       resetFilters();
@@ -2402,6 +2634,20 @@
         if (e.target === els.contributeModal) closeContributeModal();
       });
     }
+    if (els.closeVideoModal) {
+      els.closeVideoModal.addEventListener("click", () => closeVideoModal());
+    }
+    if (els.videoModal) {
+      els.videoModal.addEventListener("click", (e) => {
+        if (e.target === els.videoModal) closeVideoModal();
+      });
+    }
+    if (els.videoModalPrev) {
+      els.videoModalPrev.addEventListener("click", () => stepVideoModal(-1));
+    }
+    if (els.videoModalNext) {
+      els.videoModalNext.addEventListener("click", () => stepVideoModal(1));
+    }
     if (els.copyContributeTemplateBtn) {
       els.copyContributeTemplateBtn.addEventListener("click", async () => {
         const copied = await copyTextToClipboard(CONTRIBUTE_TEMPLATE);
@@ -2501,6 +2747,8 @@
       if (e.key === "Escape") {
         if (!els.lightbox.hidden) {
           closeLightbox();
+        } else if (els.videoModal && !els.videoModal.hidden) {
+          closeVideoModal();
         } else if (els.contributeModal && !els.contributeModal.hidden) {
           closeContributeModal();
         } else if (!els.detailModal.hidden) {
@@ -2514,6 +2762,11 @@
           if (state.lightboxItems.length > 1) {
             e.preventDefault();
             stepLightbox(delta);
+          }
+        } else if (els.videoModal && !els.videoModal.hidden) {
+          if (state.videoList.length > 1) {
+            e.preventDefault();
+            stepVideoModal(delta);
           }
         } else if (!els.detailModal.hidden && state.activeChar) {
           const len = state.activeVariants.length;
@@ -2548,14 +2801,16 @@
     }
     const comic = find(state.data.comics, "comic");
     const cp = find(state.data.couples, "cp");
+    const video = find(state.data.videos, "video");
     const page = Number(params.get("page"));
     const pageIndex = Number.isInteger(page) && page > 0 ? page - 1 : undefined;
     const tab = params.get("tab") || params.get("view") ||
-      (character ? "gallery" : comic ? "comics" : cp ? "couples" : "gallery");
+      (character ? "gallery" : video ? "videos" : comic ? "comics" : cp ? "couples" : "gallery");
     const scroll = history.state?.scroll;
     state.suppressUrlSync = true;
     try {
       if (!els.lightbox.hidden) closeLightbox();
+      if (els.videoModal && !els.videoModal.hidden) closeVideoModal(true);
       if (!els.detailModal.hidden) closeModal();
       state.query = params.get("q") || "";
       state.favoritesOnly = params.get("saved") === "1";
@@ -2568,7 +2823,11 @@
         mediaStyle: params.get("mediaStyle") || "all"
       });
       if (character) openModal(character, variantIndex, params.get("bg") === "original" ? "original" : "cutout");
-      if (comic) openComicLightbox(comic, pageIndex);
+      if (video) {
+        const videoList = getFilteredMediaItems("videos");
+        const vIdx = videoList.indexOf(video);
+        openVideoModal(vIdx >= 0 ? videoList : [video], Math.max(0, vIdx));
+      } else if (comic) openComicLightbox(comic, pageIndex);
       else if (cp && hash.has("cp")) openCoupleLightbox(cp, pageIndex);
       else if (character && params.has("zoom")) openModalLightbox();
       else if (params.has("work")) {
@@ -2690,7 +2949,8 @@
         ["memes", "表情包"],
         ["derivatives", "AI衍生文化"],
         ["realistic3d", "真人立体"],
-        ["comics", "同人漫画"]
+        ["comics", "同人漫画"],
+        ["videos", "部视频"]
       ];
       optionalFooterLabels.forEach(([key, suffix]) => {
         const count = (state.data[key] || []).length;

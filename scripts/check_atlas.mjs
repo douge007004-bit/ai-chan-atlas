@@ -42,7 +42,7 @@ function imagePair(source, thumb, where, folder) {
 function collectAssets(data) {
   if (!Array.isArray(data.characters) || !data.characters.length) throw new Error("缺少角色列表");
   const characterIds = new Set(data.characters.map(c => c.id));
-  for (const key of ["characters", "couples", "memes", "derivatives", "realistic3d", "comics"]) {
+  for (const key of ["characters", "couples", "memes", "derivatives", "realistic3d", "comics", "videos"]) {
     const list = data[key] ?? [];
     if (!Array.isArray(list)) throw new Error(`${key} 应为列表`);
     const ids = new Set();

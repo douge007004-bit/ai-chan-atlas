@@ -25,7 +25,7 @@ const GIT_AUTHOR = [
 ];
 
 const CSP_META =
-  '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; connect-src \'self\'; base-uri \'none\'; form-action \'none\'">';
+  '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; frame-src https://player.bilibili.com; connect-src \'self\'; base-uri \'none\'; form-action \'none\'">';
 
 const CODE_COPY_LIST = [
   "LICENSE",
@@ -93,6 +93,7 @@ function buildAtlasStatsTable(data) {
   const realistic3dCount = (data.realistic3d || []).length;
   const comics = data.comics || [];
   const comicPagesCount = comics.reduce((sum, c) => sum + ((c.pages && c.pages.length) || 0), 0);
+  const videosCount = (data.videos || []).length;
 
   return [
     STATS_START_MARKER,
@@ -105,6 +106,7 @@ function buildAtlasStatsTable(data) {
     `| AI 衍生文化 | **${derivativesCount}** 件 | 包括 FUMO 周边、桌宠、手办与角色空间 |`,
     `| 真人立体 | **${realistic3dCount}** 组 | 写实人像、Cosplay 与 3D 渲染作品 |`,
     `| 同人漫画 | **${comics.length}** 部 / **${comicPagesCount}** 页 | 支持分话阅读、键盘翻页与阅读进度记忆 |`,
+    `| AI 娘视频 | **${videosCount}** 部 | 收录 ZipZipPipe 合集、番外与联合共创等精选 B 站视频，支持站内播放与按角色筛选 |`,
     STATS_END_MARKER
   ].join("\n");
 }
@@ -167,7 +169,7 @@ function collectIndexedImages(data) {
       if (v.file) refs.add(v.file);
     }
   }
-  for (const key of ["couples", "memes", "derivatives", "realistic3d"]) {
+  for (const key of ["couples", "memes", "derivatives", "realistic3d", "videos"]) {
     for (const item of data[key] || []) {
       if (item.file) refs.add(item.file);
       for (const img of item.images || []) refs.add(img);

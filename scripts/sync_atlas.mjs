@@ -268,8 +268,8 @@ async function main() {
     }
   }
 
-  // 2b. Generate WebP thumbnails for memes, derivatives, realistic3d, and multi-page comics
-  for (const item of [...(data.memes || []), ...(data.derivatives || []), ...(data.realistic3d || [])]) {
+  // 2b. Generate WebP thumbnails for memes, derivatives, realistic3d, videos, and multi-page comics
+  for (const item of [...(data.memes || []), ...(data.derivatives || []), ...(data.realistic3d || []), ...(data.videos || [])]) {
     if (Array.isArray(item.images) && item.images.length > 0) {
       const thumbs = [];
       for (const imgPath of item.images) {
@@ -313,7 +313,7 @@ async function main() {
   const savedPct = totalSrcBytes > 0 ? ((1 - totalThumbBytes / totalSrcBytes) * 100).toFixed(1) : "0.0";
 
   console.log(
-    `SYNC COMPLETE: ${data.characters.length} characters, ${(data.couples || []).length} couples, ${(data.memes || []).length} memes, ${(data.derivatives || []).length} derivatives, ${(data.realistic3d || []).length} realistic3d, ${(data.comics || []).length} comics`
+    `SYNC COMPLETE: ${data.characters.length} characters, ${(data.couples || []).length} couples, ${(data.memes || []).length} memes, ${(data.derivatives || []).length} derivatives, ${(data.realistic3d || []).length} realistic3d, ${(data.comics || []).length} comics, ${(data.videos || []).length} videos`
   );
   console.log(`MANUAL OVERRIDES: ${manualOverwritten.length} overwritten${cutoutsJsonUpdated ? " (data/cutouts.json updated)" : ""}`);
   for (const item of manualOverwritten) {

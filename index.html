@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="x-dns-prefetch-control" content="off">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://player.bilibili.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://douge007004-bit.github.io/ai-chan-atlas/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="按角色、谱系、画师与作品名浏览 AI 娘角色档案、同框互动、表情包、衍生作品和同人漫画。">
+  <meta name="description" content="按角色、谱系、画师与作品名浏览 AI 娘角色档案、同框互动、表情包、衍生作品、同人漫画与精选视频。">
   <meta name="theme-color" content="#ffffff" id="themeColorMeta">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI 娘图谱">
   <meta property="og:title" content="AI 娘图谱 · 角色设定与作品索引">
-  <meta property="og:description" content="按角色、谱系、画师与作品名浏览 AI 娘角色档案、同框互动、表情包、衍生作品和同人漫画。">
+  <meta property="og:description" content="按角色、谱系、画师与作品名浏览 AI 娘角色档案、同框互动、表情包、衍生作品、同人漫画与精选视频。">
   <meta property="og:url" content="https://douge007004-bit.github.io/ai-chan-atlas/">
   <meta property="og:image" content="https://douge007004-bit.github.io/ai-chan-atlas/assets_webp/images/zip-group-national-day.webp">
   <meta property="og:image:width" content="2048">
   <meta property="og:image:height" content="1138">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI 娘图谱 · 角色设定与作品索引">
-  <meta name="twitter:description" content="按角色、谱系、画师与作品名浏览 AI 娘角色档案、同框互动、表情包、衍生作品和同人漫画。">
+  <meta name="twitter:description" content="按角色、谱系、画师与作品名浏览 AI 娘角色档案、同框互动、表情包、衍生作品、同人漫画与精选视频。">
   <meta name="twitter:image" content="https://douge007004-bit.github.io/ai-chan-atlas/assets_webp/images/zip-group-national-day.webp">
   <title>AI 娘图谱 · 角色设定与作品索引</title>
   <link rel="stylesheet" href="styles.css">
@@ -38,6 +38,7 @@
     <symbol id="i-compact" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M5 3v4m7-4v4m7-4v4M5 10v4m7-4v4m7-4v4M5 17v4m7-4v4m7-4v4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6.5 4.5 19.5 12 6.5 19.5" fill="currentColor" stroke="none"/></symbol>
   </svg>
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -58,6 +59,7 @@
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="derivatives" aria-label="AI衍生文化"><span>AI</span>衍生<span>文化</span></button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="realistic3d" aria-label="真人立体"><span>真人</span>立体</button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="comics" aria-label="同人漫画"><span>同人</span>漫画</button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="videos" aria-label="AI 娘视频"><span>AI </span>视频</button>
         </div>
         <a class="header-link" href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer">ZipZipPipe<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         <a class="header-link" href="https://github.com/douge007004-bit/ai-chan-atlas" target="_blank" rel="noopener noreferrer">项目仓库<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -141,6 +143,8 @@
     <section id="realistic3dView" class="media-grid realistic3d-grid" aria-label="真人与 3D 立体作品" hidden></section>
 
     <section id="comicsView" class="comics-grid" aria-label="同人漫画" hidden></section>
+
+    <section id="videosView" class="media-grid videos-grid" aria-label="AI 娘视频" hidden></section>
 
     <section id="emptyState" class="empty-state" hidden>
       <h2>未找到匹配的角色</h2>
@@ -272,7 +276,7 @@
           </div>
           <pre class="contribute-template-box" id="contributeTemplateBox">【AI 娘图谱 · 投稿线索】
 - 角色名：
-- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / AI 衍生文化 / 真人立体 / 同人漫画）
+- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / AI 衍生文化 / 真人立体 / 同人漫画 / AI 娘视频）
 - 画师昵称：
 - 原始出处链接 sourceUrl：
 - 补充说明：（如是否纯白底单人立绘、授权协议、设定亮点或关联角色等）</pre>
@@ -281,6 +285,39 @@
             <p class="contribute-note">本站仅作非商业社区整理与展示，投稿请优先提供原作者公开主页或开源仓库链接。</p>
           </div>
         </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="modal-panel video-modal-panel" id="videoModalPanel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title-row">
+            <h2 id="videoModalTitle" class="modal-title"></h2>
+            <span id="videoModalTag" class="couple-tag"></span>
+          </div>
+          <p id="videoModalMeta" class="modal-aliases"></p>
+        </div>
+        <button type="button" class="icon-close" id="closeVideoModal" aria-label="关闭视频播放">关闭</button>
+      </div>
+      <div class="video-modal-body">
+        <div class="video-player-stage" id="videoPlayerStage">
+          <iframe id="videoPlayerFrame" title="B 站视频播放器" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="video-player-fallback" id="videoPlayerFallback" hidden>
+            <p>当前为离线文件直接打开模式，浏览器限制加载外嵌播放器。请点击下方按钮前往 B 站原页观看，或通过本地服务预览。</p>
+            <a id="videoFallbackLink" class="comic-read-btn" href="#" target="_blank" rel="noopener noreferrer">前往 B 站观看</a>
+          </div>
+        </div>
+        <p id="videoModalCaption" class="video-modal-caption"></p>
+        <div class="video-modal-footer">
+          <div id="videoModalMembers" class="couple-members"></div>
+          <div class="video-modal-actions">
+            <button type="button" class="comic-restart-btn" id="videoModalPrev">‹ 上一部</button>
+            <button type="button" class="comic-restart-btn" id="videoModalNext">下一部 ›</button>
+            <a id="videoModalSource" class="comic-read-btn" href="#" target="_blank" rel="noopener noreferrer">前往 B 站观看</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>

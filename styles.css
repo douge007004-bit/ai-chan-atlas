@@ -227,7 +227,7 @@ html { scroll-padding-top: 82px; }
   border: 0;
   border-radius: 0;
   background: transparent;
-  gap: clamp(12px, 1.65vw, 26px);
+  gap: clamp(10px, 1.35vw, 22px);
   margin-right: auto;
 }
 .header-nav .segmented-item {
@@ -1767,6 +1767,169 @@ img[data-fallback-stage="placeholder"] { object-fit: contain !important; filter:
   gap: 24px;
 }
 
+.videos-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 22px;
+}
+
+.video-cover-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-cover-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 240ms var(--ease-out), filter 200ms var(--ease-out);
+}
+
+.video-card:hover .video-cover-stage img {
+  transform: scale(1.03);
+}
+
+.video-play-overlay {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  pointer-events: none;
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.video-play-overlay .icon {
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+}
+
+.video-card:hover .video-play-overlay {
+  transform: scale(1.08);
+  background: var(--accent);
+}
+
+.video-duration-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.video-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.video-play-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.video-modal-panel {
+  width: min(960px, 100%);
+}
+
+.video-modal-body {
+  padding: 18px 24px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.video-player-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1120;
+  border: 1px solid var(--line);
+}
+
+.video-player-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-player-fallback {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: #e2e8f0;
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+}
+
+.video-player-fallback p {
+  margin: 0;
+  max-width: 460px;
+  font-size: var(--text-sm);
+}
+
+.video-modal-caption {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-body);
+}
+
+.video-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.video-modal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.video-modal-actions a.comic-read-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.modal-panel a.comic-read-btn,
+.modal-panel a.comic-read-btn:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
 .media-card,
 .comic-card {
   display: flex;
@@ -2013,8 +2176,12 @@ img[data-fallback-stage="placeholder"] { object-fit: contain !important; filter:
 }
 
 @media (max-width: 640px) {
-  .comics-grid {
+  .comics-grid,
+  .videos-grid {
     grid-template-columns: 1fr;
+  }
+  .video-modal-body {
+    padding: 14px 16px 18px;
   }
 }
 
@@ -2291,7 +2458,7 @@ img.is-loading {
   .results-bar { gap: 0 6px; }
   .results-bar:has(#resetFilters:not([hidden])) .summary-detail { display: none; }
   .results-bar .text-action { min-height: 26px; }
-  .header-nav .segmented { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
+  .header-nav .segmented { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; }
   .header-nav .segmented-item { padding-inline: 0; }
   .header-nav .segmented-item span { display: none; }
   .header-nav .is-active::after { inset-inline: 18%; }
@@ -2324,6 +2491,7 @@ img.is-loading {
   .gallery-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .lightbox button, .lightbox select { touch-action: manipulation; }
   .gallery-grid, .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .videos-grid { grid-template-columns: 1fr; gap: 14px; }
   .gallery-grid .card-media { aspect-ratio: 1; }
   .card-body, .media-body, .couple-body { padding: 12px; }
   .card-title, .media-head h2 { font-size: .95rem; }
@@ -2397,6 +2565,8 @@ html[data-theme="dark"] .site-header.is-scrolled {
 }
 html[data-theme="dark"] .header-action-btn,
 html[data-theme="dark"] .comic-read-btn,
+html[data-theme="dark"] .modal-panel a.comic-read-btn,
+html[data-theme="dark"] .modal-panel a.comic-read-btn:hover,
 html[data-theme="dark"] .contribute-copy-btn,
 html[data-theme="dark"] .media-pill.is-active,
 html[data-theme="dark"] .modal-share-btn.is-copied {
@@ -2466,9 +2636,12 @@ html[data-theme="dark"] #variantGroups .is-active .tab-count {
 html[data-theme="dark"] .variant-btn.is-active {
   background: color-mix(in srgb, var(--char-accent) 18%, var(--surface));
 }
-html[data-theme="dark"] :is(.card-media, .comic-cover-stage, .media-stage, .couple-stage, .artwork-frame):has(img[data-fallback-stage="placeholder"]),
+html[data-theme="dark"] :is(.card-media, .comic-cover-stage, .video-cover-stage, .media-stage, .couple-stage, .artwork-frame):has(img[data-fallback-stage="placeholder"]),
 html[data-theme="dark"] .shared-work {
   background: linear-gradient(145deg, #162033, #1d2a42);
+}
+html[data-theme="dark"] .video-card:hover .video-play-overlay {
+  color: #0b1120;
 }
 html[data-theme="dark"] img.is-loading {
   background: linear-gradient(110deg, #1e293b80 25%, #33415590 45%, #1e293b80 65%) center / 210% 100%;

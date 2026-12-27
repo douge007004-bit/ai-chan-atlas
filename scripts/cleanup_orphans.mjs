@@ -52,7 +52,7 @@ function collectReferencedPaths(data) {
     for (const th of cp.thumbFiles || []) add(th);
   }
 
-  for (const key of ["memes", "derivatives", "realistic3d"]) {
+  for (const key of ["memes", "derivatives", "realistic3d", "videos"]) {
     for (const item of data[key] || []) {
       add(item.file);
       add(item.cutoutFile);
