@@ -1236,6 +1236,19 @@
       "height": 8192
     },
     {
+      "file": "kling-zip-portrait.png",
+      "cutout": "assets/cutouts/kling-zip-portrait.png",
+      "character": "可灵娘",
+      "label": "胶片巨剪 · ZipZipPipe 单人立绘",
+      "method": "native-rgba",
+      "cleaned_islands": 0,
+      "border_transparent_ratio": 1,
+      "opaque_subject_ratio": 0.4931356641981337,
+      "transparent_ratio": 0.49909930759006077,
+      "width": 1152,
+      "height": 2048
+    },
+    {
       "file": "ling-portrait.png",
       "cutout": "assets/cutouts/ling-portrait.png",
       "character": "蚂蚁百灵 Ling",
@@ -2613,9 +2626,9 @@
     }
   ],
   "counts": {
-    "total": 154,
+    "total": 155,
     "birefnet": 102,
-    "native": 40,
+    "native": 41,
     "manual": 12,
     "failed": 0,
     "skipped": 101

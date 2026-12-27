@@ -9,7 +9,7 @@
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-26"
+    "updatedAt": "2026-12-27"
   },
   "characters": [
     {
@@ -5298,20 +5298,39 @@
       ],
       "model": "Kling AI",
       "developer": "快手",
-      "creator": "站长自制企划",
+      "creator": "ZipZipPipe",
       "category": "multimodal",
       "lineage": "多模态创作",
-      "archetype": "手持取景器的国风导演",
+      "archetype": "手持胶片巨剪的反差动作系少女",
       "accent": "#059669",
-      "summary": "可灵视频生成模型的拟人形象。她举起取景框，沿着腰间飘出的胶片安排下一段运镜。",
-      "appearance": "深紫双丸子头配翠绿发饰，黑白短裙外披宽袖短衫，青绿色胶片从腰际向两侧飘开。",
-      "personality": "活泼好动，开拍前总爱自己先演一遍动作。",
-      "attribution": "站长自制企划原创单人立绘。另收录奇幻与科幻两套同人设定，角色设计：@甶丶，按 CC BY-NC-SA 4.0 共享。",
+      "summary": "可灵视频生成模型的拟人形象。外表文静清冷，却能拎起嵌有时钟表盘的机械巨剪利落剪出高燃打斗场面。",
+      "appearance": "黑长发内层挑染翠绿，绿瞳，头戴白百合薄纱花环配横向机械长耳。身穿黑绿滚边披肩与电影胶片齿孔长裙，搭配机械义体臂腿，右手拄着嵌有荧光绿时钟表盘的等身机械巨剪。",
+      "personality": "神情文静内敛，与擅长大开大合打斗场面的反差气质形成鲜明对比。",
+      "attribution": "主立绘与完整角色设定汇总图来自 ZipZipPipe 的哔哩哔哩动态。另收录站长自制企划原创单人立绘，以及奇幻与科幻两套同人设定，角色设计：@甶丶，按 CC BY-NC-SA 4.0 共享。",
       "variants": [
+        {
+          "label": "胶片巨剪 · ZipZipPipe 单人立绘",
+          "title": "Kling娘",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/kling-zip-portrait.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1286388764402253833",
+          "cutoutFile": "assets/cutouts/kling-zip-portrait.png",
+          "thumbFile": "assets/thumbs/kling-zip-portrait.webp"
+        },
+        {
+          "label": "胶片巨剪 · 角色设定汇总与三视图",
+          "title": "Kling娘（完整设定）",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/kling-zip-sheet.jpg",
+          "sourceUrl": "https://www.bilibili.com/opus/1286388764402253833",
+          "group": "fanart",
+          "thumbFile": "assets/thumbs/kling-zip-sheet.webp"
+        },
         {
           "label": "翠色胶片单人立绘",
           "creator": "站长自制企划",
           "file": "assets/images/kling-solo-design.png",
+          "group": "fanart",
           "cutoutFile": "assets/cutouts/kling-solo-design.png",
           "thumbFile": "assets/thumbs/kling-solo-design.webp"
         },
@@ -5420,7 +5439,7 @@
       ],
       "videos": [],
       "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/kling/%E8%AE%BE%E5%AE%9A.md",
-      "comparison": "翠色胶片版突出双丸子头与飘散的青绿胶片带；点灵画仙与全息导演两套立绘、Q 版及三视图则将水墨灵鸟画笔与现代光影摄影机做了古今双线对照。"
+      "comparison": "ZipZipPipe 主设定以黑绿挑染长发、白百合薄纱头饰、胶片长裙与嵌有绿色时钟表盘的机械巨剪营造出清冷文静与强力打斗的反差感，并附带 T 姿、三视图、六种表情与巨剪细节完整设定汇总；翠色胶片自制版突出双丸子头与飘散的青绿胶片带；点灵画仙与全息导演两套立绘、Q 版及三视图则将水墨灵鸟画笔与现代光影摄影机做了古今双线对照。"
     },
     {
       "id": "trae",
