@@ -1,16 +1,28 @@
 (function () {
+  const ZZP_RE = /zipzippipe/i;
+  const FUZHU_RE = /甶丶/;
+
   const state = {
     data: null,
     charMap: new Map(),
     cutoutMap: new Map(),
-    view: "gallery",
+    zzpMilestones: [],
+    combinedDerivatives: [],
+    view: "hub",
+    hubSection: "overview",
+    origin: "all",
     category: "all",
     lineage: "all",
+    galleryMode: "standard",
     query: "",
     favorites: new Set(),
     favoritesOnly: false,
     mediaChar: "all",
     mediaStyle: "all",
+    mediaOrigin: "all",
+    mediaSort: "latest",
+    videoSpotlightMode: "latest",
+    expandedGroups: new Set(),
     activeChar: null,
     activeVariantIndex: 0,
     activeVariants: [],
@@ -32,19 +44,124 @@
   };
 
   const COMIC_PROGRESS_STORAGE_KEY = "ai_girls_atlas_comic_progress_v1";
-  const VALID_VIEWS = new Set(["gallery", "couples", "lineage", "memes", "derivatives", "realistic3d", "comics", "videos"]);
-  const OPTIONAL_DATA_VIEWS = ["couples", "memes", "derivatives", "realistic3d", "comics", "videos"];
+  const VALID_VIEWS = new Set(["hub", "gallery", "couples", "videos", "memes", "comics", "derivatives"]);
+  const HUB_SECTIONS = new Set(["overview", "characters", "groups", "videos", "extras"]);
   const FAVORITES_KEY = "ai_girls_atlas_favorites_v1";
   const DENSITY_KEY = "ai_girls_atlas_density";
   const THEME_KEY = "ai_girls_atlas_theme";
   const CONTRIBUTE_TEMPLATE = [
     "【AI 娘图谱 · 投稿线索】",
     "- 角色名：",
-    "- 目标分区：（图鉴立绘 / CP 互动 / 表情包 / AI 衍生文化 / 真人立体 / 同人漫画 / AI 娘视频）",
-    "- 画师昵称：",
+    "- 目标分区：（原设中心 / 角色图鉴 / CP 群像 / AI 视频 / 表情包 / 同人漫画 / 衍生立体）",
+    "- 画师或 UP 主昵称：",
     "- 原始出处链接 sourceUrl：",
     "- 补充说明：（如是否纯白底单人立绘、授权协议、设定亮点或关联角色等）"
   ].join("\n");
+
+  const CATEGORY_LABELS = {
+    "core-llm": "核心大模型",
+    "multimodal": "多模态与垂直",
+    "dev-tools": "开发工具与生态"
+  };
+
+  const ORIGIN_LABELS = {
+    zipzippipe: "ZipZipPipe 原设体系",
+    fuzhu: "@甶丶 独立角色设计",
+    community: "社区与开源扩展角色"
+  };
+
+  const ORIGIN_DESCS = {
+    zipzippipe: "中文 AI 娘矩阵的核心视觉原型，涵盖主流大模型、多模态与开发工具拟人设定。",
+    fuzhu: "画师 @甶丶 创作的独立 AI 娘原设，多配有奇幻/科幻双造型与完整三视图。",
+    community: "官方拟人、开源项目与社区画师补充的生态角色。"
+  };
+
+  const COUPLE_ORDER = [
+    "ZipZipPipe 贺图与原设",
+    "画师双人 CP",
+    "家族多形态对照",
+    "多人联动群像"
+  ];
+
+  const VIDEO_ORDER = [
+    "合集·AI娘们",
+    "ZipZipPipe 番外与剧场",
+    "ZipZipPipe 联合共创",
+    "社区精选剧场"
+  ];
+
+  const MEME_ORDER = [
+    "Q 版表情与贴纸",
+    "名场面与 B 站梗图",
+    "正圆头像与徽章",
+    "漫画截帧与海外梗"
+  ];
+
+  const COMIC_ORDER = [
+    "长篇连载与校园群像",
+    "双人互动与剧情短漫",
+    "四格与玩梗短漫"
+  ];
+
+  const DERIVATIVE_ORDER = [
+    "FUMO 与实物周边",
+    "精致手办",
+    "角色空间",
+    "真人写实定妆"
+  ];
+
+  const VIEW_META = {
+    hub: {
+      title: "ZipZipPipe 原设中心",
+      lead: "以 ZipZipPipe 拟人原设与系列视频为原点，串联全站角色档案与社区二创。",
+      searchPlaceholder: "全站搜索角色、画师、视频或作品"
+    },
+    gallery: {
+      title: "角色图鉴",
+      lead: "按原设画师、模型领域与谱系分层陈列，默认优先展示 ZipZipPipe 原设体系。",
+      searchPlaceholder: "搜索角色名、别称、模型、画师或谱系"
+    },
+    couples: {
+      title: "CP 与群像",
+      lead: "按 ZipZipPipe 贺图原设、画师双人 CP、家族对照与多人联动群像分节整理。",
+      summaryUnit: "组 CP 与群像",
+      searchPlaceholder: "搜索 CP、角色、群像主题或画师",
+      emptyTitle: "未找到匹配的 CP 或群像",
+      emptyCopy: "可以切换分类标签、选择其他角色或清除关键词查看全部作品。"
+    },
+    videos: {
+      title: "AI 娘视频剧场",
+      lead: "收录 ZipZipPipe 合集、番外剧场、联合共创与社区短片，支持站内播放与切集。",
+      summaryUnit: "部视频",
+      searchPlaceholder: "搜索视频标题、UP 主、角色或 BV 号",
+      emptyTitle: "未找到匹配的视频",
+      emptyCopy: "可以切换视频合集、选择角色或清空关键词查看全部视频。"
+    },
+    memes: {
+      title: "表情包与梗图",
+      lead: "归整为 Q 版表情、名场面梗图、正圆头像与漫画截帧四类，优先呈现 ZipZipPipe 原画。",
+      summaryUnit: "组表情包",
+      searchPlaceholder: "搜索表情包标题、角色、画师或梗关键词",
+      emptyTitle: "未找到匹配的表情包",
+      emptyCopy: "可以切换表情分类、调整来源或清除关键词查看全部作品。"
+    },
+    comics: {
+      title: "同人漫画",
+      lead: "按长篇连载、双人剧情短漫与四格玩梗分类，内置分话阅读器与阅读进度记忆。",
+      summaryUnit: "部同人漫画",
+      searchPlaceholder: "搜索漫画标题、角色或画师",
+      emptyTitle: "未找到匹配的同人漫画",
+      emptyCopy: "可以切换漫画分类或清除关键词查看全部同人漫画。"
+    },
+    derivatives: {
+      title: "衍生周边与真人立体",
+      lead: "汇集 FUMO 玩偶、实物立牌、手办、角色空间与真人写实定妆作品。",
+      summaryUnit: "件衍生与立体作品",
+      searchPlaceholder: "搜索周边、手办、角色空间或写实定妆",
+      emptyTitle: "未找到匹配的衍生或立体作品",
+      emptyCopy: "可以切换衍生分类、筛选角色或清空关键词查看全部作品。"
+    }
+  };
 
   let toastEl = null;
   let toastTimer = null;
@@ -79,46 +196,6 @@
   }
 
   const publicEdition = Boolean(document.querySelector('meta[name="atlas-edition"][content="public"]'));
-  const MEDIA_VIEWS = {
-    memes: {
-      key: "memes",
-      label: "表情包",
-      summaryUnit: "组表情包",
-      emptyTitle: "未找到匹配的表情包",
-      emptyCopy: "请尝试其他关键词，或清除筛选查看全部作品。"
-    },
-    derivatives: {
-      key: "derivatives",
-      label: "AI衍生文化",
-      summaryUnit: "件 AI 衍生文化作品",
-      hasStyleFilter: true,
-      emptyTitle: "未找到匹配的 AI 衍生文化作品",
-      emptyCopy: "可以切换风格标签、筛选角色或清空关键词查看全部衍生周边。"
-    },
-    realistic3d: {
-      key: "realistic3d",
-      label: "真人立体",
-      summaryUnit: "组真人立体作品",
-      hasStyleFilter: true,
-      emptyTitle: "未找到匹配的真人立体作品",
-      emptyCopy: "请尝试其他关键词，或清除筛选查看全部作品。"
-    },
-    comics: {
-      key: "comics",
-      label: "同人漫画",
-      summaryUnit: "部同人漫画",
-      emptyTitle: "未找到匹配的同人漫画",
-      emptyCopy: "请尝试其他关键词，或清除筛选查看全部作品。"
-    },
-    videos: {
-      key: "videos",
-      label: "AI 娘视频",
-      summaryUnit: "部视频",
-      hasStyleFilter: true,
-      emptyTitle: "未找到匹配的视频",
-      emptyCopy: "可以切换合集分类、筛选角色或清空关键词查看全部视频。"
-    }
-  };
 
   const els = {
     header: document.getElementById("siteHeader"),
@@ -126,24 +203,30 @@
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeToggleIcon: document.getElementById("themeToggleIcon"),
     themeColorMeta: document.getElementById("themeColorMeta"),
-    zzpSpecialLink: document.getElementById("zzpSpecialLink"),
     openContributeBtn: document.getElementById("openContributeBtn"),
+    hubToolbar: document.getElementById("hubToolbar"),
+    hubTabs: document.getElementById("hubTabs"),
     filterToolbar: document.getElementById("filterToolbar"),
-    categoryTabs: document.getElementById("categoryTabs"),
+    originTabs: document.getElementById("originTabs"),
+    categorySelect: document.getElementById("categorySelect"),
     mediaFilterBar: document.getElementById("mediaFilterBar"),
+    mediaCategoryTabs: document.getElementById("mediaCategoryTabs"),
+    mediaOriginSelect: document.getElementById("mediaOriginSelect"),
+    mediaSortSelect: document.getElementById("mediaSortSelect"),
+    mediaPillsStack: document.getElementById("mediaPillsStack"),
+    mediaCharPills: document.getElementById("mediaCharPills"),
+    mediaCharSelect: document.getElementById("mediaCharSelect"),
     pageTitle: document.getElementById("pageTitle"),
+    pageLead: document.getElementById("pageLead"),
     favoriteFilter: document.getElementById("favoriteFilter"),
     modalFavorite: document.getElementById("modalFavorite"),
     densitySwitch: document.getElementById("densitySwitch"),
-    mediaStyleSelect: document.getElementById("mediaStyleSelect"),
-    mediaCharPills: document.getElementById("mediaCharPills"),
-    mediaCharSelect: document.getElementById("mediaCharSelect"),
+    hubView: document.getElementById("hubView"),
     galleryView: document.getElementById("galleryView"),
     couplesView: document.getElementById("couplesView"),
     lineageView: document.getElementById("lineageView"),
     memesView: document.getElementById("memesView"),
     derivativesView: document.getElementById("derivativesView"),
-    realistic3dView: document.getElementById("realistic3dView"),
     comicsView: document.getElementById("comicsView"),
     videosView: document.getElementById("videosView"),
     emptyState: document.getElementById("emptyState"),
@@ -187,7 +270,7 @@
     copyContributeTemplateBtn: document.getElementById("copyContributeTemplateBtn"),
     videoModal: document.getElementById("videoModal"),
     videoModalTitle: document.getElementById("videoModalTitle"),
-    videoModalTag: document.getElementById("videoModalTag"),
+    videoModalCounter: document.getElementById("videoModalCounter"),
     videoModalMeta: document.getElementById("videoModalMeta"),
     closeVideoModal: document.getElementById("closeVideoModal"),
     videoPlayerFrame: document.getElementById("videoPlayerFrame"),
@@ -248,15 +331,9 @@
         chain.push({ stage, src: rawSrc });
       }
     }
-    if (preferThumb && variant.thumbFile) {
-      pushAsset("thumb", variant.thumbFile);
-    }
-    if (preferCutout && variant.cutoutFile) {
-      pushAsset("cutout", variant.cutoutFile);
-    }
-    if (variant.file) {
-      pushAsset("file", variant.file);
-    }
+    if (preferThumb && variant.thumbFile) pushAsset("thumb", variant.thumbFile);
+    if (preferCutout && variant.cutoutFile) pushAsset("cutout", variant.cutoutFile);
+    if (variant.file) pushAsset("file", variant.file);
     if (!publicEdition && localEnv && variant.remoteUrl && /^https:\/\//i.test(variant.remoteUrl)) {
       chain.push({ stage: "remoteUrl", src: variant.remoteUrl });
     }
@@ -278,7 +355,7 @@
       img.classList.remove("is-loading");
       if (img === els.lightboxImage) sizeReaderImage();
       if (!preferThumb && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        img.animate([{ opacity: 0.68 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+        img.animate([{ opacity: 0.72 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
       }
     };
     const chain = buildFallbackChain(variant, preferCutout, preferThumb);
@@ -303,7 +380,6 @@
   }
 
   function applyPathFallback(img, src, thumbFile = null) {
-    // Reuse the actual original instead of guessing a PNG/JPG fallback for a cutout.
     const variant = state.cutoutMap.get(src) || { file: src };
     applyImageFallback(img, { ...variant, thumbFile }, true, Boolean(thumbFile));
   }
@@ -362,19 +438,424 @@
     }
   }
 
-  // View and dialog changes are history entries. Scrubbing a comic only updates its entry.
+  // ---- Origin & category classification ----
+
+  function isZzpVariant(v) {
+    return Boolean(
+      v && (
+        ZZP_RE.test(v.creator || "") ||
+        ZZP_RE.test(v.label || "") ||
+        /(?:^|\/)(?:zip-|meme-zip-|r3d-zip-)/.test(v.file || "") ||
+        (v.sourceUrl && /space\.bilibili\.com\/4168597|pixiv\.net\/artworks\/(?:148186519|150718881|149894575)/i.test(v.sourceUrl))
+      )
+    );
+  }
+
+  function getCharacterOriginGroup(c) {
+    if (ZZP_RE.test(c.creator || "")) return "zipzippipe";
+    if (FUZHU_RE.test(c.creator || "")) return "fuzhu";
+    return "community";
+  }
+
+  function isZzpWork(item) {
+    return Boolean(item && ZZP_RE.test(item.creator || ""));
+  }
+
+  function isOriginalSiteCreator(creator) {
+    return typeof creator === "string" && /(站长自制|本站)/.test(creator);
+  }
+
+  function classifyCouple(cp) {
+    const cr = cp.creator || "";
+    const members = cp.members || [];
+    if (/衍生绘制/.test(cr) || members.length === 1) return "家族多形态对照";
+    if (ZZP_RE.test(cr)) return "ZipZipPipe 贺图与原设";
+    if (members.length >= 3) return "多人联动群像";
+    return "画师双人 CP";
+  }
+
+  function classifyMeme(item) {
+    const t = item.tag || "";
+    if (/头像/.test(t)) return "正圆头像与徽章";
+    if (/漫画|海外/.test(t)) return "漫画截帧与海外梗";
+    if (/名场面|B站梗图|群聊梗图|日常吐槽|画师原图|Q版梗图|^梗图$/.test(t)) return "名场面与 B 站梗图";
+    return "Q 版表情与贴纸";
+  }
+
+  function classifyComic(item) {
+    const t = item.tag || "";
+    const pages = (item.pages || []).length;
+    if (/长篇|校园|连载|系列|画集/.test(t) || pages >= 12) return "长篇连载与校园群像";
+    if (/海外|四格|搞笑|玩梗/.test(t)) return "四格与玩梗短漫";
+    return "双人互动与剧情短漫";
+  }
+
+  function classifyDerivative(item) {
+    if (item._sourceSection === "realistic3d" || item.styleType === "写实人像") return "真人写实定妆";
+    const s = item.styleType || "";
+    if (s === "精致手办") return "精致手办";
+    if (s === "角色空间") return "角色空间";
+    return "FUMO 与实物周边";
+  }
+
+  function classifyVideo(item) {
+    return item.styleType || "AI 娘视频";
+  }
+
+  function getItemCategory(viewKey, item) {
+    if (viewKey === "couples") return classifyCouple(item);
+    if (viewKey === "memes") return classifyMeme(item);
+    if (viewKey === "comics") return classifyComic(item);
+    if (viewKey === "derivatives") return classifyDerivative(item);
+    if (viewKey === "videos") return classifyVideo(item);
+    return "";
+  }
+
+  function getCategoryOrder(viewKey) {
+    if (viewKey === "couples") return COUPLE_ORDER;
+    if (viewKey === "memes") return MEME_ORDER;
+    if (viewKey === "comics") return COMIC_ORDER;
+    if (viewKey === "derivatives") return DERIVATIVE_ORDER;
+    if (viewKey === "videos") return VIDEO_ORDER;
+    return [];
+  }
+
+  function collectZzpMilestones(characters) {
+    const map = new Map();
+    const milestoneRe = /(?:zip-group|opencode-group|infra-group|mistral-group|ernie-fable-group|generative-group|gemini-family\.png|bilibili-1281244437288058884|qwen-zip-60000|deepseek-zip-qixi|glm-zip-53\.png|vera-agent\.png)/i;
+    for (const c of characters) {
+      for (const v of c.variants || []) {
+        if (!v.file) continue;
+        const isFuzhuFamily = /fuzhu-family|family-12-group/i.test(v.file) || /衍生绘制/.test(v.creator || "");
+        if (isFuzhuFamily) continue;
+        const matched = milestoneRe.test(v.file) || (/贺图|合影/.test(v.label || "") && ZZP_RE.test(v.creator || ""));
+        if (!matched) continue;
+        if (!map.has(v.file)) {
+          const score = extractMilestoneScore(v.label || "", v.file);
+          map.set(v.file, {
+            id: "milestone-" + v.file.split("/").pop().replace(/\.[^.]+$/, ""),
+            file: v.file,
+            thumbFile: v.thumbFile,
+            title: v.label || "ZipZipPipe 贺图",
+            creator: v.creator || "ZipZipPipe",
+            sourceUrl: v.originalSource || v.sourceUrl || "",
+            characters: [],
+            score
+          });
+        }
+        const entry = map.get(v.file);
+        if (!entry.characters.includes(c.id)) entry.characters.push(c.id);
+      }
+    }
+    return [...map.values()].sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "zh-CN"));
+  }
+
+  function extractMilestoneScore(label, file) {
+    const text = `${label} ${file}`;
+    const wan = /([0-9]+(?:\.[0-9]+)?)\s*万/.exec(text);
+    if (wan) return Math.round(parseFloat(wan[1]) * 10000);
+    if (/万粉/.test(text)) return 10000;
+    const num = /(\d{4,5})\s*(?:粉|贺图)/.exec(text) || /zip-group-(\d{4,5})/.exec(text);
+    if (num) return Number(num[1]);
+    if (/国庆/.test(text)) return 99900;
+    if (/中秋/.test(text)) return 99800;
+    if (/七夕/.test(text)) return 99700;
+    return 500;
+  }
+
+  function buildCombinedDerivatives(data) {
+    const deriv = (data.derivatives || []).map(item => ({
+      ...item,
+      _sourceSection: "derivatives"
+    }));
+    const r3d = (data.realistic3d || []).map(item => ({
+      ...item,
+      _sourceSection: "realistic3d"
+    }));
+    // Place ZipZipPipe originals first within each bucket.
+    const sortZzpFirst = list => [...list].sort((a, b) => Number(isZzpWork(b)) - Number(isZzpWork(a)));
+    return [...sortZzpFirst(deriv), ...sortZzpFirst(r3d)];
+  }
+
+  function getMediaCharacterIds(item) {
+    return [...new Set([
+      ...(item.characters || []),
+      ...(item.members || []),
+      ...(item.pages || []).flatMap(page => page.characters || [])
+    ])];
+  }
+
+  function postKey(item) {
+    const url = (item.sourceUrl || "").trim().replace(/\/$/, "");
+    if (/^https?:\/\/(?:www\.)?(?:github\.com\/|pixiv\.net\/users\/)/i.test(url)) return "";
+    return url;
+  }
+
+  function imagePaths(item) {
+    return [item.file, item.cutoutFile, item.thumbFile].filter(Boolean);
+  }
+
+  function prepareCharacter(character) {
+    const seen = new Set();
+    const variants = (character.variants || []).filter(v => {
+      if (v.file && seen.has(v.file)) return false;
+      if (v.file) seen.add(v.file);
+      return true;
+    });
+    // Keep official standard portraits ahead of fanart, preserving lead index stability.
+    variants.sort((a, b) => Number(a.group === "fanart") - Number(b.group === "fanart"));
+    const leadIndex = Math.max(0, variants.findIndex(v => isBundled(v.file)));
+    const labels = [...new Set(variants.map(v => v.label))];
+    const summary = character.summary || labels.slice(0, 3).join(" · ") + (labels.length > 3 ? " …" : "");
+    return {
+      ...character,
+      originGroup: getCharacterOriginGroup(character),
+      hasZzpArt: ZZP_RE.test(character.creator || "") || variants.some(isZzpVariant),
+      summary,
+      variants,
+      lead: variants[leadIndex],
+      leadIndex
+    };
+  }
+
+  function distinctArt(characters) {
+    return [...new Map(characters.flatMap(c => c.variants.map(v => [v.file, v]))).values()];
+  }
+
+  function artCount(variants) {
+    return variants.length + (variants.every(v => isBundled(v.file)) ? " 张" : " 条");
+  }
+
+  function normalizeTerm(value) {
+    return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\s_\-·]+/g, "");
+  }
+
+  function searchWords() {
+    return state.query.trim().split(/\s+/).map(normalizeTerm).filter(Boolean);
+  }
+
+  function buildSearchIndexes(data) {
+    const characters = data.characters || [];
+    state.charMap = new Map(characters.map((c) => [c.id, c]));
+
+    characters.forEach((c) => {
+      c._searchIndex = [
+        c.id,
+        c.name,
+        c.model,
+        c.developer,
+        c.creator || "",
+        ORIGIN_LABELS[c.originGroup] || "",
+        CATEGORY_LABELS[c.category] || "",
+        c.lineage,
+        c.archetype,
+        c.summary,
+        c.appearance,
+        c.comparison,
+        c.personality,
+        ...(c.aliases || []),
+        ...(c.variants || []).flatMap(v => [v.label, v.creator, ...(v.additionalSources || []).map(s => s.creator)])
+      ].map(normalizeTerm).join(" ");
+    });
+
+    (data.couples || []).forEach((cp) => {
+      const memberNames = getMediaCharacterIds(cp)
+        .map((id) => state.charMap.get(id))
+        .filter(Boolean)
+        .flatMap((c) => [c.id, c.name, c.model, ...(c.aliases || [])]);
+      cp._searchIndex = [
+        cp.id || "",
+        cp.title || "",
+        cp.subtitle || "",
+        cp.tag || "",
+        classifyCouple(cp),
+        cp.description || "",
+        cp.creator || "",
+        cp.sourceLabel || "",
+        ...memberNames
+      ].map(normalizeTerm).join(" ");
+    });
+
+    for (const viewKey of ["memes", "derivatives", "realistic3d", "comics", "videos"]) {
+      (data[viewKey] || []).forEach((item) => {
+        const charNames = getMediaCharacterIds(item)
+          .map((id) => state.charMap.get(id))
+          .filter(Boolean)
+          .flatMap((c) => [c.id, c.name, c.model, ...(c.aliases || [])]);
+        const pageCaptions = (item.pages || []).flatMap(p => [p.caption, p.creator]);
+        const normalizedCat = viewKey === "realistic3d"
+          ? "真人写实定妆"
+          : getItemCategory(viewKey, item);
+        item._searchIndex = [
+          item.id || "",
+          item.bvid || "",
+          item.publishedAt || "",
+          item.title || "",
+          item.styleType || "",
+          item.tag || "",
+          item.medium || "",
+          normalizedCat,
+          item.creator || "",
+          item.caption || "",
+          item.summary || "",
+          ...charNames,
+          ...(item.imageLabels || []),
+          ...pageCaptions
+        ].map(normalizeTerm).join(" ");
+      });
+    }
+
+    for (const key of ["couples", "memes", "derivatives", "realistic3d", "comics", "videos"]) {
+      for (const work of data[key] || []) {
+        const terms = [
+          work.title,
+          work.creator,
+          ...(work.imageLabels || []),
+          ...(work.pages || []).map(p => p.creator)
+        ].map(normalizeTerm).join(" ");
+        for (const id of getMediaCharacterIds(work)) {
+          const character = state.charMap.get(id);
+          if (character) character._searchIndex += " " + terms;
+        }
+      }
+    }
+  }
+
+  function matchesSearch(item, words) {
+    return words.every(word => (item._searchIndex || "").includes(word));
+  }
+
+  function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(svg.namespaceURI, "use");
+    use.setAttribute("href", "#i-" + name);
+    svg.append(use);
+    return svg;
+  }
+
+  // ---- Theme & preferences ----
+
+  function setTheme(mode) {
+    const isDark = mode === "dark";
+    if (isDark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    if (els.themeColorMeta) {
+      els.themeColorMeta.setAttribute("content", isDark ? "#0b101b" : "#f7f8fb");
+    }
+    if (els.themeToggleBtn) {
+      els.themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      const label = isDark ? "切换浅色模式" : "切换深色模式";
+      els.themeToggleBtn.setAttribute("aria-label", label);
+      els.themeToggleBtn.title = label;
+    }
+    if (els.themeToggleIcon) {
+      els.themeToggleIcon.setAttribute("href", isDark ? "#i-sun" : "#i-moon");
+    }
+  }
+
+  function restoreEarlyTheme() {
+    try {
+      setTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
+    } catch {
+      setTheme("light");
+    }
+  }
+
+  function setGalleryMode(mode) {
+    const resolved = ["standard", "compact", "lineage"].includes(mode) ? mode : "standard";
+    state.galleryMode = resolved;
+    for (const button of els.densitySwitch.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.density === resolved));
+    }
+  }
+
+  function restorePreferences() {
+    try {
+      const savedDensity = localStorage.getItem(DENSITY_KEY);
+      if (savedDensity === "compact" || savedDensity === "standard") {
+        setGalleryMode(savedDensity);
+      }
+      const ids = JSON.parse(localStorage.getItem(FAVORITES_KEY));
+      if (Array.isArray(ids)) state.favorites = new Set(ids.filter(id => state.charMap.has(id)));
+    } catch {
+      /* Browsing still works without storage. */
+    }
+  }
+
+  function syncFavoriteButton(button, character) {
+    const saved = state.favorites.has(character.id);
+    button.setAttribute("aria-pressed", String(saved));
+    button.setAttribute("aria-label", "收藏 " + character.name);
+    button.title = saved ? "取消收藏" : "收藏角色";
+  }
+
+  function toggleFavorite(character) {
+    const saved = state.favorites.has(character.id);
+    if (saved) state.favorites.delete(character.id);
+    else state.favorites.add(character.id);
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify([...state.favorites]));
+    } catch {
+      showToast("浏览器存储不可用，收藏仅在本页有效");
+    }
+    if (state.activeChar) syncFavoriteButton(els.modalFavorite, character);
+    document.querySelectorAll(`[data-favorite-char="${character.id}"]`).forEach(btn => syncFavoriteButton(btn, character));
+    if (state.view === "gallery" && state.favoritesOnly) {
+      render(false);
+    }
+  }
+
+  function selectTab(button, active) {
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+  }
+
+  function isViewAvailable(viewName) {
+    if (!VALID_VIEWS.has(viewName)) return false;
+    if (viewName === "hub" || viewName === "gallery") return true;
+    if (viewName === "derivatives") {
+      return state.combinedDerivatives.length > 0;
+    }
+    const list = state.data && state.data[viewName];
+    return Array.isArray(list) && list.length > 0;
+  }
+
+  function updateAvailableViewTabs() {
+    for (const viewKey of ["couples", "videos", "memes", "comics", "derivatives"]) {
+      const btn = document.querySelector(`[data-view="${viewKey}"]`);
+      if (btn) btn.hidden = !isViewAvailable(viewKey);
+    }
+  }
+
+  // ---- URL synchronization ----
+
   let lastRoute = "";
   function syncUrlState(replace = false) {
     if (state.suppressUrlSync || !state.data) return;
     const url = new URL(location.href);
-    for (const key of ["view", "tab", "char", "comic", "cp", "video", "page", "q", "category", "lineage",
-      "mediaChar", "mediaStyle", "variant", "zoom", "bg", "media", "work", "saved"]) url.searchParams.delete(key);
+    for (const key of [
+      "view", "tab", "hub", "origin", "char", "comic", "cp", "video", "page",
+      "q", "category", "lineage", "mediaChar", "mediaStyle", "mediaOrigin",
+      "sort", "variant", "zoom", "bg", "media", "work", "saved"
+    ]) {
+      url.searchParams.delete(key);
+    }
     const params = new URLSearchParams();
-    if (state.view !== "gallery") params.set("tab", state.view);
+    if (state.view === "gallery" && state.galleryMode === "lineage") {
+      params.set("tab", "lineage");
+    } else if (state.view !== "hub") {
+      params.set("tab", state.view);
+    }
+    if (state.view === "hub" && state.hubSection !== "overview") {
+      params.set("hub", state.hubSection);
+    }
     if (state.activeChar) {
       params.set("char", state.activeChar.id);
       const index = state.activeChar.variants.indexOf(state.activeVariants[state.activeVariantIndex]);
-      if (index !== state.activeChar.leadIndex) params.set("variant", index + 1);
+      if (index >= 0 && index !== state.activeChar.leadIndex) params.set("variant", index + 1);
       if (state.bgMode === "original") params.set("bg", "original");
     }
     if (state.activeVideoId) params.set("video", state.activeVideoId);
@@ -382,18 +863,28 @@
     if (state.lightboxSource === "modal") params.set("zoom", "1");
     if (state.lightboxSource === "couple") params.set("cp", state.activeCoupleId);
     if (state.lightboxComicId || state.lightboxSource === "couple") params.set("page", state.lightboxIndex + 1);
-    if (MEDIA_VIEWS[state.lightboxSource]) {
+    if (["memes", "derivatives", "realistic3d"].includes(state.lightboxSource)) {
       const current = state.lightboxItems[state.lightboxIndex];
-      params.set("media", state.lightboxSource);
-      params.set("work", current.workId);
-      if (current.album || current.albumPage > 0) {
-        params.set("page", (current.albumPage ?? state.lightboxIndex) + 1);
+      if (current?.workId) {
+        params.set("media", current.sourceSection || state.lightboxSource);
+        params.set("work", current.workId);
+        if (current.album || current.albumPage > 0) {
+          params.set("page", (current.albumPage ?? state.lightboxIndex) + 1);
+        }
       }
     }
     if (state.query) params.set("q", state.query);
-    if (state.favoritesOnly && !els.filterToolbar.hidden) params.set("saved", "1");
-    for (const key of ["category", "lineage", "mediaChar", "mediaStyle"]) {
-      if (state[key] !== "all") params.set(key, state[key]);
+    if (state.view === "gallery") {
+      if (state.origin !== "all") params.set("origin", state.origin);
+      if (state.category !== "all") params.set("category", state.category);
+      if (state.lineage !== "all") params.set("lineage", state.lineage);
+      if (state.favoritesOnly) params.set("saved", "1");
+    }
+    if (["couples", "videos", "memes", "comics", "derivatives"].includes(state.view)) {
+      if (state.mediaChar !== "all") params.set("mediaChar", state.mediaChar);
+      if (state.mediaStyle !== "all") params.set("mediaStyle", state.mediaStyle);
+      if (state.mediaOrigin !== "all") params.set("mediaOrigin", state.mediaOrigin);
+      if (state.view === "videos" && state.mediaSort !== "latest") params.set("sort", state.mediaSort);
     }
     url.hash = params.toString();
     if (location.href !== url.href) {
@@ -415,268 +906,61 @@
     setTimeout(() => targetEl.classList.remove("is-highlighted"), 2400);
   }
 
-  function getMediaCharacterIds(item) {
-    return [...new Set([
-      ...(item.characters || []), ...(item.members || []),
-      ...(item.pages || []).flatMap(page => page.characters || [])
-    ])];
-  }
-
-  // Repository and artist pages are shared credits, not individual works.
-  function postKey(item) {
-    const url = (item.sourceUrl || "").trim().replace(/\/$/, "");
-    if (/^https?:\/\/(?:www\.)?(?:github\.com\/|pixiv\.net\/users\/)/i.test(url)) return "";
-    return url;
-  }
-
-  function imagePaths(item) {
-    return [item.file, item.cutoutFile, item.thumbFile].filter(Boolean);
-  }
-
-  function prepareCharacter(character) {
-    const seen = new Set();
-    const variants = (character.variants || []).filter(v => {
-      if (v.file && seen.has(v.file)) return false;
-      if (v.file) seen.add(v.file);
-      return true;
-    });
-    // Gallery, lineage, peer chips and modal all use the same lead.
-    variants.sort((a, b) => Number(a.group === "fanart") - Number(b.group === "fanart"));
-    const leadIndex = Math.max(0, variants.findIndex(v => isBundled(v.file)));
-    const labels = [...new Set(variants.map(v => v.label))];
-    const summary = character.summary || labels.slice(0, 3).join(" · ") + (labels.length > 3 ? " …" : "");
-    return { ...character, summary, variants, lead: variants[leadIndex], leadIndex };
-  }
-
-  // Shared artwork appears in several dossiers but counts once in a selection.
-  function distinctArt(characters) {
-    return [...new Map(characters.flatMap(c => c.variants.map(v => [v.file, v]))).values()];
-  }
-
-  function artCount(variants) {
-    return variants.length + (variants.every(v => isBundled(v.file)) ? " 张" : " 条");
-  }
-
-  // Keep field boundaries while accepting full-width forms and optional spaces/hyphens.
-  function normalizeTerm(value) {
-    return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\s_\-·]+/g, "");
-  }
-
-  function searchWords() {
-    return state.query.trim().split(/\s+/).map(normalizeTerm).filter(Boolean);
-  }
-
-  function buildSearchIndexes(data) {
-    const characters = data.characters || [];
-    state.charMap = new Map(characters.map((c) => [c.id, c]));
-
-    characters.forEach((c) => {
-      c._searchIndex = [
-        c.id,
-        c.name,
-        c.model,
-        c.developer,
-        c.creator || "",
-        c.lineage,
-        c.archetype,
-        c.summary,
-        c.appearance,
-        c.comparison,
-        c.personality,
-        ...(c.aliases || []),
-        ...(c.variants || []).flatMap(v => [v.label, v.creator, ...(v.additionalSources || []).map(s => s.creator)])
-      ]
-        .map(normalizeTerm).join(" ");
-    });
-
-    (data.couples || []).forEach((cp) => {
-      const memberNames = getMediaCharacterIds(cp)
-        .map((id) => state.charMap.get(id))
-        .filter(Boolean)
-        .flatMap((c) => [c.id, c.name, c.model, ...(c.aliases || [])]);
-      cp._searchIndex = [
-        cp.id || "",
-        cp.title || "",
-        cp.subtitle || "",
-        cp.tag || "",
-        cp.description || "",
-        cp.creator || "",
-        cp.sourceLabel || "",
-        ...memberNames
-      ]
-        .map(normalizeTerm).join(" ");
-    });
-
-    Object.keys(MEDIA_VIEWS).forEach((viewKey) => {
-      (data[viewKey] || []).forEach((item) => {
-        const charNames = getMediaCharacterIds(item)
-          .map((id) => state.charMap.get(id))
-          .filter(Boolean)
-          .flatMap((c) => [c.id, c.name, c.model, ...(c.aliases || [])]);
-        const pageCaptions = (item.pages || []).flatMap(p => [p.caption, p.creator]);
-        item._searchIndex = [
-          item.id || "",
-          item.bvid || "",
-          item.publishedAt || "",
-          item.title || "",
-          item.styleType || "",
-          item.tag || "",
-          item.medium || "",
-          item.creator || "",
-          item.caption || "",
-          item.summary || "",
-          ...charNames,
-          ...(item.imageLabels || []),
-          ...pageCaptions
-        ]
-          .map(normalizeTerm).join(" ");
-      });
-    });
-    for (const key of ["couples", ...Object.keys(MEDIA_VIEWS)]) {
-      for (const work of data[key] || []) {
-        const terms = [work.title, work.creator, ...(work.imageLabels || []),
-          ...(work.pages || []).map(p => p.creator)].map(normalizeTerm).join(" ");
-        for (const id of getMediaCharacterIds(work)) {
-          const character = state.charMap.get(id);
-          if (character) character._searchIndex += " " + terms;
-        }
-      }
-    }
-  }
-
-  function matchesSearch(item, words) {
-    return words.every(word => item._searchIndex.includes(word));
-  }
-
-  function icon(name) {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("class", "icon");
-    svg.setAttribute("aria-hidden", "true");
-    const use = document.createElementNS(svg.namespaceURI, "use");
-    use.setAttribute("href", "#i-" + name);
-    svg.append(use);
-    return svg;
-  }
-
-  function setTheme(mode) {
-    const isDark = mode === "dark";
-    if (isDark) document.documentElement.dataset.theme = "dark";
-    else delete document.documentElement.dataset.theme;
-    if (els.themeColorMeta) {
-      els.themeColorMeta.setAttribute("content", isDark ? "#0b1120" : "#ffffff");
-    }
-    if (els.themeToggleBtn) {
-      els.themeToggleBtn.setAttribute("aria-pressed", String(isDark));
-      const label = isDark ? "切换浅色模式" : "切换深色模式";
-      els.themeToggleBtn.setAttribute("aria-label", label);
-      els.themeToggleBtn.title = label;
-    }
-    if (els.themeToggleIcon) {
-      els.themeToggleIcon.setAttribute("href", isDark ? "#i-sun" : "#i-moon");
-    }
-  }
-
-  function restoreEarlyTheme() {
-    try {
-      setTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
-    } catch {
-      setTheme("light");
-    }
-  }
-
-  function setDensity(mode) {
-    els.galleryView.classList.toggle("is-compact", mode === "compact");
-    for (const button of els.densitySwitch.children) {
-      button.setAttribute("aria-pressed", String(button.dataset.density === mode));
-    }
-  }
-
-  function restorePreferences() {
-    try {
-      setDensity(localStorage.getItem(DENSITY_KEY) === "compact" ? "compact" : "standard");
-      const ids = JSON.parse(localStorage.getItem(FAVORITES_KEY));
-      if (Array.isArray(ids)) state.favorites = new Set(ids.filter(id => state.charMap.has(id)));
-    } catch { /* Browsing still works without storage. */ }
-  }
-
-  function syncFavoriteButton(button, character) {
-    const saved = state.favorites.has(character.id);
-    button.setAttribute("aria-pressed", String(saved));
-    button.setAttribute("aria-label", "收藏 " + character.name);
-    button.title = saved ? "取消收藏" : "收藏角色";
-  }
-
-  function toggleFavorite(character) {
-    const saved = state.favorites.has(character.id);
-    if (saved) state.favorites.delete(character.id);
-    else state.favorites.add(character.id);
-    try {
-      localStorage.setItem(FAVORITES_KEY, JSON.stringify([...state.favorites]));
-    } catch {
-      showToast("浏览器存储不可用，收藏仅在本页有效");
-    }
-    if (state.activeChar) syncFavoriteButton(els.modalFavorite, character);
-    const cardButton = document.getElementById("favorite-" + character.id);
-    if (cardButton) syncFavoriteButton(cardButton, character);
-    if (state.favoritesOnly && !els.filterToolbar.hidden) {
-      const fallback = cardButton?.closest(".char-card")?.nextElementSibling?.querySelector(".favorite-btn");
-      render(false);
-      if (!state.activeChar) (fallback || els.favoriteFilter).focus({ preventScroll: true });
-    }
-  }
-
-  function selectTab(button, active) {
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-selected", String(active));
-    button.tabIndex = active ? 0 : -1;
-  }
-
-  function isViewAvailable(viewName) {
-    if (!VALID_VIEWS.has(viewName)) return false;
-    if (OPTIONAL_DATA_VIEWS.includes(viewName)) {
-      const list = state.data && state.data[viewName];
-      return Array.isArray(list) && list.length > 0;
-    }
-    return true;
-  }
-
-  function updateAvailableViewTabs() {
-    OPTIONAL_DATA_VIEWS.forEach((viewKey) => {
-      const btn = document.querySelector(`[data-view="${viewKey}"]`);
-      if (btn) {
-        btn.hidden = !isViewAvailable(viewKey);
-      }
-    });
-  }
+  // ---- View switching & filtering ----
 
   function switchView(nextView, opts = {}) {
-    const resolvedView = isViewAvailable(nextView) ? nextView : "gallery";
+    let targetView = nextView;
+    let extraStyle = opts.mediaStyle;
+
+    // Preserve compatibility with legacy routes (#tab=lineage, #tab=realistic3d).
+    if (targetView === "lineage") {
+      targetView = "gallery";
+      setGalleryMode("lineage");
+    } else if (targetView === "realistic3d") {
+      targetView = "derivatives";
+      extraStyle = extraStyle || "真人写实定妆";
+    } else if (targetView === "gallery" && opts.galleryMode) {
+      setGalleryMode(opts.galleryMode);
+    } else if (targetView === "gallery" && state.galleryMode === "lineage" && !opts.keepLineage) {
+      setGalleryMode("standard");
+    }
+
+    const resolvedView = isViewAvailable(targetView) ? targetView : "hub";
     const viewChanged = state.view !== resolvedView;
     state.view = resolvedView;
+
+    if (resolvedView === "hub" && opts.hubSection && HUB_SECTIONS.has(opts.hubSection)) {
+      state.hubSection = opts.hubSection;
+    }
+    if (resolvedView === "gallery") {
+      if (opts.origin) state.origin = opts.origin;
+      if (opts.category) state.category = opts.category;
+      if (opts.lineage) state.lineage = opts.lineage;
+    }
     if (resolvedView !== "couples") {
       state.activeCoupleId = null;
     } else if (typeof opts.cpId === "string") {
       state.activeCoupleId = opts.cpId;
     }
+
     state.mediaChar = opts.mediaChar ?? (viewChanged ? "all" : state.mediaChar);
-    state.mediaStyle = opts.mediaStyle ?? (viewChanged ? "all" : state.mediaStyle);
+    state.mediaStyle = extraStyle ?? (viewChanged ? "all" : state.mediaStyle);
+    state.mediaOrigin = opts.mediaOrigin ?? (viewChanged ? "all" : state.mediaOrigin);
+    if (opts.mediaSort) state.mediaSort = opts.mediaSort;
+    if (viewChanged) state.expandedGroups.clear();
+
     document.querySelectorAll("[data-view]").forEach((b) => {
-      const active = b.dataset.view === resolvedView;
-      selectTab(b, active);
+      selectTab(b, b.dataset.view === resolvedView);
     });
     render(false);
     syncUrlState();
   }
 
   async function loadData() {
-    if (window.ATLAS_DATA) {
-      return window.ATLAS_DATA;
-    }
+    if (window.ATLAS_DATA) return window.ATLAS_DATA;
     if (location.protocol === "file:") throw new Error("缺少离线数据，请先运行同步脚本。");
     const res = await fetch("./data/characters.json");
-    if (!res.ok) {
-      throw new Error("无法加载角色数据文件");
-    }
+    if (!res.ok) throw new Error("无法加载角色数据文件");
     return res.json();
   }
 
@@ -694,11 +978,11 @@
     const q = searchWords();
     const results = state.data.characters.filter((c) => {
       if (state.favoritesOnly && !state.favorites.has(c.id)) return false;
+      if (state.origin !== "all" && c.originGroup !== state.origin) return false;
       if (state.category !== "all" && c.category !== state.category) return false;
       if (state.lineage !== "all" && c.lineage !== state.lineage) return false;
       return matchesSearch(c, q);
     });
-    // Rank a name/alias hit ahead of a passing mention in another dossier.
     if (q.length) {
       const direct = new Set(results.filter(c => [c.id, c.name, ...(c.aliases || [])].some(name =>
         q.every(word => normalizeTerm(name).includes(word)))));
@@ -707,101 +991,128 @@
     return results;
   }
 
-  function getCoupleCategory(cp) {
-    const count = (cp.members || []).length;
-    if (count >= 3) return "多角色联动群像";
-    if (count === 1) return "同系家族多形态";
-    return "跨角色双人 CP";
+  function getSectionSourceItems(viewKey) {
+    if (viewKey === "derivatives") return state.combinedDerivatives;
+    return state.data[viewKey] || [];
   }
 
-  function isOriginalSiteCreator(creator) {
-    return typeof creator === "string" && /(站长自制|本站)/.test(creator);
-  }
-
-  function getFilteredCouples() {
-    const couples = state.data.couples || [];
-    const q = searchWords();
-    return couples.filter((cp) => {
-      const charIds = getMediaCharacterIds(cp);
-      if (state.mediaChar !== "all" && !charIds.includes(state.mediaChar)) return false;
-      if (state.mediaStyle !== "all" && getCoupleCategory(cp) !== state.mediaStyle) return false;
-      return !q.length || matchesSearch(cp, q);
-    });
-  }
-
-  function updateSummary(filtered) {
-    const meta = MEDIA_VIEWS[state.view];
-    const isCharacters = !meta && state.view !== "couples";
-    const total = (isCharacters ? state.data.characters : state.data[state.view]).length;
-    const count = filtered.length === total ? total : `${filtered.length} / ${total}`;
-    let summary = String(count);
-    const detail = document.createElement("span");
-    detail.className = "summary-detail";
-    let active = state.query.trim() !== "";
-    if (isCharacters) {
-      const art = distinctArt(filtered);
-      summary += " 组角色";
-      detail.textContent = publicEdition ? ` · ${art.length} 条去重记录 · ${art.filter(v => isBundled(v.file)).length} 张附图`
-        : ` · ${art.length} 张作品（已去重） · ${art.filter(v => v.cutoutFile).length} 张去背`;
-      active ||= state.category !== "all" || state.lineage !== "all" || state.favoritesOnly;
-    } else if (meta) {
-      summary += " " + meta.summaryUnit;
-      if (meta.key === "memes") {
-        detail.textContent = ` · ${filtered.flatMap(item => item.images || [item.file]).filter(isBundled).length} 张附图`;
-      }
-      active ||= state.mediaChar !== "all" || state.mediaStyle !== "all";
-    } else {
-      summary += " 组 CP 与同框作品";
-      active ||= state.mediaChar !== "all" || state.mediaStyle !== "all";
+  function sortVideos(items, sortKey) {
+    const list = [...items];
+    if (sortKey === "views") {
+      return list.sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
     }
-    els.resultsSummary.replaceChildren(summary, detail);
-    els.resetFilters.hidden = !active;
+    return list.sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
   }
 
-  function getFilteredMediaItems(viewKey) {
-    const items = state.data[viewKey] || [];
+  function getFilteredSectionItems(viewKey) {
+    const source = getSectionSourceItems(viewKey);
     const q = searchWords();
-    return items.filter((item) => {
+    let list = source.filter((item) => {
       const charIds = getMediaCharacterIds(item);
       if (state.mediaChar !== "all" && !charIds.includes(state.mediaChar)) return false;
-      if (state.mediaStyle !== "all") {
-        const itemStyle = item.styleType || item.tag || item.medium || "";
-        if (itemStyle !== state.mediaStyle) return false;
-      }
-      return matchesSearch(item, q);
+      if (state.mediaStyle !== "all" && getItemCategory(viewKey, item) !== state.mediaStyle) return false;
+      if (state.mediaOrigin === "zipzippipe" && !isZzpWork(item)) return false;
+      if (state.mediaOrigin === "community" && isZzpWork(item)) return false;
+      return !q.length || matchesSearch(item, q);
     });
+    if (viewKey === "videos") {
+      list = sortVideos(list, state.mediaSort);
+    } else if (viewKey === "memes") {
+      // Keep ZipZipPipe originals surfaced cleanly ahead of community memes.
+      list = [...list].sort((a, b) => Number(isZzpWork(b)) - Number(isZzpWork(a)));
+    }
+    return list;
+  }
+
+  function updateOriginTabCounts() {
+    const chars = state.data.characters || [];
+    const counts = { all: chars.length, zipzippipe: 0, fuzhu: 0, community: 0 };
+    for (const c of chars) counts[c.originGroup] = (counts[c.originGroup] || 0) + 1;
+    const labels = {
+      all: `全部画师 ${counts.all}`,
+      zipzippipe: `ZipZipPipe 原设 ${counts.zipzippipe}`,
+      fuzhu: `@甶丶 设计 ${counts.fuzhu}`,
+      community: `社区与开源 ${counts.community}`
+    };
+    for (const btn of els.originTabs.children) {
+      btn.textContent = labels[btn.dataset.origin] || btn.textContent;
+    }
   }
 
   function renderMediaFilterBar(viewKey) {
-    const { mediaFilterBar, mediaCharPills, mediaCharSelect, mediaStyleSelect } = els;
-    const isCouplesView = viewKey === "couples";
-    const hasStyleFilter = isCouplesView || Boolean(MEDIA_VIEWS[viewKey]?.hasStyleFilter);
-    // Only rebuild available options when the source collection changes.
+    const {
+      mediaFilterBar,
+      mediaCategoryTabs,
+      mediaOriginSelect,
+      mediaSortSelect,
+      mediaCharSelect,
+      mediaCharPills,
+      mediaPillsStack
+    } = els;
+    const items = getSectionSourceItems(viewKey);
+
     if (mediaFilterBar.dataset.section !== viewKey) {
       mediaFilterBar.dataset.section = viewKey;
-      const items = state.data[viewKey] || [];
-      const counts = new Map();
-      const styles = new Map();
+      const charCounts = new Map();
+      const catCounts = new Map();
+      const order = getCategoryOrder(viewKey);
+      order.forEach(cat => catCounts.set(cat, 0));
+
       for (const item of items) {
         for (const id of getMediaCharacterIds(item)) {
-          if (state.charMap.has(id)) counts.set(id, (counts.get(id) || 0) + 1);
+          if (state.charMap.has(id)) charCounts.set(id, (charCounts.get(id) || 0) + 1);
         }
-        const style = isCouplesView
-          ? getCoupleCategory(item)
-          : (item.styleType || item.tag || item.medium);
-        if (hasStyleFilter && style) styles.set(style, (styles.get(style) || 0) + 1);
+        const cat = getItemCategory(viewKey, item);
+        if (cat) catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
       }
+
+      // Build category segmented control tabs.
+      mediaCategoryTabs.replaceChildren();
+      const makeCatTab = (value, label) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "segmented-item";
+        btn.setAttribute("role", "tab");
+        btn.dataset.style = value;
+        btn.textContent = label;
+        btn.onclick = () => {
+          state.mediaStyle = value;
+          state.expandedGroups.clear();
+          render();
+        };
+        mediaCategoryTabs.appendChild(btn);
+      };
+      makeCatTab("all", `全部 ${items.length}`);
+      for (const [cat, count] of catCounts) {
+        if (count > 0) makeCatTab(cat, `${cat} ${count}`);
+      }
+      mediaCategoryTabs.hidden = mediaCategoryTabs.children.length <= 2;
+
+      // Origin filter only where both ZipZipPipe and community have meaningful counts.
+      const zzpCount = items.filter(isZzpWork).length;
+      const showOrigin = (viewKey === "memes" || viewKey === "couples") && zzpCount > 0 && zzpCount < items.length;
+      mediaOriginSelect.hidden = !showOrigin;
+      if (showOrigin) {
+        mediaOriginSelect.replaceChildren(
+          new Option("全部来源", "all"),
+          new Option(`仅看 ZipZipPipe（${zzpCount}）`, "zipzippipe"),
+          new Option(`社区与同人（${items.length - zzpCount}）`, "community")
+        );
+      }
+
+      // Sort dropdown for videos.
+      mediaSortSelect.hidden = viewKey !== "videos";
+
+      // Character dropdown & quick pills.
       const name = id => state.charMap.get(id).name;
-      const chars = [...counts].sort(([a, n], [b, m]) => m - n || name(a).localeCompare(name(b), "zh-CN"));
-      mediaStyleSelect.hidden = styles.size < 2;
-      const styleAllLabel = isCouplesView ? "全部组合类型" : viewKey === "videos" ? "全部分类" : "全部风格";
-      mediaStyleSelect.replaceChildren(new Option(styleAllLabel, "all"));
-      for (const [style, count] of styles) mediaStyleSelect.add(new Option(`${style}（${count}）`, style));
+      const chars = [...charCounts].sort(([a, n], [b, m]) => m - n || name(a).localeCompare(name(b), "zh-CN"));
       mediaCharSelect.hidden = !chars.length;
       mediaCharSelect.replaceChildren(new Option("全部关联角色", "all"));
       for (const [id, count] of chars) mediaCharSelect.add(new Option(`${name(id)}（${count}）`, id));
+
       mediaCharPills.replaceChildren();
-      for (const [id, count] of chars.slice(0, 5)) {
+      mediaPillsStack.hidden = chars.length === 0;
+      for (const [id, count] of chars.slice(0, 8)) {
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = "media-pill";
@@ -814,10 +1125,15 @@
         mediaCharPills.append(pill);
       }
     }
-    for (const [key, select] of [["mediaChar", mediaCharSelect], ["mediaStyle", mediaStyleSelect]]) {
-      select.value = state[key];
-      if (select.selectedIndex < 0) state[key] = select.value = "all";
+
+    for (const btn of mediaCategoryTabs.children) {
+      selectTab(btn, btn.dataset.style === state.mediaStyle);
     }
+    mediaCharSelect.value = state.mediaChar;
+    if (mediaCharSelect.selectedIndex < 0) state.mediaChar = mediaCharSelect.value = "all";
+    mediaOriginSelect.value = state.mediaOrigin;
+    if (mediaOriginSelect.selectedIndex < 0) state.mediaOrigin = mediaOriginSelect.value = "all";
+    mediaSortSelect.value = state.mediaSort;
     for (const button of mediaCharPills.children) {
       const selected = state.mediaChar === button.dataset.id;
       button.classList.toggle("is-active", selected);
@@ -825,304 +1141,1490 @@
     }
   }
 
-  function openItemImagesLightbox(item, viewKey, startIdx) {
-    const imgs = Array.isArray(item.images) && item.images.length
-      ? item.images
-      : [item.cutoutFile || item.file].filter(Boolean);
-    const total = imgs.length;
-    if (!total) return;
-    const labels = Array.isArray(item.imageLabels) ? item.imageLabels : [];
-    const creatorNote = item.creator ? ` · ${item.creator}` : "";
-    const lbItems = imgs.map((src, idx) => {
-      const label = labels[idx] && labels[idx] !== item.title ? ` · ${labels[idx]}` : "";
-      return {
-        src,
-        creator: item.creator,
-        sourceUrl: item.originalSources?.[idx] || item.sourceUrl,
-        workId: item.id,
-        album: true,
-        albumPage: idx,
-        alt: labels[idx] ? `${item.title} · ${labels[idx]}` : item.title,
-        caption: `${item.title}${label}${creatorNote}（${idx + 1} / ${total}）`,
-        isCutout: false
-      };
-    });
-    openLightboxWithItems(lbItems, startIdx || 0, viewKey);
+  function updateSummary(filteredCount, extraDetail = "") {
+    const view = state.view;
+    let active = state.query.trim() !== "";
+    let summaryText = "";
+
+    if (view === "hub") {
+      if (state.query.trim()) {
+        summaryText = `全站命中 ${filteredCount} 项`;
+      } else {
+        const zzpChars = state.data.characters.filter(c => c.originGroup === "zipzippipe").length;
+        const zzpVideos = (state.data.videos || []).filter(isZzpWork).length;
+        const zzpMemes = (state.data.memes || []).filter(isZzpWork).length;
+        summaryText = `${zzpChars} 位原设角色`;
+        extraDetail = ` · ${state.zzpMilestones.length} 张里程碑贺图 · ${zzpVideos} 部视频 · ${zzpMemes} 组原画表情`;
+      }
+    } else if (view === "gallery") {
+      const total = state.data.characters.length;
+      const shown = filteredCount === total ? total : `${filteredCount} / ${total}`;
+      summaryText = `${shown} 组角色`;
+      active ||= state.origin !== "all" || state.category !== "all" || state.lineage !== "all" || state.favoritesOnly;
+    } else {
+      const meta = VIEW_META[view];
+      const total = getSectionSourceItems(view).length;
+      const shown = filteredCount === total ? total : `${filteredCount} / ${total}`;
+      summaryText = `${shown} ${meta.summaryUnit}`;
+      active ||= state.mediaChar !== "all" || state.mediaStyle !== "all" || state.mediaOrigin !== "all";
+    }
+
+    const detail = document.createElement("span");
+    detail.className = "summary-detail";
+    detail.textContent = extraDetail;
+    els.resultsSummary.replaceChildren(summaryText, detail);
+    els.resetFilters.hidden = !active;
   }
 
-  function openMediaLightbox(items, startIdx, viewKey) {
-    const lbItems = [];
-    let resolvedStart = 0;
-    items.forEach((item, itemIdx) => {
-      if (itemIdx === (startIdx || 0)) resolvedStart = lbItems.length;
-      const creatorNote = item.creator ? ` · ${item.creator}` : "";
-      const imgs = Array.isArray(item.images) && item.images.length > 1 ? item.images : null;
-      if (imgs) {
-        const labels = Array.isArray(item.imageLabels) ? item.imageLabels : [];
-        imgs.forEach((src, subIdx) => {
-          const label = labels[subIdx] && labels[subIdx] !== item.title ? ` · ${labels[subIdx]}` : "";
-          lbItems.push({
-            src,
-            creator: item.creator,
-            sourceUrl: item.originalSources?.[subIdx] || item.originalSource || item.sourceUrl,
-            workId: item.id,
-            albumPage: subIdx,
-            alt: labels[subIdx] ? `${item.title} · ${labels[subIdx]}` : item.title,
-            caption: `${item.title}${label}${creatorNote}（组图 ${subIdx + 1} / ${imgs.length}）`,
-            isCutout: false
-          });
-        });
-      } else {
-        const primarySrc = (Array.isArray(item.images) && item.images[0]) || item.cutoutFile || item.file;
-        lbItems.push({
-          src: primarySrc,
-          creator: item.creator,
-          sourceUrl: item.originalSources?.[0] || item.originalSource || item.sourceUrl,
-          workId: item.id,
-          albumPage: 0,
-          alt: item.title,
-          caption: `${item.title}${creatorNote}`,
-          isCutout: Boolean(item.cutoutFile)
-        });
-      }
-    });
-    const total = lbItems.length;
-    if (total > 1) {
-      lbItems.forEach((entry, idx) => {
-        entry.caption += ` · ${idx + 1} / ${total}`;
+  // ---- Shared card builders ----
+
+  function createSectionShell(title, countText, subtitle, actionCfg = null) {
+    const section = document.createElement("section");
+    section.className = "atlas-section";
+
+    const header = document.createElement("div");
+    header.className = "atlas-section-head";
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "atlas-section-title-group";
+    const h2 = document.createElement("h2");
+    h2.textContent = title;
+    titleWrap.appendChild(h2);
+    if (countText) {
+      const count = document.createElement("span");
+      count.className = "atlas-section-count";
+      count.textContent = countText;
+      titleWrap.appendChild(count);
+    }
+    if (subtitle) {
+      const p = document.createElement("p");
+      p.className = "atlas-section-desc";
+      p.textContent = subtitle;
+      titleWrap.appendChild(p);
+    }
+    header.appendChild(titleWrap);
+
+    if (actionCfg) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "section-link-btn";
+      btn.append(document.createTextNode(actionCfg.label), icon("arrow-right"));
+      btn.addEventListener("click", actionCfg.onClick);
+      header.appendChild(btn);
+    }
+
+    section.appendChild(header);
+    return section;
+  }
+
+  function createCharacterCard(c, index = 99) {
+    const lead = c.lead;
+    const hasCutout = Boolean(lead && lead.cutoutFile);
+    const card = document.createElement("article");
+    card.className = "char-card";
+    card.dataset.id = c.id;
+    card.style.setProperty("--char-accent", c.accent || "var(--accent)");
+
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "card-open";
+    open.setAttribute("aria-label", `查看 ${c.name} 角色档案`);
+    open.setAttribute("aria-haspopup", "dialog");
+    open.addEventListener("click", () => openModal(c));
+
+    const favorite = document.createElement("button");
+    favorite.type = "button";
+    favorite.className = "favorite-btn";
+    favorite.dataset.favoriteChar = c.id;
+    favorite.append(icon("heart"));
+    syncFavoriteButton(favorite, c);
+    favorite.addEventListener("click", () => toggleFavorite(c));
+
+    const media = document.createElement("div");
+    media.className = hasCutout ? "card-media is-cutout" : "card-media";
+    const img = document.createElement("img");
+    img.referrerPolicy = "no-referrer";
+    img.alt = `${c.name} ${lead ? lead.label : ""}`;
+    img.loading = index < 4 ? "eager" : "lazy";
+    if (index < 2) img.fetchPriority = "high";
+    if (lead) {
+      applyImageFallback(img, lead, true, true, (stage) => {
+        if (hasCutout && (stage === "file" || stage === "remoteUrl" || stage === "placeholder")) {
+          media.classList.remove("is-cutout");
+        }
       });
     }
-    openLightboxWithItems(lbItems, resolvedStart, viewKey);
+    media.appendChild(img);
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "card-title-row";
+    const dot = document.createElement("span");
+    dot.className = "swatch-dot";
+    dot.style.backgroundColor = c.accent;
+    const title = document.createElement("h3");
+    title.textContent = c.name;
+    title.className = "card-title";
+    const count = document.createElement("span");
+    count.className = "card-count";
+    count.append(icon("stack"), artCount(c.variants));
+    titleRow.append(dot, title, count);
+
+    const subtitle = document.createElement("p");
+    subtitle.className = "card-subtitle";
+    subtitle.textContent = c.archetype;
+    const lineage = document.createElement("span");
+    lineage.textContent = " · " + c.lineage;
+    subtitle.append(lineage);
+
+    const summary = document.createElement("p");
+    summary.className = "card-summary";
+    summary.textContent = c.summary;
+
+    const foot = document.createElement("div");
+    foot.className = "card-foot";
+    const dev = document.createElement("span");
+    dev.textContent = (publicEdition && lead?.creator) || c.creator || c.developer;
+    dev.title = dev.textContent;
+    foot.append(icon("artist"), dev);
+
+    body.append(titleRow, subtitle, summary, foot);
+    card.append(media, body, open, favorite);
+    return card;
   }
 
-  function loadComicProgressMap() {
-    try {
-      const raw = window.localStorage.getItem(COMIC_PROGRESS_STORAGE_KEY);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function getSavedComicPage(comicId, totalPages) {
-    if (!comicId || !totalPages || totalPages <= 1) return 0;
-    const map = loadComicProgressMap();
-    const saved = map[comicId];
-    if (typeof saved !== "number" || !Number.isFinite(saved)) return 0;
-    return Math.max(0, Math.min(totalPages - 1, Math.trunc(saved)));
-  }
-
-  function syncComicCardProgressUI(comicId, pageIdx, totalPages) {
-    if (!comicId) return;
-    const card = document.getElementById(`media-comics-${comicId}`);
-    if (!card) return;
-    const total = totalPages || Number(card.dataset.totalPages) || 1;
-    const readBtn = card.querySelector("[data-comic-read-btn]");
-    const cover = card.querySelector(".comic-cover-stage img");
-    const restartBtn = card.querySelector("[data-comic-restart-btn]");
-    const safeIdx = Math.max(0, Math.min(total - 1, Math.trunc(pageIdx || 0)));
-    if (cover) {
-      const title = card.querySelector("h2").textContent;
-      cover.setAttribute("aria-label", safeIdx ? `继续浏览 ${title}（第 ${safeIdx + 1} 页）` : `从第 1 页浏览 ${title}`);
-    }
-    if (readBtn) {
-      readBtn.textContent = safeIdx > 0
-        ? `继续浏览（第 ${safeIdx + 1} / ${total} 页）`
-        : `${publicEdition ? "查看页码与出处" : "开始阅读"}（共 ${total} 页）`;
-    }
-    if (restartBtn) {
-      restartBtn.hidden = safeIdx <= 0;
-    }
-  }
-
-  function saveComicPage(comicId, pageIdx, totalPages) {
-    if (!comicId) return;
-    const safeIdx = Math.max(0, Math.trunc(pageIdx || 0));
-    try {
-      const map = loadComicProgressMap();
-      if (safeIdx > 0) {
-        map[comicId] = safeIdx;
-      } else {
-        delete map[comicId];
-      }
-      window.localStorage.setItem(COMIC_PROGRESS_STORAGE_KEY, JSON.stringify(map));
-    } catch (_) {
-      // Ignore storage quota or private-mode errors
-    }
-    syncComicCardProgressUI(comicId, safeIdx, totalPages);
-  }
-
-  function openComicLightbox(comic, startPageIdx) {
-    const pages = comic.pages && comic.pages.length
-      ? comic.pages
-      : comic.cover
-        ? [{ file: comic.cover, caption: comic.title }]
-        : [];
-    const total = pages.length;
-    if (!total) return;
-    const resolvedIdx = typeof startPageIdx === "number" && Number.isFinite(startPageIdx)
-      ? Math.max(0, Math.min(total - 1, Math.trunc(startPageIdx)))
-      : getSavedComicPage(comic.id, total);
-    const lbItems = pages.map((page, idx) => ({
-      title: comic.title,
-      creator: page.creator || comic.creator || "佚名",
-      src: page.file,
-      sourceUrl: page.sourceUrl || comic.sourceUrl,
-      episode: page.episode,
-      alt: `${comic.title} 第 ${idx + 1} 页`,
-      caption: page.caption || `第 ${idx + 1} 页`,
-      isCutout: false
-    }));
-    openLightboxWithItems(lbItems, resolvedIdx, "comic", comic.id);
-  }
-
-  function buildMediaFooter(item) {
+  function buildMediaFooter(item, maxMembers = 6) {
     const charMap = state.charMap;
     const foot = document.createElement("div");
     foot.className = "couple-foot";
 
     const membersWrap = document.createElement("div");
     membersWrap.className = "couple-members";
-    getMediaCharacterIds(item).forEach((cid) => {
+    const memberIds = getMediaCharacterIds(item).filter(cid => charMap.has(cid));
+    memberIds.slice(0, maxMembers).forEach((cid) => {
       const targetChar = charMap.get(cid);
-      if (!targetChar) return;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "member-jump";
-      const prefix = document.createElement("span");
-      prefix.textContent = "查看 ";
-      btn.append(prefix, targetChar.name);
+      btn.textContent = targetChar.name;
       btn.setAttribute("aria-label", "查看 " + targetChar.name);
       btn.addEventListener("click", () => openModal(targetChar));
       membersWrap.appendChild(btn);
     });
+    if (memberIds.length > maxMembers) {
+      const more = document.createElement("span");
+      more.className = "member-overflow";
+      more.textContent = `+${memberIds.length - maxMembers}`;
+      membersWrap.appendChild(more);
+    }
     foot.appendChild(membersWrap);
 
     const cleanUrl = (item.sourceUrl || "").trim();
     if (cleanUrl) {
       const srcLink = document.createElement("a");
+      srcLink.className = "card-source-link";
       srcLink.href = cleanUrl;
       srcLink.target = "_blank";
       srcLink.rel = "noopener noreferrer";
-      srcLink.textContent = item.sourceLabel || "查看原帖";
+      srcLink.textContent = item.sourceLabel || "原帖";
       foot.appendChild(srcLink);
-    } else {
-      foot.append(isOriginalSiteCreator(item.creator) ? "本站原创企划" : "暂无公开链接");
+    } else if (isOriginalSiteCreator(item.creator)) {
+      const note = document.createElement("span");
+      note.className = "card-source-muted";
+      note.textContent = "本站原创企划";
+      foot.appendChild(note);
     }
     return foot;
   }
 
-  // Keep matching cards mounted during filtering so loaded images and focus survive.
-  function reconcileCards(container, items, createCard) {
-    const existing = new Map(Array.from(container.children, card => [card.dataset.id, card]));
-    const wanted = new Set(items.map(item => item.id));
-    for (const [id, card] of existing) if (!wanted.has(id)) card.remove();
-    items.forEach((item, index) => {
-      const card = existing.get(item.id) || createCard(item, index);
-      const target = container.children[index];
-      if (card !== target) {
-        card.dataset.id = item.id;
-        container.insertBefore(card, target || null);
-      }
-    });
-  }
+  function createCoupleCard(cp) {
+    const card = document.createElement("article");
+    card.className = "couple-card";
+    card.dataset.id = cp.id;
+    card.id = `couple-${cp.id}`;
 
-  function renderSimpleMediaView(container, items, viewKey) {
-    reconcileCards(container, items, item => {
-      const card = document.createElement("article");
-      card.className = item.layout === "wide" ? "media-card is-wide" : "media-card";
-      card.id = `media-${viewKey}-${item.id}`;
+    const stage = document.createElement("div");
+    if (cp.displayMode === "single-scene") stage.className = "couple-stage is-scene";
+    else if (cp.displayMode === "single-cutout") stage.className = "couple-stage is-single-cutout";
+    else if (cp.displayMode === "trio-cutout") stage.className = "couple-stage is-trio";
+    else stage.className = "couple-stage is-duo";
 
-      const itemImages = Array.isArray(item.images) && item.images.length ? item.images : null;
-      const coverObj = itemImages
-        ? {
-            file: itemImages[0],
-            thumbFile: (Array.isArray(item.thumbFiles) && item.thumbFiles[0]) || item.thumbFile,
-            cutoutFile: item.cutoutFile,
-            remoteUrl: item.remoteUrl
-          }
-        : item;
-
-      const stage = document.createElement("div");
-      stage.className = item.cutoutFile ? "media-stage is-cutout" : "media-stage";
+    const previews = cp.displayMode === "single-scene" || !cp.images.some(isBundled)
+      ? cp.images.slice(0, 1)
+      : cp.images;
+    previews.forEach((src, idx) => {
+      const thumbSrc = (cp.thumbFiles && cp.thumbFiles[idx]) || (cp.images.length === 1 ? cp.thumbFile : null);
       const img = document.createElement("img");
-      img.alt = item.title;
+      img.referrerPolicy = "no-referrer";
+      img.alt = `${cp.title} ${cp.subtitle} 图 ${idx + 1}`;
       img.loading = "lazy";
       img.tabIndex = 0;
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", `查看作品 ${item.title}`);
-      applyImageFallback(img, coverObj, true, true);
-      const triggerOpen = () => {
-        if (itemImages?.length > 1) openItemImagesLightbox(item, viewKey, 0);
-        else {
-          const visible = getFilteredMediaItems(viewKey);
-          if (!visible.includes(item)) return;
-          openMediaLightbox(visible, visible.indexOf(item), viewKey);
-        }
-      };
-      img.addEventListener("click", triggerOpen);
+      img.setAttribute("aria-label", `查看作品 ${cp.title}`);
+      applyPathFallback(img, src, thumbSrc);
+      img.addEventListener("click", () => openCoupleLightbox(cp, idx));
       img.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          triggerOpen();
+          openCoupleLightbox(cp, idx);
         }
       });
       stage.appendChild(img);
-
-      if (itemImages && itemImages.length > 1) {
-        const countBadge = document.createElement("span");
-        countBadge.className = "media-count-badge";
-        countBadge.textContent = viewKey === "realistic3d"
-          ? `${itemImages.length} 张定妆照`
-          : `${itemImages.length} 张`;
-        stage.appendChild(countBadge);
-      }
-
-      const body = document.createElement("div");
-      body.className = "media-body";
-
-      const head = document.createElement("div");
-      head.className = "media-head";
-      const h2 = document.createElement("h2");
-      h2.textContent = item.title;
-      const tag = document.createElement("span");
-      tag.className = "couple-tag";
-      tag.textContent = item.styleType || item.tag || item.medium || MEDIA_VIEWS[viewKey].label;
-      head.append(h2, tag);
-
-      const meta = document.createElement("p");
-      meta.className = "media-meta";
-      meta.textContent = item.creator ? `画师 / 来源：${item.creator}` : MEDIA_VIEWS[viewKey].label;
-
-      const caption = document.createElement("p");
-      caption.className = "media-caption";
-      caption.textContent = item.caption || "";
-      caption.hidden = !caption.textContent;
-
-      body.append(head, meta, caption, buildMediaFooter(item));
-      card.append(stage, body);
-      return card;
     });
+
+    if (cp.displayMode === "single-scene" && cp.images.length > 1) {
+      const countLabel = document.createElement("span");
+      countLabel.className = "stage-counter";
+      countLabel.textContent = `${cp.images.length} 张`;
+      stage.appendChild(countLabel);
+    }
+
+    const body = document.createElement("div");
+    body.className = "couple-body";
+
+    const h3 = document.createElement("h3");
+    h3.className = "card-item-title";
+    h3.textContent = cp.title;
+
+    const meta = document.createElement("p");
+    meta.className = "card-item-meta";
+    const metaParts = [cp.subtitle, cp.creator].filter(Boolean);
+    meta.textContent = metaParts.join(" · ");
+
+    const desc = document.createElement("p");
+    desc.className = "couple-desc";
+    desc.textContent = cp.description || "";
+    desc.hidden = !desc.textContent;
+
+    body.append(h3, meta, desc, buildMediaFooter(cp));
+    card.append(stage, body);
+    return card;
+  }
+
+  function createMilestoneCard(item, allMilestones, index) {
+    const card = document.createElement("article");
+    card.className = "milestone-card";
+
+    const stage = document.createElement("div");
+    stage.className = "milestone-stage";
+    const img = document.createElement("img");
+    img.alt = item.title;
+    img.loading = "lazy";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `查看大图：${item.title}`);
+    applyPathFallback(img, item.file, item.thumbFile);
+
+    const openAll = () => {
+      const lbItems = allMilestones.map((m, i) => ({
+        src: m.file,
+        creator: m.creator,
+        sourceUrl: m.sourceUrl,
+        alt: m.title,
+        caption: `${m.title} · ${m.creator}（${i + 1} / ${allMilestones.length}）`,
+        isCutout: false
+      }));
+      openLightboxWithItems(lbItems, index, "milestone");
+    };
+    img.addEventListener("click", openAll);
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openAll();
+      }
+    });
+    stage.appendChild(img);
+
+    const body = document.createElement("div");
+    body.className = "milestone-body";
+    const h3 = document.createElement("h3");
+    h3.className = "card-item-title";
+    h3.textContent = item.title;
+
+    body.append(h3, buildMediaFooter(item, 5));
+    card.append(stage, body);
+    return card;
+  }
+
+  function createMemeCard(item, visibleList) {
+    const card = document.createElement("article");
+    card.className = "media-card meme-card";
+    card.dataset.id = item.id;
+    card.id = `media-memes-${item.id}`;
+
+    const itemImages = Array.isArray(item.images) && item.images.length ? item.images : null;
+    const coverObj = itemImages
+      ? {
+          file: itemImages[0],
+          thumbFile: (Array.isArray(item.thumbFiles) && item.thumbFiles[0]) || item.thumbFile,
+          cutoutFile: item.cutoutFile,
+          remoteUrl: item.remoteUrl
+        }
+      : item;
+
+    const stage = document.createElement("div");
+    stage.className = item.cutoutFile ? "media-stage meme-stage is-cutout" : "media-stage meme-stage";
+    const img = document.createElement("img");
+    img.alt = item.title;
+    img.loading = "lazy";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `查看表情包 ${item.title}`);
+    applyImageFallback(img, coverObj, true, true);
+
+    const triggerOpen = () => {
+      if (itemImages?.length > 1) openItemImagesLightbox(item, "memes", 0);
+      else {
+        const list = visibleList && visibleList.includes(item) ? visibleList : getFilteredSectionItems("memes");
+        openMediaLightbox(list, Math.max(0, list.indexOf(item)), "memes");
+      }
+    };
+    img.addEventListener("click", triggerOpen);
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerOpen();
+      }
+    });
+    stage.appendChild(img);
+
+    if (itemImages && itemImages.length > 1) {
+      const countLabel = document.createElement("span");
+      countLabel.className = "stage-counter";
+      countLabel.textContent = `${itemImages.length} 张`;
+      stage.appendChild(countLabel);
+    }
+
+    const body = document.createElement("div");
+    body.className = "meme-body";
+
+    const h3 = document.createElement("h3");
+    h3.className = "meme-title";
+    h3.textContent = item.title;
+
+    const meta = document.createElement("p");
+    meta.className = "meme-meta";
+    meta.textContent = item.creator || "社区表情包";
+
+    body.append(h3, meta, buildMediaFooter(item, 3));
+    card.append(stage, body);
+    return card;
+  }
+
+  function createDerivativeCard(item, visibleList) {
+    const sourceSection = item._sourceSection || "derivatives";
+    const isPortrait3d = sourceSection === "realistic3d";
+    const card = document.createElement("article");
+    card.className = [
+      "media-card",
+      isPortrait3d ? "is-realistic3d" : "is-derivative",
+      item.layout === "wide" ? "is-wide" : ""
+    ].filter(Boolean).join(" ");
+    card.dataset.id = item.id;
+    card.id = `media-${sourceSection}-${item.id}`;
+
+    const itemImages = Array.isArray(item.images) && item.images.length ? item.images : null;
+    const coverObj = itemImages
+      ? {
+          file: itemImages[0],
+          thumbFile: (Array.isArray(item.thumbFiles) && item.thumbFiles[0]) || item.thumbFile,
+          cutoutFile: item.cutoutFile,
+          remoteUrl: item.remoteUrl
+        }
+      : item;
+
+    const stage = document.createElement("div");
+    stage.className = item.cutoutFile ? "media-stage is-cutout" : "media-stage";
+    const img = document.createElement("img");
+    img.alt = item.title;
+    img.loading = "lazy";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `查看作品 ${item.title}`);
+    applyImageFallback(img, coverObj, true, true);
+
+    const triggerOpen = () => {
+      if (itemImages?.length > 1) {
+        openItemImagesLightbox(item, sourceSection, 0);
+      } else {
+        const list = visibleList && visibleList.includes(item) ? visibleList : getFilteredSectionItems("derivatives");
+        openMediaLightbox(list, Math.max(0, list.indexOf(item)), sourceSection);
+      }
+    };
+    img.addEventListener("click", triggerOpen);
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerOpen();
+      }
+    });
+    stage.appendChild(img);
+
+    if (itemImages && itemImages.length > 1) {
+      const countLabel = document.createElement("span");
+      countLabel.className = "stage-counter";
+      countLabel.textContent = isPortrait3d ? `${itemImages.length} 张定妆照` : `${itemImages.length} 张`;
+      stage.appendChild(countLabel);
+    }
+
+    const body = document.createElement("div");
+    body.className = "media-body";
+
+    const h3 = document.createElement("h3");
+    h3.className = "card-item-title";
+    h3.textContent = item.title;
+
+    const meta = document.createElement("p");
+    meta.className = "card-item-meta";
+    meta.textContent = [item.styleType || classifyDerivative(item), item.creator].filter(Boolean).join(" · ");
+
+    const caption = document.createElement("p");
+    caption.className = "media-caption";
+    caption.textContent = item.caption || "";
+    caption.hidden = !caption.textContent;
+
+    body.append(h3, meta, caption, buildMediaFooter(item, 4));
+    card.append(stage, body);
+    return card;
   }
 
   function formatVideoViews(views) {
     const num = Number(views);
     if (!Number.isFinite(num) || num <= 0) return "";
-    if (num >= 10000) return `${(num / 10000).toFixed(1).replace(/\.0$/, "")}万播放`;
+    if (num >= 10000) return `${(num / 10000).toFixed(1).replace(/\.0$/, "")} 万播放`;
     return `${num} 播放`;
   }
 
   function formatVideoMetaLine(item) {
     const parts = [];
-    if (item.creator) parts.push(`UP 主：${item.creator}`);
+    if (item.creator) parts.push(item.creator);
     if (item.publishedAt) parts.push(item.publishedAt);
     const viewsText = formatVideoViews(item.views);
     if (viewsText) parts.push(viewsText);
-    if (item.duration) parts.push(`时长 ${item.duration}`);
+    if (item.duration) parts.push(item.duration);
     return parts.join(" · ");
   }
+
+  function createVideoCard(item, playlist) {
+    const card = document.createElement("article");
+    card.className = "media-card video-card";
+    card.dataset.id = item.id;
+    card.id = `media-videos-${item.id}`;
+
+    const triggerPlay = () => {
+      const list = Array.isArray(playlist) && playlist.includes(item) ? playlist : getFilteredSectionItems("videos");
+      const idx = list.indexOf(item);
+      openVideoModal(idx >= 0 ? list : [item], Math.max(0, idx));
+    };
+
+    const stage = document.createElement("div");
+    stage.className = "video-cover-stage";
+    const img = document.createElement("img");
+    img.alt = `${item.title} 视频封面`;
+    img.loading = "lazy";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `站内播放视频：${item.title}`);
+    applyImageFallback(img, item, false, true);
+    img.addEventListener("click", triggerPlay);
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerPlay();
+      }
+    });
+    stage.appendChild(img);
+
+    const playOverlay = document.createElement("span");
+    playOverlay.className = "video-play-overlay";
+    playOverlay.setAttribute("aria-hidden", "true");
+    playOverlay.appendChild(icon("play"));
+    stage.appendChild(playOverlay);
+
+    if (item.duration) {
+      const durBadge = document.createElement("span");
+      durBadge.className = "stage-counter video-duration-badge";
+      durBadge.textContent = item.duration;
+      stage.appendChild(durBadge);
+    }
+
+    const body = document.createElement("div");
+    body.className = "media-body";
+
+    const titleBtn = document.createElement("button");
+    titleBtn.type = "button";
+    titleBtn.className = "video-title-trigger";
+    titleBtn.textContent = item.title;
+    titleBtn.addEventListener("click", triggerPlay);
+
+    const meta = document.createElement("p");
+    meta.className = "card-item-meta";
+    const metaParts = [item.creator, item.publishedAt, formatVideoViews(item.views)].filter(Boolean);
+    meta.textContent = metaParts.join(" · ");
+
+    const caption = document.createElement("p");
+    caption.className = "media-caption";
+    caption.textContent = item.caption || "";
+    caption.hidden = !caption.textContent;
+
+    body.append(titleBtn, meta, caption, buildMediaFooter(item, 4));
+    card.append(stage, body);
+    return card;
+  }
+
+  function createVideoSpotlight(videos, showViewAll = false) {
+    if (!videos.length) return null;
+    const latestSorted = sortVideos(videos, "latest");
+    const popularSorted = sortVideos(videos, "views");
+    const featured = state.videoSpotlightMode === "popular" ? popularSorted[0] : latestSorted[0];
+    const queue = (state.videoSpotlightMode === "popular" ? popularSorted : latestSorted)
+      .filter(v => v.id !== featured.id)
+      .slice(0, 4);
+
+    const wrap = document.createElement("section");
+    wrap.className = "video-spotlight";
+
+    const topBar = document.createElement("div");
+    topBar.className = "atlas-section-head";
+    const titleGroup = document.createElement("div");
+    titleGroup.className = "atlas-section-title-group";
+    const h2 = document.createElement("h2");
+    h2.textContent = "精选剧场放映";
+    const count = document.createElement("span");
+    count.className = "atlas-section-count";
+    count.textContent = `${videos.length} 部可站内播放`;
+    titleGroup.append(h2, count);
+
+    const controls = document.createElement("div");
+    controls.className = "spotlight-controls";
+    const modeSwitch = document.createElement("div");
+    modeSwitch.className = "segmented segmented-compact";
+    modeSwitch.setAttribute("role", "tablist");
+    modeSwitch.setAttribute("aria-label", "焦点视频切换");
+    [["latest", "最新上线"], ["popular", "最高播放"]].forEach(([mode, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "segmented-item";
+      b.setAttribute("role", "tab");
+      selectTab(b, state.videoSpotlightMode === mode);
+      b.textContent = label;
+      b.onclick = () => {
+        state.videoSpotlightMode = mode;
+        render(false);
+      };
+      modeSwitch.appendChild(b);
+    });
+    controls.appendChild(modeSwitch);
+
+    if (showViewAll) {
+      const goAll = document.createElement("button");
+      goAll.type = "button";
+      goAll.className = "section-link-btn";
+      goAll.append(document.createTextNode("全部视频"), icon("arrow-right"));
+      goAll.onclick = () => switchView("videos");
+      controls.appendChild(goAll);
+    }
+
+    topBar.append(titleGroup, controls);
+    wrap.appendChild(topBar);
+
+    const grid = document.createElement("div");
+    grid.className = "spotlight-grid";
+
+    // Main featured player card.
+    const hero = document.createElement("article");
+    hero.className = "spotlight-featured";
+    const playList = state.videoSpotlightMode === "popular" ? popularSorted : latestSorted;
+    const playFeatured = () => openVideoModal(playList, 0);
+
+    const heroStage = document.createElement("div");
+    heroStage.className = "video-cover-stage spotlight-stage";
+    const heroImg = document.createElement("img");
+    heroImg.alt = `${featured.title} 封面`;
+    heroImg.loading = "eager";
+    heroImg.tabIndex = 0;
+    heroImg.setAttribute("role", "button");
+    heroImg.setAttribute("aria-label", `站内播放：${featured.title}`);
+    applyImageFallback(heroImg, featured, false, false);
+    heroImg.addEventListener("click", playFeatured);
+    heroImg.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        playFeatured();
+      }
+    });
+    heroStage.appendChild(heroImg);
+
+    const playOverlay = document.createElement("span");
+    playOverlay.className = "video-play-overlay is-large";
+    playOverlay.setAttribute("aria-hidden", "true");
+    playOverlay.appendChild(icon("play"));
+    heroStage.appendChild(playOverlay);
+
+    if (featured.duration) {
+      const dur = document.createElement("span");
+      dur.className = "stage-counter video-duration-badge";
+      dur.textContent = featured.duration;
+      heroStage.appendChild(dur);
+    }
+
+    const heroBody = document.createElement("div");
+    heroBody.className = "spotlight-body";
+    const heroMeta = document.createElement("p");
+    heroMeta.className = "card-item-meta";
+    heroMeta.textContent = [featured.styleType, featured.creator, featured.publishedAt, formatVideoViews(featured.views)].filter(Boolean).join(" · ");
+
+    const heroTitle = document.createElement("h3");
+    heroTitle.className = "spotlight-title";
+    heroTitle.textContent = featured.title;
+
+    const heroCaption = document.createElement("p");
+    heroCaption.className = "spotlight-caption";
+    heroCaption.textContent = featured.caption || "";
+
+    const heroActions = document.createElement("div");
+    heroActions.className = "spotlight-actions";
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "primary-action-btn";
+    playBtn.append(icon("play"), document.createTextNode(" 立即站内播放"));
+    playBtn.addEventListener("click", playFeatured);
+    heroActions.appendChild(playBtn);
+
+    heroBody.append(heroMeta, heroTitle, heroCaption, heroActions, buildMediaFooter(featured, 6));
+    hero.append(heroStage, heroBody);
+
+    // Side queue.
+    const queueWrap = document.createElement("div");
+    queueWrap.className = "spotlight-queue";
+    queue.forEach((v) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "spotlight-queue-item";
+      const thumbWrap = document.createElement("div");
+      thumbWrap.className = "spotlight-queue-thumb";
+      const qImg = document.createElement("img");
+      qImg.alt = "";
+      qImg.loading = "lazy";
+      applyImageFallback(qImg, v, false, true);
+      thumbWrap.appendChild(qImg);
+      if (v.duration) {
+        const d = document.createElement("span");
+        d.className = "queue-dur";
+        d.textContent = v.duration;
+        thumbWrap.appendChild(d);
+      }
+
+      const info = document.createElement("div");
+      info.className = "spotlight-queue-info";
+      const t = document.createElement("span");
+      t.className = "spotlight-queue-title";
+      t.textContent = v.title;
+      const m = document.createElement("span");
+      m.className = "spotlight-queue-meta";
+      m.textContent = [v.creator, formatVideoViews(v.views) || v.publishedAt].filter(Boolean).join(" · ");
+      info.append(t, m);
+
+      row.append(thumbWrap, info);
+      row.addEventListener("click", () => {
+        const idx = playList.indexOf(v);
+        openVideoModal(playList, Math.max(0, idx));
+      });
+      queueWrap.appendChild(row);
+    });
+
+    grid.append(hero, queueWrap);
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
+  function createComicCard(comic) {
+    const pages = comic.pages || [];
+    const coverSrc = comic.cover || (pages[0] && pages[0].file) || "";
+    const coverThumb = comic.coverThumb || (pages[0] && pages[0].thumbFile) || null;
+    const totalPages = pages.length || 1;
+    const savedIdx = getSavedComicPage(comic.id, totalPages);
+
+    const card = document.createElement("article");
+    card.className = "comic-card";
+    card.dataset.id = comic.id;
+    card.id = `media-comics-${comic.id}`;
+    card.dataset.totalPages = String(totalPages);
+
+    const stage = document.createElement("div");
+    stage.className = "comic-cover-stage";
+    const img = document.createElement("img");
+    img.referrerPolicy = "no-referrer";
+    img.alt = `${comic.title} 封面`;
+    img.loading = "lazy";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute(
+      "aria-label",
+      savedIdx > 0 ? `继续浏览 ${comic.title}（第 ${savedIdx + 1} 页）` : `从第 1 页浏览 ${comic.title}`
+    );
+    applyPathFallback(img, coverSrc, coverThumb);
+    img.addEventListener("click", () => openComicLightbox(comic));
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openComicLightbox(comic);
+      }
+    });
+    stage.appendChild(img);
+
+    const pageBadge = document.createElement("span");
+    pageBadge.className = "stage-counter";
+    pageBadge.textContent = `共 ${totalPages} 页`;
+    stage.appendChild(pageBadge);
+
+    const body = document.createElement("div");
+    body.className = "media-body";
+
+    const h3 = document.createElement("h3");
+    h3.className = "card-item-title";
+    h3.textContent = comic.title;
+
+    const meta = document.createElement("p");
+    meta.className = "card-item-meta";
+    meta.textContent = [comic.creator || "社区同人漫画", comic.tag].filter(Boolean).join(" · ");
+
+    const summary = document.createElement("p");
+    summary.className = "media-caption";
+    summary.textContent = comic.summary || (publicEdition ? "按页码查看作品出处与署名，本版未附漫画图像。" : "");
+
+    const actionsRow = document.createElement("div");
+    actionsRow.className = "media-actions-row";
+    const readBtn = document.createElement("button");
+    readBtn.type = "button";
+    readBtn.className = "comic-read-btn";
+    readBtn.dataset.comicReadBtn = comic.id;
+    readBtn.textContent = savedIdx > 0
+      ? `继续阅读（第 ${savedIdx + 1} / ${totalPages} 页）`
+      : `${publicEdition ? "查看页码与出处" : "开始阅读"}（${totalPages} 页）`;
+    readBtn.addEventListener("click", () => openComicLightbox(comic));
+    actionsRow.appendChild(readBtn);
+
+    const restartCardBtn = document.createElement("button");
+    restartCardBtn.type = "button";
+    restartCardBtn.className = "comic-restart-btn";
+    restartCardBtn.dataset.comicRestartBtn = comic.id;
+    restartCardBtn.textContent = "回到第 1 页";
+    restartCardBtn.hidden = savedIdx <= 0;
+    restartCardBtn.addEventListener("click", () => openComicLightbox(comic, 0));
+    actionsRow.appendChild(restartCardBtn);
+
+    const pagesStrip = document.createElement("div");
+    pagesStrip.className = "comic-pages-strip";
+    function pageButton(page, pIdx) {
+      const pBtn = document.createElement("button");
+      pBtn.type = "button";
+      pBtn.className = "comic-page-btn";
+      const pThumb = document.createElement("img");
+      pThumb.referrerPolicy = "no-referrer";
+      pThumb.alt = page.caption || `第 ${pIdx + 1} 页`;
+      pThumb.loading = "lazy";
+      applyPathFallback(pThumb, page.file, page.thumbFile);
+      const pLabel = document.createElement("span");
+      pLabel.textContent = page.episode ? page.caption : `P${pIdx + 1}`;
+      pBtn.append(pThumb, pLabel);
+      pBtn.addEventListener("click", () => openComicLightbox(comic, pIdx));
+      return pBtn;
+    }
+
+    body.append(h3, meta, summary, actionsRow);
+    if (pages.length > 1) {
+      const limit = 4;
+      const preview = pages.slice(0, limit).map(pageButton);
+      pagesStrip.append(...preview);
+      if (pages.length > limit) {
+        const expand = document.createElement("button");
+        expand.type = "button";
+        expand.className = "comic-restart-btn";
+        expand.setAttribute("aria-expanded", "false");
+        expand.textContent = "全部页码";
+        expand.onclick = () => {
+          const open = expand.getAttribute("aria-expanded") === "false";
+          expand.setAttribute("aria-expanded", String(open));
+          expand.textContent = open ? "收起页码" : "全部页码";
+          if (open) {
+            pagesStrip.append(...pages.slice(limit).map((page, i) => pageButton(page, i + limit)));
+          } else {
+            pagesStrip.replaceChildren(...preview);
+          }
+          pagesStrip.scrollTop = 0;
+        };
+        actionsRow.append(expand);
+      }
+      body.append(pagesStrip);
+    }
+    body.appendChild(buildMediaFooter(comic, 5));
+    card.append(stage, body);
+    return card;
+  }
+
+  // ---- Render: ZipZipPipe Hub (centerpiece view) ----
+
+  function renderGlobalSearchResults() {
+    const q = searchWords();
+    const container = els.hubView;
+    container.replaceChildren();
+
+    const matchedChars = state.data.characters.filter(c => matchesSearch(c, q));
+    const matchedVideos = sortVideos((state.data.videos || []).filter(v => matchesSearch(v, q)), "views");
+    const matchedCouples = (state.data.couples || []).filter(cp => matchesSearch(cp, q));
+    const matchedMemes = (state.data.memes || []).filter(m => matchesSearch(m, q));
+    const matchedComics = (state.data.comics || []).filter(c => matchesSearch(c, q));
+    const matchedDerivs = state.combinedDerivatives.filter(d => matchesSearch(d, q));
+
+    const total =
+      matchedChars.length + matchedVideos.length + matchedCouples.length +
+      matchedMemes.length + matchedComics.length + matchedDerivs.length;
+
+    updateSummary(total, total ? " · 按分区聚合展示" : "");
+    els.emptyState.hidden = total > 0;
+    container.hidden = total === 0;
+    if (!total) {
+      els.emptyState.querySelector("h2").textContent = "全站未找到匹配内容";
+      els.emptyState.querySelector("p").textContent = "请尝试更换角色名、画师或作品关键词，或清除搜索查看原设中心。";
+      return;
+    }
+
+    if (matchedChars.length) {
+      const sec = createSectionShell("角色档案", `${matchedChars.length} 组`, "", matchedChars.length > 8 ? {
+        label: "在角色图鉴查看全部",
+        onClick: () => switchView("gallery")
+      } : null);
+      const grid = document.createElement("div");
+      grid.className = "gallery-grid";
+      matchedChars.slice(0, 8).forEach((c, i) => grid.appendChild(createCharacterCard(c, i)));
+      sec.appendChild(grid);
+      container.appendChild(sec);
+    }
+
+    if (matchedVideos.length) {
+      const sec = createSectionShell("AI 娘视频", `${matchedVideos.length} 部`, "", matchedVideos.length > 6 ? {
+        label: "在视频剧场查看全部",
+        onClick: () => switchView("videos")
+      } : null);
+      const grid = document.createElement("div");
+      grid.className = "media-grid videos-grid";
+      matchedVideos.slice(0, 6).forEach(v => grid.appendChild(createVideoCard(v, matchedVideos)));
+      sec.appendChild(grid);
+      container.appendChild(sec);
+    }
+
+    if (matchedCouples.length) {
+      const sec = createSectionShell("CP 与群像", `${matchedCouples.length} 组`, "", matchedCouples.length > 4 ? {
+        label: "在 CP 群像查看全部",
+        onClick: () => switchView("couples")
+      } : null);
+      const grid = document.createElement("div");
+      grid.className = "couples-grid";
+      matchedCouples.slice(0, 4).forEach(cp => grid.appendChild(createCoupleCard(cp)));
+      sec.appendChild(grid);
+      container.appendChild(sec);
+    }
+
+    if (matchedComics.length) {
+      const sec = createSectionShell("同人漫画", `${matchedComics.length} 部`, "", matchedComics.length > 4 ? {
+        label: "在同人漫画查看全部",
+        onClick: () => switchView("comics")
+      } : null);
+      const grid = document.createElement("div");
+      grid.className = "comics-grid";
+      matchedComics.slice(0, 4).forEach(c => grid.appendChild(createComicCard(c)));
+      sec.appendChild(grid);
+      container.appendChild(sec);
+    }
+
+    if (matchedMemes.length) {
+      const sec = createSectionShell("表情包与梗图", `${matchedMemes.length} 组`, "", matchedMemes.length > 10 ? {
+        label: "在表情包查看全部",
+        onClick: () => switchView("memes")
+      } : null);
+      const grid = document.createElement("div");
+      grid.className = "memes-grid";
+      matchedMemes.slice(0, 10).forEach(m => grid.appendChild(createMemeCard(m, matchedMemes)));
+      sec.appendChild(grid);
+      container.appendChild(sec);
+    }
+
+    if (matchedDerivs.length) {
+      const sec = createSectionShell("衍生周边与真人立体", `${matchedDerivs.length} 件`, "", matchedDerivs.length > 6 ? {
+        label: "在衍生立体查看全部",
+        onClick: () => switchView("derivatives")
+      } : null);
+      const grid = document.createElement("div");
+      grid.className = "derivatives-grid";
+      matchedDerivs.slice(0, 6).forEach(d => grid.appendChild(createDerivativeCard(d, matchedDerivs)));
+      sec.appendChild(grid);
+      container.appendChild(sec);
+    }
+  }
+
+  function renderHub() {
+    if (state.query.trim()) {
+      renderGlobalSearchResults();
+      return;
+    }
+
+    const container = els.hubView;
+    container.replaceChildren();
+    container.hidden = false;
+    els.emptyState.hidden = true;
+
+    const allChars = state.data.characters || [];
+    const zzpChars = allChars.filter(c => c.originGroup === "zipzippipe");
+    const zzpVideos = sortVideos((state.data.videos || []).filter(isZzpWork), state.mediaSort);
+    const zzpCouples = (state.data.couples || []).filter(cp => classifyCouple(cp) === "ZipZipPipe 贺图与原设");
+    const zzpMemes = (state.data.memes || []).filter(isZzpWork);
+    const zzpDerivs = state.combinedDerivatives.filter(isZzpWork);
+    const zzpComics = (state.data.comics || []).filter(isZzpWork);
+    const milestones = state.zzpMilestones;
+
+    updateSummary(zzpChars.length);
+
+    const setHubTab = (tab) => {
+      state.hubSection = tab;
+      state.expandedGroups.clear();
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    if (state.hubSection === "overview") {
+      // 1. Core ZipZipPipe character cast.
+      const leadOrder = ["deepseek", "gpt", "claude", "gemini", "kimi", "glm", "qwen", "grok", "minimax", "seed", "ernie", "llama"];
+      const zzpOrdered = [...zzpChars].sort((a, b) => {
+        const ia = leadOrder.indexOf(a.id);
+        const ib = leadOrder.indexOf(b.id);
+        if (ia >= 0 && ib >= 0) return ia - ib;
+        if (ia >= 0) return -1;
+        if (ib >= 0) return 1;
+        return Number(Boolean(b.lead?.cutoutFile)) - Number(Boolean(a.lead?.cutoutFile));
+      });
+      const charSec = createSectionShell(
+        "ZipZipPipe 核心原设角色",
+        `${zzpChars.length} 位原设`,
+        "以大模型核心与高频出镜角色为起点，点击任意立绘查阅多形态设定与出处。",
+        { label: `全部 ${zzpChars.length} 位原设角色`, onClick: () => setHubTab("characters") }
+      );
+      const charGrid = document.createElement("div");
+      charGrid.className = "gallery-grid";
+      zzpOrdered.slice(0, 12).forEach((c, i) => charGrid.appendChild(createCharacterCard(c, i)));
+      charSec.appendChild(charGrid);
+      container.appendChild(charSec);
+
+      // 2. Video theater spotlight (highlights newly added video section).
+      if (zzpVideos.length) {
+        const spotlight = createVideoSpotlight(state.data.videos || [], true);
+        if (spotlight) container.appendChild(spotlight);
+      }
+
+      // 3. Milestone celebration group illustrations.
+      if (milestones.length) {
+        const groupSec = createSectionShell(
+          "粉丝里程碑与节日贺图",
+          `${milestones.length} 张群像`,
+          "按 65000 粉至 1000 粉里程碑及节日节点整理，记录 AI 娘宇宙的阵容扩容。",
+          { label: "查看完整贺图时间线", onClick: () => setHubTab("groups") }
+        );
+        const mGrid = document.createElement("div");
+        mGrid.className = "milestones-grid";
+        milestones.slice(0, 6).forEach((m, i) => mGrid.appendChild(createMilestoneCard(m, milestones, i)));
+        groupSec.appendChild(mGrid);
+        container.appendChild(groupSec);
+      }
+
+      // 4. ZipZipPipe original stickers & memes preview.
+      if (zzpMemes.length) {
+        const memeSec = createSectionShell(
+          "ZipZipPipe 原画表情与梗图",
+          `${zzpMemes.length} 组原画`,
+          "源自 B 站动态与 Pixiv 投稿的 Q 版大肥鱼及全员名场面。",
+          { label: "查看全部原画表情与实物", onClick: () => setHubTab("extras") }
+        );
+        const memeGrid = document.createElement("div");
+        memeGrid.className = "memes-grid";
+        zzpMemes.slice(0, 10).forEach(m => memeGrid.appendChild(createMemeCard(m, zzpMemes)));
+        memeSec.appendChild(memeGrid);
+        container.appendChild(memeSec);
+      }
+
+      // 5. Ecosystem directory linking to community & derivative sections cleanly.
+      const fuzhuCount = allChars.filter(c => c.originGroup === "fuzhu").length;
+      const communityCount = allChars.filter(c => c.originGroup === "community").length;
+      const ecoSec = createSectionShell(
+        "社区扩展与全站分区",
+        `${allChars.length} 组角色全览`,
+        "在 ZipZipPipe 原设脉络之外，按画师与媒介类型清晰延展至更多社区二创。"
+      );
+      const ecoList = document.createElement("div");
+      ecoList.className = "directory-rows";
+      const rows = [
+        {
+          title: "@甶丶 独立角色设计",
+          meta: `${fuzhuCount} 位角色 · 奇幻/科幻双造型与完整三视图`,
+          action: () => switchView("gallery", { origin: "fuzhu", category: "all", lineage: "all" })
+        },
+        {
+          title: "社区与开源扩展角色",
+          meta: `${communityCount} 位角色 · 豆包官方、larcgpt 与开源社区补充`,
+          action: () => switchView("gallery", { origin: "community", category: "all", lineage: "all" })
+        },
+        {
+          title: "CP 同框与家族对照",
+          meta: `${(state.data.couples || []).length} 组 · 极光StarrySkye、Cirnumia 等双人插画与多档家族图`,
+          action: () => switchView("couples")
+        },
+        {
+          title: "同人漫画与分话连载",
+          meta: `${(state.data.comics || []).length} 部 · 长篇校园群像、剧情短漫与海外四格`,
+          action: () => switchView("comics")
+        },
+        {
+          title: "衍生周边与真人写实立体",
+          meta: `${state.combinedDerivatives.length} 件 · FUMO 玩偶、手办、角色空间与写实定妆`,
+          action: () => switchView("derivatives")
+        },
+        {
+          title: "角色谱系地图",
+          meta: `${new Set(allChars.map(c => c.lineage)).size} 条谱系 · 纵向梳理猫娘、龙娘、鲸鱼娘与各厂矩阵`,
+          action: () => switchView("lineage")
+        }
+      ];
+      rows.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "directory-row";
+        const info = document.createElement("div");
+        const t = document.createElement("strong");
+        t.textContent = item.title;
+        const m = document.createElement("span");
+        m.textContent = item.meta;
+        info.append(t, m);
+        btn.append(info, icon("arrow-right"));
+        btn.addEventListener("click", item.action);
+        ecoList.appendChild(btn);
+      });
+      ecoSec.appendChild(ecoList);
+      container.appendChild(ecoSec);
+      return;
+    }
+
+    if (state.hubSection === "characters") {
+      ["core-llm", "multimodal", "dev-tools"].forEach((catKey) => {
+        const list = zzpChars.filter(c => c.category === catKey);
+        if (!list.length) return;
+        const sec = createSectionShell(
+          CATEGORY_LABELS[catKey],
+          `${list.length} 位`,
+          ""
+        );
+        const grid = document.createElement("div");
+        grid.className = "gallery-grid";
+        list.forEach((c, i) => grid.appendChild(createCharacterCard(c, i)));
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      });
+      return;
+    }
+
+    if (state.hubSection === "groups") {
+      if (milestones.length) {
+        const mSec = createSectionShell(
+          "粉丝里程碑与节日贺图",
+          `${milestones.length} 张`,
+          "从 65000 粉马车合影一路回溯至 1000 粉最初四人组，点击任意画面进入高清画廊。"
+        );
+        const mGrid = document.createElement("div");
+        mGrid.className = "milestones-grid";
+        milestones.forEach((m, i) => mGrid.appendChild(createMilestoneCard(m, milestones, i)));
+        mSec.appendChild(mGrid);
+        container.appendChild(mSec);
+      }
+      if (zzpCouples.length) {
+        const cSec = createSectionShell(
+          "ZipZipPipe 原设组合与同框",
+          `${zzpCouples.length} 组`,
+          "包含龙鲸 CP、摸鱼外包组、哈基米五人组、代码托管三姐妹等核心同框组合。",
+          { label: "查看全站 CP 群像", onClick: () => switchView("couples") }
+        );
+        const cGrid = document.createElement("div");
+        cGrid.className = "couples-grid";
+        zzpCouples.forEach(cp => cGrid.appendChild(createCoupleCard(cp)));
+        cSec.appendChild(cGrid);
+        container.appendChild(cSec);
+      }
+      return;
+    }
+
+    if (state.hubSection === "videos") {
+      const spotlight = createVideoSpotlight(zzpVideos, false);
+      if (spotlight) container.appendChild(spotlight);
+
+      ["合集·AI娘们", "ZipZipPipe 番外与剧场", "ZipZipPipe 联合共创"].forEach((cat) => {
+        const list = zzpVideos.filter(v => classifyVideo(v) === cat);
+        if (!list.length) return;
+        const sec = createSectionShell(cat, `${list.length} 部`, "");
+        const grid = document.createElement("div");
+        grid.className = "media-grid videos-grid";
+        list.forEach(v => grid.appendChild(createVideoCard(v, list)));
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      });
+      return;
+    }
+
+    if (state.hubSection === "extras") {
+      if (zzpDerivs.length || zzpComics.length) {
+        const physSec = createSectionShell(
+          "实物周边、咖啡馆实景与原创漫画",
+          `${zzpDerivs.length + zzpComics.length} 项`,
+          "大肥鱼玩偶、亚克力立牌、GLM×DeepSeek 实景合影与原创短漫。"
+        );
+        if (zzpDerivs.length) {
+          const dGrid = document.createElement("div");
+          dGrid.className = "derivatives-grid";
+          zzpDerivs.forEach(item => dGrid.appendChild(createDerivativeCard(item, zzpDerivs)));
+          physSec.appendChild(dGrid);
+        }
+        if (zzpComics.length) {
+          const cGrid = document.createElement("div");
+          cGrid.className = "comics-grid hub-extra-comics";
+          zzpComics.forEach(comic => cGrid.appendChild(createComicCard(comic)));
+          physSec.appendChild(cGrid);
+        }
+        container.appendChild(physSec);
+      }
+
+      const byCat = [
+        ["Q 版表情与贴纸", zzpMemes.filter(m => classifyMeme(m) === "Q 版表情与贴纸")],
+        ["名场面与 B 站梗图", zzpMemes.filter(m => classifyMeme(m) === "名场面与 B 站梗图")]
+      ];
+      byCat.forEach(([label, list]) => {
+        if (!list.length) return;
+        const groupKey = `hub-meme-${label}`;
+        const expanded = state.expandedGroups.has(groupKey);
+        const shown = expanded ? list : list.slice(0, 15);
+        const sec = createSectionShell(`ZipZipPipe · ${label}`, `${list.length} 组`, "");
+        const grid = document.createElement("div");
+        grid.className = "memes-grid";
+        shown.forEach(m => grid.appendChild(createMemeCard(m, list)));
+        sec.appendChild(grid);
+        if (list.length > 15) {
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "section-expand-btn";
+          toggle.textContent = expanded ? "收起本类" : `展开剩余 ${list.length - 15} 组`;
+          toggle.onclick = () => {
+            if (expanded) state.expandedGroups.delete(groupKey);
+            else state.expandedGroups.add(groupKey);
+            render(false);
+          };
+          sec.appendChild(toggle);
+        }
+        container.appendChild(sec);
+      });
+    }
+  }
+
+  // ---- Render: Gallery & Lineage ----
+
+  function renderGallery(characters) {
+    const container = els.galleryView;
+    container.replaceChildren();
+    const isCompact = state.galleryMode === "compact";
+
+    const buildGrid = (list) => {
+      const grid = document.createElement("div");
+      grid.className = isCompact ? "gallery-grid is-compact" : "gallery-grid";
+      list.forEach((c, i) => grid.appendChild(createCharacterCard(c, i)));
+      return grid;
+    };
+
+    // Group cleanly by creator origin when viewing all origins without search,
+    // or by domain category when inspecting a single origin.
+    const searching = state.query.trim().length > 0;
+    if (!searching && !state.favoritesOnly && state.origin === "all" && state.lineage === "all") {
+      ["zipzippipe", "fuzhu", "community"].forEach((originKey) => {
+        const group = characters.filter(c => c.originGroup === originKey);
+        if (!group.length) return;
+        const sec = createSectionShell(
+          ORIGIN_LABELS[originKey],
+          `${group.length} 组`,
+          ORIGIN_DESCS[originKey]
+        );
+        sec.appendChild(buildGrid(group));
+        container.appendChild(sec);
+      });
+    } else if (!searching && !state.favoritesOnly && state.category === "all" && state.lineage === "all") {
+      ["core-llm", "multimodal", "dev-tools"].forEach((catKey) => {
+        const group = characters.filter(c => c.category === catKey);
+        if (!group.length) return;
+        const sec = createSectionShell(CATEGORY_LABELS[catKey], `${group.length} 组`, "");
+        sec.appendChild(buildGrid(group));
+        container.appendChild(sec);
+      });
+    } else {
+      container.appendChild(buildGrid(characters));
+    }
+  }
+
+  function renderLineage(characters) {
+    const groups = new Map();
+    characters.forEach((c) => {
+      if (!groups.has(c.lineage)) groups.set(c.lineage, []);
+      groups.get(c.lineage).push(c);
+    });
+    const container = els.lineageView;
+    container.replaceChildren();
+
+    for (const [lineageName, items] of groups) {
+      const section = document.createElement("div");
+      section.className = "lineage-group";
+
+      const header = document.createElement("div");
+      header.className = "lineage-header";
+      const h2 = document.createElement("h2");
+      h2.textContent = lineageName;
+      const count = document.createElement("span");
+      count.className = "lineage-count";
+      count.textContent = `${items.length} 组角色`;
+      header.append(h2, count);
+
+      const row = document.createElement("div");
+      row.className = "lineage-row";
+      items.forEach((c) => {
+        const lead = c.lead;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lineage-item";
+
+        const thumb = document.createElement("img");
+        thumb.referrerPolicy = "no-referrer";
+        thumb.className = lead?.cutoutFile ? "lineage-thumb is-cutout" : "lineage-thumb";
+        thumb.alt = c.name;
+        thumb.loading = "lazy";
+        if (lead) applyImageFallback(thumb, lead, true, true);
+
+        const info = document.createElement("div");
+        const title = document.createElement("p");
+        title.className = "lineage-item-title";
+        title.textContent = c.name;
+        const meta = document.createElement("p");
+        meta.className = "lineage-item-meta";
+        meta.textContent = `${c.creator || c.archetype} · ${artCount(c.variants)}`;
+        info.append(title, meta);
+
+        btn.append(thumb, info);
+        btn.addEventListener("click", () => openModal(c));
+        row.appendChild(btn);
+      });
+
+      section.append(header, row);
+      container.appendChild(section);
+    }
+  }
+
+  // ---- Render: Grouped media sections ----
+
+  function renderGroupedSection(container, items, viewKey, gridClass, createCardFn, collapseLimit = 0) {
+    container.replaceChildren();
+    const shouldGroup = state.mediaStyle === "all" && !state.query.trim() && state.mediaChar === "all";
+
+    if (!shouldGroup) {
+      const grid = document.createElement("div");
+      grid.className = gridClass;
+      items.forEach(item => grid.appendChild(createCardFn(item, items)));
+      container.appendChild(grid);
+      return;
+    }
+
+    const order = getCategoryOrder(viewKey);
+    const buckets = new Map();
+    order.forEach(k => buckets.set(k, []));
+    for (const item of items) {
+      const cat = getItemCategory(viewKey, item);
+      if (!buckets.has(cat)) buckets.set(cat, []);
+      buckets.get(cat).push(item);
+    }
+
+    for (const [cat, list] of buckets) {
+      if (!list.length) continue;
+      const groupKey = `${viewKey}-${cat}`;
+      const expanded = state.expandedGroups.has(groupKey);
+      const limit = collapseLimit > 0 && !expanded ? collapseLimit : list.length;
+      const shown = list.slice(0, limit);
+
+      const sec = createSectionShell(
+        cat,
+        `${list.length} ${viewKey === "comics" ? "部" : viewKey === "videos" ? "部" : viewKey === "derivatives" ? "件" : "组"}`,
+        "",
+        list.length > limit ? {
+          label: `仅看本类全部 ${list.length}`,
+          onClick: () => {
+            state.mediaStyle = cat;
+            render();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        } : null
+      );
+
+      const grid = document.createElement("div");
+      grid.className = gridClass;
+      shown.forEach(item => grid.appendChild(createCardFn(item, list)));
+      sec.appendChild(grid);
+
+      if (collapseLimit > 0 && list.length > collapseLimit) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "section-expand-btn";
+        toggle.textContent = expanded ? `收起「${cat}」` : `展开「${cat}」剩余 ${list.length - collapseLimit} 组`;
+        toggle.onclick = () => {
+          if (expanded) state.expandedGroups.delete(groupKey);
+          else state.expandedGroups.add(groupKey);
+          render(false);
+        };
+        sec.appendChild(toggle);
+      }
+
+      container.appendChild(sec);
+    }
+  }
+
+  function renderVideosView(items) {
+    const container = els.videosView;
+    container.replaceChildren();
+
+    const showSpotlight = state.mediaStyle === "all" && state.mediaChar === "all" && !state.query.trim();
+    if (showSpotlight && items.length > 1) {
+      const spotlight = createVideoSpotlight(items, false);
+      if (spotlight) container.appendChild(spotlight);
+    }
+
+    const bodyWrap = document.createElement("div");
+    bodyWrap.className = "grouped-view";
+    renderGroupedSection(bodyWrap, items, "videos", "media-grid videos-grid", createVideoCard, 0);
+    container.appendChild(bodyWrap);
+  }
+
+  // ---- Main render orchestrator ----
+
+  function render(updateUrl = true) {
+    const view = state.view;
+    const meta = VIEW_META[view];
+    const isHub = view === "hub";
+    const isGallery = view === "gallery";
+    const isMedia = !isHub && !isGallery;
+
+    els.pageTitle.textContent = isGallery && state.galleryMode === "lineage" ? "角色谱系地图" : meta.title;
+    els.pageLead.textContent = meta.lead;
+    els.searchInput.placeholder = meta.searchPlaceholder;
+    if (els.searchInput.value !== state.query) els.searchInput.value = state.query;
+
+    els.hubToolbar.hidden = !isHub;
+    els.filterToolbar.hidden = !isGallery;
+    els.mediaFilterBar.hidden = !isMedia;
+
+    if (isHub) {
+      for (const btn of els.hubTabs.children) {
+        selectTab(btn, btn.dataset.hub === state.hubSection);
+      }
+    }
+    if (isGallery) {
+      els.categorySelect.value = state.category;
+      els.lineageSelect.value = state.lineage;
+      els.favoriteFilter.setAttribute("aria-pressed", String(state.favoritesOnly));
+      for (const btn of els.originTabs.children) {
+        selectTab(btn, btn.dataset.origin === state.origin);
+      }
+      setGalleryMode(state.galleryMode);
+    }
+    if (isMedia) {
+      renderMediaFilterBar(view);
+    }
+
+    if (updateUrl) syncUrlState(true);
+
+    // Hide all view sections first.
+    for (const el of [
+      els.hubView, els.galleryView, els.lineageView, els.couplesView,
+      els.videosView, els.memesView, els.comicsView, els.derivativesView
+    ]) {
+      el.hidden = true;
+    }
+
+    if (isHub) {
+      renderHub();
+      return;
+    }
+
+    if (isGallery) {
+      const filtered = getFilteredCharacters();
+      const art = distinctArt(filtered);
+      const extraDetail = publicEdition
+        ? ` · ${art.length} 条去重记录 · ${art.filter(v => isBundled(v.file)).length} 张附图`
+        : ` · ${art.length} 张作品（去重） · ${art.filter(v => v.cutoutFile).length} 张去背`;
+      updateSummary(filtered.length, extraDetail);
+      els.emptyState.hidden = filtered.length > 0;
+      if (!filtered.length) {
+        const noFavorites = state.favoritesOnly && !state.favorites.size;
+        els.emptyState.querySelector("h2").textContent = noFavorites ? "还没有收藏角色" : "未找到匹配的角色";
+        els.emptyState.querySelector("p").textContent = noFavorites
+          ? "点击角色卡片或档案中的爱心，即可收藏到当前浏览器。"
+          : "可以尝试切换画师来源、更换关键词或清除筛选。";
+        return;
+      }
+      if (state.galleryMode === "lineage") {
+        els.lineageView.hidden = false;
+        renderLineage(filtered);
+      } else {
+        els.galleryView.hidden = false;
+        renderGallery(filtered);
+      }
+      return;
+    }
+
+    const filtered = getFilteredSectionItems(view);
+    let extraDetail = "";
+    if (view === "memes") {
+      const imgCount = filtered.flatMap(item => item.images || [item.file]).filter(isBundled).length;
+      extraDetail = ` · ${imgCount} 张附图`;
+    } else if (view === "comics") {
+      const pageTotal = filtered.reduce((sum, c) => sum + ((c.pages && c.pages.length) || 0), 0);
+      extraDetail = ` · 共 ${pageTotal} 页`;
+    }
+    updateSummary(filtered.length, extraDetail);
+
+    els.emptyState.hidden = filtered.length > 0;
+    if (!filtered.length) {
+      els.emptyState.querySelector("h2").textContent = meta.emptyTitle;
+      els.emptyState.querySelector("p").textContent = meta.emptyCopy;
+      return;
+    }
+
+    if (view === "couples") {
+      els.couplesView.hidden = false;
+      renderGroupedSection(els.couplesView, filtered, "couples", "couples-grid", createCoupleCard, 0);
+    } else if (view === "videos") {
+      els.videosView.hidden = false;
+      renderVideosView(filtered);
+    } else if (view === "memes") {
+      els.memesView.hidden = false;
+      renderGroupedSection(els.memesView, filtered, "memes", "memes-grid", createMemeCard, 15);
+    } else if (view === "comics") {
+      els.comicsView.hidden = false;
+      renderGroupedSection(els.comicsView, filtered, "comics", "comics-grid", createComicCard, 0);
+    } else if (view === "derivatives") {
+      els.derivativesView.hidden = false;
+      renderGroupedSection(els.derivativesView, filtered, "derivatives", "derivatives-grid", createDerivativeCard, 0);
+    }
+  }
+
+  // ---- Video modal ----
 
   function buildBiliEmbedUrl(item) {
     if (!item || !item.bvid) return "";
@@ -1134,8 +2636,12 @@
     if (!item || !els.videoModal) return;
     state.activeVideoId = item.id;
     els.videoModalTitle.textContent = item.title;
-    els.videoModalTag.textContent = item.styleType || "AI 娘视频";
-    els.videoModalMeta.textContent = formatVideoMetaLine(item);
+    if (els.videoModalCounter) {
+      els.videoModalCounter.textContent = state.videoList.length > 1
+        ? `${state.videoIndex + 1} / ${state.videoList.length}`
+        : (item.styleType || "");
+    }
+    els.videoModalMeta.textContent = [item.styleType, formatVideoMetaLine(item)].filter(Boolean).join(" · ");
     els.videoModalCaption.textContent = item.caption || "";
     els.videoModalCaption.hidden = !els.videoModalCaption.textContent;
 
@@ -1164,9 +2670,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "member-jump";
-      const prefix = document.createElement("span");
-      prefix.textContent = "查看 ";
-      btn.append(prefix, targetChar.name);
+      btn.textContent = targetChar.name;
       btn.setAttribute("aria-label", "查看 " + targetChar.name);
       btn.addEventListener("click", () => {
         closeVideoModal(true);
@@ -1219,296 +2723,68 @@
     target?.focus({ preventScroll: true });
   }
 
-  function renderVideos(items) {
-    reconcileCards(els.videosView, items, item => {
-      const card = document.createElement("article");
-      card.className = "media-card video-card";
-      card.id = `media-videos-${item.id}`;
+  // ---- Comic progress & media lightbox helpers ----
 
-      const triggerPlay = () => {
-        const visible = getFilteredMediaItems("videos");
-        const idx = visible.indexOf(item);
-        openVideoModal(idx >= 0 ? visible : [item], Math.max(0, idx));
-      };
-
-      const stage = document.createElement("div");
-      stage.className = "video-cover-stage";
-      const img = document.createElement("img");
-      img.alt = `${item.title} 视频封面`;
-      img.loading = "lazy";
-      img.tabIndex = 0;
-      img.setAttribute("role", "button");
-      img.setAttribute("aria-label", `站内播放视频：${item.title}`);
-      applyImageFallback(img, item, false, true);
-      img.addEventListener("click", triggerPlay);
-      img.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          triggerPlay();
-        }
-      });
-      stage.appendChild(img);
-
-      const playOverlay = document.createElement("span");
-      playOverlay.className = "video-play-overlay";
-      playOverlay.setAttribute("aria-hidden", "true");
-      playOverlay.appendChild(icon("play"));
-      stage.appendChild(playOverlay);
-
-      if (item.duration) {
-        const durBadge = document.createElement("span");
-        durBadge.className = "video-duration-badge";
-        durBadge.textContent = item.duration;
-        stage.appendChild(durBadge);
-      }
-
-      const body = document.createElement("div");
-      body.className = "media-body";
-
-      const head = document.createElement("div");
-      head.className = "media-head";
-      const h2 = document.createElement("h2");
-      h2.textContent = item.title;
-      const tag = document.createElement("span");
-      tag.className = "couple-tag";
-      tag.textContent = item.styleType || "AI 娘视频";
-      head.append(h2, tag);
-
-      const meta = document.createElement("p");
-      meta.className = "media-meta";
-      const metaParts = [];
-      if (item.creator) metaParts.push(item.creator);
-      if (item.publishedAt) metaParts.push(item.publishedAt);
-      const viewsText = formatVideoViews(item.views);
-      if (viewsText) metaParts.push(viewsText);
-      meta.textContent = metaParts.join(" · ");
-
-      const caption = document.createElement("p");
-      caption.className = "media-caption";
-      caption.textContent = item.caption || "";
-      caption.hidden = !caption.textContent;
-
-      const actionsRow = document.createElement("div");
-      actionsRow.className = "media-actions-row";
-      const playBtn = document.createElement("button");
-      playBtn.type = "button";
-      playBtn.className = "comic-read-btn video-play-btn";
-      playBtn.append(icon("play"), document.createTextNode(" 站内播放"));
-      playBtn.addEventListener("click", triggerPlay);
-      actionsRow.appendChild(playBtn);
-
-      body.append(head, meta, caption, actionsRow, buildMediaFooter(item));
-      card.append(stage, body);
-      return card;
-    });
+  function loadComicProgressMap() {
+    try {
+      const raw = window.localStorage.getItem(COMIC_PROGRESS_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
   }
 
-  function renderComics(items) {
-    reconcileCards(els.comicsView, items, comic => {
-      const pages = comic.pages || [];
-      const coverSrc = comic.cover || (pages[0] && pages[0].file) || "";
-      const coverThumb = comic.coverThumb || (pages[0] && pages[0].thumbFile) || null;
-
-      const card = document.createElement("article");
-      const totalPages = pages.length || 1;
-      const savedIdx = getSavedComicPage(comic.id, totalPages);
-      card.className = "comic-card";
-      card.id = `media-comics-${comic.id}`;
-      card.dataset.totalPages = String(totalPages);
-
-      const stage = document.createElement("div");
-      stage.className = "comic-cover-stage";
-      const img = document.createElement("img");
-      img.referrerPolicy = "no-referrer";
-      img.alt = `${comic.title} 封面`;
-      img.loading = "lazy";
-      img.tabIndex = 0;
-      img.setAttribute("role", "button");
-      img.setAttribute(
-        "aria-label",
-        savedIdx > 0
-          ? `继续浏览 ${comic.title}（第 ${savedIdx + 1} 页）`
-          : `从第 1 页浏览 ${comic.title}`
-      );
-      applyPathFallback(img, coverSrc, coverThumb);
-      img.addEventListener("click", () => openComicLightbox(comic));
-      img.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openComicLightbox(comic);
-        }
-      });
-      stage.appendChild(img);
-
-      const pageBadge = document.createElement("span");
-      pageBadge.className = "comic-page-badge";
-      pageBadge.textContent = `共 ${pages.length || 1} 页 · ${publicEdition ? "点击查看各页出处" : "点击顺序翻阅"}`;
-      stage.appendChild(pageBadge);
-
-      const body = document.createElement("div");
-      body.className = "media-body";
-
-      const head = document.createElement("div");
-      head.className = "media-head";
-      const h2 = document.createElement("h2");
-      h2.textContent = comic.title;
-      const tag = document.createElement("span");
-      tag.className = "couple-tag";
-      tag.textContent = comic.tag || "同人漫画";
-      head.append(h2, tag);
-
-      const meta = document.createElement("p");
-      meta.className = "media-meta";
-      meta.textContent = comic.creator ? `作者：${comic.creator}` : "社区同人漫画";
-
-      const summary = document.createElement("p");
-      summary.className = "media-caption";
-      summary.textContent = comic.summary || (publicEdition ? "按页码查看作品出处与署名，本版未附漫画图像。" : "");
-
-      const actionsRow = document.createElement("div");
-      actionsRow.className = "media-actions-row";
-      const readBtn = document.createElement("button");
-      readBtn.type = "button";
-      readBtn.className = "comic-read-btn";
-      readBtn.dataset.comicReadBtn = comic.id;
-      readBtn.textContent = savedIdx > 0
-        ? `继续浏览（第 ${savedIdx + 1} / ${totalPages} 页）`
-        : `${publicEdition ? "查看页码与出处" : "开始阅读"}（共 ${totalPages} 页）`;
-      readBtn.addEventListener("click", () => openComicLightbox(comic));
-      actionsRow.appendChild(readBtn);
-
-      const restartCardBtn = document.createElement("button");
-      restartCardBtn.type = "button";
-      restartCardBtn.className = "comic-restart-btn";
-      restartCardBtn.dataset.comicRestartBtn = comic.id;
-      restartCardBtn.textContent = "回到第 1 页";
-      restartCardBtn.hidden = savedIdx <= 0;
-      restartCardBtn.addEventListener("click", () => openComicLightbox(comic, 0));
-      actionsRow.appendChild(restartCardBtn);
-
-      const pagesStrip = document.createElement("div");
-      pagesStrip.className = "comic-pages-strip";
-      function pageButton(page, pIdx) {
-        const pBtn = document.createElement("button");
-        pBtn.type = "button";
-        pBtn.className = "comic-page-btn";
-        const pThumb = document.createElement("img");
-        pThumb.referrerPolicy = "no-referrer";
-        pThumb.alt = page.caption || `第 ${pIdx + 1} 页`;
-        pThumb.loading = "lazy";
-        applyPathFallback(pThumb, page.file, page.thumbFile);
-        const pLabel = document.createElement("span");
-        pLabel.textContent = page.episode ? page.caption : `P${pIdx + 1}`;
-        pBtn.append(pThumb, pLabel);
-        pBtn.addEventListener("click", () => openComicLightbox(comic, pIdx));
-        return pBtn;
-      }
-
-      body.append(head, meta, summary, actionsRow);
-      if (pages.length > 1) {
-        const limit = 4;
-        const preview = pages.slice(0, limit).map(pageButton);
-        pagesStrip.append(...preview);
-        if (pages.length > limit) {
-          const expand = document.createElement("button");
-          expand.type = "button";
-          expand.className = "comic-restart-btn";
-          expand.setAttribute("aria-expanded", "false");
-          expand.textContent = "全部页码";
-          expand.onclick = () => {
-            const open = expand.getAttribute("aria-expanded") === "false";
-            expand.setAttribute("aria-expanded", String(open));
-            expand.textContent = open ? "收起页码" : "全部页码";
-            if (open) {
-              pagesStrip.append(...pages.slice(limit).map((page, i) => pageButton(page, i + limit)));
-            } else {
-              pagesStrip.replaceChildren(...preview);
-            }
-            pagesStrip.scrollTop = 0;
-          };
-          actionsRow.append(expand);
-        }
-        body.append(pagesStrip);
-      }
-      body.appendChild(buildMediaFooter(comic));
-      card.append(stage, body);
-      return card;
-    });
+  function getSavedComicPage(comicId, totalPages) {
+    const map = loadComicProgressMap();
+    const saved = Number(map[comicId]);
+    if (!Number.isInteger(saved) || saved < 0) return 0;
+    return Math.min(saved, Math.max(0, totalPages - 1));
   }
 
-  function renderGallery(characters) {
-    reconcileCards(els.galleryView, characters, (c, index) => {
-      const lead = c.lead;
-      const hasCutout = Boolean(lead.cutoutFile);
-      const card = document.createElement("article");
-      card.className = "char-card";
-      card.style.setProperty("--char-accent", c.accent || "var(--accent)");
-      const open = document.createElement("button");
-      open.type = "button";
-      open.className = "card-open";
-      open.setAttribute("aria-label", `查看 ${c.name} 角色档案`);
-      open.setAttribute("aria-haspopup", "dialog");
-      open.addEventListener("click", () => openModal(c));
+  function syncComicCardProgressUI(comicId, pageIdx, totalPages) {
+    const readBtn = document.querySelector(`[data-comic-read-btn="${comicId}"]`);
+    const restartBtn = document.querySelector(`[data-comic-restart-btn="${comicId}"]`);
+    if (readBtn) {
+      readBtn.textContent = pageIdx > 0
+        ? `继续阅读（第 ${pageIdx + 1} / ${totalPages} 页）`
+        : `${publicEdition ? "查看页码与出处" : "开始阅读"}（${totalPages} 页）`;
+    }
+    if (restartBtn) restartBtn.hidden = pageIdx <= 0;
+  }
 
-      const favorite = document.createElement("button");
-      favorite.type = "button";
-      favorite.className = "favorite-btn";
-      favorite.id = "favorite-" + c.id;
-      favorite.append(icon("heart"));
-      syncFavoriteButton(favorite, c);
-      favorite.addEventListener("click", () => toggleFavorite(c));
+  function saveComicPage(comicId, pageIdx, totalPages) {
+    if (!comicId || totalPages <= 0) return;
+    const clamped = Math.max(0, Math.min(totalPages - 1, Math.trunc(pageIdx)));
+    try {
+      const map = loadComicProgressMap();
+      map[comicId] = clamped;
+      window.localStorage.setItem(COMIC_PROGRESS_STORAGE_KEY, JSON.stringify(map));
+    } catch {
+      // Ignore storage quota errors
+    }
+    syncComicCardProgressUI(comicId, clamped, totalPages);
+  }
 
-      const media = document.createElement("div");
-      media.className = hasCutout ? "card-media is-cutout" : "card-media";
-      const img = document.createElement("img");
-      img.referrerPolicy = "no-referrer";
-      img.alt = `${c.name} ${lead.label}`;
-      img.loading = index < 4 ? "eager" : "lazy";
-      if (index < 2) img.fetchPriority = "high";
-      applyImageFallback(img, lead, true, true, (stage) => {
-        if (hasCutout && (stage === "file" || stage === "remoteUrl" || stage === "placeholder")) {
-          media.classList.remove("is-cutout");
-        }
-      });
-      media.appendChild(img);
+  function openComicLightbox(comic, startPageIdx) {
+    const pages = comic.pages || [];
+    if (!pages.length) return;
+    const initialIdx = typeof startPageIdx === "number" && Number.isFinite(startPageIdx)
+      ? Math.max(0, Math.min(pages.length - 1, Math.trunc(startPageIdx)))
+      : getSavedComicPage(comic.id, pages.length);
 
-      const body = document.createElement("div");
-      body.className = "card-body";
-
-      const titleRow = document.createElement("div");
-      titleRow.className = "card-title-row";
-      const dot = document.createElement("span");
-      dot.className = "swatch-dot";
-      dot.style.backgroundColor = c.accent;
-      const title = document.createElement("h2");
-      title.textContent = c.name;
-      title.className = "card-title";
-      const count = document.createElement("span");
-      count.className = "card-count";
-      count.append(icon("stack"), artCount(c.variants));
-      titleRow.append(dot, title, count);
-
-      const subtitle = document.createElement("p");
-      subtitle.className = "card-subtitle";
-      subtitle.textContent = c.archetype;
-      const lineage = document.createElement("span");
-      lineage.textContent = " · " + c.lineage;
-      subtitle.append(lineage);
-
-      const summary = document.createElement("p");
-      summary.className = "card-summary";
-      summary.textContent = c.summary;
-
-      const foot = document.createElement("div");
-      foot.className = "card-foot";
-      const dev = document.createElement("span");
-      dev.textContent = (publicEdition && lead.creator) || c.creator || c.developer;
-      dev.title = dev.textContent;
-      foot.append(icon("artist"), dev);
-      body.append(titleRow, subtitle, summary, foot);
-      card.append(media, body, open, favorite);
-      return card;
-    });
+    const items = pages.map((page, idx) => ({
+      src: page.file,
+      title: comic.title,
+      episode: page.episode,
+      creator: page.creator || comic.creator || "同人作者",
+      sourceUrl: page.sourceUrl || comic.sourceUrl || "",
+      alt: `${comic.title} ${page.caption || `第 ${idx + 1} 页`}`,
+      caption: `${comic.title} · ${page.caption || `第 ${idx + 1} 页`}（${idx + 1} / ${pages.length}）`,
+      isCutout: false
+    }));
+    openLightboxWithItems(items, initialIdx, "comic", comic.id);
   }
 
   function openCoupleLightbox(cp, startIdx) {
@@ -1519,6 +2795,7 @@
       const isCutout = isBundled(src) && src.includes("/cutouts/");
       return {
         src,
+        creator: cp.creator,
         sourceUrl: cp.originalSources?.[idx] || cp.sourceUrl,
         alt: `${cp.title} · ${cp.subtitle}`,
         caption: `${cp.title} · ${cp.subtitle}${suffix}`,
@@ -1528,171 +2805,86 @@
     openLightboxWithItems(items, startIdx || 0, "couple");
   }
 
-  function renderCouples(couples) {
-    reconcileCards(els.couplesView, couples, cp => {
-      const card = document.createElement("article");
-      card.className = "couple-card";
-      card.id = `couple-${cp.id}`;
+  function openItemImagesLightbox(item, sourceSection, startIdx) {
+    const imgs = Array.isArray(item.images) && item.images.length
+      ? item.images
+      : [item.cutoutFile || item.file].filter(Boolean);
+    const total = imgs.length;
+    if (!total) return;
+    const labels = Array.isArray(item.imageLabels) ? item.imageLabels : [];
+    const creatorNote = item.creator ? ` · ${item.creator}` : "";
+    const lbItems = imgs.map((src, idx) => {
+      const label = labels[idx] && labels[idx] !== item.title ? ` · ${labels[idx]}` : "";
+      return {
+        src,
+        creator: item.creator,
+        sourceUrl: item.originalSources?.[idx] || item.sourceUrl,
+        workId: item.id,
+        sourceSection,
+        album: true,
+        albumPage: idx,
+        alt: labels[idx] ? `${item.title} · ${labels[idx]}` : item.title,
+        caption: `${item.title}${label}${creatorNote}（${idx + 1} / ${total}）`,
+        isCutout: false
+      };
+    });
+    openLightboxWithItems(lbItems, startIdx || 0, sourceSection);
+  }
 
-      const stage = document.createElement("div");
-      if (cp.displayMode === "single-scene") {
-        stage.className = "couple-stage is-scene";
-      } else if (cp.displayMode === "single-cutout") {
-        stage.className = "couple-stage is-single-cutout";
-      } else if (cp.displayMode === "trio-cutout") {
-        stage.className = "couple-stage is-trio";
-      } else {
-        stage.className = "couple-stage is-duo";
-      }
-
-      // A scene album shows its cover here and all pages in the lightbox.
-      const previews = cp.displayMode === "single-scene" || !cp.images.some(isBundled) ? cp.images.slice(0, 1) : cp.images;
-      previews.forEach((src, idx) => {
-        const thumbSrc = (cp.thumbFiles && cp.thumbFiles[idx]) || (cp.images.length === 1 ? cp.thumbFile : null);
-        const img = document.createElement("img");
-        img.referrerPolicy = "no-referrer";
-        img.alt = `${cp.title} ${cp.subtitle} 图 ${idx + 1}`;
-        img.loading = "lazy";
-        img.tabIndex = 0;
-        img.setAttribute("role", "button");
-        img.setAttribute("aria-label", `查看作品 ${cp.title}`);
-        applyPathFallback(img, src, thumbSrc);
-        img.addEventListener("click", () => openCoupleLightbox(cp, idx));
-        img.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openCoupleLightbox(cp, idx);
-          }
+  function openMediaLightbox(items, startIdx, sourceSection) {
+    const lbItems = [];
+    let resolvedStart = 0;
+    items.forEach((item, itemIdx) => {
+      if (itemIdx === (startIdx || 0)) resolvedStart = lbItems.length;
+      const itemSec = item._sourceSection || sourceSection;
+      const creatorNote = item.creator ? ` · ${item.creator}` : "";
+      const imgs = Array.isArray(item.images) && item.images.length > 1 ? item.images : null;
+      if (imgs) {
+        const labels = Array.isArray(item.imageLabels) ? item.imageLabels : [];
+        imgs.forEach((src, subIdx) => {
+          const label = labels[subIdx] && labels[subIdx] !== item.title ? ` · ${labels[subIdx]}` : "";
+          lbItems.push({
+            src,
+            creator: item.creator,
+            sourceUrl: item.originalSources?.[subIdx] || item.originalSource || item.sourceUrl,
+            workId: item.id,
+            sourceSection: itemSec,
+            albumPage: subIdx,
+            alt: labels[subIdx] ? `${item.title} · ${labels[subIdx]}` : item.title,
+            caption: `${item.title}${label}${creatorNote}（组图 ${subIdx + 1} / ${imgs.length}）`,
+            isCutout: false
+          });
         });
-        stage.appendChild(img);
-      });
-
-      const body = document.createElement("div");
-      body.className = "couple-body";
-
-      const head = document.createElement("div");
-      head.className = "couple-head";
-      const h2 = document.createElement("h2");
-      h2.textContent = cp.title;
-      const tag = document.createElement("span");
-      tag.className = "couple-tag";
-      tag.textContent = cp.tag;
-      head.append(h2, tag);
-
-      const sub = document.createElement("p");
-      sub.className = "couple-sub";
-      sub.textContent = cp.subtitle;
-
-      const desc = document.createElement("p");
-      desc.className = "couple-desc";
-      desc.textContent = cp.description || (cp.creator ? "作品署名 · " + cp.creator : cp.sourceLabel || "出处见下方链接");
-
-      body.append(head, sub, desc, buildMediaFooter(cp));
-      card.append(stage, body);
-      return card;
+      } else {
+        const primarySrc = (Array.isArray(item.images) && item.images[0]) || item.cutoutFile || item.file;
+        lbItems.push({
+          src: primarySrc,
+          creator: item.creator,
+          sourceUrl: item.originalSources?.[0] || item.originalSource || item.sourceUrl,
+          workId: item.id,
+          sourceSection: itemSec,
+          albumPage: 0,
+          alt: item.title,
+          caption: `${item.title}${creatorNote}`,
+          isCutout: Boolean(item.cutoutFile)
+        });
+      }
     });
-  }
-
-  function renderLineage(characters) {
-    const groups = new Map();
-    characters.forEach((c) => {
-      if (!groups.has(c.lineage)) groups.set(c.lineage, []);
-      groups.get(c.lineage).push(c);
-    });
-
-    const lineages = Array.from(groups.keys(), id => ({ id }));
-    reconcileCards(els.lineageView, lineages, ({ id }) => {
-      const section = document.createElement("div");
-      section.className = "lineage-group";
-
-      const header = document.createElement("div");
-      header.className = "lineage-header";
-      const h2 = document.createElement("h2");
-      h2.textContent = id;
-      const count = document.createElement("span");
-      count.className = "lineage-count";
-      header.append(h2, count);
-
-      const row = document.createElement("div");
-      row.className = "lineage-row";
-
-      section.append(header, row);
-      return section;
-    });
-    for (const section of els.lineageView.children) {
-      const items = groups.get(section.dataset.id);
-      section.querySelector(".lineage-count").textContent = `${items.length} 组角色`;
-      reconcileCards(section.querySelector(".lineage-row"), items, c => {
-        const lead = c.lead;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "lineage-item";
-
-        const thumb = document.createElement("img");
-        thumb.referrerPolicy = "no-referrer";
-        thumb.className = lead.cutoutFile ? "lineage-thumb is-cutout" : "lineage-thumb";
-        thumb.alt = c.name;
-        thumb.loading = "lazy";
-        applyImageFallback(thumb, lead, true, true);
-
-        const info = document.createElement("div");
-        const title = document.createElement("p");
-        title.className = "lineage-item-title";
-        title.textContent = c.name;
-        const meta = document.createElement("p");
-        meta.className = "lineage-item-meta";
-        meta.textContent = `${c.archetype} · ${artCount(c.variants)}`;
-        info.append(title, meta);
-
-        btn.append(thumb, info);
-        btn.addEventListener("click", () => openModal(c));
-        return btn;
+    const total = lbItems.length;
+    if (total > 1) {
+      lbItems.forEach((entry, idx) => {
+        entry.caption += ` · ${idx + 1} / ${total}`;
       });
     }
+    openLightboxWithItems(lbItems, resolvedStart, sourceSection);
   }
 
-  function render(updateUrl = true) {
-    const view = state.view;
-    const meta = MEDIA_VIEWS[view];
-    const isCouples = view === "couples";
-    const isCharacters = !isCouples && !meta;
-    els.pageTitle.textContent = meta?.label || (isCouples ? "CP 互动" : view === "lineage" ? "谱系地图" : "角色图鉴");
-    els.filterToolbar.hidden = !isCharacters;
-    els.densitySwitch.hidden = view !== "gallery";
-    els.favoriteFilter.setAttribute("aria-pressed", String(state.favoritesOnly));
-    els.mediaFilterBar.hidden = !meta && !isCouples;
-    els.searchInput.placeholder = isCouples ? "搜索 CP、角色或画师" : view === "videos" ? "搜索视频标题、UP 主、角色或 BV 号" : "搜索角色、画师或作品";
-    if (els.searchInput.value !== state.query) els.searchInput.value = state.query;
-    if (meta || isCouples) renderMediaFilterBar(view);
-    if (isCharacters) {
-      els.lineageSelect.value = state.lineage;
-      for (const btn of els.categoryTabs.children) selectTab(btn, btn.dataset.category === state.category);
-    }
-    if (updateUrl) syncUrlState(true);
-
-    const filtered = isCharacters ? getFilteredCharacters() : isCouples ? getFilteredCouples() : getFilteredMediaItems(view);
-    updateSummary(filtered);
-    for (const key of VALID_VIEWS) els[key + "View"].hidden = key !== view || !filtered.length;
-    els.emptyState.hidden = filtered.length > 0;
-    if (!filtered.length) {
-      const noFavorites = isCharacters && state.favoritesOnly && !state.favorites.size;
-      els.emptyState.querySelector("h2").textContent = noFavorites ? "还没有收藏角色" :
-        meta?.emptyTitle || (isCouples ? "未找到匹配的 CP 或群像" : "未找到匹配的角色");
-      els.emptyState.querySelector("p").textContent = noFavorites ? "点击角色卡片或档案中的爱心，即可收藏到当前浏览器。" :
-        meta?.emptyCopy || "请尝试其他关键词，或清除筛选查看全部结果。";
-      return;
-    }
-    if (view === "gallery") renderGallery(filtered);
-    else if (view === "lineage") renderLineage(filtered);
-    else if (isCouples) renderCouples(filtered);
-    else if (view === "comics") renderComics(filtered);
-    else if (view === "videos") renderVideos(filtered);
-    else renderSimpleMediaView(els[view + "View"], filtered, view);
-  }
+  // ---- Character detail modal ----
 
   function renderModalVariant() {
     const c = state.activeChar;
     const v = state.activeVariants[state.activeVariantIndex];
+    if (!c || !v) return;
     const hasCutout = Boolean(v.cutoutFile);
     const useCutout = hasCutout && state.bgMode === "cutout";
 
@@ -1701,8 +2893,7 @@
     els.artworkFrame.classList.toggle("is-cutout", useCutout);
 
     els.bgModeToggle.querySelectorAll("[data-bgmode]").forEach((btn) => {
-      const active = btn.dataset.bgmode === state.bgMode;
-      selectTab(btn, active);
+      selectTab(btn, btn.dataset.bgmode === state.bgMode);
     });
 
     els.modalImage.alt = `${c.name} ${v.label}`;
@@ -1722,7 +2913,7 @@
     if (!cleanSourceUrl) {
       els.variantCaption.append(isOriginalSiteCreator(v.creator) ? " · 本站原创企划" : " · 暂无公开链接");
     }
-    // Keep the reader reachable when the same work already has a variant preview.
+
     const post = postKey(v);
     const comic = post && (state.data.comics || []).find(item =>
       getMediaCharacterIds(item).includes(c.id) && postKey(item) === post
@@ -1730,6 +2921,7 @@
     els.variantComicLink.hidden = !comic;
     els.variantComicLink.onclick = comic ? () => openComicLightbox(comic) : null;
     if (comic) els.variantComicLink.textContent = `${publicEdition ? "漫画索引" : "连读漫画"} · ${comic.pages.length} 页`;
+
     const extraSources = v.additionalSources || [];
     els.variantSourceLink.textContent = extraSources.length ? `${v.creator} 原帖` : "查看原帖出处";
     els.variantExtraSources.hidden = !extraSources.length;
@@ -1753,7 +2945,6 @@
 
     const strip = els.variantStrip;
     strip.querySelectorAll(".variant-btn").forEach((btn, i) => selectTab(btn, i === state.activeVariantIndex));
-    // Reveal the selection without scrolling the whole modal away from the artwork.
     requestAnimationFrame(() => {
       const selected = strip.children[state.activeVariantIndex];
       if (!selected || !strip.clientHeight) return;
@@ -1768,13 +2959,10 @@
     const couples = state.data.couples || [];
     const matched = couples.filter((cp) => getMediaCharacterIds(cp).includes(character.id));
     els.modalCouplesList.innerHTML = "";
-
-    if (matched.length === 0) {
+    if (!matched.length) {
       els.modalCouplesSection.hidden = true;
       return;
     }
-
-    const charMap = state.charMap;
     matched.forEach((cp) => {
       const row = document.createElement("div");
       row.className = "related-couple-row";
@@ -1794,7 +2982,7 @@
 
       getMediaCharacterIds(cp).forEach((pid) => {
         if (pid === character.id) return;
-        const partner = charMap.get(pid);
+        const partner = state.charMap.get(pid);
         if (!partner) return;
         const btn = document.createElement("button");
         btn.type = "button";
@@ -1807,22 +2995,18 @@
       const goBtn = document.createElement("button");
       goBtn.type = "button";
       goBtn.className = "related-couple-action";
-      goBtn.textContent = "前往 CP 互动页";
+      goBtn.textContent = "前往 CP 群像页";
       goBtn.addEventListener("click", () => {
         closeModal();
         if (!matchesSearch(cp, searchWords())) state.query = "";
         switchView("couples", { cpId: cp.id, mediaChar: "all", mediaStyle: "all" });
-        requestAnimationFrame(() => {
-          const targetEl = document.getElementById(`couple-${cp.id}`);
-          highlightAndScrollCard(targetEl);
-        });
+        requestAnimationFrame(() => highlightAndScrollCard(document.getElementById(`couple-${cp.id}`)));
       });
       actions.appendChild(goBtn);
 
       row.append(head, actions);
       els.modalCouplesList.appendChild(row);
     });
-
     els.modalCouplesSection.hidden = false;
   }
 
@@ -1834,19 +3018,13 @@
     const sameCompany = (peer) =>
       Boolean(character.developer && company(peer.developer) === company(character.developer));
     const peers = (state.data.characters || [])
-      .filter((c) => {
-        if (c.id === character.id) return false;
-        const sameLineage = Boolean(character.lineage && c.lineage === character.lineage);
-        return sameLineage || sameCompany(c);
-      })
+      .filter((c) => c.id !== character.id && ((character.lineage && c.lineage === character.lineage) || sameCompany(c)))
       .sort((a, b) => {
-        const score = (c) =>
-          (sameCompany(c) ? 2 : 0) +
-          (c.lineage === character.lineage ? 1 : 0);
+        const score = (c) => (sameCompany(c) ? 2 : 0) + (c.lineage === character.lineage ? 1 : 0);
         return score(b) - score(a) || a.name.localeCompare(b.name, "zh-CN");
       });
 
-    if (peers.length === 0) {
+    if (!peers.length) {
       els.modalPeersSection.hidden = true;
       return;
     }
@@ -1857,7 +3035,6 @@
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "peer-chip";
-
       if (lead) {
         const avatar = document.createElement("img");
         avatar.className = lead.cutoutFile ? "peer-chip-avatar is-cutout" : "peer-chip-avatar";
@@ -1870,24 +3047,18 @@
         });
         chip.appendChild(avatar);
       }
-
       const nameSpan = document.createElement("span");
       nameSpan.className = "peer-chip-name";
       nameSpan.textContent = peer.name;
-      chip.appendChild(nameSpan);
-
       const sameDev = sameCompany(peer);
       const sameLin = Boolean(character.lineage && peer.lineage === character.lineage);
-      const relLabel = sameDev && sameLin ? "同厂同系" : sameDev ? "同厂" : "同系";
       const tagSpan = document.createElement("span");
       tagSpan.className = "peer-chip-tag";
-      tagSpan.textContent = relLabel;
-      chip.appendChild(tagSpan);
-
+      tagSpan.textContent = sameDev && sameLin ? "同厂同系" : sameDev ? "同厂" : "同系";
+      chip.append(nameSpan, tagSpan);
       chip.addEventListener("click", () => openModal(peer));
       fragment.appendChild(chip);
     });
-
     els.modalPeersList.appendChild(fragment);
     els.modalPeersSection.hidden = false;
   }
@@ -1896,7 +3067,14 @@
     if (!els.modalMediaSection || !els.modalMediaList) return;
     els.modalMediaList.innerHTML = "";
 
-    const types = { videos: "视频", comics: "漫画", memes: "表情包", couples: "CP 互动", derivatives: "衍生文化", realistic3d: "真人立体" };
+    const types = {
+      videos: "视频",
+      comics: "漫画",
+      memes: "表情包",
+      couples: "CP 群像",
+      derivatives: "衍生文化",
+      realistic3d: "真人立体"
+    };
     const works = [];
     const byView = new Map();
     for (const [viewKey, label] of Object.entries(types)) {
@@ -1926,8 +3104,6 @@
         btn.setAttribute("aria-pressed", String(active));
         btn.classList.toggle("is-active", active);
       }
-      // Reserve variant images and show each post once in the combined list.
-      // Individual categories still expose every work, including shared CP images.
       const seenPaths = new Set(character.variants.flatMap(imagePaths));
       const posts = new Set(character.variants.flatMap(v =>
         [v, ...(v.additionalSources || [])].map(postKey).filter(Boolean)
@@ -1951,9 +3127,8 @@
         if (!buckets.has(viewKey)) buckets.set(viewKey, []);
         buckets.get(viewKey).push({ ...work, preview });
       }
-      // Lead with distinct covers, then keep text shortcuts for shared artwork.
       const lists = Array.from(buckets.values());
-      const longest = Math.max(...lists.map(list => list.length));
+      const longest = Math.max(0, ...lists.map(list => list.length));
       for (const list of lists) list.sort((a, b) => Number(!!b.preview) - Number(!!a.preview));
       for (let i = 0; i < longest; i++) {
         for (const list of lists) if (list[i]) entries.push(list[i]);
@@ -1987,7 +3162,7 @@
         thumbWrap.appendChild(img);
       } else {
         thumbWrap.classList.add("shared-work");
-        thumbWrap.textContent = viewKey === "comics" ? "页码 ›" : "查看 ›";
+        thumbWrap.textContent = viewKey === "comics" ? "页码 ›" : viewKey === "videos" ? "播放 ›" : "查看 ›";
       }
       const badge = document.createElement("span");
       badge.className = "related-media-badge";
@@ -2051,7 +3226,11 @@
       els.modalSpecs.appendChild(wrap);
     });
 
-    for (const [element, value] of [[els.modalAppearance, character.appearance], [els.modalPersonality, character.personality], [els.modalComparison, character.comparison]]) {
+    for (const [element, value] of [
+      [els.modalAppearance, character.appearance],
+      [els.modalPersonality, character.personality],
+      [els.modalComparison, character.comparison]
+    ]) {
       element.closest(".dossier-section").hidden = !value;
       element.textContent = value || "";
     }
@@ -2059,14 +3238,20 @@
     renderRelatedCouples(character);
     renderRelatedPeers(character);
     renderRelatedMedia(character);
+
     const credits = new Set(character.variants.filter(v => v.licenseNote).map(v => v.creator + " · " + v.licenseNote));
-    if (character.designSource) credits.add("首批设计和设定摘要来自 @甶丶，按 CC BY-NC-SA 4.0 共享。图谱摘编设定、去背并制作缩略图。");
+    if (character.designSource) {
+      credits.add("首批设计和设定摘要来自 @甶丶，按 CC BY-NC-SA 4.0 共享。图谱摘编设定、去背并制作缩略图。");
+    }
     els.modalAttribution.textContent = character.attribution || [...credits].join(" ｜ ") ||
       "此档案只列索引。署名和链接沿用作品记录。";
 
     els.modalVideos.replaceChildren();
     if (character.designSource) {
-      for (const [name, url] of [["角色设定原文", character.designSource], ["CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/"]]) {
+      for (const [name, url] of [
+        ["角色设定原文", character.designSource],
+        ["CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/"]
+      ]) {
         const a = document.createElement("a");
         a.textContent = name;
         a.href = url;
@@ -2082,40 +3267,60 @@
         if (!cleanVideoUrl) return;
         const bvMatch = /BV[0-9A-Za-z]+/.exec(cleanVideoUrl);
         const matchedVideo = bvMatch && videoByBv.get(bvMatch[0]);
-        const a = document.createElement("a");
-        a.href = cleanVideoUrl;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = matchedVideo ? `▶ ${matchedVideo.title}` : `相关 B站视频 ${idx + 1}`;
-        els.modalVideos.appendChild(a);
+        if (matchedVideo) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "modal-video-play-link";
+          btn.textContent = `▶ 站内播放：${matchedVideo.title}`;
+          btn.addEventListener("click", () => openVideoModal([matchedVideo], 0));
+          els.modalVideos.appendChild(btn);
+        } else {
+          const a = document.createElement("a");
+          a.href = cleanVideoUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `相关 B 站视频 ${idx + 1}`;
+          els.modalVideos.appendChild(a);
+        }
       });
     }
 
-    const groups = { all: character.variants, official: [], fanart: [] };
-    const selections = { all: 0, official: 0, fanart: 0 };
+    const groups = {
+      all: character.variants,
+      zzp: character.variants.filter(isZzpVariant),
+      official: character.variants.filter(v => v.group !== "fanart"),
+      fanart: character.variants.filter(v => v.group === "fanart")
+    };
+    const selections = { all: 0, zzp: 0, official: 0, fanart: 0 };
     let currentGroup;
-    character.variants.forEach(v => groups[v.group === "fanart" ? "fanart" : "official"].push(v));
-    const mixed = groups.official.length && groups.fanart.length;
-    els.variantGroups.hidden = false;
+    const showZzpGroup = groups.zzp.length > 0 && groups.zzp.length < groups.all.length;
+    const visibleGroupCount = [showZzpGroup, groups.official.length > 0, groups.fanart.length > 0].filter(Boolean).length;
+    const showAll = visibleGroupCount > 1;
+    els.variantGroups.hidden = groups.all.length < 2;
+
     const buttons = els.variantGroups.querySelectorAll("button");
     function selectGroup(group, initial) {
       if (currentGroup) selections[currentGroup] = state.activeVariantIndex;
       currentGroup = group;
       state.activeVariants = groups[group];
-      state.activeVariantIndex = initial ? state.activeVariants.indexOf(initial) : selections[group];
+      state.activeVariantIndex = initial ? Math.max(0, state.activeVariants.indexOf(initial)) : selections[group];
       buttons.forEach(btn => {
         const selected = btn.dataset.group === group;
-        btn.classList.toggle("is-active", selected);
-        btn.setAttribute("aria-selected", String(selected));
-        btn.tabIndex = selected ? 0 : -1;
+        selectTab(btn, selected);
         if (selected) els.variantPanel.setAttribute("aria-labelledby", btn.id);
       });
       renderVariantStrip();
       renderModalVariant();
     }
+
     buttons.forEach(btn => {
       const key = btn.dataset.group;
-      btn.hidden = !groups[key].length || (key === "all" && !mixed);
+      const shouldShow = key === "all"
+        ? showAll
+        : key === "zzp"
+          ? showZzpGroup
+          : groups[key].length > 0;
+      btn.hidden = !shouldShow;
       btn.querySelector(".tab-count").textContent = groups[key].length;
       btn.onclick = () => {
         if (groups[key].length && state.activeVariants !== groups[key]) {
@@ -2125,8 +3330,10 @@
         }
       };
     });
+
     const initial = character.variants[variantIdx] || character.lead;
-    selectGroup(mixed ? "all" : groups.official.length ? "official" : "fanart", initial);
+    const initialGroup = showAll ? "all" : groups.official.length ? "official" : "fanart";
+    selectGroup(initialGroup, initial);
     finishOpenModal();
   }
 
@@ -2134,7 +3341,6 @@
     els.variantStrip.innerHTML = "";
     els.variantPanel.hidden = els.variantStrip.hidden = state.activeVariants.length < 2;
     if (els.variantStrip.hidden) return;
-    // A multi-page post still has one independently selectable thumbnail per image.
     state.activeVariants.forEach((v, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -2180,18 +3386,21 @@
   }
 
   function closeModal() {
+    if (els.detailModal.hidden) return;
     els.detailModal.hidden = true;
-    syncDialogState();
     state.activeChar = null;
-    els.modalImage.removeAttribute("src");
+    syncDialogState();
     syncUrlState();
     const trigger = state.modalTriggerEl;
     state.modalTriggerEl = null;
     if (state.suppressUrlSync) return;
-    const target = trigger?.isConnected && trigger.getClientRects().length ? trigger
-      : state.favoritesOnly && !els.filterToolbar.hidden ? els.favoriteFilter : document.querySelector("[data-view].is-active");
+    const target = trigger?.isConnected && trigger.getClientRects().length
+      ? trigger
+      : document.querySelector("[data-view].is-active");
     target?.focus({ preventScroll: true });
   }
+
+  // ---- Lightbox & comic reader ----
 
   function prepareComicControls(items) {
     const select = els.episodeSelect;
@@ -2218,7 +3427,6 @@
       img.style.removeProperty("width");
       return;
     }
-    // Give long comic pages at least the full viewport width.
     const fit = Math.min(area.clientWidth, area.clientHeight * img.naturalWidth / img.naturalHeight);
     img.style.width = Math.ceil(Math.max(area.clientWidth, fit * 2)) + "px";
     area.scrollLeft = (area.scrollWidth - area.clientWidth) / 2;
@@ -2248,7 +3456,6 @@
     });
     els.lightboxRestartBtn.addEventListener("click", () => jumpLightboxTo(0));
     els.lightboxZoom.addEventListener("click", () => setReaderZoom(!els.lightboxMedia.classList.contains("is-zoomed")));
-    // A swipe can suppress the next synthesized click on touch devices.
     els.lightboxZoom.addEventListener("touchend", event => {
       if (!event.cancelable || event.touches.length || event.changedTouches.length !== 1) return;
       const { clientX, clientY } = event.changedTouches[0];
@@ -2279,8 +3486,7 @@
     els.lightboxMedia.classList.toggle("is-checker", isCutout && state.lightboxBgMode === "checker");
 
     els.lightboxBgToggle.querySelectorAll("[data-lbbg]").forEach((btn) => {
-      const active = btn.dataset.lbbg === state.lightboxBgMode;
-      selectTab(btn, active);
+      selectTab(btn, btn.dataset.lbbg === state.lightboxBgMode);
     });
 
     els.lightboxImage.alt = item.alt;
@@ -2300,6 +3506,7 @@
     } else if (!isComic && !hasImage) {
       els.lightboxCaption.append(" · 暂无公开链接");
     }
+
     els.lightboxComicControls.hidden = !isComic || !multi;
     if (isComic) {
       const page = state.lightboxIndex + 1;
@@ -2334,7 +3541,6 @@
     } else {
       applyPathFallback(els.lightboxImage, item.src);
     }
-
   }
 
   function openLightboxWithItems(items, startIndex, source, comicId) {
@@ -2385,9 +3591,7 @@
     if (!len) return;
     const clamped = Math.max(0, Math.min(len - 1, Math.trunc(targetIdx)));
     if (clamped === state.lightboxIndex) {
-      if (els.lightboxPageInput) {
-        els.lightboxPageInput.value = String(clamped + 1);
-      }
+      if (els.lightboxPageInput) els.lightboxPageInput.value = String(clamped + 1);
       return;
     }
     state.lightboxIndex = clamped;
@@ -2413,9 +3617,7 @@
     state.lightboxItems = [];
     state.lightboxSource = null;
     state.lightboxComicId = null;
-    if (els.lightboxComicControls) {
-      els.lightboxComicControls.hidden = true;
-    }
+    if (els.lightboxComicControls) els.lightboxComicControls.hidden = true;
     syncUrlState();
     const trigger = state.lightboxTriggerEl;
     state.lightboxTriggerEl = null;
@@ -2424,6 +3626,8 @@
       : !els.detailModal.hidden ? els.closeModal : document.querySelector("[data-view].is-active");
     target?.focus({ preventScroll: true });
   }
+
+  // ---- Focus, scroll & events ----
 
   function updateBackToTopVisibility() {
     if (!els.backToTop) return;
@@ -2440,8 +3644,10 @@
   function syncDialogState() {
     const current = activeDialog();
     document.body.style.overflow = current ? "hidden" : "";
-    for (const element of [els.header, document.querySelector("main"), document.querySelector("footer"),
-      els.backToTop, els.detailModal, els.contributeModal, els.videoModal]) {
+    for (const element of [
+      els.header, document.querySelector("main"), document.querySelector("footer"),
+      els.backToTop, els.detailModal, els.contributeModal, els.videoModal
+    ]) {
       if (element) element.inert = Boolean(current && element !== current);
     }
   }
@@ -2460,8 +3666,9 @@
 
   function resetFilters() {
     state.query = "";
-    state.category = state.lineage = state.mediaChar = state.mediaStyle = "all";
+    state.origin = state.category = state.lineage = state.mediaChar = state.mediaStyle = state.mediaOrigin = "all";
     state.favoritesOnly = false;
+    state.expandedGroups.clear();
   }
 
   function bindEvents() {
@@ -2471,9 +3678,7 @@
     }, { passive: true });
 
     if (els.backToTop) {
-      els.backToTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0 });
-      });
+      els.backToTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
       updateBackToTopVisibility();
     }
 
@@ -2492,32 +3697,59 @@
       if (!els.detailModal.hidden) closeModal();
       if (els.contributeModal && !els.contributeModal.hidden) closeContributeModal();
       resetFilters();
-      switchView("gallery");
+      state.hubSection = "overview";
+      switchView("hub");
       window.scrollTo({ top: 0 });
     });
 
     document.querySelectorAll("[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (btn.dataset.view === "hub") state.hubSection = "overview";
         switchView(btn.dataset.view);
         window.scrollTo({ top: 0, behavior: "instant" });
       });
     });
 
-    for (const button of els.categoryTabs.children) {
+    for (const button of els.hubTabs.children) {
       button.onclick = () => {
-        state.category = button.dataset.category;
+        state.hubSection = button.dataset.hub;
+        state.expandedGroups.clear();
         render();
       };
     }
+
+    for (const button of els.originTabs.children) {
+      button.onclick = () => {
+        state.origin = button.dataset.origin;
+        render();
+      };
+    }
+
+    els.categorySelect.addEventListener("change", () => {
+      state.category = els.categorySelect.value;
+      render();
+    });
+
+    els.lineageSelect.addEventListener("change", () => {
+      state.lineage = els.lineageSelect.value;
+      render();
+    });
+
     els.favoriteFilter.onclick = () => {
       state.favoritesOnly = !state.favoritesOnly;
       render();
     };
+
     els.modalFavorite.onclick = () => toggleFavorite(state.activeChar);
+
     for (const button of els.densitySwitch.children) {
       button.onclick = () => {
-        setDensity(button.dataset.density);
-        try { localStorage.setItem(DENSITY_KEY, button.dataset.density); } catch { /* session only */ }
+        const mode = button.dataset.density;
+        setGalleryMode(mode);
+        if (mode !== "lineage") {
+          try { localStorage.setItem(DENSITY_KEY, mode); } catch { /* session only */ }
+        }
+        render();
       };
     }
 
@@ -2529,12 +3761,6 @@
       });
     });
 
-    els.lineageSelect.addEventListener("change", () => {
-      state.lineage = els.lineageSelect.value;
-      render();
-    });
-
-    // Update the query immediately, then batch the list update during typing.
     const refreshSearch = debounce(() => render(), 90);
     function handleSearchInput(event) {
       if (event.isComposing || els.searchInput.value === state.query) return;
@@ -2544,19 +3770,20 @@
     els.searchInput.addEventListener("input", handleSearchInput);
     els.searchInput.addEventListener("compositionend", handleSearchInput);
 
-    if (els.mediaStyleSelect) {
-      els.mediaStyleSelect.addEventListener("change", () => {
-        state.mediaStyle = els.mediaStyleSelect.value;
-        render();
-      });
-    }
+    els.mediaOriginSelect.addEventListener("change", () => {
+      state.mediaOrigin = els.mediaOriginSelect.value;
+      render();
+    });
 
-    if (els.mediaCharSelect) {
-      els.mediaCharSelect.addEventListener("change", () => {
-        state.mediaChar = els.mediaCharSelect.value;
-        render();
-      });
-    }
+    els.mediaSortSelect.addEventListener("change", () => {
+      state.mediaSort = els.mediaSortSelect.value;
+      render();
+    });
+
+    els.mediaCharSelect.addEventListener("change", () => {
+      state.mediaChar = els.mediaCharSelect.value;
+      render();
+    });
 
     const clear = () => {
       resetFilters();
@@ -2574,7 +3801,7 @@
         const variant = state.activeVariants[state.activeVariantIndex];
         const params = new URLSearchParams({ char: character.id });
         const index = character.variants.indexOf(variant);
-        if (index !== state.activeChar.leadIndex) params.set("variant", index + 1);
+        if (index >= 0 && index !== state.activeChar.leadIndex) params.set("variant", index + 1);
         if (state.bgMode === "original") params.set("bg", "original");
         shareUrlObj.hash = params.toString();
         const offline = location.protocol === "file:";
@@ -2608,9 +3835,7 @@
       state.contributeTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       els.contributeModal.hidden = false;
       syncDialogState();
-      if (els.closeContributeModal) {
-        els.closeContributeModal.focus();
-      }
+      els.closeContributeModal?.focus();
     }
 
     function closeContributeModal() {
@@ -2623,51 +3848,36 @@
       state.contributeTriggerEl = null;
     }
 
-    if (els.openContributeBtn) {
-      els.openContributeBtn.addEventListener("click", openContributeModal);
-    }
-    if (els.closeContributeModal) {
-      els.closeContributeModal.addEventListener("click", closeContributeModal);
-    }
-    if (els.contributeModal) {
-      els.contributeModal.addEventListener("click", (e) => {
-        if (e.target === els.contributeModal) closeContributeModal();
-      });
-    }
-    if (els.closeVideoModal) {
-      els.closeVideoModal.addEventListener("click", () => closeVideoModal());
-    }
-    if (els.videoModal) {
-      els.videoModal.addEventListener("click", (e) => {
-        if (e.target === els.videoModal) closeVideoModal();
-      });
-    }
-    if (els.videoModalPrev) {
-      els.videoModalPrev.addEventListener("click", () => stepVideoModal(-1));
-    }
-    if (els.videoModalNext) {
-      els.videoModalNext.addEventListener("click", () => stepVideoModal(1));
-    }
-    if (els.copyContributeTemplateBtn) {
-      els.copyContributeTemplateBtn.addEventListener("click", async () => {
-        const copied = await copyTextToClipboard(CONTRIBUTE_TEMPLATE);
-        if (copied) {
-          els.copyContributeTemplateBtn.textContent = "已复制";
-          els.copyContributeTemplateBtn.classList.add("is-copied");
-          showToast("已复制投稿格式模板");
-          if (contributeCopyTimer) clearTimeout(contributeCopyTimer);
-          contributeCopyTimer = setTimeout(() => {
-            if (els.copyContributeTemplateBtn) {
-              els.copyContributeTemplateBtn.textContent = "一键复制投稿格式模板";
-              els.copyContributeTemplateBtn.classList.remove("is-copied");
-            }
-            contributeCopyTimer = null;
-          }, 1800);
-        } else {
-          showToast("复制失败，请手动选中上方模板复制");
-        }
-      });
-    }
+    els.openContributeBtn?.addEventListener("click", openContributeModal);
+    els.closeContributeModal?.addEventListener("click", closeContributeModal);
+    els.contributeModal?.addEventListener("click", (e) => {
+      if (e.target === els.contributeModal) closeContributeModal();
+    });
+    els.closeVideoModal?.addEventListener("click", () => closeVideoModal());
+    els.videoModal?.addEventListener("click", (e) => {
+      if (e.target === els.videoModal) closeVideoModal();
+    });
+    els.videoModalPrev?.addEventListener("click", () => stepVideoModal(-1));
+    els.videoModalNext?.addEventListener("click", () => stepVideoModal(1));
+
+    els.copyContributeTemplateBtn?.addEventListener("click", async () => {
+      const copied = await copyTextToClipboard(CONTRIBUTE_TEMPLATE);
+      if (copied) {
+        els.copyContributeTemplateBtn.textContent = "已复制";
+        els.copyContributeTemplateBtn.classList.add("is-copied");
+        showToast("已复制投稿格式模板");
+        if (contributeCopyTimer) clearTimeout(contributeCopyTimer);
+        contributeCopyTimer = setTimeout(() => {
+          if (els.copyContributeTemplateBtn) {
+            els.copyContributeTemplateBtn.textContent = "一键复制投稿格式模板";
+            els.copyContributeTemplateBtn.classList.remove("is-copied");
+          }
+          contributeCopyTimer = null;
+        }, 1800);
+      } else {
+        showToast("复制失败，请手动选中上方模板复制");
+      }
+    });
 
     bindReaderControls();
     els.openLightbox.addEventListener("click", openModalLightbox);
@@ -2688,7 +3898,9 @@
     els.lightboxNext.addEventListener("click", () => stepLightbox(1));
     els.closeLightbox.addEventListener("click", closeLightbox);
     els.lightbox.addEventListener("click", (e) => {
-      if (e.target === els.lightbox || (e.target === els.lightboxMedia && !els.lightboxMedia.classList.contains("is-zoomed"))) closeLightbox();
+      if (e.target === els.lightbox || (e.target === els.lightboxMedia && !els.lightboxMedia.classList.contains("is-zoomed"))) {
+        closeLightbox();
+      }
     });
 
     let touchStartX = 0;
@@ -2703,11 +3915,7 @@
       touchStartY = e.touches[0].clientY;
       touchTracking = true;
     }, { passive: true });
-
-    els.lightboxMedia.addEventListener("touchcancel", () => {
-      touchTracking = false;
-    }, { passive: true });
-
+    els.lightboxMedia.addEventListener("touchcancel", () => { touchTracking = false; }, { passive: true });
     els.lightboxMedia.addEventListener("touchend", (e) => {
       if (!touchTracking || !e.changedTouches || e.changedTouches.length !== 1) {
         touchTracking = false;
@@ -2745,15 +3953,10 @@
         return;
       }
       if (e.key === "Escape") {
-        if (!els.lightbox.hidden) {
-          closeLightbox();
-        } else if (els.videoModal && !els.videoModal.hidden) {
-          closeVideoModal();
-        } else if (els.contributeModal && !els.contributeModal.hidden) {
-          closeContributeModal();
-        } else if (!els.detailModal.hidden) {
-          closeModal();
-        }
+        if (!els.lightbox.hidden) closeLightbox();
+        else if (els.videoModal && !els.videoModal.hidden) closeVideoModal();
+        else if (els.contributeModal && !els.contributeModal.hidden) closeContributeModal();
+        else if (!els.detailModal.hidden) closeModal();
       } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -2782,6 +3985,8 @@
     });
   }
 
+  // ---- URL restore & contribution gaps ----
+
   function restoreFromUrl() {
     if (!state.data || lastRoute === location.href) return;
     const hash = new URLSearchParams(location.hash.slice(1));
@@ -2789,7 +3994,7 @@
     const find = (list, key) => list?.find(item => item.id.toLowerCase() === params.get(key)?.toLowerCase());
     let character = find(state.data.characters, "char");
     let variantIndex = Number(params.get("variant")) - 1;
-    // Older links used Azure as a temporary home for two Windows group pictures.
+
     if (character?.id === "azure" && !character.variants[variantIndex]) {
       const file = [null, "assets/images/infra-group.png", "assets/images/groups/bilibili-1281244437288058884.webp"][variantIndex];
       const windows = state.charMap.get("windows");
@@ -2799,42 +4004,62 @@
         variantIndex = moved;
       }
     }
+
     const comic = find(state.data.comics, "comic");
     const cp = find(state.data.couples, "cp");
     const video = find(state.data.videos, "video");
     const page = Number(params.get("page"));
     const pageIndex = Number.isInteger(page) && page > 0 ? page - 1 : undefined;
-    const tab = params.get("tab") || params.get("view") ||
-      (character ? "gallery" : video ? "videos" : comic ? "comics" : cp ? "couples" : "gallery");
+    const rawTab = params.get("tab") || params.get("view") ||
+      (video ? "videos" : comic ? "comics" : cp ? "couples" : character ? "gallery" : "hub");
     const scroll = history.state?.scroll;
+
     state.suppressUrlSync = true;
     try {
       if (!els.lightbox.hidden) closeLightbox();
       if (els.videoModal && !els.videoModal.hidden) closeVideoModal(true);
       if (!els.detailModal.hidden) closeModal();
+
       state.query = params.get("q") || "";
       state.favoritesOnly = params.get("saved") === "1";
+      const origin = params.get("origin");
+      state.origin = ["all", "zipzippipe", "fuzhu", "community"].includes(origin) ? origin : "all";
       const category = params.get("category");
-      state.category = [...els.categoryTabs.children].some(b => b.dataset.category === category) ? category : "all";
+      state.category = ["all", "core-llm", "multimodal", "dev-tools"].includes(category) ? category : "all";
       const lineage = params.get("lineage");
       state.lineage = [...els.lineageSelect.options].some(o => o.value === lineage) ? lineage : "all";
-      switchView(tab, {
-        cpId: cp?.id, mediaChar: params.get("mediaChar") || "all",
-        mediaStyle: params.get("mediaStyle") || "all"
+      const hubSec = params.get("hub");
+      state.hubSection = HUB_SECTIONS.has(hubSec) ? hubSec : "overview";
+
+      switchView(rawTab, {
+        cpId: cp?.id,
+        hubSection: state.hubSection,
+        mediaChar: params.get("mediaChar") || "all",
+        mediaStyle: params.get("mediaStyle") || undefined,
+        mediaOrigin: params.get("mediaOrigin") || "all",
+        mediaSort: params.get("sort") === "views" ? "views" : "latest"
       });
+
       if (character) openModal(character, variantIndex, params.get("bg") === "original" ? "original" : "cutout");
       if (video) {
-        const videoList = getFilteredMediaItems("videos");
+        const videoList = getFilteredSectionItems("videos");
         const vIdx = videoList.indexOf(video);
         openVideoModal(vIdx >= 0 ? videoList : [video], Math.max(0, vIdx));
-      } else if (comic) openComicLightbox(comic, pageIndex);
-      else if (cp && hash.has("cp")) openCoupleLightbox(cp, pageIndex);
-      else if (character && params.has("zoom")) openModalLightbox();
-      else if (params.has("work")) {
+      } else if (comic) {
+        openComicLightbox(comic, pageIndex);
+      } else if (cp && hash.has("cp")) {
+        openCoupleLightbox(cp, pageIndex);
+      } else if (character && params.has("zoom")) {
+        openModalLightbox();
+      } else if (params.has("work")) {
         const section = params.get("media");
-        if (Object.hasOwn(MEDIA_VIEWS, section) && section !== "comics") {
-          const items = character ? state.data[section].filter(item => getMediaCharacterIds(item).includes(character.id))
-            : getFilteredMediaItems(section);
+        if (["memes", "derivatives", "realistic3d"].includes(section)) {
+          const sourceList = section === "memes"
+            ? (state.data.memes || [])
+            : state.combinedDerivatives.filter(item => item._sourceSection === section);
+          const items = character
+            ? sourceList.filter(item => getMediaCharacterIds(item).includes(character.id))
+            : sourceList;
           const index = items.findIndex(item => item.id === params.get("work"));
           if (index >= 0) {
             if (items[index].images?.length > 1) openItemImagesLightbox(items[index], section, pageIndex ?? 0);
@@ -2842,6 +4067,7 @@
           }
         }
       }
+
       if (Number.isFinite(scroll)) window.scrollTo({ top: scroll, behavior: "instant" });
       else if (cp && !character) highlightAndScrollCard(document.getElementById(`couple-${cp.id}`));
     } finally {
@@ -2877,10 +4103,10 @@
       titleRow.className = "contribute-gap-title";
       const strong = document.createElement("strong");
       strong.textContent = name;
-      const badge = document.createElement("span");
-      badge.className = "gap-badge is-high";
-      badge.textContent = "征集原画";
-      titleRow.append(strong, badge);
+      const note = document.createElement("span");
+      note.className = "gap-status is-high";
+      note.textContent = "征集原画";
+      titleRow.append(strong, note);
       const p = document.createElement("p");
       p.textContent = desc;
       const jump = document.createElement("button");
@@ -2905,10 +4131,10 @@
       titleRow.className = "contribute-gap-title";
       const strong = document.createElement("strong");
       strong.textContent = name;
-      const badge = document.createElement("span");
-      badge.className = "gap-badge";
-      badge.textContent = "待建档";
-      titleRow.append(strong, badge);
+      const note = document.createElement("span");
+      note.className = "gap-status";
+      note.textContent = "待建档";
+      titleRow.append(strong, note);
       const p = document.createElement("p");
       p.textContent = desc;
       item.append(titleRow, p);
@@ -2920,7 +4146,6 @@
   async function init() {
     restoreEarlyTheme();
     document.getElementById("cutoutCheckLink").hidden = !isLocalDevHost();
-    if (els.zzpSpecialLink) els.zzpSpecialLink.hidden = !isLocalAssetEnv();
     document.querySelector(".edition-note").hidden = !publicEdition;
     document.getElementById("publicCredits").hidden = !publicEdition;
     document.getElementById("localCredits").hidden = publicEdition;
@@ -2928,17 +4153,20 @@
       const data = await loadData();
       if (publicEdition) (await window.atlasMediaReady)?.(data);
       state.data = { ...data, characters: data.characters.map(prepareCharacter) };
-      // Keep variant indices stable for existing deep links.
-      state.data.characters.sort((a, b) => Number(isBundled(b.lead.file)) - Number(isBundled(a.lead.file)));
+      state.data.characters.sort((a, b) => Number(isBundled(b.lead?.file)) - Number(isBundled(a.lead?.file)));
       state.data.memes?.sort((a, b) => Number(isBundled(b.file)) - Number(isBundled(a.file)));
       state.cutoutMap = new Map(state.data.characters.flatMap(c =>
         c.variants.filter(v => v.cutoutFile).map(v => [v.cutoutFile, v])
       ));
+      state.zzpMilestones = collectZzpMilestones(state.data.characters);
+      state.combinedDerivatives = buildCombinedDerivatives(state.data);
       buildSearchIndexes(state.data);
       restorePreferences();
+      updateOriginTabCounts();
       renderContributionGaps(state.data.characters);
       updateAvailableViewTabs();
       populateLineages(state.data.characters);
+
       const totalArt = distinctArt(state.data.characters);
       const footerParts = [
         `收录 ${state.data.characters.length} 组角色`,
@@ -2946,11 +4174,11 @@
       ];
       const optionalFooterLabels = [
         ["couples", "组 CP"],
-        ["memes", "表情包"],
-        ["derivatives", "AI衍生文化"],
-        ["realistic3d", "真人立体"],
-        ["comics", "同人漫画"],
-        ["videos", "部视频"]
+        ["videos", "部视频"],
+        ["memes", "组表情包"],
+        ["comics", "部漫画"],
+        ["derivatives", "件衍生"],
+        ["realistic3d", "组写实立体"]
       ];
       optionalFooterLabels.forEach(([key, suffix]) => {
         const count = (state.data[key] || []).length;
@@ -2958,6 +4186,7 @@
       });
       footerParts.push(`更新于 ${state.data.meta.updatedAt}`);
       els.footerMeta.textContent = footerParts.join(" · ");
+
       bindEvents();
       window.addEventListener("popstate", restoreFromUrl);
       window.addEventListener("hashchange", restoreFromUrl);
