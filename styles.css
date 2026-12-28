@@ -963,6 +963,11 @@ img[data-fallback-stage="placeholder"] {
   transition: transform 200ms var(--ease-out);
 }
 
+.card-media.is-art-preview img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .card-media.is-cutout img {
   position: relative;
   object-fit: contain;
@@ -1462,7 +1467,7 @@ img[data-fallback-stage="placeholder"] {
 
 .card-source-link {
   font-weight: 500;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* Lineage Map View */
@@ -2220,10 +2225,61 @@ img[data-fallback-stage="placeholder"] {
   white-space: nowrap;
 }
 
-#variantGroups {
-  align-self: flex-start;
-  max-width: 100%;
+.art-filters,
+.art-groups,
+.art-groups button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.art-filters {
+  grid-column: 1 / -1;
+  min-width: 0;
   flex-wrap: wrap;
+  gap: 8px;
+}
+
+#galleryArtFilters {
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: -6px;
+}
+
+.art-groups {
+  flex-wrap: wrap;
+}
+
+.art-groups button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  padding: 6px 10px;
+  font: 500 var(--text-sm)/1.45 var(--font-body);
+  cursor: pointer;
+}
+
+.art-groups button:hover,
+.art-groups button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  background: var(--accent-soft);
+}
+
+.variant-kind {
+  background: var(--accent-soft);
+  font-weight: 600;
+  color: var(--accent);
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.variant-description {
+  overflow-wrap: anywhere;
 }
 
 .tab-count {
@@ -2236,13 +2292,29 @@ img[data-fallback-stage="placeholder"] {
   font-variant-numeric: tabular-nums;
 }
 
-#variantGroups .is-active .tab-count {
+.art-groups [aria-pressed="true"] .tab-count {
   color: #ffffff;
   background: var(--accent);
 }
 
-#variantGroups .segmented-item {
-  min-height: 36px;
+#variantGroups {
+  flex-basis: 100%;
+}
+
+#variantGroups button {
+  padding-inline: 7px;
+  min-height: 34px;
+}
+
+#variantFilters .control-select {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  height: 36px;
+}
+
+#galleryArtType {
+  width: 180px;
 }
 
 .variant-strip {
@@ -2285,8 +2357,8 @@ img[data-fallback-stage="placeholder"] {
   height: 62px;
   aspect-ratio: 2 / 1;
   flex: none;
-  object-fit: cover;
-  object-position: center 20%;
+  object-fit: contain;
+  object-position: center;
   border-radius: 5px;
   background: var(--surface-subtle);
 }
@@ -3281,6 +3353,17 @@ img.is-loading {
 }
 
 @media (max-width: 640px) {
+  #galleryArtType {
+    width: 100%;
+    max-width: none;
+  }
+  .art-groups button {
+    padding-inline: 7px;
+  }
+  .variant-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
   .main-shell {
     padding-top: 18px;
   }
@@ -3434,7 +3517,7 @@ html[data-theme="dark"] .modal-panel a.comic-read-btn:hover,
 html[data-theme="dark"] .contribute-copy-btn,
 html[data-theme="dark"] .media-pill.is-active,
 html[data-theme="dark"] .modal-share-btn.is-copied,
-html[data-theme="dark"] #variantGroups .is-active .tab-count {
+html[data-theme="dark"] .art-groups [aria-pressed="true"] .tab-count {
   color: #0b101b;
 }
 

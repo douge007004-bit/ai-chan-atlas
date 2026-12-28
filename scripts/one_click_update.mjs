@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -382,6 +383,16 @@ function scanPendingChanges() {
   };
 }
 
+// Cache each published asset by its final bytes (including sanitized data).
+// Keep stable file names so older bookmarks and file:// previews still work.
+function versionAssets(html) {
+  return html.replace(/(src|href)="(app\.js|styles\.css|data\/characters\.js|cutout-check\.(?:css|js))(?:\?v=[\w-]+)?"/g,
+    (_, attr, file) => {
+      const hash = createHash("sha256").update(fs.readFileSync(path.join(repo, file))).digest("hex");
+      return `${attr}="${file}?v=${hash.slice(0, 16)}"`;
+    });
+}
+
 function syncPublicRepoFiles() {
   for (const rel of LEGACY_PUBLIC_REMOVE_LIST) {
     const obsolete = path.join(repo, rel);
@@ -404,7 +415,6 @@ function syncPublicRepoFiles() {
   const repoIndex = localIndex.includes("<!-- atlas-edition -->")
     ? localIndex.replace("<!-- atlas-edition -->", CSP_META)
     : localIndex;
-  fs.writeFileSync(path.join(repo, "index.html"), repoIndex, "utf8");
 
   // Sanitized characters.json & characters.js (strip remoteUrl)
   const localChars = readJsonClean(path.join(root, "data", "characters.json"));
@@ -412,6 +422,7 @@ function syncPublicRepoFiles() {
   const pubCharsJson = JSON.stringify(pubChars, null, 2) + "\n";
   fs.writeFileSync(path.join(repo, "data", "characters.json"), pubCharsJson, "utf8");
   fs.writeFileSync(path.join(repo, "data", "characters.js"), `window.ATLAS_DATA = ${pubCharsJson.trimEnd()};\n`, "utf8");
+  fs.writeFileSync(path.join(repo, "index.html"), versionAssets(repoIndex), "utf8");
 
   // Refresh live statistics block in local README.md & README.public.md -> public repo README.md
   const statsTable = buildAtlasStatsTable(localChars);
@@ -469,7 +480,7 @@ function syncPublicRepoFiles() {
   if (tpl.split(marker).length === 2) {
     fs.writeFileSync(
       path.join(repo, "cutout-check.html"),
-      tpl.replace(marker, () => JSON.stringify(qa).replaceAll("<", "\\u003c")),
+      versionAssets(tpl).replace(marker, () => JSON.stringify(qa).replaceAll("<", "\\u003c")),
       "utf8"
     );
   }

@@ -1,5 +1,6 @@
 // Read-only checks for the public atlas. Never import sync_atlas.mjs here: it writes files.
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -108,6 +109,19 @@ async function inspect(file) {
 }
 
 async function main() {
+  if (webpOnlyEdition) {
+    const pages = {
+      "index.html": ["app.js", "styles.css", "data/characters.js"],
+      "cutout-check.html": ["cutout-check.js", "cutout-check.css", "data/characters.js"]
+    };
+    for (const [page, files] of Object.entries(pages)) {
+      const html = await readFile(path.join(root, page), "utf8");
+      for (const file of files) {
+        const hash = createHash("sha256").update(await readFile(path.join(root, file))).digest("hex");
+        if (!html.includes(`"${file}?v=${hash.slice(0, 16)}"`)) errors.push(`${page} 引用的 ${file} 版本不一致`);
+      }
+    }
+  }
   const [json, js] = await Promise.all(["characters.json", "characters.js"].map(name =>
     readFile(path.join(root, "data", name), "utf8")
   ));

@@ -23,9 +23,9 @@
   <meta name="twitter:description" content="以 ZipZipPipe 原设为中心，分类索引 AI 娘角色设定、里程碑贺图、CP 群像、B 站精选视频、表情包、同人漫画与衍生立体作品。">
   <meta name="twitter:image" content="https://douge007004-bit.github.io/ai-chan-atlas/assets_webp/images/zip-group-national-day.webp">
   <title>AI 娘图谱 · ZipZipPipe 原设中心与作品索引</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="data/characters.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=03972aa870fd0469">
+  <script defer src="data/characters.js?v=8f3fe701d9598d30"></script>
+  <script defer src="app.js?v=84b0efdd0d2ea193"></script>
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -143,6 +143,11 @@
         </div>
       </div>
 
+      <div class="art-filters" id="galleryArtFilters" hidden>
+        <div class="art-groups" id="galleryArtGroups" role="group" aria-label="按作品大类筛选"></div>
+        <select class="control-select" id="galleryArtType" aria-label="按作品细分类筛选"></select>
+      </div>
+
       <div class="toolbar media-toolbar" id="mediaFilterBar" aria-label="分区分类筛选" hidden>
         <div class="media-primary-row">
           <div class="segmented media-category-tabs" id="mediaCategoryTabs" role="tablist" aria-label="内容分类"></div>
@@ -231,20 +236,19 @@
             </div>
           </div>
           <div class="artwork-caption-row">
-            <span id="variantCaption" class="variant-caption"></span>
+            <span class="variant-description"><span id="variantKind" class="variant-kind"></span><span id="variantCaption" class="variant-caption"></span></span>
             <span class="variant-sources">
               <button type="button" id="variantComicLink" class="text-action" hidden></button>
               <a id="variantSourceLink" class="source-link" href="#" target="_blank" rel="noopener noreferrer">查看原帖出处</a>
               <span id="variantExtraSources" hidden></span>
             </span>
           </div>
-          <div id="variantGroups" class="segmented segmented-compact" role="tablist" aria-label="插画分组">
-            <button type="button" role="tab" id="allArtTab" class="segmented-item" data-group="all" aria-controls="variantPanel">全部 <span class="tab-count"></span></button>
-            <button type="button" role="tab" id="zzpArtTab" class="segmented-item" data-group="zzp" aria-controls="variantPanel">ZipZipPipe 原设 <span class="tab-count"></span></button>
-            <button type="button" role="tab" id="officialTab" class="segmented-item" data-group="official" aria-controls="variantPanel">标准立绘 <span class="tab-count"></span></button>
-            <button type="button" role="tab" id="fanartTab" class="segmented-item" data-group="fanart" aria-controls="variantPanel">同人插画 / 换装 <span class="tab-count"></span></button>
+          <div id="variantFilters" class="art-filters">
+            <div id="variantGroups" class="art-groups" role="group" aria-label="档案作品大类"></div>
+            <select class="control-select" id="variantType" aria-label="档案作品细分类"></select>
+            <select class="control-select" id="variantArtist" aria-label="按绘制者筛选"></select>
           </div>
-          <div id="variantPanel" role="tabpanel">
+          <div id="variantPanel">
             <div id="variantStrip" class="variant-strip" role="listbox" aria-label="切换立绘版本"></div>
           </div>
         </div>

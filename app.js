@@ -14,6 +14,9 @@
     category: "all",
     lineage: "all",
     galleryMode: "standard",
+    galleryArt: "all",
+    modalArt: "all",
+    modalArtist: "all",
     query: "",
     favorites: new Set(),
     favoritesOnly: false,
@@ -118,7 +121,7 @@
     },
     gallery: {
       title: "角色图鉴",
-      lead: "按原设画师、模型领域与谱系分层陈列，默认优先展示 ZipZipPipe 原设体系。",
+      lead: "按角色原设、领域与谱系找人，按作品类型挑图。打开档案可继续筛选绘制者。",
       searchPlaceholder: "搜索角色名、别称、模型、画师或谱系"
     },
     couples: {
@@ -208,6 +211,9 @@
     hubTabs: document.getElementById("hubTabs"),
     filterToolbar: document.getElementById("filterToolbar"),
     originTabs: document.getElementById("originTabs"),
+    galleryArtFilters: document.getElementById("galleryArtFilters"),
+    galleryArtGroups: document.getElementById("galleryArtGroups"),
+    galleryArtType: document.getElementById("galleryArtType"),
     categorySelect: document.getElementById("categorySelect"),
     mediaFilterBar: document.getElementById("mediaFilterBar"),
     mediaCategoryTabs: document.getElementById("mediaCategoryTabs"),
@@ -252,6 +258,10 @@
     variantStrip: document.getElementById("variantStrip"),
     variantComicLink: document.getElementById("variantComicLink"),
     variantGroups: document.getElementById("variantGroups"),
+    variantFilters: document.getElementById("variantFilters"),
+    variantType: document.getElementById("variantType"),
+    variantArtist: document.getElementById("variantArtist"),
+    variantKind: document.getElementById("variantKind"),
     modalSpecs: document.getElementById("modalSpecs"),
     modalAppearance: document.getElementById("modalAppearance"),
     modalPersonality: document.getElementById("modalPersonality"),
@@ -440,15 +450,65 @@
 
   // ---- Origin & category classification ----
 
-  function isZzpVariant(v) {
-    return Boolean(
-      v && (
-        ZZP_RE.test(v.creator || "") ||
-        ZZP_RE.test(v.label || "") ||
-        /(?:^|\/)(?:zip-|meme-zip-|r3d-zip-)/.test(v.file || "") ||
-        (v.sourceUrl && /space\.bilibili\.com\/4168597|pixiv\.net\/artworks\/(?:148186519|150718881|149894575)/i.test(v.sourceUrl))
-      )
-    );
+  // The legacy "group" controls ordering only. Each file has one primary type,
+  // independent of the character's design credit and the artwork's illustrator.
+  const ART_GROUPS = [
+    { id: "portrait", name: "角色立绘", types: {
+      base: "基础立绘", early: "早期设定", model: "模型分支", alternate: "衍生造型",
+      outfit: "服装差分", festive: "节日换装", chibi: "Q 版立绘"
+    } },
+    { id: "design", name: "设定资料", types: {
+      turnaround: "三视图", reference: "人设与设定卡", costume: "服装设定"
+    } },
+    { id: "illustration", name: "插画壁纸", types: {
+      scene: "场景插画", wallpaper: "壁纸", poster: "海报与封面", closeup: "头像与特写"
+    } },
+    { id: "ensemble", name: "群像贺图", types: {
+      duo: "双人同框", family: "家族对照", group: "多人群像", tribute: "纪念贺图"
+    } }
+  ];
+  const artNames = new Map([["all", "全部作品"]]);
+  const artParents = new Map();
+  for (const group of ART_GROUPS) {
+    artNames.set(group.id, group.name);
+    for (const [type, name] of Object.entries(group.types)) {
+      artNames.set(type, name);
+      artParents.set(type, group.id);
+    }
+  }
+
+  function artworkType({ label = "", file = "", cutoutFile }) {
+    // Prefer the format of the whole image, e.g. a chibi turnaround is a sheet.
+    if (/三视图|三面图|turnaround/i.test(label)) return "turnaround";
+    if (/服装设定|旗袍设定/.test(label)) return "costume";
+    if (/设定卡|补充设定|设定稿|人设图|设定板/.test(label)) return "reference";
+    if (/贺图|发布会纸飞机/.test(label)) return "tribute";
+    if (/壁纸/.test(label) || /-wallpaper\./.test(file)) return "wallpaper";
+    if (/海报|封面/.test(label)) return "poster";
+    if (/家族群像|并排对比|全家福/.test(label)) return "family";
+    if (/双人同框|双鲸婚纱|银龙的拥抱/.test(label)) return "duo";
+    if (/群像|合影|多人同框/.test(label) || file.includes("/groups/")) return "group";
+    if (/头像|近景|特写/.test(label)) return "closeup";
+    if (/圣诞|万圣节|周年新装/.test(label)) return "festive";
+    // Fable's full-size design shares the atlas-chibi file suffix.
+    if (/Q\s*版|官方终端伴随精灵/.test(label) || (/-chibi[.-]/.test(file) && !file.includes("claude-fable-5"))) return "chibi";
+    if (/初设|早期立绘|暂定稿/.test(label)) return "early";
+    if (/场景插画|书房壁炉|桌前小憩/.test(label)) return "scene";
+    if (/^V4|Harness|Image 2|Astra|Gemini [4P]|GLM |Zcode|K3\.1|Qwen4|Mistral 5|Minimax M4|Gluon|Helium|Hydrogen|Titanium|Claude Fable/i.test(label)) return "model";
+    if (/短裙女仆|冬装|女仆装Grok|被封号女仆|晶钻礼服|礼裙|哥特礼服|JK服|服装差分|粉色换装|披风版|皮肤|双翼女仆/.test(label)) return "outfit";
+    if (/小号立绘|Galgame|形态|3D 全身|机甲拟人/.test(label) || /-fuzhu-(fantasy|scifi)\./.test(file)) return "alternate";
+    if (/立绘|原设|全身像/.test(label) || cutoutFile) return "base";
+    return "scene";
+  }
+
+  function illustrator(credit = "") {
+    if (/衍生绘制 @甶丶/.test(credit)) return "甶丶";
+    if (/^ZipZipPipe/i.test(credit)) return "ZipZipPipe";
+    return credit || "绘制者待补";
+  }
+
+  function matchesArt(v, key) {
+    return key === "all" || v.artType === key || artParents.get(v.artType) === key;
   }
 
   function getCharacterOriginGroup(c) {
@@ -601,8 +661,8 @@
       if (v.file && seen.has(v.file)) return false;
       if (v.file) seen.add(v.file);
       return true;
-    });
-    // Keep official standard portraits ahead of fanart, preserving lead index stability.
+    }).map(v => ({ ...v, artType: artworkType(v), artist: illustrator(v.creator) }));
+    // Preserve legacy share links and default portraits.
     variants.sort((a, b) => Number(a.group === "fanart") - Number(b.group === "fanart"));
     const leadIndex = Math.max(0, variants.findIndex(v => isBundled(v.file)));
     const labels = [...new Set(variants.map(v => v.label))];
@@ -610,7 +670,6 @@
     return {
       ...character,
       originGroup: getCharacterOriginGroup(character),
-      hasZzpArt: ZZP_RE.test(character.creator || "") || variants.some(isZzpVariant),
       summary,
       variants,
       lead: variants[leadIndex],
@@ -654,7 +713,7 @@
         c.comparison,
         c.personality,
         ...(c.aliases || []),
-        ...(c.variants || []).flatMap(v => [v.label, v.creator, ...(v.additionalSources || []).map(s => s.creator)])
+        ...c.variants.flatMap(v => [v.label, v.creator, artNames.get(v.artType), ...(v.additionalSources || []).map(s => s.creator)])
       ].map(normalizeTerm).join(" ");
     });
 
@@ -839,7 +898,7 @@
     for (const key of [
       "view", "tab", "hub", "origin", "char", "comic", "cp", "video", "page",
       "q", "category", "lineage", "mediaChar", "mediaStyle", "mediaOrigin",
-      "sort", "variant", "zoom", "bg", "media", "work", "saved"
+      "sort", "variant", "zoom", "bg", "media", "work", "saved", "art", "kind", "artist"
     ]) {
       url.searchParams.delete(key);
     }
@@ -854,9 +913,7 @@
     }
     if (state.activeChar) {
       params.set("char", state.activeChar.id);
-      const index = state.activeChar.variants.indexOf(state.activeVariants[state.activeVariantIndex]);
-      if (index >= 0 && index !== state.activeChar.leadIndex) params.set("variant", index + 1);
-      if (state.bgMode === "original") params.set("bg", "original");
+      writeVariantParams(params);
     }
     if (state.activeVideoId) params.set("video", state.activeVideoId);
     if (state.lightboxComicId) params.set("comic", state.lightboxComicId);
@@ -878,6 +935,7 @@
       if (state.origin !== "all") params.set("origin", state.origin);
       if (state.category !== "all") params.set("category", state.category);
       if (state.lineage !== "all") params.set("lineage", state.lineage);
+      if (state.galleryArt !== "all") params.set("art", state.galleryArt);
       if (state.favoritesOnly) params.set("saved", "1");
     }
     if (["couples", "videos", "memes", "comics", "derivatives"].includes(state.view)) {
@@ -972,6 +1030,49 @@
       opt.textContent = lineage;
       els.lineageSelect.appendChild(opt);
     });
+  }
+
+  function renderArtFilters(buttons, select, variants, key, onChange) {
+    const counts = new Map([["all", variants.length]]);
+    for (const v of variants) {
+      for (const id of [v.artType, artParents.get(v.artType)]) counts.set(id, (counts.get(id) || 0) + 1);
+    }
+    const parent = artParents.get(key) || key;
+    const focused = buttons.contains(document.activeElement);
+    buttons.replaceChildren();
+    select.replaceChildren(new Option("全部细分", parent));
+    for (const id of ["all", ...ART_GROUPS.map(g => g.id)]) {
+      if (!counts.has(id) && id !== parent) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.group = id;
+      button.setAttribute("aria-pressed", String(parent === id));
+      const count = document.createElement("span");
+      count.className = "tab-count";
+      count.textContent = counts.get(id) || 0;
+      button.append(artNames.get(id), count);
+      button.onclick = () => onChange(id);
+      buttons.append(button);
+      if (focused && id === parent) button.focus({ preventScroll: true });
+    }
+    buttons.hidden = buttons.children.length < 3 && key === "all";
+    for (const group of ART_GROUPS) {
+      if (parent !== "all" && parent !== group.id) continue;
+      const options = document.createElement("optgroup");
+      options.label = group.name;
+      for (const [id, name] of Object.entries(group.types)) {
+        if (counts.has(id) || id === key) options.append(new Option(`${name} · ${counts.get(id) || 0}`, id));
+      }
+      if (options.children.length) select.append(options);
+    }
+    select.value = key;
+    select.hidden = select.options.length < 3 && key === parent && buttons.hidden;
+    select.onchange = () => onChange(select.value);
+  }
+
+  function galleryVariants(c) {
+    if (state.view !== "gallery" || state.galleryArt === "all") return c.variants;
+    return c.variants.filter(v => matchesArt(v, state.galleryArt));
   }
 
   function getFilteredCharacters() {
@@ -1160,7 +1261,7 @@
       const total = state.data.characters.length;
       const shown = filteredCount === total ? total : `${filteredCount} / ${total}`;
       summaryText = `${shown} 组角色`;
-      active ||= state.origin !== "all" || state.category !== "all" || state.lineage !== "all" || state.favoritesOnly;
+      active ||= state.origin !== "all" || state.category !== "all" || state.lineage !== "all" || state.galleryArt !== "all" || state.favoritesOnly;
     } else {
       const meta = VIEW_META[view];
       const total = getSectionSourceItems(view).length;
@@ -1218,7 +1319,9 @@
   }
 
   function createCharacterCard(c, index = 99) {
-    const lead = c.lead;
+    const variants = galleryVariants(c);
+    const filtered = variants !== c.variants;
+    const lead = filtered ? variants[0] : c.lead;
     const hasCutout = Boolean(lead && lead.cutoutFile);
     const card = document.createElement("article");
     card.className = "char-card";
@@ -1230,7 +1333,7 @@
     open.className = "card-open";
     open.setAttribute("aria-label", `查看 ${c.name} 角色档案`);
     open.setAttribute("aria-haspopup", "dialog");
-    open.addEventListener("click", () => openModal(c));
+    open.addEventListener("click", () => openModal(c, c.variants.indexOf(lead), "cutout", filtered ? state.galleryArt : "all"));
 
     const favorite = document.createElement("button");
     favorite.type = "button";
@@ -1242,6 +1345,7 @@
 
     const media = document.createElement("div");
     media.className = hasCutout ? "card-media is-cutout" : "card-media";
+    media.classList.toggle("is-art-preview", filtered);
     const img = document.createElement("img");
     img.referrerPolicy = "no-referrer";
     img.alt = `${c.name} ${lead ? lead.label : ""}`;
@@ -1269,15 +1373,15 @@
     title.className = "card-title";
     const count = document.createElement("span");
     count.className = "card-count";
-    count.append(icon("stack"), artCount(c.variants));
+    count.append(icon("stack"), artCount(variants));
     titleRow.append(dot, title, count);
 
     const subtitle = document.createElement("p");
     subtitle.className = "card-subtitle";
-    subtitle.textContent = c.archetype;
+    subtitle.textContent = filtered ? lead.label : c.archetype;
     const lineage = document.createElement("span");
     lineage.textContent = " · " + c.lineage;
-    subtitle.append(lineage);
+    if (!filtered) subtitle.append(lineage);
 
     const summary = document.createElement("p");
     summary.className = "card-summary";
@@ -1286,7 +1390,7 @@
     const foot = document.createElement("div");
     foot.className = "card-foot";
     const dev = document.createElement("span");
-    dev.textContent = (publicEdition && lead?.creator) || c.creator || c.developer;
+    dev.textContent = ((filtered || publicEdition) && lead?.creator) || c.creator || c.developer;
     dev.title = dev.textContent;
     foot.append(icon("artist"), dev);
 
@@ -2398,7 +2502,8 @@
       const row = document.createElement("div");
       row.className = "lineage-row";
       items.forEach((c) => {
-        const lead = c.lead;
+        const variants = galleryVariants(c);
+        const lead = variants === c.variants ? c.lead : variants[0];
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "lineage-item";
@@ -2416,11 +2521,11 @@
         title.textContent = c.name;
         const meta = document.createElement("p");
         meta.className = "lineage-item-meta";
-        meta.textContent = `${c.creator || c.archetype} · ${artCount(c.variants)}`;
+        meta.textContent = `${variants === c.variants ? c.creator || c.archetype : lead.label} · ${artCount(variants)}`;
         info.append(title, meta);
 
         btn.append(thumb, info);
-        btn.addEventListener("click", () => openModal(c));
+        btn.addEventListener("click", () => openModal(c, c.variants.indexOf(lead), "cutout", state.galleryArt));
         row.appendChild(btn);
       });
 
@@ -2527,6 +2632,7 @@
 
     els.hubToolbar.hidden = !isHub;
     els.filterToolbar.hidden = !isGallery;
+    els.galleryArtFilters.hidden = !isGallery;
     els.mediaFilterBar.hidden = !isMedia;
 
     if (isHub) {
@@ -2563,8 +2669,14 @@
     }
 
     if (isGallery) {
-      const filtered = getFilteredCharacters();
-      const art = distinctArt(filtered);
+      const candidates = getFilteredCharacters();
+      const available = distinctArt(candidates);
+      renderArtFilters(els.galleryArtGroups, els.galleryArtType, available, state.galleryArt, key => {
+        state.galleryArt = key;
+        render();
+      });
+      const filtered = candidates.filter(c => galleryVariants(c).length);
+      const art = available.filter(v => matchesArt(v, state.galleryArt));
       const extraDetail = publicEdition
         ? ` · ${art.length} 条去重记录 · ${art.filter(v => isBundled(v.file)).length} 张附图`
         : ` · ${art.length} 张作品（去重） · ${art.filter(v => v.cutoutFile).length} 张去背`;
@@ -2907,6 +3019,7 @@
     });
 
     const creatorNote = v.creator ? ` · ${v.creator}` : "";
+    els.variantKind.textContent = artNames.get(v.artType);
     els.variantCaption.textContent = `${v.label}${creatorNote}（${state.activeVariantIndex + 1} / ${state.activeVariants.length}）`;
 
     const cleanSourceUrl = (v.originalSource || v.sourceUrl || "").trim();
@@ -3192,7 +3305,7 @@
     showWorks("all");
   }
 
-  function openModal(character, variantIdx, bgMode = "cutout") {
+  function openModal(character, variantIdx, bgMode = "cutout", kind = "all", artist = "all") {
     const wasHidden = els.detailModal.hidden;
     if (wasHidden && document.activeElement && document.activeElement !== document.body) {
       state.modalTriggerEl = document.activeElement;
@@ -3285,56 +3398,44 @@
       });
     }
 
-    const groups = {
-      all: character.variants,
-      zzp: character.variants.filter(isZzpVariant),
-      official: character.variants.filter(v => v.group !== "fanart"),
-      fanart: character.variants.filter(v => v.group === "fanart")
-    };
-    const selections = { all: 0, zzp: 0, official: 0, fanart: 0 };
-    let currentGroup;
-    const showZzpGroup = groups.zzp.length > 0 && groups.zzp.length < groups.all.length;
-    const visibleGroupCount = [showZzpGroup, groups.official.length > 0, groups.fanart.length > 0].filter(Boolean).length;
-    const showAll = visibleGroupCount > 1;
-    els.variantGroups.hidden = groups.all.length < 2;
-
-    const buttons = els.variantGroups.querySelectorAll("button");
-    function selectGroup(group, initial) {
-      if (currentGroup) selections[currentGroup] = state.activeVariantIndex;
-      currentGroup = group;
-      state.activeVariants = groups[group];
-      state.activeVariantIndex = initial ? Math.max(0, state.activeVariants.indexOf(initial)) : selections[group];
-      buttons.forEach(btn => {
-        const selected = btn.dataset.group === group;
-        selectTab(btn, selected);
-        if (selected) els.variantPanel.setAttribute("aria-labelledby", btn.id);
-      });
-      renderVariantStrip();
-      renderModalVariant();
-    }
-
-    buttons.forEach(btn => {
-      const key = btn.dataset.group;
-      const shouldShow = key === "all"
-        ? showAll
-        : key === "zzp"
-          ? showZzpGroup
-          : groups[key].length > 0;
-      btn.hidden = !shouldShow;
-      btn.querySelector(".tab-count").textContent = groups[key].length;
-      btn.onclick = () => {
-        if (groups[key].length && state.activeVariants !== groups[key]) {
-          const selected = state.activeVariants[state.activeVariantIndex];
-          selectGroup(key, groups[key].includes(selected) ? selected : undefined);
-          syncUrlState(true);
-        }
-      };
-    });
-
     const initial = character.variants[variantIdx] || character.lead;
-    const initialGroup = showAll ? "all" : groups.official.length ? "official" : "fanart";
-    selectGroup(initialGroup, initial);
+    const validKind = character.variants.some(v => matchesArt(v, kind)) ? kind : "all";
+    els.variantFilters.hidden = character.variants.length < 2;
+    filterModalArt(validKind, artist, initial);
     finishOpenModal();
+  }
+
+  function writeVariantParams(params) {
+    const index = state.activeChar.variants.indexOf(state.activeVariants[state.activeVariantIndex]);
+    if (index >= 0 && index !== state.activeChar.leadIndex) params.set("variant", index + 1);
+    if (state.bgMode === "original") params.set("bg", "original");
+    if (state.modalArt !== "all") params.set("kind", state.modalArt);
+    if (state.modalArtist !== "all") params.set("artist", state.modalArtist);
+  }
+
+  function filterModalArt(key, artist, initial) {
+    const variants = state.activeChar.variants;
+    const subset = variants.filter(v => matchesArt(v, key));
+    const artists = new Map();
+    for (const v of subset) artists.set(v.artist, (artists.get(v.artist) || 0) + 1);
+    state.modalArt = key;
+    state.modalArtist = artists.has(artist) ? artist : "all";
+    const selected = initial || state.activeVariants[state.activeVariantIndex];
+    state.activeVariants = subset.filter(v => state.modalArtist === "all" || v.artist === state.modalArtist);
+    state.activeVariantIndex = Math.max(0, state.activeVariants.indexOf(selected));
+
+    renderArtFilters(els.variantGroups, els.variantType, variants, key, next => {
+      filterModalArt(next, state.modalArtist);
+    });
+    const select = els.variantArtist;
+    select.replaceChildren(new Option("全部绘制者", "all"));
+    for (const [name, count] of artists) select.add(new Option(`${name} · ${count}`, name));
+    select.hidden = artists.size < 2;
+    select.value = state.modalArtist;
+    select.onchange = () => filterModalArt(key, select.value);
+    renderVariantStrip();
+    renderModalVariant();
+    if (!initial) syncUrlState(true);
   }
 
   function renderVariantStrip() {
@@ -3665,6 +3766,7 @@
   }
 
   function resetFilters() {
+    state.galleryArt = "all";
     state.query = "";
     state.origin = state.category = state.lineage = state.mediaChar = state.mediaStyle = state.mediaOrigin = "all";
     state.favoritesOnly = false;
@@ -3712,6 +3814,7 @@
 
     for (const button of els.hubTabs.children) {
       button.onclick = () => {
+        state.query = "";
         state.hubSection = button.dataset.hub;
         state.expandedGroups.clear();
         render();
@@ -3800,9 +3903,7 @@
         const character = state.activeChar;
         const variant = state.activeVariants[state.activeVariantIndex];
         const params = new URLSearchParams({ char: character.id });
-        const index = character.variants.indexOf(variant);
-        if (index >= 0 && index !== state.activeChar.leadIndex) params.set("variant", index + 1);
-        if (state.bgMode === "original") params.set("bg", "original");
+        writeVariantParams(params);
         shareUrlObj.hash = params.toString();
         const offline = location.protocol === "file:";
         const copied = await copyTextToClipboard(offline ? "index.html" + shareUrlObj.hash : shareUrlObj.href);
@@ -4022,6 +4123,7 @@
 
       state.query = params.get("q") || "";
       state.favoritesOnly = params.get("saved") === "1";
+      state.galleryArt = artNames.has(params.get("art")) ? params.get("art") : "all";
       const origin = params.get("origin");
       state.origin = ["all", "zipzippipe", "fuzhu", "community"].includes(origin) ? origin : "all";
       const category = params.get("category");
@@ -4040,7 +4142,8 @@
         mediaSort: params.get("sort") === "views" ? "views" : "latest"
       });
 
-      if (character) openModal(character, variantIndex, params.get("bg") === "original" ? "original" : "cutout");
+      if (character) openModal(character, variantIndex, params.get("bg") === "original" ? "original" : "cutout",
+        params.get("kind") || "all", params.get("artist") || "all");
       if (video) {
         const videoList = getFilteredSectionItems("videos");
         const vIdx = videoList.indexOf(video);
@@ -4144,6 +4247,16 @@
   }
 
   async function init() {
+    // An older, cached HTML shell may still reference unversioned app.js.
+    // Refresh the document once, keeping the user's route and avoiding loops.
+    if (!els.galleryArtFilters && /^https?:$/.test(location.protocol)) {
+      const url = new URL(location.href);
+      if (!url.searchParams.has("refresh")) {
+        url.searchParams.set("refresh", Date.now());
+        location.replace(url.href);
+        return;
+      }
+    }
     restoreEarlyTheme();
     document.getElementById("cutoutCheckLink").hidden = !isLocalDevHost();
     document.querySelector(".edition-note").hidden = !publicEdition;
@@ -4192,7 +4305,18 @@
       window.addEventListener("hashchange", restoreFromUrl);
       restoreFromUrl();
     } catch (err) {
-      els.resultsSummary.textContent = err.message;
+      console.error("图谱初始化失败", err);
+      els.resultsSummary.textContent = "图谱加载失败，请刷新页面重试。";
+      if (location.protocol !== "file:") {
+        const retry = document.createElement("a");
+        const url = new URL(location.href);
+        url.searchParams.set("refresh", Date.now());
+        retry.href = url.href;
+        retry.textContent = "重新加载";
+        els.resultsSummary.append(" ", retry);
+      } else {
+        els.resultsSummary.append(err.message);
+      }
     }
   }
 
