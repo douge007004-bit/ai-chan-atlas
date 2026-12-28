@@ -1277,13 +1277,20 @@ async function handleApi(req, res, pathname) {
         }
         overrides.characters[charId] = charPatch;
 
-        // Optional explicit default portrait reorder (only when user explicitly chooses a new default)
-        if (body.defaultWorkId) {
-          const idx = (target.variants || []).findIndex(v => (v.workId || v.file) === body.defaultWorkId);
-          if (idx > 0) {
-            const [chosen] = target.variants.splice(idx, 1);
-            delete chosen.group; // keep ahead of fanart ordering
-            target.variants.unshift(chosen);
+        // Optional explicit default portrait via independent defaultWorkId (never reorder variants array!)
+        if (body.defaultWorkId !== undefined) {
+          const nextDefaultId = String(body.defaultWorkId || "").trim();
+          if (!nextDefaultId) {
+            delete target.defaultWorkId;
+            delete charPatch.defaultWorkId;
+          } else {
+            const matched = (target.variants || []).find(v => (v.workId || v.file) === nextDefaultId);
+            if (!matched) {
+              throw Object.assign(new Error(`默认立绘 workId 不属于当前角色：${nextDefaultId}`), { statusCode: 400 });
+            }
+            const stableId = matched.workId || matched.file;
+            target.defaultWorkId = stableId;
+            charPatch.defaultWorkId = stableId;
           }
         }
 

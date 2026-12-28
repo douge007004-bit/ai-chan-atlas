@@ -31,16 +31,16 @@
       label: "同厂商",
       color: "#2563eb",
       dash: "",
-      width: 1.5,
-      defaultOn: true
+      width: 1.4,
+      defaultOn: false
     },
     {
       key: "co_appearance",
       label: "共同出镜",
       color: "#059669",
       dash: "3 3",
-      width: 1.6,
-      defaultOn: true
+      width: 1.5,
+      defaultOn: false
     },
     {
       key: "derived_design",
@@ -305,61 +305,87 @@
       }
     }
 
-    // Deterministic clustered radial layout grouped by lineage so 72 nodes never overlap.
-    const lineageOrder = [...byLineage.entries()]
-      .sort((a, b) => b[1].length - a[1].length);
-    const W = 1280;
-    const H = 820;
-    const cx = W / 2;
-    const cy = H / 2;
+    // Clustered spatial layout grouped by ecosystem/family so 72 nodes stay readable with zero label collisions.
+    const W = 1480;
+    const H = 960;
+    const clustersDef = [
+      { id: "core", title: "核心主力 AI 娘", cx: 740, cy: 465, rx: 195, ry: 145, color: "#2563eb" },
+      { id: "google", title: "Google / 猫娘生态", cx: 300, cy: 235, rx: 160, ry: 115, color: "#7c3aed" },
+      { id: "openai", title: "OpenAI / 龙娘与对话系", cx: 1185, cy: 235, rx: 165, ry: 115, color: "#0891b2" },
+      { id: "cn-llm", title: "国产大模型家族", cx: 295, cy: 710, rx: 205, ry: 150, color: "#059669" },
+      { id: "devtools", title: "编程工具与 Agent", cx: 1180, cy: 705, rx: 205, ry: 150, color: "#d97706" },
+      { id: "multimodal", title: "多模态与创意生成", cx: 740, cy: 145, rx: 235, ry: 85, color: "#db2777" },
+      { id: "infra", title: "开源基础设施与国际模型", cx: 740, cy: 825, rx: 255, ry: 95, color: "#4f46e5" }
+    ];
 
-    // Place core high-degree characters near inner ring, lineages around outer cluster rings.
-    const coreIds = ["deepseek", "gpt", "claude", "gemini", "kimi", "glm", "qwen", "grok", "minimax"];
-    const nodes = new Map();
+    const coreSet = new Set(["deepseek", "gpt", "claude", "gemini", "kimi", "glm", "qwen", "grok", "minimax"]);
+    const clusterBuckets = new Map(clustersDef.map(c => [c.id, []]));
 
-    // Inner core ring
-    coreIds.forEach((id, idx) => {
-      const ch = charById.get(id);
-      if (!ch) return;
-      const angle = (idx / coreIds.length) * Math.PI * 2 - Math.PI / 2;
-      nodes.set(id, {
-        id,
-        char: ch,
-        x: cx + Math.cos(angle) * 185,
-        y: cy + Math.sin(angle) * 145,
-        r: 28,
-        tier: "core"
-      });
-    });
-
-    // Remaining characters arranged cleanly in two concentric outer rings grouped by lineage
-    const outerChars = [];
-    for (const [, list] of lineageOrder) {
-      for (const ch of list) {
-        if (!nodes.has(ch.id)) outerChars.push(ch);
+    for (const ch of characters) {
+      if (coreSet.has(ch.id)) {
+        clusterBuckets.get("core").push(ch);
+      } else if (/Google/i.test(ch.developer || "") || ch.lineage === "猫娘谱系") {
+        clusterBuckets.get("google").push(ch);
+      } else if (/OpenAI|Anthropic/i.test(ch.developer || "") || ch.lineage === "龙娘谱系") {
+        clusterBuckets.get("openai").push(ch);
+      } else if (ch.category === "multimodal") {
+        clusterBuckets.get("multimodal").push(ch);
+      } else if (ch.category === "dev-tools" && !/云与基础设施/.test(ch.lineage || "")) {
+        clusterBuckets.get("devtools").push(ch);
+      } else if (/云与基础设施/.test(ch.lineage || "") || /Microsoft|NVIDIA|Meta|Amazon|Cloudflare|Linux|Docker|Mistral|xAI|Nous|Perplexity/i.test(ch.developer || "")) {
+        clusterBuckets.get("infra").push(ch);
+      } else {
+        clusterBuckets.get("cn-llm").push(ch);
       }
     }
-    const midCount = Math.min(24, outerChars.length);
-    outerChars.forEach((ch, idx) => {
-      const isMid = idx < midCount;
-      const ringIdx = isMid ? idx : idx - midCount;
-      const ringTotal = isMid ? midCount : Math.max(1, outerChars.length - midCount);
-      const rx = isMid ? 360 : 545;
-      const ry = isMid ? 255 : 365;
-      const angle = (ringIdx / ringTotal) * Math.PI * 2 - Math.PI / 2 + (isMid ? 0.12 : 0.05);
-      nodes.set(ch.id, {
-        id: ch.id,
-        char: ch,
-        x: cx + Math.cos(angle) * rx,
-        y: cy + Math.sin(angle) * ry,
-        r: (ch.variants?.length || 0) >= 5 ? 21 : 17,
-        tier: isMid ? "mid" : "outer"
-      });
-    });
+
+    const nodes = new Map();
+    const clusterHalos = [];
+    for (const cl of clustersDef) {
+      const list = (clusterBuckets.get(cl.id) || []).sort((a, b) => (b.variants?.length || 0) - (a.variants?.length || 0));
+      if (!list.length) continue;
+      clusterHalos.push({ ...cl, count: list.length });
+      if (cl.id === "core") {
+        list.forEach((ch, idx) => {
+          const angle = (idx / list.length) * Math.PI * 2 - Math.PI / 2;
+          nodes.set(ch.id, {
+            id: ch.id,
+            char: ch,
+            cluster: cl.id,
+            x: cl.cx + Math.cos(angle) * cl.rx,
+            y: cl.cy + Math.sin(angle) * cl.ry,
+            r: 26,
+            tier: "core"
+          });
+        });
+      } else {
+        // Place cluster members neatly across inner/outer elliptical rings inside their cluster zone
+        const innerMax = Math.min(list.length, 6);
+        list.forEach((ch, idx) => {
+          const isInner = list.length <= 7 || idx < innerMax;
+          const ringIdx = isInner ? idx : idx - innerMax;
+          const ringTotal = isInner ? (list.length <= 7 ? list.length : innerMax) : (list.length - innerMax);
+          const scaleFactor = list.length <= 7 ? 0.76 : (isInner ? 0.48 : 0.96);
+          const angle = (ringIdx / Math.max(1, ringTotal)) * Math.PI * 2 - Math.PI / 2 + (isInner ? 0 : 0.28);
+          const rx = ringTotal === 1 ? 0 : cl.rx * scaleFactor;
+          const ry = ringTotal === 1 ? 0 : cl.ry * scaleFactor;
+          nodes.set(ch.id, {
+            id: ch.id,
+            char: ch,
+            cluster: cl.id,
+            x: cl.cx + Math.cos(angle) * rx,
+            y: cl.cy + Math.sin(angle) * ry,
+            r: (ch.variants?.length || 0) >= 5 ? 21 : 17,
+            tier: isInner ? "mid" : "outer"
+          });
+        });
+      }
+    }
 
     return {
       width: W,
       height: H,
+      clusters: clusterHalos,
       nodes,
       edges: [...edgeMap.values()]
     };
@@ -594,8 +620,38 @@
       };
       updateViewport();
 
+      // Render subtle cluster background halos
+      const defs = document.createElementNS(svgNS, "defs");
+      svg.appendChild(defs);
+
+      const clusterLayer = document.createElementNS(svgNS, "g");
+      clusterLayer.setAttribute("class", "graph-cluster-layer");
+      for (const cl of gState.graph.clusters || []) {
+        const ell = document.createElementNS(svgNS, "ellipse");
+        ell.setAttribute("cx", String(cl.cx));
+        ell.setAttribute("cy", String(cl.cy));
+        ell.setAttribute("rx", String(cl.rx + 36));
+        ell.setAttribute("ry", String(cl.ry + 32));
+        ell.setAttribute("fill", cl.color);
+        ell.setAttribute("fill-opacity", "0.045");
+        ell.setAttribute("stroke", cl.color);
+        ell.setAttribute("stroke-opacity", "0.18");
+        ell.setAttribute("stroke-dasharray", "5 5");
+        ell.setAttribute("stroke-width", "1.2");
+
+        const clLabel = document.createElementNS(svgNS, "text");
+        clLabel.setAttribute("x", String(cl.cx));
+        clLabel.setAttribute("y", String(cl.cy - cl.ry - 16));
+        clLabel.setAttribute("text-anchor", "middle");
+        clLabel.setAttribute("class", "graph-cluster-title");
+        clLabel.setAttribute("fill", cl.color);
+        clLabel.textContent = `${cl.title} (${cl.count})`;
+        clusterLayer.append(ell, clLabel);
+      }
+
       // Render edges first
       const edgeLayer = document.createElementNS(svgNS, "g");
+      const edgeElements = [];
       for (const e of visibleEdges) {
         const nA = gState.graph.nodes.get(e.source);
         const nB = gState.graph.nodes.get(e.target);
@@ -606,6 +662,8 @@
 
         const g = document.createElementNS(svgNS, "g");
         g.setAttribute("class", "graph-edge-group" + (isEdgeSelected ? " is-selected" : "") + (!isConnectedFocus ? " is-dimmed" : ""));
+        g.dataset.source = e.source;
+        g.dataset.target = e.target;
 
         // Invisible thicker hit-target line for effortless clicking
         const hitLine = document.createElementNS(svgNS, "line");
@@ -625,7 +683,7 @@
         line.setAttribute("stroke", meta.color);
         line.setAttribute("stroke-width", String(isEdgeSelected ? meta.width + 1.8 : meta.width));
         if (meta.dash) line.setAttribute("stroke-dasharray", meta.dash);
-        line.setAttribute("stroke-opacity", isEdgeSelected ? "1" : isConnectedFocus ? "0.72" : "0.1");
+        line.setAttribute("stroke-opacity", isEdgeSelected ? "1" : isConnectedFocus ? "0.75" : "0.1");
 
         const onSelectEdge = (ev) => {
           ev.stopPropagation();
@@ -636,15 +694,41 @@
         line.addEventListener("click", onSelectEdge);
         g.append(line, hitLine);
         edgeLayer.appendChild(g);
+        edgeElements.push({ g, e });
       }
 
-      // Render nodes
+      // Render nodes with circular portrait avatars + hover spotlight
       const nodeLayer = document.createElementNS(svgNS, "g");
+      const nodeElements = new Map();
+      const applyHoverHighlight = (hoverId) => {
+        if (gState.selectedNodeId) return; // locked click focus takes precedence
+        if (!hoverId) {
+          for (const { g } of edgeElements) g.classList.remove("is-hover-dim", "is-hover-lit");
+          for (const g of nodeElements.values()) g.classList.remove("is-hover-dim", "is-hover-lit");
+          return;
+        }
+        const direct = new Set([hoverId]);
+        for (const { g, e } of edgeElements) {
+          const hit = e.source === hoverId || e.target === hoverId;
+          g.classList.toggle("is-hover-lit", hit);
+          g.classList.toggle("is-hover-dim", !hit);
+          if (hit) {
+            direct.add(e.source);
+            direct.add(e.target);
+          }
+        }
+        for (const [id, g] of nodeElements.entries()) {
+          g.classList.toggle("is-hover-lit", direct.has(id));
+          g.classList.toggle("is-hover-dim", !direct.has(id));
+        }
+      };
+
       for (const ch of filteredCharacters) {
         const n = gState.graph.nodes.get(ch.id);
         if (!n) continue;
         const isSelected = gState.selectedNodeId === ch.id;
         const isDim = Boolean(focusNeighbors && !focusNeighbors.has(ch.id));
+        const r = isSelected ? n.r + 4 : n.r;
 
         const g = document.createElementNS(svgNS, "g");
         g.setAttribute("class", "graph-node" + (isSelected ? " is-selected" : "") + (isDim ? " is-dimmed" : ""));
@@ -653,19 +737,42 @@
         g.setAttribute("role", "button");
         g.setAttribute("aria-label", `${ch.name} 关系节点`);
 
-        const circle = document.createElementNS(svgNS, "circle");
-        circle.setAttribute("r", String(isSelected ? n.r + 4 : n.r));
-        circle.setAttribute("fill", ch.accent || "#2563eb");
-        circle.setAttribute("fill-opacity", isSelected ? "0.24" : "0.14");
-        circle.setAttribute("stroke", ch.accent || "#2563eb");
-        circle.setAttribute("stroke-width", isSelected ? "3.2" : "2");
+        const bgCircle = document.createElementNS(svgNS, "circle");
+        bgCircle.setAttribute("r", String(r));
+        bgCircle.setAttribute("fill", "var(--surface, #ffffff)");
+        bgCircle.setAttribute("stroke", ch.accent || "#2563eb");
+        bgCircle.setAttribute("stroke-width", isSelected ? "3.2" : "2.2");
 
-        const coreDot = document.createElementNS(svgNS, "circle");
-        coreDot.setAttribute("r", String(Math.max(6, Math.round(n.r * 0.34))));
-        coreDot.setAttribute("fill", ch.accent || "#2563eb");
+        g.appendChild(bgCircle);
+
+        const thumbSrc = ch.lead?.thumbFile || ch.lead?.cutoutFile || ch.lead?.file || "";
+        if (thumbSrc) {
+          const clipId = `gclip-${ch.id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+          const cp = document.createElementNS(svgNS, "clipPath");
+          cp.setAttribute("id", clipId);
+          const cc = document.createElementNS(svgNS, "circle");
+          cc.setAttribute("r", String(Math.max(8, r - 2)));
+          cp.appendChild(cc);
+          defs.appendChild(cp);
+
+          const avImg = document.createElementNS(svgNS, "image");
+          avImg.setAttribute("href", encodeURI(thumbSrc));
+          avImg.setAttribute("x", String(-(r - 2)));
+          avImg.setAttribute("y", String(-(r - 2)));
+          avImg.setAttribute("width", String((r - 2) * 2));
+          avImg.setAttribute("height", String((r - 2) * 2));
+          avImg.setAttribute("preserveAspectRatio", "xMidYMin slice");
+          avImg.setAttribute("clip-path", `url(#${clipId})`);
+          g.appendChild(avImg);
+        } else {
+          const coreDot = document.createElementNS(svgNS, "circle");
+          coreDot.setAttribute("r", String(Math.max(6, Math.round(r * 0.36))));
+          coreDot.setAttribute("fill", ch.accent || "#2563eb");
+          g.appendChild(coreDot);
+        }
 
         const label = document.createElementNS(svgNS, "text");
-        label.setAttribute("y", String(n.r + 14));
+        label.setAttribute("y", String(r + 14));
         label.setAttribute("text-anchor", "middle");
         label.setAttribute("class", "graph-node-label");
         label.textContent = ch.name.replace(/娘家族$|娘$/, "");
@@ -681,21 +788,25 @@
           ev.stopPropagation();
           deps.openCharacterPage(ch);
         });
+        g.addEventListener("pointerenter", () => applyHoverHighlight(ch.id));
+        g.addEventListener("pointerleave", () => applyHoverHighlight(null));
         g.addEventListener("keydown", (ev) => {
           if (ev.key === "Enter" || ev.key === " ") {
             ev.preventDefault();
             selectNode(ev);
           }
         });
-        g.append(circle, coreDot, label);
+        g.appendChild(label);
         nodeLayer.appendChild(g);
+        nodeElements.set(ch.id, g);
       }
 
-      rootG.append(edgeLayer, nodeLayer);
+      rootG.append(clusterLayer, edgeLayer, nodeLayer);
       svg.appendChild(rootG);
 
-      // Interactive pan & wheel zoom on SVG
+      // Click empty canvas background to exit focus cleanly (distinguish click vs drag)
       let panning = false;
+      let didDrag = false;
       let sx = 0, sy = 0, basePanX = 0, basePanY = 0;
       svg.addEventListener("wheel", (e) => {
         e.preventDefault();
@@ -706,6 +817,7 @@
       svg.addEventListener("pointerdown", (e) => {
         if (e.target.closest(".graph-node, .graph-edge-group")) return;
         panning = true;
+        didDrag = false;
         sx = e.clientX;
         sy = e.clientY;
         basePanX = gState.panX;
@@ -715,6 +827,7 @@
       });
       svg.addEventListener("pointermove", (e) => {
         if (!panning) return;
+        if (Math.hypot(e.clientX - sx, e.clientY - sy) > 5) didDrag = true;
         const rect = svg.getBoundingClientRect();
         const scaleRatio = rect.width ? gState.graph.width / rect.width : 1;
         gState.panX = basePanX + (e.clientX - sx) * scaleRatio;
@@ -725,6 +838,11 @@
         if (!panning) return;
         panning = false;
         stageWrap.classList.remove("is-panning");
+        if (!didDrag && (gState.selectedNodeId || gState.selectedEdgeId)) {
+          gState.selectedNodeId = null;
+          gState.selectedEdgeId = null;
+          renderInto(container, filteredCharacters, renderLegacyListFn);
+        }
       };
       svg.addEventListener("pointerup", stopPan);
       svg.addEventListener("pointercancel", stopPan);

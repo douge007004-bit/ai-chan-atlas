@@ -69,9 +69,46 @@ export function stableWorkId(filePath) {
 }
 
 export function normalizeIllustrator(credit = "") {
-  if (/衍生绘制 @甶丶/.test(credit)) return "甶丶";
-  if (/^ZipZipPipe/i.test(credit)) return "ZipZipPipe";
-  return String(credit || "").trim() || "绘制者待补";
+  const s = String(credit || "").trim();
+  if (!s) return "绘制者待补";
+  if (/衍生绘制 @甶丶/.test(s) || /^@?甶丶(?:\s|$|\/)/.test(s)) return "甶丶";
+  if (/^ZipZipPipe(?:[（(]|$)/i.test(s)) return "ZipZipPipe";
+  if (/^(?:字节跳动)?豆包官方$/.test(s)) return "豆包官方";
+  if (/^开源社区\s*ai-girls/i.test(s)) return "开源社区 ai-girls";
+  if (/^站长自制企划/i.test(s)) return "站长自制企划";
+  if (/^(?:Galgame\s*原作\s*)?JAdpp(?:\s*\(|$)/i.test(s)) return "JAdpp";
+  return s;
+}
+
+// Build a factual addedAt lookup from data/sources_watchlist.json processedLedger (never fabricates publishedAt).
+function loadWatchlistAddedDates(root) {
+  const map = new Map(); // key: "charId:basename" or "section:basename" or "basename" -> YYYY-MM-DD
+  const wl = readJsonClean(path.join(root, "data", "sources_watchlist.json"), null);
+  const ledger = wl?.processedLedger;
+  if (!ledger || typeof ledger !== "object") return map;
+
+  const ingestDict = (dict) => {
+    if (!dict || typeof dict !== "object") return;
+    for (const entry of Object.values(dict)) {
+      const dateStr = String(entry?.processedAt || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}/.test(dateStr)) continue;
+      for (const linked of entry.linkedAssets || []) {
+        const raw = String(linked || "").trim();
+        if (!raw) continue;
+        const cleanKey = raw.toLowerCase();
+        if (!map.has(cleanKey) || dateStr > map.get(cleanKey)) map.set(cleanKey, dateStr);
+        const colonIdx = raw.indexOf(":");
+        if (colonIdx > 0) {
+          const base = raw.slice(colonIdx + 1).toLowerCase();
+          if (!map.has(base) || dateStr > map.get(base)) map.set(base, dateStr);
+        }
+      }
+    }
+  };
+  ingestDict(ledger.pixivArtworks);
+  ingestDict(ledger.bilibiliOpus);
+  ingestDict(ledger.bilibiliDynamics);
+  return map;
 }
 
 function uniqueStrings(list) {
@@ -203,9 +240,9 @@ export function inferArtType(variant, sharedCharCount = 1) {
   return "scene";
 }
 
-function inferCreationSource(character, variant) {
+// Work-level creation source: computed consistently across ALL characters sharing the same workId.
+function inferWorkCreationSource(variant, featuredCharacters = []) {
   const vCreator = variant.creator || "";
-  const cCreator = character?.creator || "";
   const tags = [];
   if (SITE_CREATOR_RE.test(vCreator)) {
     tags.push("站长企划");
@@ -213,26 +250,45 @@ function inferCreationSource(character, variant) {
   if (OFFICIAL_RE.test(vCreator)) {
     tags.push("官方");
   }
-  const charIsZzp = ZZP_RE.test(cCreator);
-  const charIsFuzhu = FUZHU_RE.test(cCreator);
   const workIsZzp = ZZP_RE.test(vCreator);
   const workIsFuzhu = FUZHU_RE.test(vCreator);
   const isFuzhuDeriv = /衍生绘制 @甶丶/.test(vCreator);
+  const anyCharIsZzp = featuredCharacters.some(c => ZZP_RE.test(c?.creator || ""));
+  const anyCharIsFuzhu = featuredCharacters.some(c => FUZHU_RE.test(c?.creator || ""));
+  const normV = normalizeIllustrator(vCreator);
+  const anyExactDesignerMatch = featuredCharacters.some(c =>
+    c?.creator && normV && normalizeIllustrator(c.creator) === normV && !SITE_CREATOR_RE.test(c.creator)
+  );
 
   if (!tags.length) {
-    if (workIsZzp && charIsZzp && !isFuzhuDeriv) {
-      tags.push("原作者");
-    } else if (workIsFuzhu && charIsFuzhu && !isFuzhuDeriv) {
-      tags.push("原作者");
-    } else if (cCreator && vCreator && normalizeIllustrator(cCreator) === normalizeIllustrator(vCreator) && !SITE_CREATOR_RE.test(cCreator)) {
+    if ((workIsZzp && anyCharIsZzp && !isFuzhuDeriv) || (workIsFuzhu && anyCharIsFuzhu && !isFuzhuDeriv) || anyExactDesignerMatch) {
       tags.push("原作者");
     } else if (vCreator) {
       tags.push("社区二创");
     }
-  } else if (workIsZzp && !isFuzhuDeriv && !tags.includes("原作者") && charIsZzp && !SITE_CREATOR_RE.test(vCreator)) {
+  } else if (workIsZzp && !isFuzhuDeriv && !tags.includes("原作者") && anyCharIsZzp && !SITE_CREATOR_RE.test(vCreator)) {
     tags.push("原作者");
   }
   return uniqueStrings(tags);
+}
+
+// Character-relation attribute (per-character perspective, separate from unified work-level tags.source).
+function inferCharacterWorkRole(character, variant) {
+  const vCreator = variant.creator || "";
+  const cCreator = character?.creator || "";
+  if (SITE_CREATOR_RE.test(vCreator)) return "站长企划";
+  if (OFFICIAL_RE.test(vCreator)) return "官方素材";
+  const isFuzhuDeriv = /衍生绘制 @甶丶/.test(vCreator);
+  if (isFuzhuDeriv) return "社区衍生绘制";
+  const charIsZzp = ZZP_RE.test(cCreator);
+  const charIsFuzhu = FUZHU_RE.test(cCreator);
+  const workIsZzp = ZZP_RE.test(vCreator);
+  const workIsFuzhu = FUZHU_RE.test(vCreator);
+  if ((workIsZzp && charIsZzp) || (workIsFuzhu && charIsFuzhu) || (cCreator && normalizeIllustrator(cCreator) === normalizeIllustrator(vCreator))) {
+    return "原设作者作品";
+  }
+  if (workIsZzp) return "原设跨角色同框";
+  return "社区二创";
 }
 
 function inferFormTag(artType, label = "", file = "") {
@@ -310,8 +366,8 @@ function inferBackgroundTag(artType, label = "", signals = null, hasCutout = fal
 
 function inferStyleTag(artType, label = "", file = "", section = "characters") {
   if (section === "realistic3d" || /写实|定妆|真人/.test(label)) return ["写实"];
-  if (/像素|pixel/i.test(label) || /pixel/i.test(file)) return ["像素风"];
-  if (artType === "chibi" || /Q\s*版|贴纸|表情|FUMO/i.test(label)) return ["Q版"];
+  if (/像素风|像素画|pixel\s*art|8-?bit/i.test(label) || /pixel-?art/i.test(file)) return ["像素风"];
+  if (artType === "chibi" || /Q\s*版|贴纸|表情|FUMO/i.test(label) || /-chibi[.-]/i.test(file)) return ["Q版"];
   if (/3D/.test(label)) return ["3D"];
   return ["正比"];
 }
@@ -496,11 +552,12 @@ function buildCuratedFormTree(character) {
     const base = h.pick(v => /初版白龙娘|白龙娘 4K|小号立绘/.test(v.label));
     const sheets = h.pick(v => /三视图/.test(v.label));
     const festive = h.pick(v => /四周年|万圣节|圣诞/.test(v.label));
-    const outfits = h.pick(v => /白龙礼裙|窗畔白龙|晶钻礼服|全息绿发|莉贝尔改图/.test(v.label));
+    const parallel = h.pick(v => /全息绿发/.test(v.label));
+    const outfits = h.pick(v => /白龙礼裙|窗畔白龙|晶钻礼服|莉贝尔改图/.test(v.label));
     const illus = h.rest();
 
     return makeNode("gpt-root", "ChatGPT 龙娘家族", "family", {
-      summary: "以白龙娘原设为中心，分化出 Image 2 黑龙娘、GPT-6/6.3 Astra 与 Codex 机械龙娘分支。",
+      summary: "以白龙娘原设为中心，分化出 Image 2 黑龙娘、GPT-6/6.3 Astra、Codex 机械龙娘分支及社区平行衍生形态。",
       leadWorkId: base[0]?.workId,
       children: [
         makeNode("gpt-white-dragon", "初代白龙娘", "branch", {
@@ -524,6 +581,10 @@ function buildCuratedFormTree(character) {
           ]
         }),
         makeNode("gpt-codex-ref", "Codex 关联三视图", "branch", { works: codexSheet }),
+        makeNode("gpt-parallel", "社区平行衍生形态", "branch", {
+          summary: "与白龙娘体系并行的社区独立拟人设计（无直接造型传承）。",
+          works: parallel
+        }),
         makeNode("gpt-groups", "龙娘家族对照与贺图", "ensemble", { works: groups })
       ]
     });
@@ -781,15 +842,23 @@ export async function applyTaxonomy(data, options = {}) {
   const formTreeOverrides = overrides.formTrees || {};
   const charOverrides = overrides.characters || {};
 
-  // Count how many characters reference each file to assist group/duo detection.
+  // Map each file to all characters referencing it (ensures unified work-level attributes across shared works).
   const fileCharMap = new Map();
+  const fileCharObjs = new Map();
   for (const character of data.characters || []) {
     for (const variant of character.variants || []) {
       if (!variant.file) continue;
-      if (!fileCharMap.has(variant.file)) fileCharMap.set(variant.file, new Set());
-      fileCharMap.get(variant.file).add(character.id);
+      if (!fileCharMap.has(variant.file)) {
+        fileCharMap.set(variant.file, new Set());
+        fileCharObjs.set(variant.file, []);
+      }
+      if (!fileCharMap.get(variant.file).has(character.id)) {
+        fileCharMap.get(variant.file).add(character.id);
+        fileCharObjs.get(variant.file).push(character);
+      }
     }
   }
+  const watchlistAddedMap = loadWatchlistAddedDates(root);
 
   const cachePath = path.join(root, "data", ".taxonomy_image_cache.json");
   const signalCache = readJsonClean(cachePath, {}) || {};
@@ -822,6 +891,7 @@ export async function applyTaxonomy(data, options = {}) {
   const stats = {
     totalVariantRecords: 0,
     uniqueWorkIds: new Set(),
+    uniqueWorkStatus: new Map(),
     manualCount: 0,
     explicitCount: 0,
     inferredCount: 0,
@@ -857,13 +927,21 @@ export async function applyTaxonomy(data, options = {}) {
         variant.height = signals.height;
       }
 
-      const sharedCount = fileCharMap.get(variant.file)?.size || 1;
+      const featuredChars = fileCharObjs.get(variant.file) || [character];
+      const sharedCount = featuredChars.length;
       const manual = workOverrides[wid] || null;
       const explicitLocked = variant.classificationSource === "manual" || variant.classificationSource === "explicit";
 
+      // Attach factual site-collection date (addedAt) from watchlist ledger; never fabricate publishedAt.
+      const baseName = path.basename(variant.file || "").toLowerCase();
+      const matchedAddedAt = watchlistAddedMap.get(`${character.id.toLowerCase()}:${baseName}`) || watchlistAddedMap.get(baseName);
+      if (matchedAddedAt && !variant.addedAt) {
+        variant.addedAt = matchedAddedAt;
+      }
+
       const inferredArtType = inferArtType(variant, sharedCount);
       const inferredTags = {
-        source: inferCreationSource(character, variant),
+        source: inferWorkCreationSource(variant, featuredChars),
         form: inferFormTag(inferredArtType, variant.label, variant.file),
         outfit: inferOutfitTags(variant.label, variant.file),
         festival: inferFestivalTags(variant.label, variant.file),
@@ -872,6 +950,7 @@ export async function applyTaxonomy(data, options = {}) {
         style: inferStyleTag(inferredArtType, variant.label, variant.file, "characters"),
         usage: inferUsageTags(inferredArtType, variant.label, "characters")
       };
+      variant.characterRole = inferCharacterWorkRole(character, variant);
 
       const reviewReasons = [];
       if (!inferredTags.source.length) reviewReasons.push("创作来源未明确");
@@ -897,14 +976,15 @@ export async function applyTaxonomy(data, options = {}) {
         if (manual.sourceUrl !== undefined) variant.sourceUrl = manual.sourceUrl;
         if (manual.license !== undefined) variant.license = manual.license;
         if (manual.publishedAt !== undefined) variant.publishedAt = manual.publishedAt;
-        variant.classificationSource = "manual";
+        variant.classificationSource = manual.reviewStatus === "needs_review" ? "needs_review" : "manual";
         variant.reviewStatus = manual.reviewStatus || "verified";
-        if (variant.reviewStatus === "needs_review" && manual.reviewReason) {
-          variant.reviewReason = manual.reviewReason;
+        if (variant.reviewStatus === "needs_review") {
+          variant.reviewReason = manual.reviewReason || "待人工复核";
+          stats.needsReviewCount++;
         } else {
           delete variant.reviewReason;
+          stats.manualCount++;
         }
-        stats.manualCount++;
       } else if (explicitLocked) {
         variant.artType = ART_TYPE_TO_GROUP[variant.artType] ? variant.artType : inferredArtType;
         variant.tags = normalizeTagObject(variant.tags || inferredTags);
@@ -925,6 +1005,9 @@ export async function applyTaxonomy(data, options = {}) {
           delete variant.reviewReason;
           stats.inferredCount++;
         }
+      }
+      if (!stats.uniqueWorkStatus.has(wid)) {
+        stats.uniqueWorkStatus.set(wid, variant.classificationSource || "inferred");
       }
     }
 
@@ -954,6 +1037,12 @@ export async function applyTaxonomy(data, options = {}) {
       } else {
         delete variant.formNodeId;
       }
+    }
+
+    // Validate independent defaultWorkId so it always points to an existing variant without reordering variants.
+    if (character.defaultWorkId) {
+      const hasDefault = (character.variants || []).some(v => v.workId === character.defaultWorkId || v.file === character.defaultWorkId);
+      if (!hasDefault) delete character.defaultWorkId;
     }
   }
 
@@ -1009,9 +1098,24 @@ export async function applyTaxonomy(data, options = {}) {
     }
   }
 
+  let uniqueManualCount = 0;
+  let uniqueExplicitCount = 0;
+  let uniqueInferredCount = 0;
+  let uniqueNeedsReviewCount = 0;
+  for (const status of stats.uniqueWorkStatus.values()) {
+    if (status === "manual") uniqueManualCount++;
+    else if (status === "explicit") uniqueExplicitCount++;
+    else if (status === "needs_review") uniqueNeedsReviewCount++;
+    else uniqueInferredCount++;
+  }
+
   return {
     totalVariantRecords: stats.totalVariantRecords,
     uniqueWorks: stats.uniqueWorkIds.size,
+    uniqueManualCount,
+    uniqueExplicitCount,
+    uniqueInferredCount,
+    uniqueNeedsReviewCount,
     manualCount: stats.manualCount,
     explicitCount: stats.explicitCount,
     inferredCount: stats.inferredCount,

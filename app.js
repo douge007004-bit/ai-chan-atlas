@@ -559,6 +559,7 @@
   }
 
   function illustrator(credit = "") {
+    if (window.AtlasShared?.primaryIllustrator) return window.AtlasShared.primaryIllustrator(credit);
     if (/衍生绘制 @甶丶/.test(credit)) return "甶丶";
     if (/^ZipZipPipe/i.test(credit)) return "ZipZipPipe";
     return credit || "绘制者待补";
@@ -733,9 +734,15 @@
       artType: (v.artType && artNames.has(v.artType)) ? v.artType : artworkType(v),
       artist: illustrator(v.creator)
     }));
-    // Preserve legacy share links and default portraits.
+    // Preserve legacy share links and default portraits; honor explicit defaultWorkId without reordering.
     variants.sort((a, b) => Number(a.group === "fanart") - Number(b.group === "fanart"));
-    const leadIndex = Math.max(0, variants.findIndex(v => isBundled(v.file)));
+    let leadIndex = -1;
+    if (character.defaultWorkId) {
+      leadIndex = variants.findIndex(v => v.workId === character.defaultWorkId || v.file === character.defaultWorkId);
+    }
+    if (leadIndex < 0) {
+      leadIndex = Math.max(0, variants.findIndex(v => isBundled(v.file)));
+    }
     const labels = [...new Set(variants.map(v => v.label))];
     const summary = character.summary || labels.slice(0, 3).join(" · ") + (labels.length > 3 ? " …" : "");
     return {
@@ -757,6 +764,7 @@
   }
 
   function normalizeTerm(value) {
+    if (window.AtlasShared?.normalizeTerm) return window.AtlasShared.normalizeTerm(value);
     return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\s_\-·]+/g, "");
   }
 
@@ -991,9 +999,10 @@
     for (const key of [
       "view", "tab", "hub", "origin", "char", "comic", "cp", "video", "page",
       "q", "category", "lineage", "mediaChar", "mediaStyle", "mediaOrigin",
-      "sort", "variant", "zoom", "bg", "media", "work", "saved", "art", "kind", "artist",
-      "tags", "review", "form", "glayout", "cols", "pure", "gchar", "gartist", "cutout",
-      "sub", "tchar", "curation"
+      "sort", "variant", "zoom", "bg", "media", "work", "saved", "wsaved", "art", "wart",
+      "kind", "artist", "tags", "wtags", "review", "wreview", "form", "glayout", "cols",
+      "pure", "gchar", "gartist", "cutout", "shuffle", "sub", "tchar", "curation",
+      "cfilter", "cartist"
     ]) {
       url.searchParams.delete(key);
     }
@@ -1048,11 +1057,21 @@
       const ch = characterPage.getActiveCharacter();
       params.set("tab", "character");
       params.set("char", ch.id);
-      if (characterPage.state.variantIndex !== ch.leadIndex) {
+      const activeWid = characterPage.getActiveWorkId?.() || characterPage.state.activeWorkId;
+      const leadWid = ch.lead?.workId;
+      if (activeWid && activeWid !== leadWid) {
+        params.set("work", activeWid);
+      } else if (!activeWid && characterPage.state.variantIndex >= 0 && characterPage.state.variantIndex !== ch.leadIndex) {
         params.set("variant", String(characterPage.state.variantIndex + 1));
       }
       if (characterPage.state.bgMode === "original") params.set("bg", "original");
       if (characterPage.state.formNodeId) params.set("form", characterPage.state.formNodeId);
+      if (characterPage.state.galleryFilter && characterPage.state.galleryFilter !== "all") {
+        params.set("cfilter", characterPage.state.galleryFilter);
+      }
+      if (characterPage.state.artistFilter && characterPage.state.artistFilter !== "all") {
+        params.set("cartist", characterPage.state.artistFilter);
+      }
     }
     if (state.view === "artists" && artistTimeline) {
       if (artistTimeline.state.subView === "timeline") {
@@ -1112,6 +1131,9 @@
     if (viewChanged && state.view === "artworks" && artworkGallery) {
       artworkGallery.saveScrollPosition();
     }
+    if (viewChanged && resolvedView === "artworks" && artworkGallery) {
+      artworkGallery.prepareScrollRestore();
+    }
     state.view = resolvedView;
 
     if (resolvedView === "hub" && opts.hubSection && HUB_SECTIONS.has(opts.hubSection)) {
@@ -1135,13 +1157,14 @@
     if (viewChanged) state.expandedGroups.clear();
 
     document.querySelectorAll("[data-view]").forEach((b) => {
-      selectTab(b, b.dataset.view === resolvedView);
+      const isTarget = b.dataset.view === resolvedView;
+      selectTab(b, isTarget);
+      if (isTarget && window.innerWidth <= 920 && typeof b.scrollIntoView === "function") {
+        b.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+      }
     });
     render(false);
     syncUrlState();
-    if (viewChanged && resolvedView === "artworks" && artworkGallery && !state.suppressUrlSync) {
-      artworkGallery.restoreScrollPosition();
-    }
   }
 
   async function loadData() {
@@ -1734,14 +1757,14 @@
 
     const desc = document.createElement("p");
     desc.className = "cast-showcase-desc";
-    desc.textContent = `汇集 ZipZipPipe 的 ${zzpChars.length} 位核心拟人原设、${milestones.length} 张粉丝里程碑贺图与 ${zzpVideos.length} 部系列视频，点击任意悬浮立绘即可直达角色档案。`;
+    desc.textContent = "点击任意悬浮立绘直达角色设定档案，浏览全站 AI 娘角色与衍生宇宙。";
 
     const actionRow = document.createElement("div");
     actionRow.className = "cast-showcase-actions";
     const primaryBtn = document.createElement("button");
     primaryBtn.type = "button";
     primaryBtn.className = "primary-action-btn";
-    primaryBtn.textContent = `探索全部 ${zzpChars.length} 位原设`;
+    primaryBtn.textContent = `探索 ${zzpChars.length} 位原设角色`;
     primaryBtn.addEventListener("click", () => setHubTab("characters"));
 
     const randomBtn = document.createElement("button");
@@ -1751,22 +1774,7 @@
     randomBtn.addEventListener("click", openRandomCharacter);
     actionRow.append(primaryBtn, randomBtn);
 
-    const quickNav = document.createElement("div");
-    quickNav.className = "cast-quick-links";
-    [
-      [`${zzpVideos.length} 部系列视频`, () => setHubTab("videos")],
-      [`${milestones.length} 张里程碑贺图`, () => setHubTab("groups")],
-      ["全站 72 组角色图鉴", () => switchView("gallery")]
-    ].forEach(([text, handler]) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cast-quick-link";
-      btn.textContent = text;
-      btn.addEventListener("click", handler);
-      quickNav.appendChild(btn);
-    });
-
-    copyCol.append(heading, desc, actionRow, quickNav);
+    copyCol.append(heading, desc, actionRow);
 
     const stage = document.createElement("div");
     stage.className = "cast-stage";
@@ -3435,8 +3443,14 @@
     const useCutout = hasCutout && state.bgMode === "cutout";
 
     const hasMulti = state.activeVariants.length > 1;
-    if (els.prevVariantBtn) els.prevVariantBtn.hidden = !hasMulti;
-    if (els.nextVariantBtn) els.nextVariantBtn.hidden = !hasMulti;
+    if (els.prevVariantBtn) {
+      els.prevVariantBtn.hidden = !hasMulti;
+      els.prevVariantBtn.disabled = !hasMulti;
+    }
+    if (els.nextVariantBtn) {
+      els.nextVariantBtn.hidden = !hasMulti;
+      els.nextVariantBtn.disabled = !hasMulti;
+    }
 
     els.bgModeToggle.hidden = !hasCutout;
     els.openLightbox.textContent = isBundled(v.file) ? "查看大图" : "查看索引";
@@ -3870,8 +3884,12 @@
   }
 
   function writeVariantParams(params) {
-    const index = state.activeChar.variants.indexOf(state.activeVariants[state.activeVariantIndex]);
-    if (index >= 0 && index !== state.activeChar.leadIndex) params.set("variant", index + 1);
+    const activeVar = state.activeVariants[state.activeVariantIndex];
+    const index = state.activeChar.variants.indexOf(activeVar);
+    if (activeVar && index >= 0 && index !== state.activeChar.leadIndex) {
+      if (activeVar.workId) params.set("work", activeVar.workId);
+      else params.set("variant", index + 1);
+    }
     if (state.bgMode === "original") params.set("bg", "original");
     if (state.modalArt !== "all") params.set("kind", state.modalArt);
     if (state.modalArtist !== "all") params.set("artist", state.modalArtist);
@@ -3910,8 +3928,10 @@
     select.onchange = () => filterModalArt(key, select.value, null, state.modalFormNode);
 
     if (TAX && els.modalFormTreeSection) {
+      const currentModalWorkId = state.activeVariants[state.activeVariantIndex]?.workId || null;
       TAX.renderFormTree(els.modalFormTreeSection, state.activeChar, {
         selectedNodeId: state.modalFormNode,
+        activeWorkId: currentModalWorkId,
         collapsedSet: state.formTreeCollapsed,
         applyImageFallback,
         onSelectNode: (nextNodeId) => {
@@ -4262,6 +4282,9 @@
     if (state.lightboxSource === "modal" && state.activeChar) {
       state.activeVariantIndex = state.lightboxIndex;
       renderModalVariant();
+    } else if (state.lightboxSource === "charpage" && characterPage?.getActiveCharacter()) {
+      const lbWorkId = state.lightboxItems[state.lightboxIndex]?.workId;
+      if (lbWorkId) characterPage.selectWorkById(lbWorkId, false);
     }
     renderLightboxItem();
     syncUrlState(true);
@@ -4278,7 +4301,7 @@
     if (document.fullscreenElement === els.lightbox) {
       document.exitFullscreen?.().catch(() => {});
     }
-    if (proLightbox) proLightbox.resetTransform();
+    if (proLightbox) proLightbox.cleanup();
     els.lightbox.hidden = true;
     syncDialogState();
     els.lightboxImage.removeAttribute("src");
@@ -4334,14 +4357,21 @@
     }
   }
 
-  function resetFilters() {
-    state.galleryArt = "all";
-    if (TAX) state.tagFilters = TAX.emptyTagFilters();
-    state.onlyNeedsReview = false;
-    if (artworkGallery) artworkGallery.resetFilters();
+  function resetFilters(allTabs = false) {
     state.query = "";
-    state.origin = state.category = state.lineage = state.mediaChar = state.mediaStyle = state.mediaOrigin = "all";
-    state.favoritesOnly = false;
+    if (allTabs || state.view === "gallery") {
+      state.galleryArt = "all";
+      if (TAX) state.tagFilters = TAX.emptyTagFilters();
+      state.onlyNeedsReview = false;
+      state.origin = state.category = state.lineage = "all";
+      state.favoritesOnly = false;
+    }
+    if ((allTabs || state.view === "artworks") && artworkGallery) {
+      artworkGallery.resetFilters();
+    }
+    if (allTabs || ["couples", "videos", "memes", "comics", "derivatives"].includes(state.view)) {
+      state.mediaChar = state.mediaStyle = state.mediaOrigin = "all";
+    }
     state.expandedGroups.clear();
   }
 
@@ -4760,7 +4790,13 @@
     const params = hash.size ? hash : new URLSearchParams(location.search);
     const find = (list, key) => list?.find(item => item.id.toLowerCase() === params.get(key)?.toLowerCase());
     let character = find(state.data.characters, "char");
+    let requestedWorkId = (!params.has("media") && params.get("work")) ? params.get("work") : null;
     let variantIndex = Number(params.get("variant")) - 1;
+
+    if (character && requestedWorkId) {
+      const byWork = character.variants.findIndex(v => v.workId === requestedWorkId);
+      if (byWork >= 0) variantIndex = byWork;
+    }
 
     if (character?.id === "azure" && !character.variants[variantIndex]) {
       const file = [null, "assets/images/infra-group.png", "assets/images/groups/bilibili-1281244437288058884.webp"][variantIndex];
@@ -4788,30 +4824,11 @@
       if (!els.detailModal.hidden) closeModal();
 
       state.query = params.get("q") || "";
-      state.favoritesOnly = params.get("saved") === "1";
-      state.galleryArt = artNames.has(params.get("art")) ? params.get("art") : "all";
-      if (TAX) {
-        state.tagFilters = TAX.parseTagFilters(params.get("tags") || "");
-        state.onlyNeedsReview = params.get("review") === "1";
-        if (TAX.countActiveTags(state.tagFilters) > 0) state.tagFiltersOpen = true;
-      }
-      const origin = params.get("origin");
-      state.origin = ["all", "zipzippipe", "fuzhu", "community"].includes(origin) ? origin : "all";
-      const category = params.get("category");
-      state.category = ["all", "core-llm", "multimodal", "dev-tools"].includes(category) ? category : "all";
-      const lineage = params.get("lineage");
-      state.lineage = [...els.lineageSelect.options].some(o => o.value === lineage) ? lineage : "all";
-      const hubSec = params.get("hub");
-      state.hubSection = HUB_SECTIONS.has(hubSec) ? hubSec : "overview";
-      if (homeCurations) {
-        homeCurations.state.activeCurationId = state.hubSection === "curations" ? (params.get("curation") || null) : null;
-      }
 
       // Support direct stable workId links (#work=art-xxxxxxxxxx) without breaking media work links.
-      if (!character && params.has("work") && !params.has("media")) {
-        const wid = params.get("work");
+      if (!character && requestedWorkId) {
         for (const c of state.data.characters) {
-          const hitIdx = c.variants.findIndex(v => v.workId === wid);
+          const hitIdx = c.variants.findIndex(v => v.workId === requestedWorkId);
           if (hitIdx >= 0) {
             character = c;
             variantIndex = hitIdx;
@@ -4820,11 +4837,40 @@
         }
       }
 
-      if (rawTab === "artworks" && artworkGallery) {
-        artworkGallery.readUrlParams(params);
+      const effectiveTab = rawTab === "character" && !character ? "gallery" : rawTab;
+      const isGalleryRoute = effectiveTab === "gallery" || effectiveTab === "lineage";
+
+      // Strict per-tab filter isolation: only restore character-gallery params on gallery/lineage routes.
+      if (isGalleryRoute) {
+        state.favoritesOnly = params.get("saved") === "1";
+        state.galleryArt = artNames.has(params.get("art")) ? params.get("art") : "all";
+        if (TAX) {
+          state.tagFilters = TAX.parseTagFilters(params.get("tags") || "");
+          state.onlyNeedsReview = params.get("review") === "1";
+          if (TAX.countActiveTags(state.tagFilters) > 0) state.tagFiltersOpen = true;
+        }
+        const origin = params.get("origin");
+        state.origin = ["all", "zipzippipe", "fuzhu", "community"].includes(origin) ? origin : "all";
+        const category = params.get("category");
+        state.category = ["all", "core-llm", "multimodal", "dev-tools"].includes(category) ? category : "all";
+        const lineage = params.get("lineage");
+        state.lineage = [...els.lineageSelect.options].some(o => o.value === lineage) ? lineage : "all";
       }
 
-      if (rawTab === "artists" && artistTimeline) {
+      const hubSec = params.get("hub");
+      if (effectiveTab === "hub") {
+        state.hubSection = HUB_SECTIONS.has(hubSec) ? hubSec : "overview";
+        if (homeCurations) {
+          homeCurations.state.activeCurationId = state.hubSection === "curations" ? (params.get("curation") || null) : null;
+        }
+      }
+
+      if (effectiveTab === "artworks" && artworkGallery) {
+        artworkGallery.readUrlParams(params);
+        artworkGallery.prepareScrollRestore();
+      }
+
+      if (effectiveTab === "artists" && artistTimeline) {
         const sub = params.get("sub");
         const targetArtist = params.get("artist");
         if (sub === "timeline") {
@@ -4839,13 +4885,14 @@
         }
       }
 
-      const effectiveTab = rawTab === "character" && !character ? "gallery" : rawTab;
-
       if (effectiveTab === "character" && character && characterPage) {
         characterPage.openCharacterPage(character, {
+          workId: requestedWorkId || undefined,
           variantIndex: Number.isInteger(variantIndex) && variantIndex >= 0 ? variantIndex : character.leadIndex,
           bgMode: params.get("bg") === "original" ? "original" : "cutout",
-          formNodeId: params.get("form") || null
+          formNodeId: params.get("form") || null,
+          galleryFilter: params.get("cfilter") || "all",
+          artistFilter: params.get("cartist") || "all"
         });
       }
 
@@ -4870,7 +4917,7 @@
         openCoupleLightbox(cp, pageIndex);
       } else if (character && params.has("zoom")) {
         openModalLightbox();
-      } else if (params.has("work")) {
+      } else if (params.has("work") && params.has("media")) {
         const section = params.get("media");
         if (["memes", "derivatives", "realistic3d"].includes(section)) {
           const sourceList = section === "memes"
@@ -4887,8 +4934,11 @@
         }
       }
 
-      if (Number.isFinite(scroll)) window.scrollTo({ top: scroll, behavior: "instant" });
-      else if (cp && !character) highlightAndScrollCard(document.getElementById(`couple-${cp.id}`));
+      if (effectiveTab !== "artworks" && Number.isFinite(scroll)) {
+        window.scrollTo({ top: scroll, behavior: "instant" });
+      } else if (cp && !character) {
+        highlightAndScrollCard(document.getElementById(`couple-${cp.id}`));
+      }
     } finally {
       state.suppressUrlSync = false;
     }
@@ -4965,7 +5015,7 @@
   async function init() {
     // An older, cached HTML shell may still reference unversioned app.js or miss new module hooks.
     // Refresh the document once, keeping the user's route and avoiding loops.
-    if ((!els.galleryArtFilters || !els.galleryTagFilters || !els.artworksView || !els.characterPageView || !els.artistsView || !window.AtlasTaxonomy || !window.AtlasArtworkGallery || !window.AtlasLightboxPro || !window.AtlasCompare || !window.AtlasCharacterPage || !window.AtlasArtists || !window.AtlasRelationGraph || !window.AtlasHomeCurations) && /^https?:$/.test(location.protocol)) {
+    if ((!els.galleryArtFilters || !els.galleryTagFilters || !els.artworksView || !els.characterPageView || !els.artistsView || !window.AtlasShared || !window.AtlasTaxonomy || !window.AtlasArtworkGallery || !window.AtlasLightboxPro || !window.AtlasCompare || !window.AtlasCharacterPage || !window.AtlasArtists || !window.AtlasRelationGraph || !window.AtlasHomeCurations) && /^https?:$/.test(location.protocol)) {
       const url = new URL(location.href);
       if (!url.searchParams.has("refresh")) {
         url.searchParams.set("refresh", Date.now());
@@ -5086,8 +5136,8 @@
           onBack: () => switchView("gallery"),
           openArtist: (artistName) => openArtistView(artistName),
           openArtworkTag: (dimKey, val) => {
-            resetFilters();
             if (artworkGallery && TAX) {
+              artworkGallery.resetFilters();
               artworkGallery.state.tagFilters[dimKey] = [val];
               artworkGallery.state.tagFiltersOpen = true;
             }
@@ -5224,7 +5274,10 @@
           icon,
           openLightboxWithItems,
           getChar: (id) => state.charMap.get(id),
-          openCharacter: (character, variantIdx) => openModal(character, variantIdx),
+          openCharacter: (character, variantIdx) => {
+            if (artworkGallery) artworkGallery.saveScrollPosition();
+            openCharacterFullPage(character, { variantIndex: variantIdx });
+          },
           isActiveView: () => state.view === "artworks",
           updateSummary: (count, extra) => updateSummary(count, extra)
         });

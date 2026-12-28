@@ -321,7 +321,7 @@ async function main() {
     `SYNC COMPLETE: ${data.characters.length} characters, ${(data.couples || []).length} couples, ${(data.memes || []).length} memes, ${(data.derivatives || []).length} derivatives, ${(data.realistic3d || []).length} realistic3d, ${(data.comics || []).length} comics, ${(data.videos || []).length} videos`
   );
   console.log(
-    `TAXONOMY: ${taxonomySummary.uniqueWorks} unique works (${taxonomySummary.totalVariantRecords} records), ${taxonomySummary.formTreeCount} form trees, manual=${taxonomySummary.manualCount}, explicit=${taxonomySummary.explicitCount}, inferred=${taxonomySummary.inferredCount}, needs_review=${taxonomySummary.needsReviewCount}`
+    `TAXONOMY: ${taxonomySummary.uniqueWorks} unique works (${taxonomySummary.totalVariantRecords} records), ${taxonomySummary.formTreeCount} form trees, unique[manual=${taxonomySummary.uniqueManualCount}, explicit=${taxonomySummary.uniqueExplicitCount}, inferred=${taxonomySummary.uniqueInferredCount}, needs_review=${taxonomySummary.uniqueNeedsReviewCount}]`
   );
   console.log(`MANUAL OVERRIDES: ${manualOverwritten.length} overwritten${cutoutsJsonUpdated ? " (data/cutouts.json updated)" : ""}`);
   for (const item of manualOverwritten) {

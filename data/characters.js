@@ -71,7 +71,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-long"
+          "formNodeId": "deepseek-gen1-long",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "短裙女仆立绘",
@@ -110,7 +112,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-short"
+          "formNodeId": "deepseek-gen1-short",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "V4.1 Flash 小肥鱼插画",
@@ -147,7 +151,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-flash-base"
+          "formNodeId": "deepseek-flash-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "V4F 视觉模型单片眼镜",
@@ -184,7 +190,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-v4f"
+          "formNodeId": "deepseek-v4f",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "DeepSeek Harness",
@@ -221,7 +229,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-harness-main"
+          "formNodeId": "deepseek-harness-main",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "4K 浮水电脑壁纸",
@@ -241,9 +251,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -254,10 +268,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "女仆装三视图",
@@ -296,7 +311,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-sheets"
+          "formNodeId": "deepseek-gen1-sheets",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "宫廷侍女装三视图",
@@ -335,7 +352,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-sheets"
+          "formNodeId": "deepseek-gen1-sheets",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "V4.1 Flash 编发女仆三视图",
@@ -374,7 +393,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-flash-sheet"
+          "formNodeId": "deepseek-flash-sheet",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "社区补全长裙女仆三视图",
@@ -413,7 +434,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-sheets"
+          "formNodeId": "deepseek-gen1-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "社区 Q 版小鲸鱼三视图",
@@ -450,7 +472,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-sheets"
+          "formNodeId": "deepseek-gen1-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "万圣节女巫装",
@@ -493,7 +516,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-outfits"
+          "formNodeId": "deepseek-gen1-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "冬装肥鱼",
@@ -532,7 +557,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-outfits"
+          "formNodeId": "deepseek-gen1-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "双人同框 依偎坐姿（与 Claude 娘）",
@@ -567,7 +594,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "双人同框 暮光草坪小憩（与 Claude 娘）",
@@ -602,7 +631,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "FORME 时尚杂志封面 MARITIME COUTURE",
@@ -639,7 +670,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-illus"
+          "formNodeId": "deepseek-gen1-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -678,7 +711,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-outfits"
+          "formNodeId": "deepseek-gen1-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 TIDAL TRACE",
@@ -700,7 +735,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -711,10 +748,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "深海同桌三视图人设",
@@ -753,7 +791,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-sheets"
+          "formNodeId": "deepseek-gen1-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "她们的春夏秋冬 · 夏之碧海绣球花窗",
@@ -790,7 +829,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-illus"
+          "formNodeId": "deepseek-gen1-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "吃白饭的蓝色大肥鱼 · 女仆抱鲸午睡",
@@ -829,7 +869,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-long"
+          "formNodeId": "deepseek-gen1-long",
+          "characterRole": "社区二创"
         },
         {
           "label": "DeepSeek-chan 旗袍设定稿",
@@ -868,7 +909,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-sheets"
+          "formNodeId": "deepseek-gen1-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "场景插画 · 风吹过羽毛",
@@ -890,7 +932,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -898,13 +942,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
-              "插画欣赏"
+              "插画欣赏",
+              "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "场景插画 · 关于晴天的评价",
@@ -926,7 +971,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -934,13 +981,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
-              "插画欣赏"
+              "插画欣赏",
+              "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗边女仆装 · 1/3",
@@ -979,7 +1027,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-long"
+          "formNodeId": "deepseek-gen1-long",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗边女仆装 · 2/3",
@@ -1018,7 +1067,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-long"
+          "formNodeId": "deepseek-gen1-long",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗边女仆装 · 3/3",
@@ -1057,7 +1107,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-long"
+          "formNodeId": "deepseek-gen1-long",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -1095,7 +1146,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "4K 壁纸 · 开源之刃 · 雪夜拔刀",
@@ -1117,7 +1170,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -1128,10 +1183,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "4K 壁纸 · 开源之刃（二）· 刀上流火",
@@ -1153,7 +1209,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -1164,10 +1222,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "4K 壁纸 · 杭州西湖 · 端着一盆白米饭",
@@ -1189,7 +1248,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -1200,10 +1261,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "万圣节小肥鱼 · 扫帚与南瓜灯",
@@ -1245,7 +1307,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-flash-halloween"
+          "formNodeId": "deepseek-flash-halloween",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Harness 暂定稿 · 黑白鲸尾礼服",
@@ -1285,7 +1349,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-harness-proto"
+          "formNodeId": "deepseek-harness-proto",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 蓝裙女仆",
@@ -1325,7 +1391,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-long"
+          "formNodeId": "deepseek-gen1-long",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -1365,7 +1433,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -1402,7 +1472,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -1439,7 +1511,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -1476,7 +1550,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "七夕 · 双鲸婚纱合影",
@@ -1515,7 +1591,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
@@ -1556,7 +1634,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "DeepSeek V4 GA · 发布会纸飞机",
@@ -1578,21 +1658,25 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
-              "纯色"
+              "场景"
             ],
             "style": [
               "正比"
             ],
             "usage": [
-              "同框纪念"
+              "同框纪念",
+              "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-v4ga"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-v4ga",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "3000 粉贺图 · 大肥鱼聚会与 Docker",
@@ -1629,7 +1713,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "早期插画 · 手柄与坐垫",
@@ -1666,7 +1752,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-early"
+          "formNodeId": "deepseek-gen1-early",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "旅游肥鱼 · 蒸汽机车前的留影",
@@ -1686,9 +1774,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "换装常服"
+            ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -1699,10 +1791,11 @@ window.ATLAS_DATA = {
               "插画欣赏"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "deepseek-gen1-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "deepseek-gen1-illus",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -1739,7 +1832,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "早期海报 · DeepSeek STYLE 四套造型",
@@ -1776,7 +1871,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-early"
+          "formNodeId": "deepseek-gen1-early",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "白色兜帽 · 鲸鱼娘近景",
@@ -1815,7 +1912,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-gen1-outfits"
+          "formNodeId": "deepseek-gen1-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -1849,9 +1948,12 @@ window.ATLAS_DATA = {
               "同框纪念"
             ]
           },
-          "classificationSource": "inferred",
-          "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-24",
+          "characterRole": "社区二创",
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
         },
         {
           "group": "fanart",
@@ -1887,7 +1989,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -1923,7 +2027,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -1959,7 +2065,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -1995,7 +2103,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -2031,7 +2141,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "deepseek-groups"
+          "formNodeId": "deepseek-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [
@@ -2316,7 +2428,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-base"
+          "formNodeId": "gpt-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Image 2 黑龙娘单人立绘",
@@ -2356,7 +2470,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-image2"
+          "formNodeId": "gpt-image2",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "白龙娘 4K 立绘",
@@ -2395,7 +2511,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-base"
+          "formNodeId": "gpt-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "龙娘三视图 GPT",
@@ -2434,7 +2552,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-sheets"
+          "formNodeId": "gpt-sheets",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "龙娘三视图 Image 2",
@@ -2473,7 +2593,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-image2"
+          "formNodeId": "gpt-image2",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "龙娘三视图 Codex",
@@ -2512,7 +2634,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-codex-ref"
+          "formNodeId": "gpt-codex-ref",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "GPT-6 Astra",
@@ -2549,7 +2673,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-astra-6"
+          "formNodeId": "gpt-astra-6",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "GPT 四周年新装",
@@ -2589,7 +2715,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-festive"
+          "formNodeId": "gpt-festive",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "万圣节木乃伊",
@@ -2631,7 +2759,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-festive"
+          "formNodeId": "gpt-festive",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "多人同框群像 GPT 四档龙娘家族并排对比",
@@ -2668,7 +2798,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "characterRole": "社区二创"
         },
         {
           "label": "FORME 时尚杂志封面 PEARL SCULPTURE",
@@ -2705,7 +2836,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-illus"
+          "formNodeId": "gpt-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -2744,7 +2877,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-outfits"
+          "formNodeId": "gpt-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 INTERLACE",
@@ -2766,7 +2901,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -2777,10 +2914,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gpt-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gpt-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -2817,7 +2955,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-sheets"
+          "formNodeId": "gpt-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "她们的春夏秋冬 · 春之白百合花窗",
@@ -2854,7 +2993,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-illus"
+          "formNodeId": "gpt-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "ChatGPT-Chan 2025 全息绿发版",
@@ -2878,7 +3018,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -2889,10 +3031,10 @@ window.ATLAS_DATA = {
               "插画欣赏"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gpt-outfits"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gpt-parallel",
+          "characterRole": "社区二创"
         },
         {
           "label": "场景插画 · 小憩",
@@ -2914,7 +3056,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -2922,13 +3066,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
-              "插画欣赏"
+              "插画欣赏",
+              "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gpt-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gpt-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "白龙礼裙 · 1/3",
@@ -2967,7 +3112,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-outfits"
+          "formNodeId": "gpt-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "白龙礼裙 · 2/3",
@@ -3006,7 +3152,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-outfits"
+          "formNodeId": "gpt-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "白龙礼裙 · 3/3",
@@ -3045,7 +3192,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-outfits"
+          "formNodeId": "gpt-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗畔白龙 · 1/3",
@@ -3082,7 +3230,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-outfits"
+          "formNodeId": "gpt-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗畔白龙 · 2/3",
@@ -3119,7 +3268,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-outfits"
+          "formNodeId": "gpt-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗畔白龙 · 3/3",
@@ -3156,7 +3306,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-outfits"
+          "formNodeId": "gpt-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "Astra 6.3 · 紫翼白龙",
@@ -3194,7 +3345,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-astra-63-fuzhu"
+          "formNodeId": "gpt-astra-63-fuzhu",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "家族群像 · GPT 四档 · Astra 6.3 版",
@@ -3231,7 +3383,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "GPT 6.3 Astra · 翠绿星象礼裙与浑仪",
@@ -3271,7 +3424,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-astra-63-zzp"
+          "formNodeId": "gpt-astra-63-zzp",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "圣诞GPT娘",
@@ -3313,7 +3468,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-festive"
+          "formNodeId": "gpt-festive",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "场景插画 · 秋天",
@@ -3350,7 +3507,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-illus"
+          "formNodeId": "gpt-illus",
+          "addedAt": "2026-12-23",
+          "characterRole": "社区二创"
         },
         {
           "label": "小号立绘 · 白龙与对话气泡",
@@ -3388,7 +3547,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-base"
+          "formNodeId": "gpt-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -3428,7 +3589,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -3467,7 +3630,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
@@ -3508,7 +3673,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
@@ -3547,7 +3714,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "蓝光中的白龙娘 · 莉贝尔改图",
@@ -3571,7 +3740,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -3584,8 +3755,10 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "needs_review",
           "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gpt-outfits"
+          "reviewReason": "标题含「莉贝尔改图」，原设、原画、改图者与 B 站发布者分工仅凭现有链接记录证据不足，待核对原帖后再定署名与来源",
+          "formNodeId": "gpt-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -3622,7 +3795,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "ChatGPT & Codex 搭档三视图人设",
@@ -3659,7 +3834,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-codex-ref"
+          "formNodeId": "gpt-codex-ref",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -3693,9 +3869,12 @@ window.ATLAS_DATA = {
               "同框纪念"
             ]
           },
-          "classificationSource": "inferred",
-          "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-24",
+          "characterRole": "社区二创",
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
         },
         {
           "group": "fanart",
@@ -3731,7 +3910,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -3767,7 +3948,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -3803,7 +3986,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -3839,7 +4024,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -3875,7 +4062,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gpt-groups"
+          "formNodeId": "gpt-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [
@@ -3890,7 +4079,7 @@ window.ATLAS_DATA = {
         "id": "gpt-root",
         "name": "ChatGPT 龙娘家族",
         "kind": "family",
-        "summary": "以白龙娘原设为中心，分化出 Image 2 黑龙娘、GPT-6/6.3 Astra 与 Codex 机械龙娘分支。",
+        "summary": "以白龙娘原设为中心，分化出 Image 2 黑龙娘、GPT-6/6.3 Astra、Codex 机械龙娘分支及社区平行衍生形态。",
         "leadWorkId": "art-8a97444327",
         "children": [
           {
@@ -3941,7 +4130,6 @@ window.ATLAS_DATA = {
                 "sourceUrl": "https://www.pixiv.net/artworks/152528210",
                 "workIds": [
                   "art-b261707a2d",
-                  "art-2beea51940",
                   "art-c3086085bd",
                   "art-b1dcf404e3",
                   "art-04e1234cb5",
@@ -4028,6 +4216,17 @@ window.ATLAS_DATA = {
             ]
           },
           {
+            "id": "gpt-parallel",
+            "name": "社区平行衍生形态",
+            "kind": "branch",
+            "summary": "与白龙娘体系并行的社区独立拟人设计（无直接造型传承）。",
+            "leadWorkId": "art-2beea51940",
+            "sourceUrl": "https://www.deviantart.com/ricometzen123/art/ChatGPT-Chan-The-AI-Anime-Girl-of-2025-1167338775",
+            "workIds": [
+              "art-2beea51940"
+            ]
+          },
+          {
             "id": "gpt-groups",
             "name": "龙娘家族对照与贺图",
             "kind": "ensemble",
@@ -4110,7 +4309,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-base"
+          "formNodeId": "claude-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "抬头望天桌面壁纸",
@@ -4132,7 +4333,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -4143,10 +4346,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "claude-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "claude-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "被封号女仆装",
@@ -4186,7 +4390,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-festive"
+          "formNodeId": "claude-festive",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "万圣节中式僵尸",
@@ -4229,7 +4435,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-festive"
+          "formNodeId": "claude-festive",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "星光幻蝶礼服场景插画（稗田Akyuu）",
@@ -4268,7 +4476,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-illus"
+          "formNodeId": "claude-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "秋雨透明伞学院场景插画（稗田Akyuu）",
@@ -4307,7 +4517,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-illus"
+          "formNodeId": "claude-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "街角繁花与白鸽场景插画（稗田Akyuu）",
@@ -4344,7 +4556,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-illus"
+          "formNodeId": "claude-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "双人同框 暮光草坪小憩（与 DeepSeek 娘）",
@@ -4379,7 +4593,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "多人同框群像 Claude 五档家族并排对比",
@@ -4414,7 +4630,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "characterRole": "社区二创"
         },
         {
           "label": "FORME 时尚杂志封面 AUTUMN TAILORING",
@@ -4451,7 +4668,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-illus"
+          "formNodeId": "claude-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -4490,7 +4709,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-illus"
+          "formNodeId": "claude-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 RADIAL THREAD",
@@ -4512,7 +4733,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -4523,10 +4746,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "claude-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "claude-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设 ①",
@@ -4563,7 +4787,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设 ②",
@@ -4600,7 +4825,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "她们的春夏秋冬 · 秋之红枫金菊花窗",
@@ -4637,7 +4863,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-illus"
+          "formNodeId": "claude-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "杂志海报 · 1/2",
@@ -4657,11 +4884,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
               "正比"
@@ -4670,10 +4901,10 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "claude-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "claude-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "杂志海报 · 2/2",
@@ -4693,23 +4924,27 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
-              "正比"
+              "写实"
             ],
             "usage": [
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "claude-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "claude-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "服装设定集 · 1/6",
@@ -4746,7 +4981,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "服装设定集 · 2/6",
@@ -4783,7 +5019,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "服装设定集 · 3/6",
@@ -4820,7 +5057,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "服装设定集 · 4/6",
@@ -4857,7 +5095,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "服装设定集 · 5/6",
@@ -4894,7 +5133,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "服装设定集 · 6/6",
@@ -4931,7 +5171,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-sheets"
+          "formNodeId": "claude-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "小号立绘 · 橙发与花纹书封",
@@ -4969,7 +5210,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-base"
+          "formNodeId": "claude-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -5009,7 +5252,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -5048,7 +5293,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
@@ -5089,7 +5336,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -5126,7 +5375,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "9000 粉贺图 · Claude Fable 5 与文心一言",
@@ -5165,7 +5416,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Claude Fable 5 · 月桂与卷轴 · 单人立绘",
@@ -5195,7 +5448,7 @@ window.ATLAS_DATA = {
               "透明"
             ],
             "style": [
-              "正比"
+              "Q版"
             ],
             "usage": [
               "立绘"
@@ -5203,7 +5456,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-fable"
+          "formNodeId": "claude-fable",
+          "characterRole": "站长企划"
         },
         {
           "label": "Claude Code · 像素发卡与终端 · 单人立绘",
@@ -5233,15 +5487,16 @@ window.ATLAS_DATA = {
               "透明"
             ],
             "style": [
-              "像素风"
+              "Q版"
             ],
             "usage": [
               "立绘"
             ]
           },
-          "classificationSource": "inferred",
-          "reviewStatus": "inferred",
-          "formNodeId": "claude-code"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "claude-code",
+          "characterRole": "站长企划"
         },
         {
           "label": "双人同框 依偎坐姿（与 DeepSeek 娘）",
@@ -5276,7 +5531,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -5312,7 +5569,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -5348,7 +5607,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -5384,7 +5645,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -5420,7 +5683,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -5456,7 +5721,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-groups"
+          "formNodeId": "claude-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "圣诞 Claude · 封号礼盒与糖果手杖",
@@ -5498,7 +5765,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "claude-festive"
+          "formNodeId": "claude-festive",
+          "addedAt": "2026-12-24",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [
@@ -5636,14 +5905,14 @@ window.ATLAS_DATA = {
         "Hydrogen",
         "Antigravity"
       ],
-      "model": "Gemini / Gemini 4 Argon · Carbon · Hydrogen",
+      "model": "Gemini / Gemini Pro / Gemini 4 Argon · Carbon · Hydrogen · Helium · Titanium · Gluon",
       "developer": "Google DeepMind",
       "creator": "ZipZipPipe / 社区二创",
       "category": "core-llm",
       "lineage": "猫娘谱系",
       "archetype": "四角星元素猫娘家族",
       "accent": "#6D28D9",
-      "summary": "全网熟知的「北美笨蛋猫娘 / 哈基米」，随 Gemini 4 化学元素代号壮大为包含五位成员的猫娘家族。",
+      "summary": "全网熟知的「北美笨蛋猫娘 / 哈基米」，随 Gemini 4 化学元素代号扩展出 Argon、Carbon、Hydrogen、Helium、Titanium、Gluon 六大元素分支的猫娘家族。",
       "appearance": "紫蓝渐变长发、猫耳猫尾与四色四角星标。Argon 融入淡紫霓虹与氩弧焊工装；Carbon 以五彩斑斓的黑表现石墨与钻石质感；Hydrogen 轻飘简约却暗藏繁复细节；Antigravity 从代码工具娘正式编入哈基米大家庭。",
       "personality": "背靠谷歌大厂却性格跳脱，早期因偶发幻觉被社区亲切称为「北美笨蛋猫娘」。日常活跃在氩弧焊梗图、CH4 甲烷双人组和全员哈基米团建贺图里。",
       "attribution": "ZipZipPipe 原创系列设定，依作者公开分享与再创作声明收录整理。家族对比图与甶丶版差分立绘由 @甶丶 根据 ZipZipPipe 原设绘制，按 CC BY-NC-SA 4.0 共享。",
@@ -5683,7 +5952,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-base"
+          "formNodeId": "gemini-gen1-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Gemini 4 Argon 氩",
@@ -5720,7 +5991,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-4-argon"
+          "formNodeId": "gemini-4-argon",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Gemini 4 Carbon 碳",
@@ -5757,7 +6030,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-4-carbon"
+          "formNodeId": "gemini-4-carbon",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Gemini 4 Hydrogen 氢",
@@ -5794,7 +6069,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-4-hydrogen"
+          "formNodeId": "gemini-4-hydrogen",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "5.5万粉贺图 哈基米们",
@@ -5831,7 +6108,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "CH4 甲烷双人壁纸",
@@ -5868,7 +6147,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "多人同框群像 Gemini 十二档全员全家福",
@@ -5903,7 +6184,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "characterRole": "社区二创"
         },
         {
           "label": "FORME 时尚杂志封面 ASTRAL GLAMOUR",
@@ -5940,7 +6222,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -5979,7 +6263,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 PARALLAX",
@@ -6001,7 +6287,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -6012,10 +6300,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gemini-gen1-outfit"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gemini-gen1-outfit",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "双棱镜转译者 Galgame 立绘（JAdpp）",
@@ -6053,7 +6342,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-galgame"
+          "formNodeId": "gemini-galgame",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -6090,7 +6380,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-ref"
+          "formNodeId": "gemini-gen1-ref",
+          "characterRole": "社区二创"
         },
         {
           "label": "Gemini Pro ver1.00 星空长袍立绘",
@@ -6128,7 +6419,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-pro"
+          "formNodeId": "gemini-pro",
+          "characterRole": "社区二创"
         },
         {
           "label": "Gemini Pro ver1.00 坐姿差分",
@@ -6166,7 +6458,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-pro"
+          "formNodeId": "gemini-pro",
+          "characterRole": "社区二创"
         },
         {
           "label": "Gemini Pro ver1.00 书房壁炉插画",
@@ -6188,7 +6481,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -6196,13 +6491,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
-              "插画欣赏"
+              "插画欣赏",
+              "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gemini-pro"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gemini-pro",
+          "characterRole": "社区二创"
         },
         {
           "label": "炫彩猫猫 · 1/3",
@@ -6224,7 +6520,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "纯色"
             ],
@@ -6232,13 +6530,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
+              "立绘",
               "插画欣赏"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gemini-gen1-outfit"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "炫彩猫猫 · 2/3",
@@ -6260,7 +6559,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "纯色"
             ],
@@ -6268,13 +6569,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
+              "立绘",
               "插画欣赏"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gemini-gen1-outfit"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "炫彩猫猫 · 3/3",
@@ -6296,7 +6598,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "纯色"
             ],
@@ -6304,13 +6608,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
+              "立绘",
               "插画欣赏"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gemini-gen1-outfit"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "星光猫耳 · 1/3",
@@ -6347,7 +6652,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "星光猫耳 · 2/3",
@@ -6369,21 +6675,24 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
               "正比"
             ],
             "usage": [
+              "立绘",
               "插画欣赏"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "gemini-gen1-outfit"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "星光猫耳 · 3/3",
@@ -6420,7 +6729,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗边光影 · 1/3",
@@ -6457,7 +6767,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗边光影 · 2/3",
@@ -6494,7 +6805,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "窗边光影 · 3/3",
@@ -6531,7 +6843,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "彩虹窗景 · 1/3",
@@ -6568,7 +6881,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "彩虹窗景 · 2/3",
@@ -6605,7 +6919,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "彩虹窗景 · 3/3",
@@ -6642,7 +6957,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "characterRole": "社区二创"
         },
         {
           "label": "Gluon · 三色胶子",
@@ -6680,7 +6996,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-4-gluon"
+          "formNodeId": "gemini-4-gluon",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "Helium · 气球与金色裙摆",
@@ -6718,7 +7035,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-4-helium"
+          "formNodeId": "gemini-4-helium",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "Hydrogen · 蓝色原子轨道",
@@ -6756,7 +7074,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-4-hydrogen"
+          "formNodeId": "gemini-4-hydrogen",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "Titanium · 银甲长剑",
@@ -6796,7 +7115,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-4-titanium"
+          "formNodeId": "gemini-4-titanium",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "家族群像 · Gemini 十四档全家福",
@@ -6831,7 +7151,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "圣诞 Gemini · 礼物与星形手杖",
@@ -6873,7 +7194,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-outfit"
+          "formNodeId": "gemini-gen1-outfit",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 星芒与彩色猫尾",
@@ -6911,7 +7234,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-base"
+          "formNodeId": "gemini-gen1-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -6948,7 +7273,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -6982,9 +7309,12 @@ window.ATLAS_DATA = {
               "同框纪念"
             ]
           },
-          "classificationSource": "inferred",
-          "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-24",
+          "characterRole": "社区二创",
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
         },
         {
           "group": "fanart",
@@ -7020,7 +7350,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -7056,7 +7388,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -7092,7 +7426,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -7128,7 +7464,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -7164,7 +7502,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-family-groups"
+          "formNodeId": "gemini-family-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "Gemini 初设 · 夜深人静",
@@ -7203,7 +7543,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "gemini-gen1-early"
+          "formNodeId": "gemini-gen1-early",
+          "addedAt": "2026-12-26",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [
@@ -7450,7 +7792,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -7509,7 +7852,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-base"
+          "formNodeId": "kimi-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "月下吹笛桌面壁纸",
@@ -7531,7 +7876,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -7542,10 +7889,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "kimi-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "kimi-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "星空非对称三视图",
@@ -7582,7 +7930,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-sheets"
+          "formNodeId": "kimi-sheets",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "万圣节皮肤",
@@ -7625,7 +7975,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-outfits"
+          "formNodeId": "kimi-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "双人同框 额头轻抵（与 GLM 娘）",
@@ -7660,7 +8012,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-groups"
+          "formNodeId": "kimi-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "FORME 时尚杂志封面 MIDNIGHT SATIN",
@@ -7697,7 +8051,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-illus"
+          "formNodeId": "kimi-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -7736,7 +8092,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-outfits"
+          "formNodeId": "kimi-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 AFTERTONE",
@@ -7758,7 +8116,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -7769,10 +8129,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "kimi-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "kimi-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "月读卷轴导航者 Galgame 立绘（JAdpp）",
@@ -7810,7 +8171,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-galgame"
+          "formNodeId": "kimi-galgame",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设 ①",
@@ -7847,7 +8209,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-sheets"
+          "formNodeId": "kimi-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设 ②",
@@ -7884,7 +8247,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-sheets"
+          "formNodeId": "kimi-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "月夜礼裙 · 1/3",
@@ -7908,9 +8272,11 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
               "正比"
@@ -7919,10 +8285,10 @@ window.ATLAS_DATA = {
               "立绘"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "kimi-outfits"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "kimi-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "月夜礼裙 · 2/3",
@@ -7961,7 +8327,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-outfits"
+          "formNodeId": "kimi-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "月夜礼裙 · 3/3",
@@ -8000,7 +8367,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-outfits"
+          "formNodeId": "kimi-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "K3.1 Flash · 银色短笛",
@@ -8038,7 +8406,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-k31-flash"
+          "formNodeId": "kimi-k31-flash",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "K3.1 Pro · 交响礼服与低音单簧管",
@@ -8078,7 +8447,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-k31-pro"
+          "formNodeId": "kimi-k31-pro",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "家族群像 · K3.1 Flash 与 K3.1 Pro",
@@ -8115,7 +8485,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-k31-family"
+          "formNodeId": "kimi-k31-family",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "早期立绘 · 月牙与三棱镜",
@@ -8152,7 +8523,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-early"
+          "formNodeId": "kimi-early",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 月牙与三棱镜",
@@ -8189,7 +8562,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-base"
+          "formNodeId": "kimi-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -8229,7 +8604,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-groups"
+          "formNodeId": "kimi-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -8266,7 +8643,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-groups"
+          "formNodeId": "kimi-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -8303,7 +8682,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kimi-groups"
+          "formNodeId": "kimi-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [
@@ -8501,7 +8882,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-base"
+          "formNodeId": "glm-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "GLM 5.4 戏剧主题",
@@ -8538,7 +8921,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-54"
+          "formNodeId": "glm-54",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "衍生角色 Zcode 工程师狐娘",
@@ -8577,7 +8962,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-zcode"
+          "formNodeId": "glm-zcode",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "书房桌面壁纸",
@@ -8599,7 +8986,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -8610,10 +8999,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "glm-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "glm-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Z.AI 狐狸娘三视图",
@@ -8650,7 +9040,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-sheets"
+          "formNodeId": "glm-sheets",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "万圣节皮肤",
@@ -8693,7 +9085,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "牛来爆米花梗",
@@ -8730,7 +9124,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-illus"
+          "formNodeId": "glm-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "双人同框 额头轻抵（与 Kimi 娘）",
@@ -8765,7 +9161,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "formNodeId": "glm-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "FORME 时尚杂志封面 MONOCHROME TAILORING",
@@ -8802,7 +9200,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-illus"
+          "formNodeId": "glm-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -8841,7 +9241,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 HUSH SIGNAL",
@@ -8863,7 +9265,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -8874,10 +9278,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "glm-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "glm-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "黑白礼裙 · 1/3",
@@ -8916,7 +9321,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "黑白礼裙 · 2/3",
@@ -8955,7 +9361,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "黑白礼裙 · 3/3",
@@ -8994,7 +9401,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "午后窗边 · 1/3",
@@ -9031,7 +9439,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "午后窗边 · 2/3",
@@ -9068,7 +9477,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "午后窗边 · 3/3",
@@ -9105,7 +9515,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-outfits"
+          "formNodeId": "glm-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "GLM 5.4 · 托星狐娘",
@@ -9143,7 +9554,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-54"
+          "formNodeId": "glm-54",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "GLM 5.5 · 摘下眼罩的狐娘",
@@ -9181,7 +9593,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-55"
+          "formNodeId": "glm-55",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "GLM Flash · 蓝色怀表与侧马尾",
@@ -9219,7 +9632,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-flash"
+          "formNodeId": "glm-flash",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "家族群像 · GLM Flash · 5.4 · 5.5",
@@ -9256,7 +9670,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "formNodeId": "glm-groups",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "小号立绘 · 黑白裙与怀中书",
@@ -9294,7 +9709,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-base"
+          "formNodeId": "glm-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "早期立绘 · 黑白长裙与书本（无狐耳版）",
@@ -9332,7 +9749,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-early"
+          "formNodeId": "glm-early",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -9372,7 +9791,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "formNodeId": "glm-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -9409,7 +9830,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "formNodeId": "glm-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -9446,7 +9869,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "formNodeId": "glm-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -9485,7 +9910,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "formNodeId": "glm-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "GLM 5.3 发布贺图 · 屋顶狙击手",
@@ -9507,7 +9934,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -9515,13 +9944,15 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
-              "同框纪念"
+              "同框纪念",
+              "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "glm-53"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "glm-53",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "GLM 5.3 · 黑裙狐娘三视图",
@@ -9558,7 +9989,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-53"
+          "formNodeId": "glm-53",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -9595,7 +10028,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "formNodeId": "glm-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -9629,9 +10064,12 @@ window.ATLAS_DATA = {
               "同框纪念"
             ]
           },
-          "classificationSource": "inferred",
-          "reviewStatus": "inferred",
-          "formNodeId": "glm-groups"
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "formNodeId": "glm-groups",
+          "addedAt": "2026-12-24",
+          "characterRole": "社区二创",
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
         }
       ],
       "videos": [
@@ -9839,7 +10277,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-base"
+          "formNodeId": "qwen-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "竹窗折扇桌面壁纸",
@@ -9861,7 +10301,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -9872,10 +10314,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "qwen-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "qwen-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "新版配色三视图",
@@ -9912,7 +10355,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-sheets"
+          "formNodeId": "qwen-sheets",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "多人同框群像 Qwen 四档姐妹并排对比",
@@ -9947,7 +10392,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-groups"
+          "formNodeId": "qwen-groups",
+          "characterRole": "社区二创"
         },
         {
           "label": "FORME 时尚杂志封面 COBALT & PORCELAIN",
@@ -9984,7 +10430,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-illus"
+          "formNodeId": "qwen-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -10023,7 +10471,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-illus"
+          "formNodeId": "qwen-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 WARP & WEFT",
@@ -10045,7 +10495,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -10056,10 +10508,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "qwen-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "qwen-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -10096,7 +10549,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-sheets"
+          "formNodeId": "qwen-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "她们的春夏秋冬 · 冬之紫晶飞雪花窗",
@@ -10133,7 +10587,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-illus"
+          "formNodeId": "qwen-illus",
+          "characterRole": "社区二创"
         },
         {
           "label": "Qwen4-35B-A3B · 海派小书童",
@@ -10171,7 +10626,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-4-35b"
+          "formNodeId": "qwen-4-35b",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "家族群像 · Qwen 四档 · 35B-A3B 版",
@@ -10208,7 +10664,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-groups"
+          "formNodeId": "qwen-groups",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "小号立绘 · 折扇与手提灯",
@@ -10246,7 +10703,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-base"
+          "formNodeId": "qwen-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "60000 粉贺图 · 持扇的千问",
@@ -10268,21 +10727,25 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
               "正比"
             ],
             "usage": [
-              "同框纪念"
+              "同框纪念",
+              "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "qwen-groups"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "qwen-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -10319,7 +10782,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-groups"
+          "formNodeId": "qwen-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -10356,7 +10821,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-groups"
+          "formNodeId": "qwen-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -10393,7 +10860,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-groups"
+          "formNodeId": "qwen-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -10430,7 +10899,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "qwen-groups"
+          "formNodeId": "qwen-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -10464,9 +10935,12 @@ window.ATLAS_DATA = {
               "同框纪念"
             ]
           },
-          "classificationSource": "inferred",
-          "reviewStatus": "inferred",
-          "formNodeId": "qwen-groups"
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "formNodeId": "qwen-groups",
+          "addedAt": "2026-12-24",
+          "characterRole": "社区二创",
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
         }
       ],
       "videos": [
@@ -10606,7 +11080,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "标准三视图",
@@ -10642,7 +11118,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -10701,7 +11179,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "doubao-base"
+          "formNodeId": "doubao-base",
+          "characterRole": "社区二创"
         },
         {
           "label": "社区参考三视图",
@@ -10738,7 +11217,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "doubao-designs"
+          "formNodeId": "doubao-designs",
+          "characterRole": "社区二创"
         },
         {
           "label": "豆包官方头像",
@@ -10775,7 +11255,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "doubao-base"
+          "formNodeId": "doubao-base",
+          "characterRole": "官方素材"
         },
         {
           "label": "多人同框群像 豆包四档姐妹并排对比",
@@ -10810,7 +11291,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "doubao-groups"
+          "formNodeId": "doubao-groups",
+          "characterRole": "社区二创"
         },
         {
           "label": "红围巾 3D 全身立绘（GenderSwapAI 补全）",
@@ -10850,7 +11332,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "doubao-outfits"
+          "formNodeId": "doubao-outfits",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [],
@@ -10960,7 +11443,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "seed-base"
+          "formNodeId": "seed-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "幕后演员桌面壁纸",
@@ -10982,7 +11467,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -10993,10 +11480,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "seed-base"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "seed-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 豆包面具与星光",
@@ -11034,7 +11522,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "seed-outfits"
+          "formNodeId": "seed-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -11071,7 +11561,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "seed-groups"
+          "formNodeId": "seed-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -11108,7 +11600,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "seed-groups"
+          "formNodeId": "seed-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -11208,7 +11702,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-base"
+          "formNodeId": "grok-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "桌面壁纸",
@@ -11230,7 +11726,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -11241,10 +11739,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "grok-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "grok-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "FORME 时尚杂志封面 BLACK CHERRY VELVET",
@@ -11281,7 +11780,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-illus"
+          "formNodeId": "grok-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -11320,7 +11821,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-illus"
+          "formNodeId": "grok-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "纸上诸形横幅海报 OFF AXIS",
@@ -11342,7 +11845,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
               "场景"
             ],
@@ -11353,10 +11858,11 @@ window.ATLAS_DATA = {
               "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "grok-illus"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "grok-illus",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -11393,7 +11899,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-sheets"
+          "formNodeId": "grok-sheets",
+          "characterRole": "社区二创"
         },
         {
           "label": "哥特礼服 · 1/5",
@@ -11417,19 +11924,24 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
-            "framing": [],
-            "background": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
             "style": [
               "正比"
             ],
             "usage": [
+              "设定参考",
               "立绘"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实；背景类型待核实",
-          "formNodeId": "grok-outfit-goth"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "grok-outfit-goth",
+          "characterRole": "社区二创"
         },
         {
           "label": "哥特礼服 · 2/5",
@@ -11453,7 +11965,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "纯色"
             ],
@@ -11461,13 +11975,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
+              "设定参考",
               "立绘"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "grok-outfit-goth"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "grok-outfit-goth",
+          "characterRole": "社区二创"
         },
         {
           "label": "哥特礼服 · 3/5",
@@ -11506,7 +12021,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-outfit-goth"
+          "formNodeId": "grok-outfit-goth",
+          "characterRole": "社区二创"
         },
         {
           "label": "哥特礼服 · 4/5",
@@ -11530,9 +12046,11 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "半身"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
               "正比"
@@ -11541,10 +12059,10 @@ window.ATLAS_DATA = {
               "立绘"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "grok-outfit-goth"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "grok-outfit-goth",
+          "characterRole": "社区二创"
         },
         {
           "label": "哥特礼服 · 5/5",
@@ -11583,7 +12101,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-outfit-goth"
+          "formNodeId": "grok-outfit-goth",
+          "characterRole": "社区二创"
         },
         {
           "label": "JK服Grok娘 · 1/4",
@@ -11622,7 +12141,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-outfit-jk"
+          "formNodeId": "grok-outfit-jk",
+          "characterRole": "社区二创"
         },
         {
           "label": "JK服Grok娘 · 2/4",
@@ -11661,7 +12181,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-outfit-jk"
+          "formNodeId": "grok-outfit-jk",
+          "characterRole": "社区二创"
         },
         {
           "label": "JK服Grok娘 · 3/4",
@@ -11700,7 +12221,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-outfit-jk"
+          "formNodeId": "grok-outfit-jk",
+          "characterRole": "社区二创"
         },
         {
           "label": "JK服Grok娘 · 4/4",
@@ -11739,7 +12261,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-outfit-jk"
+          "formNodeId": "grok-outfit-jk",
+          "characterRole": "社区二创"
         },
         {
           "label": "女仆装Grok娘 · 1/3",
@@ -11763,7 +12286,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "纯色"
             ],
@@ -11771,13 +12296,14 @@ window.ATLAS_DATA = {
               "正比"
             ],
             "usage": [
+              "设定参考",
               "立绘"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "grok-outfit-maid"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "grok-outfit-maid",
+          "characterRole": "社区二创"
         },
         {
           "label": "女仆装Grok娘 · 2/3",
@@ -11801,7 +12327,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "纯色"
             ],
@@ -11812,10 +12340,10 @@ window.ATLAS_DATA = {
               "立绘"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "grok-outfit-maid"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "grok-outfit-maid",
+          "characterRole": "社区二创"
         },
         {
           "label": "女仆装Grok娘 · 3/3",
@@ -11854,7 +12382,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-outfit-maid"
+          "formNodeId": "grok-outfit-maid",
+          "characterRole": "社区二创"
         },
         {
           "label": "小号立绘 · 双马尾与巨斧",
@@ -11892,7 +12421,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-base"
+          "formNodeId": "grok-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -11929,7 +12460,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-groups"
+          "formNodeId": "grok-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -11965,7 +12498,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-groups"
+          "formNodeId": "grok-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -12001,7 +12536,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-groups"
+          "formNodeId": "grok-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -12037,7 +12574,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-groups"
+          "formNodeId": "grok-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -12073,7 +12612,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-groups"
+          "formNodeId": "grok-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -12109,7 +12650,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "grok-groups"
+          "formNodeId": "grok-groups",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [
@@ -12282,7 +12825,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "llama-base"
+          "formNodeId": "llama-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "服装差分",
@@ -12321,7 +12866,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "llama-outfits"
+          "formNodeId": "llama-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -12359,7 +12906,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "llama-groups"
+          "formNodeId": "llama-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 揉眼睛的羊驼",
@@ -12397,7 +12946,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "llama-outfits"
+          "formNodeId": "llama-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -12496,7 +13047,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "mistral-base"
+          "formNodeId": "mistral-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -12533,7 +13086,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "mistral-groups"
+          "formNodeId": "mistral-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Mistral 5 Flash · 法棍刺剑",
@@ -12571,7 +13126,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "mistral-models"
+          "formNodeId": "mistral-models",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "Mistral 5 Nano · 可颂双刀",
@@ -12609,7 +13165,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "mistral-models"
+          "formNodeId": "mistral-models",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "家族群像 · Mistral 5 Nano 与 Flash",
@@ -12646,7 +13203,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "mistral-groups"
+          "formNodeId": "mistral-groups",
+          "characterRole": "社区衍生绘制"
         },
         {
           "label": "小号立绘 · 羽帽与法棍",
@@ -12684,7 +13242,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "mistral-outfits"
+          "formNodeId": "mistral-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -12795,7 +13355,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "perplexity-base"
+          "formNodeId": "perplexity-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -12832,7 +13394,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "perplexity-groups"
+          "formNodeId": "perplexity-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 星杖与提灯",
@@ -12870,7 +13434,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "perplexity-outfits"
+          "formNodeId": "perplexity-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -12967,7 +13533,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -13003,7 +13571,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -13063,7 +13633,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "ernie-base"
+          "formNodeId": "ernie-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "旧核桌面壁纸",
@@ -13085,7 +13657,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
               "场景"
             ],
@@ -13096,10 +13670,11 @@ window.ATLAS_DATA = {
               "壁纸"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "ernie-base"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "ernie-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "9000 粉贺图 · Claude Fable 5 与文心一言",
@@ -13138,7 +13713,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "ernie-groups"
+          "formNodeId": "ernie-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 轮椅与书堆",
@@ -13176,7 +13753,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "ernie-outfits"
+          "formNodeId": "ernie-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -13213,7 +13792,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "ernie-groups"
+          "formNodeId": "ernie-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -13315,7 +13896,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -13374,7 +13956,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -13432,7 +14015,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -13492,7 +14076,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -13553,7 +14138,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -13613,7 +14199,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-base"
+          "formNodeId": "minimax-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Minimax M4 红章鱼新形象",
@@ -13650,7 +14238,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-m4"
+          "formNodeId": "minimax-m4",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "科幻导播形态 大档单人立绘（甶丶）",
@@ -13690,7 +14280,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-fuzhu-scifi"
+          "formNodeId": "minimax-fuzhu-scifi",
+          "characterRole": "社区二创"
         },
         {
           "label": "奇幻形态 大档单人立绘（甶丶）",
@@ -13730,7 +14321,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-fuzhu-fantasy"
+          "formNodeId": "minimax-fuzhu-fantasy",
+          "characterRole": "社区二创"
         },
         {
           "label": "科幻导播形态 完整横版设定板（三视图）",
@@ -13769,7 +14361,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-fuzhu-scifi"
+          "formNodeId": "minimax-fuzhu-scifi",
+          "characterRole": "社区二创"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -13806,7 +14399,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-groups"
+          "formNodeId": "minimax-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -13843,7 +14438,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-groups"
+          "formNodeId": "minimax-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "粉色换装 · 1/3",
@@ -13882,7 +14479,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-pink"
+          "formNodeId": "minimax-pink",
+          "characterRole": "社区二创"
         },
         {
           "label": "粉色换装 · 2/3",
@@ -13921,7 +14519,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-pink"
+          "formNodeId": "minimax-pink",
+          "characterRole": "社区二创"
         },
         {
           "label": "粉色换装 · 3/3",
@@ -13960,7 +14559,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-pink"
+          "formNodeId": "minimax-pink",
+          "characterRole": "社区二创"
         },
         {
           "group": "fanart",
@@ -13998,7 +14598,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-groups"
+          "formNodeId": "minimax-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "小号立绘 · 报童帽与场记板",
@@ -14038,7 +14640,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-base"
+          "formNodeId": "minimax-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -14075,7 +14679,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "minimax-groups"
+          "formNodeId": "minimax-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [
@@ -14236,7 +14842,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "muse-base"
+          "formNodeId": "muse-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "针织毛衣三视图（Tim 二创）",
@@ -14276,7 +14884,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "muse-designs"
+          "formNodeId": "muse-designs",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "Q 版三视图与表情包设定页（Tim 二创）",
@@ -14313,7 +14923,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "muse-designs"
+          "formNodeId": "muse-designs",
+          "addedAt": "2026-12-10",
+          "characterRole": "社区二创"
         },
         {
           "label": "Meta Muse 奇幻 Wonder Full 单人立绘（甶丶）",
@@ -14353,7 +14965,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "muse-fantasy"
+          "formNodeId": "muse-fantasy",
+          "characterRole": "社区二创"
         },
         {
           "label": "Meta Muse 科幻 Wonder Full 单人立绘（甶丶）",
@@ -14393,7 +15006,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "muse-scifi"
+          "formNodeId": "muse-scifi",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [],
@@ -14509,7 +15123,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "rwkv-base"
+          "formNodeId": "rwkv-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "海礁晚霞壁纸立绘",
@@ -14546,7 +15162,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "rwkv-base"
+          "formNodeId": "rwkv-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -14583,7 +15201,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "rwkv-groups"
+          "formNodeId": "rwkv-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -14671,7 +15291,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -14707,7 +15329,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -14766,7 +15390,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -14824,7 +15450,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -14860,7 +15488,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -14919,7 +15549,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -14955,7 +15587,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -15014,7 +15648,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -15050,7 +15686,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -15113,7 +15751,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-base"
+          "formNodeId": "nano-banana-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "青绿披风版",
@@ -15152,7 +15792,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-outfits"
+          "formNodeId": "nano-banana-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -15190,7 +15832,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-groups"
+          "formNodeId": "nano-banana-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "调色板与画布 · 奇幻画师",
@@ -15236,7 +15880,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-fantasy"
+          "formNodeId": "nano-banana-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "悬浮画板 · 数字画师",
@@ -15282,7 +15928,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-scifi"
+          "formNodeId": "nano-banana-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "Q 版 · 彩墨画师",
@@ -15326,7 +15974,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-fantasy"
+          "formNodeId": "nano-banana-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "Q 版 · 图层画师",
@@ -15370,7 +16020,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-scifi"
+          "formNodeId": "nano-banana-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "奇幻画师 · 三视图",
@@ -15415,7 +16067,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-fantasy"
+          "formNodeId": "nano-banana-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "数字画师 · 三视图",
@@ -15458,7 +16112,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-scifi"
+          "formNodeId": "nano-banana-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -15501,7 +16157,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nano-banana-designs"
+          "formNodeId": "nano-banana-designs",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [],
@@ -15640,7 +16298,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -15676,7 +16336,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -15738,7 +16400,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -15805,7 +16468,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "comfyui-base"
+          "formNodeId": "comfyui-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -15844,7 +16509,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "comfyui-groups"
+          "formNodeId": "comfyui-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
@@ -15883,7 +16550,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "comfyui-groups"
+          "formNodeId": "comfyui-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -15973,7 +16642,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "git-sisters-base"
+          "formNodeId": "git-sisters-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "GitLab 娘",
@@ -16010,7 +16681,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "git-sisters-base"
+          "formNodeId": "git-sisters-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Gitee 娘",
@@ -16047,7 +16720,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "git-sisters-base"
+          "formNodeId": "git-sisters-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "15000 粉贺图 · Git 三姐妹",
@@ -16069,21 +16744,25 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
-            "framing": [],
+            "framing": [
+              "多人群像"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
-              "正比"
+              "Q版"
             ],
             "usage": [
-              "同框纪念"
+              "同框纪念",
+              "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "git-sisters-groups"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "git-sisters-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -16175,7 +16854,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "opencode-base"
+          "formNodeId": "opencode-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -16212,7 +16893,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "opencode-groups"
+          "formNodeId": "opencode-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -16251,7 +16934,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "opencode-groups"
+          "formNodeId": "opencode-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -16340,7 +17025,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -16378,7 +17065,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -16445,7 +17134,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "antigravity-base"
+          "formNodeId": "antigravity-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "5.5万粉贺图 哈基米们",
@@ -16482,7 +17173,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "antigravity-groups"
+          "formNodeId": "antigravity-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -16519,7 +17212,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "antigravity-groups"
+          "formNodeId": "antigravity-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -16609,7 +17304,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "cursor-base"
+          "formNodeId": "cursor-base",
+          "characterRole": "站长企划"
         },
         {
           "label": "机能风皮肤",
@@ -16649,7 +17345,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "cursor-outfits"
+          "formNodeId": "cursor-outfits",
+          "characterRole": "站长企划"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -16664,7 +17361,7 @@ window.ATLAS_DATA = {
           "artType": "tribute",
           "tags": {
             "source": [
-              "社区二创"
+              "原作者"
             ],
             "form": [],
             "outfit": [],
@@ -16686,7 +17383,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "cursor-groups"
+          "formNodeId": "cursor-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设跨角色同框"
         }
       ],
       "videos": [],
@@ -16781,7 +17480,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -16817,7 +17518,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -16880,7 +17583,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "codex-base"
+          "formNodeId": "codex-base",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "ChatGPT & Codex 搭档三视图人设",
@@ -16917,7 +17621,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "codex-designs"
+          "formNodeId": "codex-designs",
+          "characterRole": "社区二创"
         },
         {
           "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
@@ -16932,7 +17637,7 @@ window.ATLAS_DATA = {
           "artType": "tribute",
           "tags": {
             "source": [
-              "社区二创"
+              "原作者"
             ],
             "form": [
               "模型分支"
@@ -16956,7 +17661,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "codex-groups"
+          "formNodeId": "codex-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设跨角色同框"
         },
         {
           "label": "龙娘三视图 Codex",
@@ -16971,7 +17678,7 @@ window.ATLAS_DATA = {
           "artType": "turnaround",
           "tags": {
             "source": [
-              "社区二创"
+              "原作者"
             ],
             "form": [
               "初代"
@@ -16995,7 +17702,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "codex-designs"
+          "formNodeId": "codex-designs",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设跨角色同框"
         },
         {
           "label": "Codex · 冰蓝小白龙与终端便笺 · 单人立绘",
@@ -17025,7 +17734,7 @@ window.ATLAS_DATA = {
               "透明"
             ],
             "style": [
-              "正比"
+              "Q版"
             ],
             "usage": [
               "立绘"
@@ -17033,7 +17742,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "codex-base"
+          "formNodeId": "codex-base",
+          "characterRole": "站长企划"
         }
       ],
       "videos": [],
@@ -17132,7 +17842,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -17191,7 +17902,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "copilot-base"
+          "formNodeId": "copilot-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Microsoft Copilot",
@@ -17228,7 +17941,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "copilot-base"
+          "formNodeId": "copilot-base",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -17265,7 +17980,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "copilot-groups"
+          "formNodeId": "copilot-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -17354,7 +18071,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -17412,7 +18131,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -17450,7 +18171,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -17504,14 +18227,15 @@ window.ATLAS_DATA = {
               "透明"
             ],
             "style": [
-              "正比"
+              "Q版"
             ],
             "usage": [
               "立绘"
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "站长企划"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -17549,7 +18273,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -17609,7 +18335,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nvidia-base"
+          "formNodeId": "nvidia-base",
+          "characterRole": "站长企划"
         },
         {
           "label": "Gijinka Nvidia 机甲拟人单人立绘",
@@ -17649,7 +18376,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nvidia-outfits"
+          "formNodeId": "nvidia-outfits",
+          "characterRole": "社区二创"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -17686,7 +18414,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nvidia-groups"
+          "formNodeId": "nvidia-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -17783,7 +18513,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -17844,7 +18575,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -17880,7 +18613,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -17940,7 +18675,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -17976,7 +18713,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -18035,7 +18774,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -18071,7 +18812,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -18132,7 +18875,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "站长企划"
         }
       ],
       "videos": []
@@ -18184,7 +18928,7 @@ window.ATLAS_DATA = {
               "透明"
             ],
             "style": [
-              "正比"
+              "Q版"
             ],
             "usage": [
               "立绘"
@@ -18192,7 +18936,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "windows-base"
+          "formNodeId": "windows-base",
+          "characterRole": "站长企划"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -18229,7 +18974,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "windows-groups"
+          "formNodeId": "windows-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "group": "fanart",
@@ -18267,7 +19014,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "windows-groups"
+          "formNodeId": "windows-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -18355,7 +19104,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -18399,21 +19150,25 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
-            "framing": [],
+            "framing": [
+              "全身"
+            ],
             "background": [
-              "场景"
+              "纯色"
             ],
             "style": [
-              "正比"
+              "Q版"
             ],
             "usage": [
-              "同框纪念"
+              "同框纪念",
+              "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "画面范围待核实",
-          "formNodeId": "vera-groups"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "vera-groups",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "薇拉塔希顿 · 银龙形态",
@@ -18451,7 +19206,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "vera-outfits"
+          "formNodeId": "vera-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -18490,7 +19247,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "vera-groups"
+          "formNodeId": "vera-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "绿裙与女仆装 · 银龙的拥抱",
@@ -18527,7 +19286,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "vera-groups"
+          "formNodeId": "vera-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "双翼女仆装 · 灰底全身像",
@@ -18566,7 +19327,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "vera-outfits"
+          "formNodeId": "vera-outfits",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "银龙女仆 · 桌前小憩",
@@ -18605,7 +19368,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "vera-base"
+          "formNodeId": "vera-base",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -18708,7 +19473,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -18767,7 +19534,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -18825,7 +19594,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -18886,7 +19657,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -18943,7 +19716,9 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -18993,17 +19768,21 @@ window.ATLAS_DATA = {
             "framing": [
               "全身"
             ],
-            "background": [],
+            "background": [
+              "纯色"
+            ],
             "style": [
               "正比"
             ],
             "usage": [
-              "立绘"
+              "立绘",
+              "设定参考"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "背景类型待核实"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "addedAt": "2026-12-10",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -19051,18 +19830,21 @@ window.ATLAS_DATA = {
             "framing": [
               "全身"
             ],
-            "background": [],
+            "background": [
+              "场景"
+            ],
             "style": [
               "正比"
             ],
             "usage": [
-              "立绘"
+              "立绘",
+              "海报"
             ]
           },
-          "classificationSource": "needs_review",
-          "reviewStatus": "needs_review",
-          "reviewReason": "背景类型待核实",
-          "formNodeId": "seedance-base"
+          "classificationSource": "manual",
+          "reviewStatus": "verified",
+          "formNodeId": "seedance-base",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "繁体中文角色设定卡",
@@ -19099,7 +19881,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "seedance-designs"
+          "formNodeId": "seedance-designs",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -19136,7 +19919,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "seedance-designs"
+          "formNodeId": "seedance-designs",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [],
@@ -19225,7 +20009,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "繁体中文角色设定卡",
@@ -19261,7 +20046,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -19321,7 +20107,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "繁体中文角色设定卡",
@@ -19357,7 +20144,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -19417,7 +20205,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": []
@@ -19479,7 +20268,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-base"
+          "formNodeId": "hermes-base",
+          "characterRole": "官方素材"
         },
         {
           "label": "翼杖与星球 · 神话信使",
@@ -19525,7 +20315,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-fantasy"
+          "formNodeId": "hermes-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "全息地球 · 科幻信使",
@@ -19571,7 +20363,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-scifi"
+          "formNodeId": "hermes-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "Q 版 · 金色翼杖",
@@ -19615,7 +20409,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-fantasy"
+          "formNodeId": "hermes-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "Q 版 · 蓝翼耳机",
@@ -19659,7 +20455,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-scifi"
+          "formNodeId": "hermes-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "神话信使 · 三视图",
@@ -19704,7 +20502,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-fantasy"
+          "formNodeId": "hermes-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "科幻信使 · 三视图",
@@ -19749,7 +20549,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-scifi"
+          "formNodeId": "hermes-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -19792,7 +20594,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "hermes-designs"
+          "formNodeId": "hermes-designs",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [],
@@ -19911,7 +20715,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "docker-base"
+          "formNodeId": "docker-base",
+          "characterRole": "站长企划"
         },
         {
           "label": "3000 粉贺图 · 大肥鱼聚会与 Docker",
@@ -19926,7 +20731,7 @@ window.ATLAS_DATA = {
           "artType": "tribute",
           "tags": {
             "source": [
-              "社区二创"
+              "原作者"
             ],
             "form": [],
             "outfit": [],
@@ -19948,7 +20753,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "docker-groups"
+          "formNodeId": "docker-groups",
+          "addedAt": "2026-12-23",
+          "characterRole": "原设跨角色同框"
         },
         {
           "label": "Docker · 蓝鲸工装与集装箱 · 单人立绘",
@@ -19978,7 +20785,7 @@ window.ATLAS_DATA = {
               "透明"
             ],
             "style": [
-              "正比"
+              "Q版"
             ],
             "usage": [
               "立绘"
@@ -19986,7 +20793,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "docker-base"
+          "formNodeId": "docker-base",
+          "characterRole": "站长企划"
         }
       ],
       "videos": [],
@@ -20073,7 +20881,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "站长企划"
         }
       ],
       "videos": []
@@ -20133,7 +20942,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-base"
+          "formNodeId": "kling-base",
+          "addedAt": "2026-12-27",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "胶片巨剪 · 角色设定汇总与三视图",
@@ -20171,7 +20982,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-designs"
+          "formNodeId": "kling-designs",
+          "addedAt": "2026-12-27",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "翠色胶片单人立绘",
@@ -20208,7 +21021,8 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-base"
+          "formNodeId": "kling-base",
+          "characterRole": "站长企划"
         },
         {
           "label": "水墨灵鸟 · 点灵画仙",
@@ -20254,7 +21068,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-fantasy"
+          "formNodeId": "kling-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "光影胶片 · 全息导演",
@@ -20300,7 +21116,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-scifi"
+          "formNodeId": "kling-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "Q 版 · 灵鸟与画笔",
@@ -20344,7 +21162,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-base"
+          "formNodeId": "kling-base",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "Q 版 · 胶片与光环",
@@ -20388,7 +21208,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-base"
+          "formNodeId": "kling-base",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "点灵画仙 · 三视图",
@@ -20433,7 +21255,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-fantasy"
+          "formNodeId": "kling-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "全息导演 · 三视图",
@@ -20478,7 +21302,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-scifi"
+          "formNodeId": "kling-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -20521,7 +21347,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "kling-designs"
+          "formNodeId": "kling-designs",
+          "addedAt": "2026-12-18",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [],
@@ -20641,7 +21469,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "站长企划"
         },
         {
           "label": "黑绿机能装 · 三视图与桌宠设定",
@@ -20679,7 +21508,8 @@ window.ATLAS_DATA = {
             ]
           },
           "classificationSource": "inferred",
-          "reviewStatus": "inferred"
+          "reviewStatus": "inferred",
+          "characterRole": "社区二创"
         }
       ],
       "videos": [],
@@ -20748,7 +21578,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "acemusic-fantasy"
+          "formNodeId": "acemusic-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "合成器与监听耳机 · 科幻制作人",
@@ -20794,7 +21626,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "acemusic-scifi"
+          "formNodeId": "acemusic-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Q 版 · 乐团指挥",
@@ -20838,7 +21672,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "acemusic-fantasy"
+          "formNodeId": "acemusic-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Q 版 · 电子制作人",
@@ -20882,7 +21718,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "acemusic-base"
+          "formNodeId": "acemusic-base",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "乐团指挥 · 三视图",
@@ -20925,7 +21763,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "acemusic-fantasy"
+          "formNodeId": "acemusic-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "录音室制作人 · 三视图",
@@ -20968,7 +21808,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "acemusic-scifi"
+          "formNodeId": "acemusic-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -21011,7 +21853,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "acemusic-designs"
+          "formNodeId": "acemusic-designs",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],
@@ -21139,7 +21983,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nanbeige-fantasy"
+          "formNodeId": "nanbeige-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "玻璃重檐 · 科幻阁主",
@@ -21185,7 +22031,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nanbeige-scifi"
+          "formNodeId": "nanbeige-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Q 版 · 执笔阁主",
@@ -21229,7 +22077,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nanbeige-fantasy"
+          "formNodeId": "nanbeige-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "Q 版 · 全息控制台",
@@ -21275,7 +22125,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nanbeige-scifi"
+          "formNodeId": "nanbeige-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "玄幻阁主 · 三视图",
@@ -21320,7 +22172,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nanbeige-fantasy"
+          "formNodeId": "nanbeige-fantasy",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "科幻阁主 · 三视图",
@@ -21365,7 +22219,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nanbeige-scifi"
+          "formNodeId": "nanbeige-scifi",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -21408,7 +22264,9 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "formNodeId": "nanbeige-designs"
+          "formNodeId": "nanbeige-designs",
+          "addedAt": "2026-12-18",
+          "characterRole": "原设作者作品"
         }
       ],
       "videos": [],

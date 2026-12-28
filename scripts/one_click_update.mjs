@@ -29,6 +29,7 @@ const CSP_META =
   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; frame-src https://player.bilibili.com; connect-src \'self\'; base-uri \'none\'; form-action \'none\'">';
 
 const PUBLIC_MODULES = [
+  "modules/shared-utils.js",
   "modules/taxonomy.js",
   "modules/artwork-gallery.js",
   "modules/lightbox-pro.js",
@@ -56,6 +57,8 @@ const CODE_COPY_LIST = [
   "一键更新.bat",
   "scripts/local_server.mjs",
   "scripts/local_server.test.mjs",
+  "scripts/run_tests.mjs",
+  "scripts/atlas_regression.test.mjs",
   "scripts/watch_manual_cutouts.mjs",
   "scripts/ingest_inbox.mjs",
   "scripts/ingest_inbox.py",

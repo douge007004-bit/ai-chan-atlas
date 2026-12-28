@@ -239,16 +239,19 @@
         form.appendChild(lbl);
       }
 
-      // Default portrait selector
+      // Default portrait selector (uses independent defaultWorkId without reordering variants)
       const defWrap = document.createElement("div");
       defWrap.className = "admin-field is-wide";
       const defLabel = document.createElement("span");
-      defLabel.textContent = "默认立绘选择（仅在你显式选择并确认保存时调整主图顺序）";
+      defLabel.textContent = "默认立绘选择（通过独立 defaultWorkId 指定，不重排作品顺序，确保旧分享链接永不失效）";
       const defSel = document.createElement("select");
       defSel.className = "admin-select";
-      const currentLeadId = target.variants?.[0]?.workId || target.variants?.[0]?.file || "";
-      for (const [i, v] of (target.variants || []).entries()) {
-        defSel.add(new Option(`${i === 0 ? "[当前默认] " : ""}${v.label} · ${v.creator || ""} (${v.workId || ""})`, v.workId || v.file));
+      const fallbackLead = (target.variants || []).find(v => v.group !== "fanart") || target.variants?.[0];
+      const currentLeadId = target.defaultWorkId || fallbackLead?.workId || fallbackLead?.file || "";
+      for (const v of target.variants || []) {
+        const vid = v.workId || v.file;
+        const isCurrent = vid === currentLeadId;
+        defSel.add(new Option(`${isCurrent ? "[当前默认] " : ""}${v.label} · ${v.creator || ""} (${v.workId || ""})`, vid));
       }
       defSel.value = currentLeadId;
       defWrap.append(defLabel, defSel);

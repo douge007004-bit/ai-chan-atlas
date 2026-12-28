@@ -487,12 +487,12 @@
       featuredSec.append(fHead, fGrid);
       frag.appendChild(featuredSec);
 
-      // B. Recently updated characters & latest dated videos side-by-side
+      // B. Top-archived characters & Recent collections / Latest published videos side-by-side
       const recentGrid = document.createElement("div");
       recentGrid.className = "home-recent-split";
 
-      // Most active / multi-form characters
-      const updatedChars = [...(data.characters || [])]
+      // Most-archived characters (honest metric: total archived artworks)
+      const topChars = [...(data.characters || [])]
         .sort((a, b) => (b.variants?.length || 0) - (a.variants?.length || 0))
         .slice(0, 8);
       const charBox = document.createElement("section");
@@ -500,7 +500,7 @@
       const chHead = document.createElement("div");
       chHead.className = "home-recent-head";
       const chH3 = document.createElement("h3");
-      chH3.textContent = "重点多形态与高频更新角色";
+      chH3.textContent = "收录作品最多的角色";
       const relBtn = document.createElement("button");
       relBtn.type = "button";
       relBtn.className = "text-action";
@@ -510,7 +510,7 @@
 
       const chList = document.createElement("div");
       chList.className = "home-recent-char-list";
-      for (const ch of updatedChars) {
+      for (const ch of topChars) {
         const row = document.createElement("button");
         row.type = "button";
         row.className = "home-recent-char-row";
@@ -532,44 +532,100 @@
       }
       charBox.append(chHead, chList);
 
-      // Latest dated additions (from videos with real publishedAt)
+      // Right box: toggle between "最近收录作品" (by factual addedAt from watchlist) and "近期发布视频" (by real video publishedAt)
+      const recentAddedWorks = catalog
+        .filter(w => w.variant?.addedAt)
+        .sort((a, b) => String(b.variant.addedAt).localeCompare(String(a.variant.addedAt)))
+        .slice(0, 6);
       const latestVideos = [...(data.videos || [])]
         .filter(v => v.publishedAt)
         .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))
         .slice(0, 6);
+
       const recentWorksBox = document.createElement("section");
       recentWorksBox.className = "home-recent-box";
       const rwHead = document.createElement("div");
       rwHead.className = "home-recent-head";
-      const rwH3 = document.createElement("h3");
-      rwH3.textContent = "最近新增作品（按已知发布日期）";
+
+      let recentTab = recentAddedWorks.length ? "added" : "videos";
+      const rwTabSeg = document.createElement("div");
+      rwTabSeg.className = "segmented segmented-compact";
+      rwTabSeg.setAttribute("role", "tablist");
+      const rwList = document.createElement("div");
+      rwList.className = "home-recent-work-list";
       const rwAll = document.createElement("button");
       rwAll.type = "button";
       rwAll.className = "text-action";
-      rwAll.textContent = "查看全部视频 ›";
-      rwAll.addEventListener("click", () => deps.switchView("videos"));
-      rwHead.append(rwH3, rwAll);
 
-      const rwList = document.createElement("div");
-      rwList.className = "home-recent-work-list";
-      latestVideos.forEach((vid, idx) => {
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "home-recent-work-row";
-        const img = document.createElement("img");
-        img.alt = vid.title;
-        img.loading = "lazy";
-        deps.applyImageFallback(img, vid, false, true);
-        const info = document.createElement("div");
-        const t = document.createElement("strong");
-        t.textContent = vid.title;
-        const m = document.createElement("span");
-        m.textContent = `${vid.publishedAt} · ${vid.creator}`;
-        info.append(t, m);
-        row.append(img, info);
-        row.addEventListener("click", () => deps.openVideo(latestVideos, idx));
-        rwList.appendChild(row);
-      });
+      const paintRecentRight = () => {
+        rwTabSeg.replaceChildren();
+        const tabs = [];
+        if (recentAddedWorks.length) tabs.push(["added", "最近收录立绘"]);
+        tabs.push(["videos", "近期发布视频"]);
+        for (const [k, label] of tabs) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "segmented-item" + (recentTab === k ? " is-active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(recentTab === k));
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            recentTab = k;
+            paintRecentRight();
+          });
+          rwTabSeg.appendChild(btn);
+        }
+
+        rwList.replaceChildren();
+        if (recentTab === "added") {
+          rwAll.textContent = "查看全部立绘 ›";
+          rwAll.onclick = () => deps.switchView("artworks");
+          recentAddedWorks.forEach((w, idx) => {
+            const row = document.createElement("button");
+            row.type = "button";
+            row.className = "home-recent-work-row";
+            const img = document.createElement("img");
+            img.alt = w.label;
+            img.loading = "lazy";
+            if (w.cutoutFile) img.className = "is-cutout is-portrait-thumb";
+            else img.className = "is-portrait-thumb";
+            deps.applyImageFallback(img, w.variant, Boolean(w.cutoutFile), true);
+            const info = document.createElement("div");
+            const t = document.createElement("strong");
+            t.textContent = `${w.primaryChar.name} · ${w.label}`;
+            const m = document.createElement("span");
+            m.textContent = `收录 ${w.variant.addedAt} · ${w.artist}`;
+            info.append(t, m);
+            row.append(img, info);
+            row.addEventListener("click", () => deps.openCatalogLightbox(recentAddedWorks, idx));
+            rwList.appendChild(row);
+          });
+        } else {
+          rwAll.textContent = "查看全部视频 ›";
+          rwAll.onclick = () => deps.switchView("videos");
+          latestVideos.forEach((vid, idx) => {
+            const row = document.createElement("button");
+            row.type = "button";
+            row.className = "home-recent-work-row";
+            const img = document.createElement("img");
+            img.alt = vid.title;
+            img.loading = "lazy";
+            deps.applyImageFallback(img, vid, false, true);
+            const info = document.createElement("div");
+            const t = document.createElement("strong");
+            t.textContent = vid.title;
+            const m = document.createElement("span");
+            m.textContent = `发布 ${vid.publishedAt} · ${vid.creator}`;
+            info.append(t, m);
+            row.append(img, info);
+            row.addEventListener("click", () => deps.openVideo(latestVideos, idx));
+            rwList.appendChild(row);
+          });
+        }
+      };
+
+      rwHead.append(rwTabSeg, rwAll);
+      paintRecentRight();
       recentWorksBox.append(rwHead, rwList);
 
       recentGrid.append(charBox, recentWorksBox);

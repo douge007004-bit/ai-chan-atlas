@@ -1,67 +1,29 @@
 (function () {
   "use strict";
 
-  const KNOWN_ARTIST_META = {
-    "ZipZipPipe": {
-      role: "核心原设画师 · B 站创作者",
-      bio: "中文 AI 娘矩阵的核心原设与视频创作者，创作了 ChatGPT 白龙娘、Gemini 娘家族、Claude、Kimi、GLM、Qwen、Grok、MiniMax 等大量拟人设定与里程碑贺图。",
-      links: [
-        { label: "B 站主页", url: "https://space.bilibili.com/4168597" },
-        { label: "Pixiv 作品页", url: "https://www.pixiv.net/users/18604994/artworks" }
-      ],
-      license: "依作者公开分享与再创作声明收录整理，仅作非商业社区归档展示。"
-    },
-    "甶丶": {
-      role: "独立角色原设与衍生画师",
-      bio: "创作多组独立 AI 娘原设（含奇幻/科幻双形态与三视图设定板），并基于 ZipZipPipe 原设衍生绘制了 Gemini 4、GPT Astra 6.3、GLM、Kimi K3.1、Qwen4 等家族对照作品。",
-      links: [
-        { label: "GitHub 角色设计仓库", url: "https://github.com/fuzhu-ai-chan/ai-chan-designs" }
-      ],
-      license: "开源仓库角色设计按 CC BY-NC-SA 4.0 / CC BY-NC 共享，具体以仓库与单作声明为准。"
-    },
-    "开源社区 ai-girls": {
-      role: "开源社区协作项目",
-      bio: "由社区共同维护的 AI 娘形象索引与补全三视图集合。",
-      links: [
-        { label: "GitHub 仓库", url: "https://github.com/shuaizenge/ai-girls" }
-      ],
-      license: "遵循对应开源仓库与原作者署名声明。"
-    },
-    "站长自制企划": {
-      role: "本站原创与空缺补绘企划",
-      bio: "面向暂无公开单人立绘角色及 FUMO、手办、写实定妆等衍生物料开展的站内企划作品。",
-      links: [],
-      license: "本站非商业归档企划素材，如原作者发布正式设定将优先补充收录。"
-    }
-  };
+  const SHARED = window.AtlasShared;
 
   function normalizeArtistName(raw = "") {
+    if (SHARED?.primaryIllustrator) return SHARED.primaryIllustrator(raw);
     const s = String(raw || "").trim();
     if (!s) return "绘制者待补";
     if (/衍生绘制 @甶丶/.test(s) || /^@?甶丶(?:\s|$|\/)/.test(s)) return "甶丶";
     if (/^ZipZipPipe/i.test(s)) return "ZipZipPipe";
+    if (/^(?:字节跳动)?豆包官方$/.test(s)) return "豆包官方";
     if (/站长自制|本站/.test(s)) return "站长自制企划";
     if (/开源社区\s*ai-girls/i.test(s)) return "开源社区 ai-girls";
     return s;
   }
 
+  function extractContributors(raw = "", opts = {}) {
+    if (SHARED?.parseCreditContributors) return SHARED.parseCreditContributors(raw, opts);
+    return [{ name: normalizeArtistName(raw), role: opts.isCharDesigner ? "original_designer" : "illustrator" }];
+  }
+
   function extractOriginalDesigners(charCreator = "") {
-    const s = String(charCreator || "").trim();
-    if (!s) return [];
-    const out = new Set();
-    if (/ZipZipPipe/i.test(s)) out.add("ZipZipPipe");
-    if (/甶丶/.test(s)) out.add("甶丶");
-    if (/上善无形/.test(s)) out.add("上善无形");
-    if (/豆包官方/.test(s)) out.add("豆包官方");
-    if (/Nous Research|AlleyBo55/i.test(s)) out.add("Nous Research / AlleyBo55");
-    if (/站长自制/.test(s)) out.add("站长自制企划");
-    if (!out.size) {
-      s.split(/[\/、]+/).forEach(part => {
-        const clean = part.replace(/[（(].*?[）)]/g, "").trim();
-        if (clean && !/社区二创|社区补全|社区参考补全/.test(clean)) out.add(clean);
-      });
-    }
-    return [...out];
+    return extractContributors(charCreator, { isCharDesigner: true })
+      .map(x => x.name)
+      .filter(n => n && n !== "绘制者待补");
   }
 
   function extractHomeLinksFromUrls(urls) {
@@ -94,12 +56,14 @@
     const customProfiles = data?.artistProfiles || {};
 
     function ensure(name) {
-      const key = normalizeArtistName(name);
+      const key = SHARED?.resolveArtistAlias ? SHARED.resolveArtistAlias(name) : normalizeArtistName(name);
       if (!map.has(key)) {
-        const preset = KNOWN_ARTIST_META[key] || {};
+        const preset = SHARED?.getArtistMeta ? (SHARED.getArtistMeta(key) || {}) : {};
         const custom = customProfiles[key] || {};
         map.set(key, {
+          id: SHARED?.artistIdOf ? SHARED.artistIdOf(key) : key,
           name: key,
+          aliases: [...new Set([...(preset.aliases || []), ...(custom.aliases || [])])],
           role: custom.role || preset.role || "收录创作者",
           bio: custom.bio || preset.bio || "",
           links: [...(custom.links || []), ...(preset.links || [])],
@@ -109,21 +73,24 @@
           works: new Map(), // keyed by workType + unique file/id
           urls: new Set(),
           latestPublishedAt: "",
+          latestAddedAt: "",
           counts: { artworks: 0, couples: 0, memes: 0, comics: 0, derivatives: 0, videos: 0 }
         });
       }
       return map.get(key);
     }
 
-    function recordDate(profile, dateStr) {
+    function recordDate(profile, dateStr, isAdded = false) {
       if (dateStr && /^\d{4}-\d{2}-\d{2}/.test(dateStr)) {
-        if (!profile.latestPublishedAt || dateStr > profile.latestPublishedAt) {
+        if (isAdded) {
+          if (!profile.latestAddedAt || dateStr > profile.latestAddedAt) profile.latestAddedAt = dateStr;
+        } else if (!profile.latestPublishedAt || dateStr > profile.latestPublishedAt) {
           profile.latestPublishedAt = dateStr;
         }
       }
     }
 
-    // 1. Characters (original designers vs specific artwork illustrators)
+    // 1. Characters (original designers vs specific artwork illustrators; joint credits preserve each contributor!)
     for (const c of data.characters || []) {
       for (const designer of extractOriginalDesigners(c.creator)) {
         const p = ensure(designer);
@@ -133,33 +100,41 @@
 
       for (let i = 0; i < (c.variants || []).length; i++) {
         const v = c.variants[i];
-        const illustratorName = normalizeArtistName(v.artist || v.creator || c.creator);
-        const p = ensure(illustratorName);
-        if (!p.originalChars.has(c.id)) p.relatedChars.set(c.id, c);
-        if (v.sourceUrl) p.urls.add(v.sourceUrl);
-        if (v.publishedAt) recordDate(p, v.publishedAt);
-        const wk = `art:${v.workId || v.file}`;
-        if (!p.works.has(wk)) {
-          p.works.set(wk, {
-            kind: "artworks",
-            id: v.workId || v.file,
-            title: v.label,
-            subtitle: c.name,
-            character: c,
-            variant: v,
-            variantIndex: i,
-            file: v.file,
-            thumbFile: v.thumbFile,
-            cutoutFile: v.cutoutFile,
-            sourceUrl: v.originalSource || v.sourceUrl || "",
-            publishedAt: v.publishedAt || ""
-          });
-          p.counts.artworks++;
+        const contributors = extractContributors(v.creator || v.artist || c.creator);
+        // Only attribute actual artwork illustrators/collaborators to works (not "原设 ZipZipPipe" when derivative drawn by @甶丶).
+        const workAuthors = contributors.filter(x => x.role !== "original_designer");
+        const targets = workAuthors.length ? workAuthors : contributors;
+        for (const contrib of targets) {
+          const p = ensure(contrib.name);
+          if (!p.originalChars.has(c.id)) p.relatedChars.set(c.id, c);
+          if (v.sourceUrl) p.urls.add(v.sourceUrl);
+          if (v.publishedAt) recordDate(p, v.publishedAt, false);
+          if (v.addedAt) recordDate(p, v.addedAt, true);
+          const wk = `art:${v.workId || v.file}`;
+          if (!p.works.has(wk)) {
+            p.works.set(wk, {
+              kind: "artworks",
+              id: v.workId || v.file,
+              title: v.label,
+              subtitle: c.name,
+              creditRaw: v.creator || "",
+              character: c,
+              variant: v,
+              variantIndex: i,
+              file: v.file,
+              thumbFile: v.thumbFile,
+              cutoutFile: v.cutoutFile,
+              sourceUrl: v.originalSource || v.sourceUrl || "",
+              publishedAt: v.publishedAt || "",
+              addedAt: v.addedAt || ""
+            });
+            p.counts.artworks++;
+          }
         }
       }
     }
 
-    // 2. Other collections
+    // 2. Other collections (split joint credits cleanly without merging distinct creators)
     const charById = new Map((data.characters || []).map(c => [c.id, c]));
     const attachChars = (profile, ids) => {
       for (const id of ids || []) {
@@ -177,26 +152,33 @@
       ["videos", "videos"]
     ]) {
       for (const item of data[colKey] || []) {
-        const creator = normalizeArtistName(item.creator);
-        const p = ensure(creator);
-        attachChars(p, item.members || item.characters || []);
-        if (item.sourceUrl) p.urls.add(item.sourceUrl);
-        if (item.publishedAt) recordDate(p, item.publishedAt);
-        const wk = `${colKey}:${item.id}`;
-        if (!p.works.has(wk)) {
-          p.works.set(wk, {
-            kind: countKey,
-            sourceSection: colKey,
-            id: item.id,
-            title: item.title,
-            subtitle: item.subtitle || item.styleType || item.tag || "",
-            item,
-            file: item.cover || item.file || (item.images && item.images[0]) || "",
-            thumbFile: item.coverThumb || item.thumbFile || (item.thumbFiles && item.thumbFiles[0]) || "",
-            sourceUrl: item.sourceUrl || "",
-            publishedAt: item.publishedAt || ""
-          });
-          p.counts[countKey]++;
+        const contributors = extractContributors(item.creator);
+        const workAuthors = contributors.filter(x => x.role !== "original_designer");
+        const targets = workAuthors.length ? workAuthors : contributors;
+        for (const contrib of targets) {
+          const p = ensure(contrib.name);
+          attachChars(p, item.members || item.characters || []);
+          if (item.sourceUrl) p.urls.add(item.sourceUrl);
+          if (item.publishedAt) recordDate(p, item.publishedAt, false);
+          if (item.addedAt) recordDate(p, item.addedAt, true);
+          const wk = `${colKey}:${item.id}`;
+          if (!p.works.has(wk)) {
+            p.works.set(wk, {
+              kind: countKey,
+              sourceSection: colKey,
+              id: item.id,
+              title: item.title,
+              subtitle: item.subtitle || item.styleType || item.tag || "",
+              creditRaw: item.creator || "",
+              item,
+              file: item.cover || item.file || (item.images && item.images[0]) || "",
+              thumbFile: item.coverThumb || item.thumbFile || (item.thumbFiles && item.thumbFiles[0]) || "",
+              sourceUrl: item.sourceUrl || "",
+              publishedAt: item.publishedAt || "",
+              addedAt: item.addedAt || ""
+            });
+            p.counts[countKey]++;
+          }
         }
       }
     }
@@ -254,8 +236,8 @@
         variant: v,
         variantIndex: i,
         title: v.label,
-        creator: v.artist || v.creator || "",
-        dateText: v.publishedAt || "发布日期未标注",
+        creator: v.creator || v.artist || "",
+        dateText: v.publishedAt ? `发布 ${v.publishedAt}` : (v.addedAt ? `日期待考 · 收录 ${v.addedAt}` : "日期待考"),
         hasDate: Boolean(v.publishedAt),
         sourceUrl: v.originalSource || v.sourceUrl || ""
       };
@@ -276,7 +258,7 @@
         video: vid,
         title: `视频 · ${vid.title}`,
         creator: vid.creator || "",
-        dateText: vid.publishedAt || "发布日期未标注",
+        dateText: vid.publishedAt ? `发布 ${vid.publishedAt}` : "日期待考",
         hasDate: Boolean(vid.publishedAt),
         sourceUrl: vid.sourceUrl || ""
       });
@@ -319,7 +301,7 @@
       h2.textContent = `${character.name} · 设计演变时间线`;
       const note = document.createElement("span");
       note.className = "timeline-honesty-note";
-      note.textContent = "按真实收录阶段与已核实发布日期排序；未记录发布日期的作品统一标明未标注。";
+      note.textContent = "区分作品实际发布日期与本站收录日期；暂无可靠发布记录的作品诚实标为「日期待考」。";
       head.append(h2, note);
       container.appendChild(head);
 
@@ -492,18 +474,22 @@
       h2.textContent = profile.name;
       const roleP = document.createElement("p");
       roleP.className = "artist-profile-role";
-      roleP.textContent = profile.role;
+      roleP.textContent = profile.aliases?.length
+        ? `${profile.role} · 归并署名：${profile.aliases.join(" / ")}`
+        : profile.role;
       const bioP = document.createElement("p");
       bioP.className = "artist-profile-bio";
       bioP.textContent = profile.bio;
 
       const metaLine = document.createElement("div");
       metaLine.className = "artist-profile-metrics";
+      const dateMetricLabel = profile.latestPublishedAt ? "最近发布日期" : (profile.latestAddedAt ? "最近收录日期" : "发布日期");
+      const dateMetricVal = profile.latestPublishedAt || profile.latestAddedAt || "日期待考";
       for (const [label, val] of [
         ["原创设定角色", `${profile.originalCharList.length} 组`],
         ["参与绘制角色", `${profile.relatedCharList.length} 组`],
         ["去重收录作品", `${profile.totalWorks} 件`],
-        ["最近标注更新", profile.latestPublishedAt || "未标注发布日期"]
+        [dateMetricLabel, dateMetricVal]
       ]) {
         const box = document.createElement("div");
         box.className = "artist-metric";
@@ -720,9 +706,11 @@
     }
 
     function openArtistProfile(name) {
-      const normalized = normalizeArtistName(name);
-      if (aState.directory.map.has(normalized)) {
-        aState.activeArtist = normalized;
+      const resolved = SHARED?.resolveArtistNameByParam
+        ? SHARED.resolveArtistNameByParam(name, aState.directory.map)
+        : normalizeArtistName(name);
+      if (aState.directory.map.has(resolved)) {
+        aState.activeArtist = resolved;
         aState.subView = "profile";
         aState.workKindFilter = "all";
       } else {

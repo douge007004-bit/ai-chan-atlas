@@ -313,9 +313,19 @@
 
     const selectedNodeId = options.selectedNodeId || null;
     const collapsedSet = options.collapsedSet || new Set();
+    const activeWorkId = options.activeWorkId || null;
     const onSelectNode = options.onSelectNode || (() => {});
     const applyImageFallback = options.applyImageFallback;
     const variantByWorkId = new Map((character.variants || []).map(v => [v.workId, v]));
+
+    // Locate the branch trail containing the currently active artwork and auto-expand its ancestors.
+    const activeWorkTrail = activeWorkId ? findFormPath(tree, activeWorkId) : null;
+    const activeWorkNodeId = activeWorkTrail?.length ? activeWorkTrail[activeWorkTrail.length - 1].id : null;
+    if (activeWorkTrail && activeWorkTrail.length > 1 && !options.skipAutoExpand) {
+      for (let i = 1; i < activeWorkTrail.length - 1; i++) {
+        collapsedSet.delete(activeWorkTrail[i].id);
+      }
+    }
 
     const head = document.createElement("div");
     head.className = "form-tree-head";
@@ -332,6 +342,20 @@
 
     const tools = document.createElement("div");
     tools.className = "form-tree-tools";
+
+    if (activeWorkNodeId && activeWorkNodeId !== selectedNodeId) {
+      const locateBtn = document.createElement("button");
+      locateBtn.type = "button";
+      locateBtn.className = "text-action";
+      locateBtn.textContent = "定位当前形态";
+      locateBtn.addEventListener("click", () => {
+        if (activeWorkTrail) {
+          for (let i = 1; i < activeWorkTrail.length; i++) collapsedSet.delete(activeWorkTrail[i].id);
+        }
+        onSelectNode(activeWorkNodeId);
+      });
+      tools.appendChild(locateBtn);
+    }
 
     if (selectedNodeId) {
       const resetBtn = document.createElement("button");
@@ -352,17 +376,23 @@
     walkExpandable(tree, 0);
 
     if (expandableIds.length > 0) {
-      const anyExpanded = expandableIds.some(id => !collapsedSet.has(id));
-      const foldBtn = document.createElement("button");
-      foldBtn.type = "button";
-      foldBtn.className = "text-action";
-      foldBtn.textContent = anyExpanded ? "全部折叠" : "全部展开";
-      foldBtn.addEventListener("click", () => {
-        if (anyExpanded) expandableIds.forEach(id => collapsedSet.add(id));
-        else collapsedSet.clear();
-        renderFormTree(container, character, options);
+      const expandAllBtn = document.createElement("button");
+      expandAllBtn.type = "button";
+      expandAllBtn.className = "text-action";
+      expandAllBtn.textContent = "展开全部";
+      expandAllBtn.addEventListener("click", () => {
+        collapsedSet.clear();
+        renderFormTree(container, character, { ...options, skipAutoExpand: true });
       });
-      tools.appendChild(foldBtn);
+      const collapseAllBtn = document.createElement("button");
+      collapseAllBtn.type = "button";
+      collapseAllBtn.className = "text-action";
+      collapseAllBtn.textContent = "折叠全部";
+      collapseAllBtn.addEventListener("click", () => {
+        expandableIds.forEach(id => collapsedSet.add(id));
+        renderFormTree(container, character, { ...options, skipAutoExpand: true });
+      });
+      tools.append(expandAllBtn, collapseAllBtn);
     }
 
     head.append(titleWrap, tools);
@@ -429,13 +459,14 @@
       const hasChildren = Array.isArray(node.children) && node.children.length > 0;
       const isCollapsed = hasChildren && collapsedSet.has(node.id);
       const isSelected = selectedNodeId === node.id;
+      const isCurrentWorkBranch = activeWorkNodeId === node.id;
       const count = collectNodeWorkIds(node).size;
 
       if (hasChildren) li.setAttribute("aria-expanded", String(!isCollapsed));
       li.setAttribute("aria-selected", String(isSelected));
 
       const row = document.createElement("div");
-      row.className = "form-tree-row" + (isSelected ? " is-active" : "");
+      row.className = "form-tree-row" + (isSelected ? " is-active" : "") + (isCurrentWorkBranch ? " is-current-work" : "");
 
       if (hasChildren) {
         const caret = document.createElement("button");
@@ -447,7 +478,7 @@
           e.stopPropagation();
           if (collapsedSet.has(node.id)) collapsedSet.delete(node.id);
           else collapsedSet.add(node.id);
-          renderFormTree(container, character, options);
+          renderFormTree(container, character, { ...options, skipAutoExpand: true });
         });
         row.appendChild(caret);
       } else {

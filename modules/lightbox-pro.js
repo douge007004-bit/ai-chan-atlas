@@ -420,9 +420,26 @@
       }
     });
 
+    function cleanup() {
+      resetTransform();
+      pState.items = [];
+      pState.currentIndex = 0;
+      pState.dragging = false;
+      pState.touchSwipeActive = false;
+      if (thumbRailEl) {
+        thumbRailEl.replaceChildren();
+        thumbRailEl.hidden = true;
+      }
+      if (metaBarEl) metaBarEl.replaceChildren();
+      if (pState.preloadCache.size > 40) {
+        pState.preloadCache.clear();
+      }
+    }
+
     return {
       onItemRendered,
       resetTransform,
+      cleanup,
       zoomTo,
       zoomToActualPixels,
       toggleFullscreen,

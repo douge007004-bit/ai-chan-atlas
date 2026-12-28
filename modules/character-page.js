@@ -5,6 +5,7 @@
     const TAX = window.AtlasTaxonomy;
     const pState = {
       character: null,
+      activeWorkId: null,
       variantIndex: 0,
       bgMode: "cutout", // cutout | original
       canvasBg: "float", // float | checker | white | black
@@ -38,6 +39,52 @@
       return list;
     }
 
+    function resolveScopedSelection(c, preferredWorkId = null) {
+      const scopedVariants = getScopedVariants(c);
+      if (!scopedVariants.length) {
+        pState.activeWorkId = null;
+        pState.variantIndex = -1;
+        return { scopedVariants, currentVariant: null, scopedIdx: -1 };
+      }
+
+      const candidates = [];
+      if (preferredWorkId) candidates.push(preferredWorkId);
+      if (pState.activeWorkId) candidates.push(pState.activeWorkId);
+      if (pState.formNodeId && TAX && c.formTree) {
+        const node = TAX.findNodeById(c.formTree, pState.formNodeId);
+        if (node?.leadWorkId) candidates.push(node.leadWorkId);
+      }
+
+      let chosen = null;
+      for (const wid of candidates) {
+        const hit = scopedVariants.find(v => v.workId === wid);
+        if (hit) {
+          chosen = hit;
+          break;
+        }
+      }
+      if (!chosen) chosen = scopedVariants[0];
+
+      pState.activeWorkId = chosen.workId;
+      pState.variantIndex = c.variants.indexOf(chosen);
+      return {
+        scopedVariants,
+        currentVariant: chosen,
+        scopedIdx: scopedVariants.indexOf(chosen)
+      };
+    }
+
+    function selectWorkById(workId, shouldSync = false) {
+      const c = pState.character;
+      if (!c || !workId) return;
+      const hit = (c.variants || []).find(v => v.workId === workId);
+      if (!hit) return;
+      pState.activeWorkId = hit.workId;
+      pState.variantIndex = c.variants.indexOf(hit);
+      render();
+      if (shouldSync) deps.syncUrlState(true);
+    }
+
     function openCharacterPage(character, opts = {}) {
       if (!character) return;
       const changed = pState.character?.id !== character.id;
@@ -48,12 +95,21 @@
         pState.artistFilter = "all";
         pState.canvasBg = "float";
       }
+      if (opts.galleryFilter !== undefined) pState.galleryFilter = opts.galleryFilter || "all";
+      if (opts.artistFilter !== undefined) pState.artistFilter = opts.artistFilter || "all";
       pState.bgMode = opts.bgMode === "original" ? "original" : "cutout";
       pState.formNodeId = opts.formNodeId || null;
-      const idx = Number.isInteger(opts.variantIndex) && opts.variantIndex >= 0 && opts.variantIndex < character.variants.length
-        ? opts.variantIndex
-        : character.leadIndex;
-      pState.variantIndex = idx;
+
+      let preferredWorkId = null;
+      if (opts.workId && character.variants.some(v => v.workId === opts.workId)) {
+        preferredWorkId = opts.workId;
+      } else if (Number.isInteger(opts.variantIndex) && opts.variantIndex >= 0 && opts.variantIndex < character.variants.length) {
+        preferredWorkId = character.variants[opts.variantIndex]?.workId || null;
+      } else {
+        preferredWorkId = (character.lead || character.variants[0])?.workId || null;
+      }
+      pState.activeWorkId = preferredWorkId;
+      resolveScopedSelection(character, preferredWorkId);
       render();
     }
 
@@ -64,8 +120,7 @@
       root.replaceChildren();
       root.style.setProperty("--char-accent", c.accent || "#1d4ed8");
 
-      const currentVariant = c.variants[pState.variantIndex] || c.lead || c.variants[0];
-      const scopedVariants = getScopedVariants(c);
+      const { scopedVariants, currentVariant, scopedIdx } = resolveScopedSelection(c);
 
       // 1. Top banner bar
       const topBar = document.createElement("header");
@@ -140,64 +195,97 @@
       const frame = document.createElement("div");
       const hasCutout = Boolean(currentVariant?.cutoutFile);
       const useCutout = hasCutout && pState.bgMode === "cutout";
-      frame.className = "char-page-frame" + (useCutout ? " is-cutout" : "");
+      frame.className = "char-page-frame" + (useCutout ? " is-cutout" : "") + (!currentVariant ? " is-empty" : "");
       frame.dataset.canvasBg = pState.canvasBg;
-
-      const img = document.createElement("img");
-      img.alt = `${c.name} ${currentVariant?.label || ""}`;
-      img.loading = "eager";
-      img.tabIndex = 0;
-      img.setAttribute("role", "button");
-      img.setAttribute("aria-label", `高清查看 ${c.name} ${currentVariant?.label || ""}`);
-      if (useCutout) img.className = "is-cutout";
-      deps.applyImageFallback(img, currentVariant, useCutout, false);
+      if (currentVariant?.workId) frame.dataset.workId = currentVariant.workId;
 
       const openCurrentLb = () => {
-        const list = scopedVariants.length ? scopedVariants : c.variants;
-        const idx = Math.max(0, list.indexOf(currentVariant));
-        deps.openVariantsLightbox(c, list, idx, pState.bgMode);
+        if (!currentVariant || !scopedVariants.length) return;
+        const idx = Math.max(0, scopedVariants.findIndex(v => v.workId === currentVariant.workId));
+        deps.openVariantsLightbox(c, scopedVariants, idx, pState.bgMode);
       };
-      img.addEventListener("click", openCurrentLb);
-      img.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openCurrentLb();
-        }
-      });
 
-      if (c.variants.length > 1) {
+      if (!currentVariant) {
+        const emptyStage = document.createElement("div");
+        emptyStage.className = "char-page-empty-stage";
+        const msg = document.createElement("p");
+        msg.textContent = "当前分支、分类或绘制者筛选下暂无作品。";
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "primary-action-btn";
+        resetBtn.textContent = "重置筛选查看全部立绘";
+        resetBtn.addEventListener("click", () => {
+          pState.formNodeId = null;
+          pState.galleryFilter = "all";
+          pState.artistFilter = "all";
+          resolveScopedSelection(c, (c.lead || c.variants[0])?.workId || null);
+          render();
+          deps.syncUrlState(true);
+        });
+        emptyStage.append(msg, resetBtn);
+        frame.appendChild(emptyStage);
+      } else {
+        const img = document.createElement("img");
+        img.alt = `${c.name} ${currentVariant.label || ""}`;
+        img.loading = "eager";
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", `高清查看 ${c.name} ${currentVariant.label || ""}`);
+        if (useCutout) img.className = "is-cutout";
+        deps.applyImageFallback(img, currentVariant, useCutout, false);
+        img.addEventListener("click", openCurrentLb);
+        img.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openCurrentLb();
+          }
+        });
+
+        const canStep = scopedVariants.length > 1;
         const prev = document.createElement("button");
         prev.type = "button";
         prev.className = "stage-nav-btn stage-prev";
         prev.setAttribute("aria-label", "上一张作品");
+        prev.disabled = !canStep;
+        prev.setAttribute("aria-disabled", String(!canStep));
+        prev.title = canStep ? "上一张作品" : "当前筛选下仅此 1 张作品";
         prev.appendChild(deps.icon("chevron-left"));
         prev.addEventListener("click", (e) => {
           e.stopPropagation();
-          pState.variantIndex = (pState.variantIndex - 1 + c.variants.length) % c.variants.length;
+          if (!canStep) return;
+          const nextIdx = (scopedIdx - 1 + scopedVariants.length) % scopedVariants.length;
+          pState.activeWorkId = scopedVariants[nextIdx].workId;
+          pState.variantIndex = c.variants.indexOf(scopedVariants[nextIdx]);
           render();
           deps.syncUrlState(true);
         });
+
         const next = document.createElement("button");
         next.type = "button";
         next.className = "stage-nav-btn stage-next";
         next.setAttribute("aria-label", "下一张作品");
+        next.disabled = !canStep;
+        next.setAttribute("aria-disabled", String(!canStep));
+        next.title = canStep ? "下一张作品" : "当前筛选下仅此 1 张作品";
         next.appendChild(deps.icon("chevron-right"));
         next.addEventListener("click", (e) => {
           e.stopPropagation();
-          pState.variantIndex = (pState.variantIndex + 1) % c.variants.length;
+          if (!canStep) return;
+          const nextIdx = (scopedIdx + 1) % scopedVariants.length;
+          pState.activeWorkId = scopedVariants[nextIdx].workId;
+          pState.variantIndex = c.variants.indexOf(scopedVariants[nextIdx]);
           render();
           deps.syncUrlState(true);
         });
+
         frame.append(prev, img, next);
-      } else {
-        frame.appendChild(img);
       }
 
       // Stage toolbar: cutout/original, background swatch, open HD lightbox
       const stageBar = document.createElement("div");
       stageBar.className = "char-page-stage-bar";
 
-      if (hasCutout) {
+      if (currentVariant && hasCutout) {
         const cutSeg = document.createElement("div");
         cutSeg.className = "segmented segmented-compact";
         for (const [key, label] of [["cutout", "透明去背"], ["original", "原图"]]) {
@@ -235,41 +323,49 @@
       hdBtn.type = "button";
       hdBtn.className = "artworks-toggle-btn";
       hdBtn.textContent = "高清浏览器打开";
+      hdBtn.disabled = !currentVariant;
       hdBtn.addEventListener("click", openCurrentLb);
       stageBar.appendChild(hdBtn);
 
       const captionRow = document.createElement("div");
       captionRow.className = "char-page-caption";
       const capLeft = document.createElement("span");
-      capLeft.textContent = `${deps.artNames.get(currentVariant.artType) || ""} · ${currentVariant.label}（${pState.variantIndex + 1} / ${c.variants.length}）`;
-      captionRow.appendChild(capLeft);
-      if (currentVariant.artist) {
-        const artistBtn = document.createElement("button");
-        artistBtn.type = "button";
-        artistBtn.className = "text-action";
-        artistBtn.textContent = `绘制者：${currentVariant.artist}`;
-        artistBtn.addEventListener("click", () => deps.openArtist(currentVariant.artist));
-        captionRow.appendChild(artistBtn);
-      }
-      const cleanSrc = (currentVariant.originalSource || currentVariant.sourceUrl || "").trim();
-      if (cleanSrc) {
-        const srcA = document.createElement("a");
-        srcA.className = "source-link";
-        srcA.href = cleanSrc;
-        srcA.target = "_blank";
-        srcA.rel = "noopener noreferrer";
-        srcA.textContent = "查看原帖出处 ↗";
-        captionRow.appendChild(srcA);
+      if (currentVariant) {
+        const isFiltered = scopedVariants.length !== c.variants.length;
+        capLeft.textContent = `${deps.artNames.get(currentVariant.artType) || ""} · ${currentVariant.label}（${scopedIdx + 1} / ${scopedVariants.length}${isFiltered ? " · 当前筛选" : ""}）`;
+        captionRow.appendChild(capLeft);
+        if (currentVariant.artist) {
+          const artistBtn = document.createElement("button");
+          artistBtn.type = "button";
+          artistBtn.className = "text-action";
+          artistBtn.textContent = `绘制者：${currentVariant.artist}`;
+          artistBtn.addEventListener("click", () => deps.openArtist(currentVariant.artist));
+          captionRow.appendChild(artistBtn);
+        }
+        const cleanSrc = (currentVariant.originalSource || currentVariant.sourceUrl || "").trim();
+        if (cleanSrc) {
+          const srcA = document.createElement("a");
+          srcA.className = "source-link";
+          srcA.href = cleanSrc;
+          srcA.target = "_blank";
+          srcA.rel = "noopener noreferrer";
+          srcA.textContent = "查看原帖出处 ↗";
+          captionRow.appendChild(srcA);
+        }
+      } else {
+        capLeft.textContent = "当前筛选结果：0 张作品";
+        captionRow.appendChild(capLeft);
       }
 
       const pathEl = document.createElement("div");
       pathEl.className = "variant-form-path";
       const tagsEl = document.createElement("div");
       tagsEl.className = "variant-tags-row";
-      if (TAX) {
+      if (TAX && currentVariant) {
         TAX.renderVariantMeta(pathEl, tagsEl, currentVariant, c, {
           onSelectFormNode: (nodeId) => {
             pState.formNodeId = nodeId;
+            resolveScopedSelection(c);
             render();
             deps.syncUrlState(true);
           },
@@ -333,6 +429,20 @@
         const p = document.createElement("p");
         p.textContent = text;
         block.append(h3, p);
+        if (text.length > 120) {
+          p.classList.add("is-clamped");
+          const moreBtn = document.createElement("button");
+          moreBtn.type = "button";
+          moreBtn.className = "text-action dossier-expand-btn";
+          moreBtn.textContent = "展开全文";
+          moreBtn.setAttribute("aria-expanded", "false");
+          moreBtn.addEventListener("click", () => {
+            const expanded = !p.classList.toggle("is-clamped");
+            moreBtn.textContent = expanded ? "收起" : "展开全文";
+            moreBtn.setAttribute("aria-expanded", String(expanded));
+          });
+          block.appendChild(moreBtn);
+        }
         infoCol.appendChild(block);
       }
 
@@ -373,16 +483,17 @@
         treeSec.className = "char-page-block char-page-tree-block";
         TAX.renderFormTree(treeSec, c, {
           selectedNodeId: pState.formNodeId,
+          activeWorkId: currentVariant?.workId || null,
           collapsedSet: pState.collapsedTree,
           applyImageFallback: deps.applyImageFallback,
           onSelectNode: (nodeId) => {
             pState.formNodeId = nodeId;
+            let preferredId = null;
             if (nodeId) {
               const node = TAX.findNodeById(c.formTree, nodeId);
-              const firstId = node?.leadWorkId || [...TAX.collectNodeWorkIds(node)][0];
-              const hitIdx = c.variants.findIndex(v => v.workId === firstId);
-              if (hitIdx >= 0) pState.variantIndex = hitIdx;
+              preferredId = node?.leadWorkId || [...TAX.collectNodeWorkIds(node)][0] || null;
             }
+            resolveScopedSelection(c, preferredId);
             render();
             deps.syncUrlState(true);
           }
@@ -416,7 +527,9 @@
         btn.textContent = label;
         btn.addEventListener("click", () => {
           pState.galleryFilter = key;
+          resolveScopedSelection(c);
           render();
+          deps.syncUrlState(true);
         });
         tabSeg.appendChild(btn);
       }
@@ -432,7 +545,9 @@
         aSel.value = pState.artistFilter;
         aSel.addEventListener("change", () => {
           pState.artistFilter = aSel.value;
+          resolveScopedSelection(c);
           render();
+          deps.syncUrlState(true);
         });
         gControls.appendChild(aSel);
       }
@@ -451,7 +566,8 @@
         scopedVariants.forEach((v) => {
           const origIdx = c.variants.indexOf(v);
           const card = document.createElement("article");
-          card.className = "char-variant-card" + (origIdx === pState.variantIndex ? " is-active" : "");
+          card.className = "char-variant-card" + (currentVariant && v.workId === currentVariant.workId ? " is-active" : "");
+          card.dataset.workId = v.workId;
 
           const thumbWrap = document.createElement("div");
           thumbWrap.className = "char-variant-thumb" + (v.cutoutFile ? " is-cutout" : "");
@@ -462,6 +578,7 @@
           deps.applyImageFallback(tImg, v, Boolean(v.cutoutFile), true);
           thumbWrap.appendChild(tImg);
           thumbWrap.addEventListener("click", () => {
+            pState.activeWorkId = v.workId;
             pState.variantIndex = origIdx;
             render();
             deps.syncUrlState(true);
@@ -508,8 +625,10 @@
     return {
       state: pState,
       openCharacterPage,
+      selectWorkById,
       render,
-      getActiveCharacter: () => pState.character
+      getActiveCharacter: () => pState.character,
+      getActiveWorkId: () => pState.activeWorkId
     };
   }
 

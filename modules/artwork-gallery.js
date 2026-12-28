@@ -5,6 +5,7 @@
   const COLS_KEY = "ai_girls_atlas_artworks_cols_v1";
   const PURE_KEY = "ai_girls_atlas_artworks_pure_v1";
   const SAVED_WORKS_KEY = "ai_girls_atlas_saved_works_v1";
+  const SCROLL_SNAP_KEY = "ai_girls_atlas_artworks_scroll_v1";
   const BATCH_SIZE = 36;
 
   function loadSavedWorks() {
@@ -104,6 +105,7 @@
       artKey: "all",
       tagFilters: TAX ? TAX.emptyTagFilters() : {},
       tagFiltersOpen: false,
+      advancedDrawerOpen: false,
       onlyNeedsReview: false,
       onlyCutout: false,
       savedOnly: false,
@@ -112,10 +114,97 @@
       savedWorks: loadSavedWorks(),
       renderedCount: 0,
       savedScrollY: 0,
+      scrollSnapshot: null,
+      pendingRestore: false,
       observer: null,
       masonryColumns: [],
       masonryHeights: []
     };
+
+    function getFilterSignature() {
+      const q = (deps.searchWords?.() || []).join(" ");
+      const tagStr = TAX ? TAX.serializeTagFilters(gState.tagFilters) : "";
+      return JSON.stringify([
+        q,
+        gState.charId,
+        gState.artist,
+        gState.artKey,
+        gState.onlyCutout ? 1 : 0,
+        gState.savedOnly ? 1 : 0,
+        gState.onlyNeedsReview ? 1 : 0,
+        gState.layout,
+        gState.cols,
+        gState.pureMode ? 1 : 0,
+        gState.shuffled ? gState.shuffleSeed : 0,
+        tagStr
+      ]);
+    }
+
+    function readSessionSnapshot() {
+      if (gState.scrollSnapshot) return gState.scrollSnapshot;
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(SCROLL_SNAP_KEY) || "null");
+        if (raw && typeof raw === "object" && raw.signature) {
+          gState.scrollSnapshot = raw;
+          return raw;
+        }
+      } catch {
+        /* ignore sessionStorage errors */
+      }
+      return null;
+    }
+
+    function captureScrollSnapshot() {
+      if (!deps.isActiveView() || !deps.viewEl) return null;
+      const cards = deps.viewEl.querySelectorAll(".artwork-card[data-work-id]");
+      if (!cards.length) return null;
+      const headerEl = document.getElementById("siteHeader");
+      const stickyBottom = (headerEl ? headerEl.getBoundingClientRect().bottom : 66) + 8;
+      let anchorCard = null;
+      let bestTop = Infinity;
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        if (rect.height <= 0) continue;
+        if (rect.bottom > stickyBottom && rect.top < window.innerHeight) {
+          if (rect.top >= stickyBottom - 20 && rect.top < bestTop) {
+            bestTop = rect.top;
+            anchorCard = card;
+          } else if (!anchorCard) {
+            anchorCard = card;
+            bestTop = rect.top;
+          }
+        }
+      }
+      if (!anchorCard) anchorCard = cards[0];
+      const anchorRect = anchorCard.getBoundingClientRect();
+      const snap = {
+        signature: getFilterSignature(),
+        anchorWorkId: anchorCard.dataset.workId || "",
+        anchorOffsetTop: Math.round(anchorRect.top),
+        renderedCount: gState.renderedCount,
+        scrollY: Math.round(window.scrollY),
+        shuffled: gState.shuffled,
+        shuffleSeed: gState.shuffleSeed,
+        ts: Date.now()
+      };
+      gState.scrollSnapshot = snap;
+      gState.savedScrollY = snap.scrollY;
+      try {
+        sessionStorage.setItem(SCROLL_SNAP_KEY, JSON.stringify(snap));
+      } catch {
+        /* ignore */
+      }
+      return snap;
+    }
+
+    let scrollCaptureRaf = 0;
+    window.addEventListener("scroll", () => {
+      if (!deps.isActiveView() || scrollCaptureRaf) return;
+      scrollCaptureRaf = requestAnimationFrame(() => {
+        scrollCaptureRaf = 0;
+        if (deps.isActiveView()) captureScrollSnapshot();
+      });
+    }, { passive: true });
 
     try {
       const savedLayout = localStorage.getItem(LAYOUT_KEY);
@@ -216,13 +305,14 @@
       if (gState.pureMode) params.set("pure", "1");
       if (gState.charId !== "all") params.set("gchar", gState.charId);
       if (gState.artist !== "all") params.set("gartist", gState.artist);
-      if (gState.artKey !== "all") params.set("art", gState.artKey);
+      if (gState.artKey !== "all") params.set("wart", gState.artKey);
       if (gState.onlyCutout) params.set("cutout", "1");
-      if (gState.savedOnly) params.set("saved", "1");
-      if (gState.onlyNeedsReview) params.set("review", "1");
+      if (gState.savedOnly) params.set("wsaved", "1");
+      if (gState.onlyNeedsReview) params.set("wreview", "1");
+      if (gState.shuffled && gState.shuffleSeed) params.set("shuffle", String(gState.shuffleSeed));
       if (TAX) {
         const tagStr = TAX.serializeTagFilters(gState.tagFilters);
-        if (tagStr) params.set("tags", tagStr);
+        if (tagStr) params.set("wtags", tagStr);
       }
     }
 
@@ -234,18 +324,26 @@
       if (params.has("pure")) gState.pureMode = params.get("pure") === "1";
       gState.charId = params.get("gchar") || "all";
       gState.artist = params.get("gartist") || "all";
-      const art = params.get("art");
+      const art = params.get("wart") || params.get("art");
       gState.artKey = art && deps.artNames.has(art) ? art : "all";
       gState.onlyCutout = params.get("cutout") === "1";
-      gState.savedOnly = params.get("saved") === "1";
-      gState.onlyNeedsReview = params.get("review") === "1";
+      gState.savedOnly = params.get("wsaved") === "1" || params.get("saved") === "1";
+      gState.onlyNeedsReview = params.get("wreview") === "1" || params.get("review") === "1";
+      const seed = Number(params.get("shuffle"));
+      if (Number.isInteger(seed) && seed > 0) {
+        gState.shuffled = true;
+        gState.shuffleSeed = seed;
+      } else {
+        gState.shuffled = false;
+      }
       if (TAX) {
-        gState.tagFilters = TAX.parseTagFilters(params.get("tags") || "");
+        gState.tagFilters = TAX.parseTagFilters(params.get("wtags") || params.get("tags") || "");
         if (TAX.countActiveTags(gState.tagFilters) > 0) gState.tagFiltersOpen = true;
       }
     }
 
     function openItemInLightbox(items, idx) {
+      captureScrollSnapshot();
       const lbItems = items.map((entry, i) => {
         const charNames = entry.characters.map(c => c.name).join(" / ");
         const useCutout = Boolean(entry.cutoutFile);
@@ -287,8 +385,12 @@
       const stage = document.createElement("div");
       const isCutout = Boolean(entry.cutoutFile);
       stage.className = "artwork-card-stage" + (isCutout ? " is-cutout" : "");
-      if (gState.layout === "masonry" && entry.width > 0 && entry.height > 0) {
-        stage.style.aspectRatio = `${entry.width} / ${entry.height}`;
+      if (gState.layout === "masonry") {
+        if (entry.width > 0 && entry.height > 0) {
+          stage.style.aspectRatio = `${entry.width} / ${entry.height}`;
+        } else {
+          stage.style.aspectRatio = "3 / 4";
+        }
       }
 
       const img = document.createElement("img");
@@ -442,13 +544,145 @@
       }
     }
 
-    function renderToolbar(toolbarEl, baseItems, artMatchedItems) {
+    function countAdvancedFilters() {
+      let n = 0;
+      if (gState.onlyCutout) n++;
+      if (gState.onlyNeedsReview) n++;
+      if (gState.shuffled) n++;
+      if (gState.artKey !== "all" && !["portrait", "design", "illustration", "ensemble"].includes(gState.artKey)) n++;
+      if (TAX) n += TAX.countActiveTags(gState.tagFilters);
+      return n;
+    }
+
+    function renderToolbar(toolbarEl, baseItems, artMatchedItems, finalCount) {
       if (!toolbarEl) return;
       toolbarEl.replaceChildren();
+      toolbarEl.classList.toggle("is-pure-mode", gState.pureMode);
 
-      // Row 1: layout switcher, column count slider, pure-view, cutout-only, saved-only, random/shuffle, share.
-      const row1 = document.createElement("div");
-      row1.className = "artworks-bar-row";
+      const makeToggle = (label, active, onClick, title = "") => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "artworks-toggle-btn" + (active ? " is-active" : "");
+        btn.setAttribute("aria-pressed", String(active));
+        btn.textContent = label;
+        if (title) btn.title = title;
+        btn.addEventListener("click", onClick);
+        return btn;
+      };
+
+      // Pure-view minimal bar maximizes vertical space for artworks while keeping instant controls.
+      if (gState.pureMode) {
+        const pureBar = document.createElement("div");
+        pureBar.className = "artworks-pure-bar";
+
+        const hitPill = document.createElement("span");
+        hitPill.className = "artworks-hit-pill";
+        hitPill.textContent = `纯看图模式 · 共 ${finalCount} 张`;
+
+        const layoutSeg = document.createElement("div");
+        layoutSeg.className = "segmented segmented-compact";
+        for (const [key, label] of [["masonry", "瀑布流"], ["standard", "标准"], ["compact", "紧凑"]]) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "segmented-item" + (gState.layout === key ? " is-active" : "");
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            if (gState.layout === key) return;
+            gState.layout = key;
+            try { localStorage.setItem(LAYOUT_KEY, key); } catch {}
+            render();
+          });
+          layoutSeg.appendChild(btn);
+        }
+
+        const randomBtn = makeToggle("随机赏图", false, openRandomWork);
+        const exitBtn = makeToggle("退出纯看图", true, () => {
+          gState.pureMode = false;
+          try { localStorage.setItem(PURE_KEY, "0"); } catch {}
+          render();
+        });
+        pureBar.append(hitPill, layoutSeg, randomBtn, exitBtn);
+        toolbarEl.appendChild(pureBar);
+        return;
+      }
+
+      // ---- Tier 1: Primary Filters (Character, Artist, 4-Group Art Categories, Advanced Drawer Toggle, Live Hit Count) ----
+      const tier1 = document.createElement("div");
+      tier1.className = "artworks-tier-row artworks-tier-primary";
+
+      const charCounts = new Map();
+      for (const entry of gState.catalog) {
+        for (const c of entry.characters) charCounts.set(c.id, (charCounts.get(c.id) || 0) + 1);
+      }
+      const charSel = document.createElement("select");
+      charSel.className = "control-select";
+      charSel.setAttribute("aria-label", "按角色筛选画作");
+      charSel.add(new Option("全部角色", "all"));
+      [...charCounts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([cid, cnt]) => {
+          const ch = deps.getChar(cid);
+          if (ch) charSel.add(new Option(`${ch.name} · ${cnt}`, cid));
+        });
+      charSel.value = gState.charId;
+      charSel.addEventListener("change", () => {
+        gState.charId = charSel.value;
+        render();
+      });
+
+      const artistCounts = new Map();
+      for (const entry of gState.catalog) {
+        artistCounts.set(entry.artist, (artistCounts.get(entry.artist) || 0) + 1);
+      }
+      const artistSel = document.createElement("select");
+      artistSel.className = "control-select";
+      artistSel.setAttribute("aria-label", "按画师筛选画作");
+      artistSel.add(new Option("全部画师", "all"));
+      [...artistCounts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([name, cnt]) => artistSel.add(new Option(`${name} · ${cnt}`, name)));
+      artistSel.value = gState.artist;
+      artistSel.addEventListener("change", () => {
+        gState.artist = artistSel.value;
+        render();
+      });
+
+      const groupsEl = document.createElement("div");
+      groupsEl.className = "art-groups artworks-compact-groups";
+      groupsEl.setAttribute("role", "group");
+      groupsEl.setAttribute("aria-label", "按作品大类筛选");
+      const typeSel = document.createElement("select");
+      typeSel.className = "control-select";
+      typeSel.setAttribute("aria-label", "按作品细分类筛选");
+      const tagFilteredBase = baseItems.filter(v => !TAX || TAX.matchesTagFilters(v, gState.tagFilters, gState.onlyNeedsReview));
+      deps.renderArtFilters(groupsEl, typeSel, tagFilteredBase, gState.artKey, nextKey => {
+        gState.artKey = nextKey;
+        render();
+      });
+
+      const advCount = countAdvancedFilters();
+      const drawerBtn = makeToggle(
+        advCount > 0 ? `高级筛选 (${advCount})` : "高级筛选",
+        gState.advancedDrawerOpen || advCount > 0,
+        () => {
+          gState.advancedDrawerOpen = !gState.advancedDrawerOpen;
+          if (gState.advancedDrawerOpen) gState.tagFiltersOpen = true;
+          render(false);
+        },
+        "展开多维标签、细分类、透明去背与待核实等高级筛选条件"
+      );
+      drawerBtn.setAttribute("aria-expanded", String(gState.advancedDrawerOpen));
+
+      const hitPill = document.createElement("span");
+      hitPill.className = "artworks-hit-pill";
+      hitPill.textContent = `命中 ${finalCount} / ${gState.catalog.length}`;
+
+      tier1.append(charSel, artistSel, groupsEl, drawerBtn, hitPill);
+      toolbarEl.appendChild(tier1);
+
+      // ---- Tier 2: Layout, Columns, Saved Works, Random, Pure View ----
+      const tier2 = document.createElement("div");
+      tier2.className = "artworks-tier-row artworks-tier-view";
 
       const layoutSeg = document.createElement("div");
       layoutSeg.className = "segmented segmented-compact";
@@ -491,69 +725,8 @@
       });
       colsWrap.append(colsLabel, colsRange);
 
-      const controls = document.createElement("div");
-      controls.className = "artworks-bar-controls";
-
-      // Character select
-      const charCounts = new Map();
-      for (const entry of gState.catalog) {
-        for (const c of entry.characters) charCounts.set(c.id, (charCounts.get(c.id) || 0) + 1);
-      }
-      const charSel = document.createElement("select");
-      charSel.className = "control-select";
-      charSel.setAttribute("aria-label", "按角色筛选画作");
-      charSel.add(new Option("全部角色", "all"));
-      [...charCounts.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .forEach(([cid, cnt]) => {
-          const ch = deps.getChar(cid);
-          if (ch) charSel.add(new Option(`${ch.name} · ${cnt}`, cid));
-        });
-      charSel.value = gState.charId;
-      charSel.addEventListener("change", () => {
-        gState.charId = charSel.value;
-        render();
-      });
-
-      // Artist select
-      const artistCounts = new Map();
-      for (const entry of gState.catalog) {
-        artistCounts.set(entry.artist, (artistCounts.get(entry.artist) || 0) + 1);
-      }
-      const artistSel = document.createElement("select");
-      artistSel.className = "control-select";
-      artistSel.setAttribute("aria-label", "按画师筛选画作");
-      artistSel.add(new Option("全部画师", "all"));
-      [...artistCounts.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .forEach(([name, cnt]) => artistSel.add(new Option(`${name} · ${cnt}`, name)));
-      artistSel.value = gState.artist;
-      artistSel.addEventListener("change", () => {
-        gState.artist = artistSel.value;
-        render();
-      });
-
-      const makeToggle = (label, active, onClick, title = "") => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "artworks-toggle-btn" + (active ? " is-active" : "");
-        btn.setAttribute("aria-pressed", String(active));
-        btn.textContent = label;
-        if (title) btn.title = title;
-        btn.addEventListener("click", onClick);
-        return btn;
-      };
-
-      const pureBtn = makeToggle("纯看图", gState.pureMode, () => {
-        gState.pureMode = !gState.pureMode;
-        try { localStorage.setItem(PURE_KEY, gState.pureMode ? "1" : "0"); } catch {}
-        render();
-      }, "隐藏标题和作者信息，专注欣赏原画");
-
-      const cutoutBtn = makeToggle("仅透明去背", gState.onlyCutout, () => {
-        gState.onlyCutout = !gState.onlyCutout;
-        render();
-      });
+      const viewBtns = document.createElement("div");
+      viewBtns.className = "artworks-bar-controls";
 
       const savedBtn = makeToggle(`单图收藏 ${gState.savedWorks.size}`, gState.savedOnly, () => {
         gState.savedOnly = !gState.savedOnly;
@@ -568,87 +741,203 @@
       randomBtn.title = "从当前筛选结果随机打开一张高清大图";
       randomBtn.addEventListener("click", openRandomWork);
 
-      const shuffleBtn = makeToggle(gState.shuffled ? "已随机排序" : "随机洗牌", gState.shuffled, () => {
-        gState.shuffled = !gState.shuffled;
-        if (gState.shuffled) gState.shuffleSeed = Date.now() & 0xfffffff;
-        render(false);
-      });
+      const pureBtn = makeToggle("纯看图", gState.pureMode, () => {
+        gState.pureMode = !gState.pureMode;
+        try { localStorage.setItem(PURE_KEY, gState.pureMode ? "1" : "0"); } catch {}
+        render();
+      }, "隐藏标题和筛选栏，最大程度释放看图空间");
 
       const shareBtn = document.createElement("button");
       shareBtn.type = "button";
       shareBtn.className = "artworks-toggle-btn";
-      shareBtn.textContent = "分享筛选结果";
+      shareBtn.textContent = "分享筛选";
       shareBtn.addEventListener("click", async () => {
         deps.syncUrlState(true);
         const copied = await deps.copyTextToClipboard(location.href);
         deps.showToast(copied ? "已复制当前画廊筛选分享链接" : "复制失败，请复制浏览器地址栏链接");
       });
 
-      controls.append(charSel, artistSel, pureBtn, cutoutBtn, savedBtn, randomBtn, shuffleBtn, shareBtn);
-      row1.append(layoutSeg, colsWrap, controls);
-      toolbarEl.appendChild(row1);
+      viewBtns.append(savedBtn, randomBtn, pureBtn, shareBtn);
+      tier2.append(layoutSeg, colsWrap, viewBtns);
+      toolbarEl.appendChild(tier2);
 
-      // Row 2: 4 groups & 18 art types
-      const artRow = document.createElement("div");
-      artRow.className = "art-filters";
-      const groupsEl = document.createElement("div");
-      groupsEl.className = "art-groups";
-      groupsEl.setAttribute("role", "group");
-      groupsEl.setAttribute("aria-label", "按作品大类筛选");
-      const typeSel = document.createElement("select");
-      typeSel.className = "control-select";
-      typeSel.setAttribute("aria-label", "按作品细分类筛选");
-      const tagFilteredBase = baseItems.filter(v => !TAX || TAX.matchesTagFilters(v, gState.tagFilters, gState.onlyNeedsReview));
-      deps.renderArtFilters(groupsEl, typeSel, tagFilteredBase, gState.artKey, nextKey => {
-        gState.artKey = nextKey;
-        render();
-      });
-      artRow.append(groupsEl, typeSel);
-      toolbarEl.appendChild(artRow);
-
-      // Row 3: 8-dim tag filter panel
+      // ---- Active Filter Chips Strip (removable tags + one-click clear) ----
+      const activePills = [];
+      if (gState.charId !== "all") {
+        const ch = deps.getChar(gState.charId);
+        activePills.push({ label: `角色：${ch?.name || gState.charId}`, clear: () => { gState.charId = "all"; } });
+      }
+      if (gState.artist !== "all") {
+        activePills.push({ label: `画师：${gState.artist}`, clear: () => { gState.artist = "all"; } });
+      }
+      if (gState.artKey !== "all") {
+        activePills.push({ label: `分类：${deps.artNames.get(gState.artKey) || gState.artKey}`, clear: () => { gState.artKey = "all"; } });
+      }
+      if (gState.onlyCutout) {
+        activePills.push({ label: "仅透明去背", clear: () => { gState.onlyCutout = false; } });
+      }
+      if (gState.savedOnly) {
+        activePills.push({ label: "仅单图收藏", clear: () => { gState.savedOnly = false; } });
+      }
+      if (gState.onlyNeedsReview) {
+        activePills.push({ label: "仅待核实", clear: () => { gState.onlyNeedsReview = false; } });
+      }
+      if (gState.shuffled) {
+        activePills.push({ label: "随机洗牌排序", clear: () => { gState.shuffled = false; } });
+      }
       if (TAX) {
-        const tagShell = document.createElement("div");
-        tagShell.className = "tag-filters-shell";
-        TAX.renderTagFilterPanel(tagShell, artMatchedItems, gState.tagFilters, {
-          onlyNeedsReview: gState.onlyNeedsReview,
-          expanded: gState.tagFiltersOpen,
-          onToggleExpand: (open) => {
-            gState.tagFiltersOpen = open;
-            render(false);
-          },
-          onToggleTag: (dimKey, val) => {
-            const list = gState.tagFilters[dimKey] || [];
-            gState.tagFilters[dimKey] = list.includes(val)
-              ? list.filter(x => x !== val)
-              : [...list, val];
-            render();
-          },
-          onToggleReview: (next) => {
-            gState.onlyNeedsReview = next;
-            render();
-          },
-          onClearAll: () => {
-            gState.tagFilters = TAX.emptyTagFilters();
-            gState.onlyNeedsReview = false;
-            render();
+        for (const dim of TAX.TAG_DIMENSIONS) {
+          for (const val of gState.tagFilters[dim.key] || []) {
+            activePills.push({
+              label: `${dim.label}：${val}`,
+              clear: () => {
+                gState.tagFilters[dim.key] = (gState.tagFilters[dim.key] || []).filter(x => x !== val);
+              }
+            });
           }
+        }
+      }
+
+      if (activePills.length > 0) {
+        const activeBar = document.createElement("div");
+        activeBar.className = "artworks-active-filters";
+        for (const pill of activePills) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "tag-active-pill";
+          chip.title = `移除筛选：${pill.label}`;
+          const tSpan = document.createElement("span");
+          tSpan.textContent = pill.label;
+          const xSpan = document.createElement("span");
+          xSpan.className = "tag-active-x";
+          xSpan.setAttribute("aria-hidden", "true");
+          xSpan.textContent = "×";
+          chip.append(tSpan, xSpan);
+          chip.addEventListener("click", () => {
+            pill.clear();
+            render();
+          });
+          activeBar.appendChild(chip);
+        }
+        const clearAllBtn = document.createElement("button");
+        clearAllBtn.type = "button";
+        clearAllBtn.className = "text-action tag-clear-btn";
+        clearAllBtn.textContent = "一键清空";
+        clearAllBtn.addEventListener("click", () => {
+          resetFilters();
+          render();
         });
-        toolbarEl.appendChild(tagShell);
+        activeBar.appendChild(clearAllBtn);
+        toolbarEl.appendChild(activeBar);
+      }
+
+      // ---- Tier 3: Collapsible Advanced Filter Drawer ----
+      if (gState.advancedDrawerOpen) {
+        const drawer = document.createElement("div");
+        drawer.className = "artworks-advanced-drawer";
+
+        const advTop = document.createElement("div");
+        advTop.className = "artworks-drawer-top";
+
+        const cutoutBtn = makeToggle("仅透明去背", gState.onlyCutout, () => {
+          gState.onlyCutout = !gState.onlyCutout;
+          render();
+        });
+        const shuffleBtn = makeToggle(gState.shuffled ? "已随机排序" : "随机洗牌", gState.shuffled, () => {
+          gState.shuffled = !gState.shuffled;
+          if (gState.shuffled) gState.shuffleSeed = (Date.now() & 0xfffffff) || 1;
+          render(true);
+        });
+        const closeDrawerBtn = document.createElement("button");
+        closeDrawerBtn.type = "button";
+        closeDrawerBtn.className = "text-action";
+        closeDrawerBtn.textContent = "收起高级筛选";
+        closeDrawerBtn.addEventListener("click", () => {
+          gState.advancedDrawerOpen = false;
+          render(false);
+        });
+
+        advTop.append(typeSel, cutoutBtn, shuffleBtn, closeDrawerBtn);
+        drawer.appendChild(advTop);
+
+        if (TAX) {
+          const tagShell = document.createElement("div");
+          tagShell.className = "tag-filters-shell";
+          TAX.renderTagFilterPanel(tagShell, artMatchedItems, gState.tagFilters, {
+            onlyNeedsReview: gState.onlyNeedsReview,
+            expanded: true,
+            onToggleExpand: () => {
+              gState.advancedDrawerOpen = false;
+              render(false);
+            },
+            onToggleTag: (dimKey, val) => {
+              const list = gState.tagFilters[dimKey] || [];
+              gState.tagFilters[dimKey] = list.includes(val)
+                ? list.filter(x => x !== val)
+                : [...list, val];
+              render();
+            },
+            onToggleReview: (next) => {
+              gState.onlyNeedsReview = next;
+              render();
+            },
+            onClearAll: () => {
+              gState.tagFilters = TAX.emptyTagFilters();
+              gState.onlyNeedsReview = false;
+              render();
+            }
+          });
+          drawer.appendChild(tagShell);
+        }
+
+        toolbarEl.appendChild(drawer);
       }
     }
 
-    function render(updateUrl = true) {
+    function appendUpTo(gridHost, sentinelEl, targetCount) {
+      const clampedTarget = Math.min(gState.filtered.length, Math.max(BATCH_SIZE, targetCount));
+      while (gState.renderedCount < clampedTarget) {
+        appendNextBatch(gridHost, sentinelEl);
+      }
+    }
+
+    function applyScrollRestore(snap) {
+      if (!snap || !deps.viewEl) return;
+      const jump = () => {
+        if (!deps.isActiveView()) return;
+        const targetCard = snap.anchorWorkId
+          ? deps.viewEl.querySelector(`.artwork-card[data-work-id="${CSS.escape(snap.anchorWorkId)}"]`)
+          : null;
+        if (targetCard) {
+          const rect = targetCard.getBoundingClientRect();
+          const desiredOffset = Number.isFinite(snap.anchorOffsetTop) ? snap.anchorOffsetTop : 84;
+          const nextY = Math.max(0, Math.round(window.scrollY + (rect.top - desiredOffset)));
+          window.scrollTo({ top: nextY, behavior: "instant" });
+        } else if (snap.scrollY > 0) {
+          window.scrollTo({ top: snap.scrollY, behavior: "instant" });
+        }
+      };
+      jump();
+      requestAnimationFrame(() => {
+        jump();
+        requestAnimationFrame(jump);
+      });
+    }
+
+    function render(updateUrl = true, opts = {}) {
       const container = deps.viewEl;
       const toolbarEl = deps.toolbarEl;
       if (!container) return;
+
+      const shouldRestore = Boolean(opts.restoreScroll || gState.pendingRestore);
+      gState.pendingRestore = false;
 
       teardownObserver();
       const { base, artMatched, items } = computeFiltered(deps.searchWords());
       gState.filtered = items;
       gState.renderedCount = 0;
 
-      renderToolbar(toolbarEl, base, artMatched);
+      renderToolbar(toolbarEl, base, artMatched, items.length);
       if (updateUrl) deps.syncUrlState(true);
 
       const cutoutCount = items.filter(x => x.cutoutFile).length;
@@ -691,7 +980,25 @@
       loadMoreBtn.addEventListener("click", () => appendNextBatch(gridHost, loadMoreBtn));
 
       container.append(gridHost, loadMoreBtn);
-      appendNextBatch(gridHost, loadMoreBtn);
+
+      let restoreSnap = null;
+      let initialTargetCount = BATCH_SIZE;
+      if (shouldRestore) {
+        const snap = readSessionSnapshot();
+        if (snap && snap.signature === getFilterSignature()) {
+          restoreSnap = snap;
+          const anchorIdx = snap.anchorWorkId
+            ? items.findIndex(x => x.workId === snap.anchorWorkId)
+            : -1;
+          initialTargetCount = Math.max(
+            BATCH_SIZE,
+            snap.renderedCount || BATCH_SIZE,
+            anchorIdx >= 0 ? anchorIdx + BATCH_SIZE : BATCH_SIZE
+          );
+        }
+      }
+
+      appendUpTo(gridHost, loadMoreBtn, initialTargetCount);
 
       if (items.length > gState.renderedCount && "IntersectionObserver" in window) {
         gState.observer = new IntersectionObserver((entries) => {
@@ -701,6 +1008,10 @@
         }, { rootMargin: "420px 0px" });
         gState.observer.observe(loadMoreBtn);
       }
+
+      if (restoreSnap) {
+        applyScrollRestore(restoreSnap);
+      }
     }
 
     // Re-layout masonry columns smoothly when viewport breakpoint changes column count.
@@ -709,7 +1020,10 @@
       const next = effectiveCols();
       if (next !== lastEffCols) {
         lastEffCols = next;
-        if (deps.isActiveView() && gState.layout === "masonry") render(false);
+        if (deps.isActiveView() && gState.layout === "masonry") {
+          captureScrollSnapshot();
+          render(false, { restoreScroll: true });
+        }
       }
     });
 
@@ -725,11 +1039,19 @@
       openItemInLightbox,
       toggleSaveWork,
       saveScrollPosition() {
-        gState.savedScrollY = window.scrollY;
+        captureScrollSnapshot();
+      },
+      prepareScrollRestore() {
+        gState.pendingRestore = true;
       },
       restoreScrollPosition() {
-        if (gState.savedScrollY > 0) {
-          requestAnimationFrame(() => window.scrollTo({ top: gState.savedScrollY, behavior: "instant" }));
+        const snap = readSessionSnapshot();
+        if (snap && snap.signature === getFilterSignature()) {
+          if (gState.renderedCount < (snap.renderedCount || 0)) {
+            render(false, { restoreScroll: true });
+          } else {
+            applyScrollRestore(snap);
+          }
         }
       }
     };

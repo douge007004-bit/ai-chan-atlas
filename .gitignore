@@ -29,10 +29,12 @@
 !/modules/home-curations.js
 !/modules/lightbox-pro.js
 !/modules/relation-graph.js
+!/modules/shared-utils.js
 !/modules/taxonomy.js
 !/package-lock.json
 !/package.json
 !/README.md
+!/scripts/atlas_regression.test.mjs
 !/scripts/build_webp_assets.mjs
 !/scripts/build_webp_assets.test.mjs
 !/scripts/check_atlas.mjs
@@ -46,6 +48,7 @@
 !/scripts/local_server.test.mjs
 !/scripts/one_click_update.mjs
 !/scripts/requirements-cutout.txt
+!/scripts/run_tests.mjs
 !/scripts/sync_atlas.mjs
 !/scripts/sync_atlas.ps1
 !/scripts/taxonomy_engine.mjs
