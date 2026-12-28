@@ -23,9 +23,9 @@
   <meta name="twitter:description" content="以 ZipZipPipe 原设为中心，分类索引 AI 娘角色设定、里程碑贺图、CP 群像、B 站精选视频、表情包、同人漫画与衍生立体作品。">
   <meta name="twitter:image" content="https://douge007004-bit.github.io/ai-chan-atlas/assets_webp/images/zip-group-national-day.webp">
   <title>AI 娘图谱 · ZipZipPipe 原设中心与作品索引</title>
-  <link rel="stylesheet" href="styles.css?v=03972aa870fd0469">
+  <link rel="stylesheet" href="styles.css?v=f82fd0b4b8f00069">
   <script defer src="data/characters.js?v=8f3fe701d9598d30"></script>
-  <script defer src="app.js?v=84b0efdd0d2ea193"></script>
+  <script defer src="app.js?v=1393d0972726ea4a"></script>
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -41,6 +41,10 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6.5 4.5 19.5 12 6.5 19.5" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
   </svg>
 
   <header class="site-header" id="siteHeader">
@@ -82,6 +86,7 @@
           <h1 id="pageTitle">ZipZipPipe 原设中心</h1>
           <div class="results-bar">
             <p id="resultsSummary" class="results-summary" role="status" aria-atomic="true">正在载入图谱数据…</p>
+            <button type="button" id="randomCharBtn" class="text-action inline-icon-action" hidden><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>随机漫游</button>
             <button type="button" id="resetFilters" class="text-action" hidden>重置筛选</button>
           </div>
         </div>
@@ -169,6 +174,11 @@
             <select id="mediaCharSelect" class="control-select">
               <option value="all">全部关联角色</option>
             </select>
+
+            <div class="density-switch" role="group" id="memeLayoutSwitch" aria-label="表情包浏览模式" hidden>
+              <button type="button" data-memelayout="cards" aria-pressed="true" aria-label="卡片详情" title="卡片详情"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+              <button type="button" data-memelayout="wall" aria-pressed="false" aria-label="纯图速览墙" title="纯图速览墙"><svg class="icon" aria-hidden="true"><use href="#i-compact"/></svg></button>
+            </div>
           </div>
         </div>
         <div class="media-pills-stack" id="mediaPillsStack">
@@ -226,7 +236,9 @@
       <div class="modal-body" id="modalBody">
         <div class="artwork-stage">
           <div class="artwork-frame" id="artworkFrame">
+            <button type="button" class="stage-nav-btn stage-prev" id="prevVariantBtn" aria-label="上一张立绘" hidden><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
             <img id="modalImage" alt="" loading="eager" referrerpolicy="no-referrer" tabindex="0" role="button" aria-label="查看作品与出处">
+            <button type="button" class="stage-nav-btn stage-next" id="nextVariantBtn" aria-label="下一张立绘" hidden><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
             <div class="artwork-actions">
               <div class="segmented segmented-compact" id="bgModeToggle" role="tablist" aria-label="背景模式" hidden>
                 <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-bgmode="cutout">去背透明</button>
@@ -344,28 +356,38 @@
           <div class="modal-title-row">
             <h2 id="videoModalTitle" class="modal-title"></h2>
             <span id="videoModalCounter" class="modal-counter"></span>
+            <button type="button" class="modal-share-btn" id="shareVideoBtn" aria-label="复制视频分享链接">复制分享链接</button>
           </div>
           <p id="videoModalMeta" class="modal-aliases"></p>
         </div>
         <button type="button" class="icon-close" id="closeVideoModal" aria-label="关闭视频播放">关闭</button>
       </div>
-      <div class="video-modal-body">
-        <div class="video-player-stage" id="videoPlayerStage">
-          <iframe id="videoPlayerFrame" title="B 站视频播放器" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
-          <div class="video-player-fallback" id="videoPlayerFallback" hidden>
-            <p>当前为离线文件直接打开模式，浏览器限制加载外嵌播放器。请点击下方按钮前往 B 站原页观看，或通过本地服务预览。</p>
-            <a id="videoFallbackLink" class="comic-read-btn" href="#" target="_blank" rel="noopener noreferrer">前往 B 站观看</a>
+      <div class="video-modal-body" id="videoModalBody">
+        <div class="video-modal-main">
+          <div class="video-player-stage" id="videoPlayerStage">
+            <iframe id="videoPlayerFrame" title="B 站视频播放器" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="video-player-fallback" id="videoPlayerFallback" hidden>
+              <p>当前为离线文件直接打开模式，浏览器限制加载外嵌播放器。请点击下方按钮前往 B 站原页观看，或通过本地服务预览。</p>
+              <a id="videoFallbackLink" class="comic-read-btn" href="#" target="_blank" rel="noopener noreferrer">前往 B 站观看</a>
+            </div>
+          </div>
+          <p id="videoModalCaption" class="video-modal-caption"></p>
+          <div class="video-modal-footer">
+            <div id="videoModalMembers" class="couple-members"></div>
+            <div class="video-modal-actions">
+              <button type="button" class="comic-restart-btn" id="videoModalPrev">‹ 上一部</button>
+              <button type="button" class="comic-restart-btn" id="videoModalNext">下一部 ›</button>
+              <a id="videoModalSource" class="comic-read-btn" href="#" target="_blank" rel="noopener noreferrer">前往 B 站观看</a>
+            </div>
           </div>
         </div>
-        <p id="videoModalCaption" class="video-modal-caption"></p>
-        <div class="video-modal-footer">
-          <div id="videoModalMembers" class="couple-members"></div>
-          <div class="video-modal-actions">
-            <button type="button" class="comic-restart-btn" id="videoModalPrev">‹ 上一部</button>
-            <button type="button" class="comic-restart-btn" id="videoModalNext">下一部 ›</button>
-            <a id="videoModalSource" class="comic-read-btn" href="#" target="_blank" rel="noopener noreferrer">前往 B 站观看</a>
+        <aside class="video-playlist-aside" id="videoPlaylistAside" aria-label="当前播放列表" hidden>
+          <div class="video-playlist-head">
+            <h3>播放队列</h3>
+            <span id="videoPlaylistCount" class="modal-counter"></span>
           </div>
-        </div>
+          <div class="video-playlist-items" id="videoPlaylistItems"></div>
+        </aside>
       </div>
     </div>
   </div>
@@ -378,6 +400,7 @@
         <button type="button" class="segmented-item" role="tab" aria-selected="false" data-lbbg="checker">棋盘格</button>
       </div>
       <button type="button" class="lightbox-close" id="lightboxZoom" aria-pressed="false">放大细节</button>
+      <a class="lightbox-close lightbox-download" id="lightboxDownload" download hidden><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>保存图片</a>
       <button type="button" class="lightbox-close" id="closeLightbox" aria-label="关闭预览" title="关闭预览 (Esc)">关闭</button>
     </div>
     <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张" hidden>‹</button>

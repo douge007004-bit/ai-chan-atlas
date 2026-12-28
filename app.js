@@ -24,8 +24,10 @@
     mediaStyle: "all",
     mediaOrigin: "all",
     mediaSort: "latest",
-    videoSpotlightMode: "latest",
+    memeLayout: "cards",
+    videoSpotlightMode: "popular",
     expandedGroups: new Set(),
+    lastRandomCharId: null,
     activeChar: null,
     activeVariantIndex: 0,
     activeVariants: [],
@@ -51,6 +53,7 @@
   const HUB_SECTIONS = new Set(["overview", "characters", "groups", "videos", "extras"]);
   const FAVORITES_KEY = "ai_girls_atlas_favorites_v1";
   const DENSITY_KEY = "ai_girls_atlas_density";
+  const MEME_LAYOUT_KEY = "ai_girls_atlas_meme_layout";
   const THEME_KEY = "ai_girls_atlas_theme";
   const CONTRIBUTE_TEMPLATE = [
     "【AI 娘图谱 · 投稿线索】",
@@ -169,6 +172,7 @@
   let toastEl = null;
   let toastTimer = null;
   let shareBtnTimer = null;
+  let videoShareTimer = null;
   let contributeCopyTimer = null;
 
   function isLocalDevHost() {
@@ -222,8 +226,10 @@
     mediaPillsStack: document.getElementById("mediaPillsStack"),
     mediaCharPills: document.getElementById("mediaCharPills"),
     mediaCharSelect: document.getElementById("mediaCharSelect"),
+    memeLayoutSwitch: document.getElementById("memeLayoutSwitch"),
     pageTitle: document.getElementById("pageTitle"),
     pageLead: document.getElementById("pageLead"),
+    randomCharBtn: document.getElementById("randomCharBtn"),
     favoriteFilter: document.getElementById("favoriteFilter"),
     modalFavorite: document.getElementById("modalFavorite"),
     densitySwitch: document.getElementById("densitySwitch"),
@@ -250,6 +256,8 @@
     shareCharBtn: document.getElementById("shareCharBtn"),
     modalAliases: document.getElementById("modalAliases"),
     artworkFrame: document.getElementById("artworkFrame"),
+    prevVariantBtn: document.getElementById("prevVariantBtn"),
+    nextVariantBtn: document.getElementById("nextVariantBtn"),
     modalImage: document.getElementById("modalImage"),
     bgModeToggle: document.getElementById("bgModeToggle"),
     variantCaption: document.getElementById("variantCaption"),
@@ -281,7 +289,12 @@
     videoModal: document.getElementById("videoModal"),
     videoModalTitle: document.getElementById("videoModalTitle"),
     videoModalCounter: document.getElementById("videoModalCounter"),
+    shareVideoBtn: document.getElementById("shareVideoBtn"),
     videoModalMeta: document.getElementById("videoModalMeta"),
+    videoModalBody: document.getElementById("videoModalBody"),
+    videoPlaylistAside: document.getElementById("videoPlaylistAside"),
+    videoPlaylistCount: document.getElementById("videoPlaylistCount"),
+    videoPlaylistItems: document.getElementById("videoPlaylistItems"),
     closeVideoModal: document.getElementById("closeVideoModal"),
     videoPlayerFrame: document.getElementById("videoPlayerFrame"),
     videoPlayerFallback: document.getElementById("videoPlayerFallback"),
@@ -302,6 +315,7 @@
     lightboxCaption: document.getElementById("lightboxCaption"),
     readerTitle: document.getElementById("readerTitle"),
     lightboxZoom: document.getElementById("lightboxZoom"),
+    lightboxDownload: document.getElementById("lightboxDownload"),
     episodeSelect: document.getElementById("episodeSelect"),
     lightboxComicControls: document.getElementById("lightboxComicControls"),
     lightboxPageSlider: document.getElementById("lightboxPageSlider"),
@@ -591,7 +605,7 @@
         const matched = milestoneRe.test(v.file) || (/贺图|合影/.test(v.label || "") && ZZP_RE.test(v.creator || ""));
         if (!matched) continue;
         if (!map.has(v.file)) {
-          const score = extractMilestoneScore(v.label || "", v.file);
+          const meta = extractMilestoneMeta(v.label || "", v.file);
           map.set(v.file, {
             id: "milestone-" + v.file.split("/").pop().replace(/\.[^.]+$/, ""),
             file: v.file,
@@ -600,7 +614,9 @@
             creator: v.creator || "ZipZipPipe",
             sourceUrl: v.originalSource || v.sourceUrl || "",
             characters: [],
-            score
+            score: meta.score,
+            nodeLabel: meta.nodeLabel,
+            nodeKind: meta.nodeKind
           });
         }
         const entry = map.get(v.file);
@@ -610,17 +626,25 @@
     return [...map.values()].sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, "zh-CN"));
   }
 
-  function extractMilestoneScore(label, file) {
+  function extractMilestoneMeta(label, file) {
     const text = `${label} ${file}`;
     const wan = /([0-9]+(?:\.[0-9]+)?)\s*万/.exec(text);
-    if (wan) return Math.round(parseFloat(wan[1]) * 10000);
-    if (/万粉/.test(text)) return 10000;
+    if (wan) {
+      const val = parseFloat(wan[1]);
+      return { score: Math.round(val * 10000), nodeLabel: `${wan[1]} 万粉里程碑`, nodeKind: "milestone" };
+    }
+    if (/万粉/.test(text)) return { score: 10000, nodeLabel: "1 万粉里程碑", nodeKind: "milestone" };
     const num = /(\d{4,5})\s*(?:粉|贺图)/.exec(text) || /zip-group-(\d{4,5})/.exec(text);
-    if (num) return Number(num[1]);
-    if (/国庆/.test(text)) return 99900;
-    if (/中秋/.test(text)) return 99800;
-    if (/七夕/.test(text)) return 99700;
-    return 500;
+    if (num) {
+      const n = Number(num[1]);
+      const fmt = n >= 10000 ? `${(n / 10000).toFixed(1).replace(/\.0$/, "")} 万粉里程碑` : `${n.toLocaleString("en-US")} 粉里程碑`;
+      return { score: n, nodeLabel: fmt, nodeKind: "milestone" };
+    }
+    if (/国庆/.test(text)) return { score: 99900, nodeLabel: "国庆特别合影", nodeKind: "festival" };
+    if (/中秋/.test(text)) return { score: 99800, nodeLabel: "中秋特别贺图", nodeKind: "festival" };
+    if (/七夕/.test(text)) return { score: 99700, nodeLabel: "七夕特别贺图", nodeKind: "festival" };
+    if (/发布贺图/.test(text)) return { score: 900, nodeLabel: "版本发布贺图", nodeKind: "festival" };
+    return { score: 500, nodeLabel: "特别纪念", nodeKind: "festival" };
   }
 
   function buildCombinedDerivatives(data) {
@@ -830,11 +854,25 @@
     }
   }
 
+  function setMemeLayout(mode) {
+    const resolved = mode === "wall" ? "wall" : "cards";
+    state.memeLayout = resolved;
+    if (els.memeLayoutSwitch) {
+      for (const button of els.memeLayoutSwitch.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.memelayout === resolved));
+      }
+    }
+  }
+
   function restorePreferences() {
     try {
       const savedDensity = localStorage.getItem(DENSITY_KEY);
       if (savedDensity === "compact" || savedDensity === "standard") {
         setGalleryMode(savedDensity);
+      }
+      const savedMemeLayout = localStorage.getItem(MEME_LAYOUT_KEY);
+      if (savedMemeLayout === "wall" || savedMemeLayout === "cards") {
+        setMemeLayout(savedMemeLayout);
       }
       const ids = JSON.parse(localStorage.getItem(FAVORITES_KEY));
       if (Array.isArray(ids)) state.favorites = new Set(ids.filter(id => state.charMap.has(id)));
@@ -1203,6 +1241,7 @@
 
       // Sort dropdown for videos.
       mediaSortSelect.hidden = viewKey !== "videos";
+      if (els.memeLayoutSwitch) els.memeLayoutSwitch.hidden = viewKey !== "memes";
 
       // Character dropdown & quick pills.
       const name = id => state.charMap.get(id).name;
@@ -1543,6 +1582,12 @@
 
     const body = document.createElement("div");
     body.className = "milestone-body";
+    if (item.nodeLabel) {
+      const node = document.createElement("span");
+      node.className = "milestone-node";
+      node.textContent = item.nodeLabel;
+      body.appendChild(node);
+    }
     const h3 = document.createElement("h3");
     h3.className = "card-item-title";
     h3.textContent = item.title;
@@ -1550,6 +1595,97 @@
     body.append(h3, buildMediaFooter(item, 5));
     card.append(stage, body);
     return card;
+  }
+
+  function openRandomCharacter() {
+    const pool = (state.data?.characters || []).filter(c => isBundled(c.lead?.file));
+    if (!pool.length) return;
+    const candidates = pool.length > 1 ? pool.filter(c => c.id !== state.lastRandomCharId) : pool;
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    if (!picked) return;
+    state.lastRandomCharId = picked.id;
+    openModal(picked);
+  }
+
+  function createCastShowcase(zzpChars, zzpVideos, milestones, setHubTab) {
+    const featuredIds = ["kimi", "claude", "deepseek", "gpt", "gemini"];
+    const cast = featuredIds.map(id => state.charMap.get(id)).filter(c => c && c.lead?.cutoutFile);
+    if (cast.length < 3) return null;
+
+    const showcase = document.createElement("section");
+    showcase.className = "cast-showcase";
+    showcase.setAttribute("aria-label", "ZipZipPipe 代表角色原设阵容");
+
+    const copyCol = document.createElement("div");
+    copyCol.className = "cast-showcase-copy";
+
+    const heading = document.createElement("h2");
+    heading.className = "cast-showcase-title";
+    heading.textContent = "从蓝色大肥鱼到全站 AI 娘宇宙";
+
+    const desc = document.createElement("p");
+    desc.className = "cast-showcase-desc";
+    desc.textContent = `汇集 ZipZipPipe 的 ${zzpChars.length} 位核心拟人原设、${milestones.length} 张粉丝里程碑贺图与 ${zzpVideos.length} 部系列视频，点击任意悬浮立绘即可直达角色档案。`;
+
+    const actionRow = document.createElement("div");
+    actionRow.className = "cast-showcase-actions";
+    const primaryBtn = document.createElement("button");
+    primaryBtn.type = "button";
+    primaryBtn.className = "primary-action-btn";
+    primaryBtn.textContent = `探索全部 ${zzpChars.length} 位原设`;
+    primaryBtn.addEventListener("click", () => setHubTab("characters"));
+
+    const randomBtn = document.createElement("button");
+    randomBtn.type = "button";
+    randomBtn.className = "section-link-btn";
+    randomBtn.append(icon("shuffle"), document.createTextNode("随机漫游一位"));
+    randomBtn.addEventListener("click", openRandomCharacter);
+    actionRow.append(primaryBtn, randomBtn);
+
+    const quickNav = document.createElement("div");
+    quickNav.className = "cast-quick-links";
+    [
+      [`${zzpVideos.length} 部系列视频`, () => setHubTab("videos")],
+      [`${milestones.length} 张里程碑贺图`, () => setHubTab("groups")],
+      ["全站 72 组角色图鉴", () => switchView("gallery")]
+    ].forEach(([text, handler]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cast-quick-link";
+      btn.textContent = text;
+      btn.addEventListener("click", handler);
+      quickNav.appendChild(btn);
+    });
+
+    copyCol.append(heading, desc, actionRow, quickNav);
+
+    const stage = document.createElement("div");
+    stage.className = "cast-stage";
+    cast.forEach((c, idx) => {
+      const isCenter = c.id === "deepseek" || idx === Math.floor(cast.length / 2);
+      const figure = document.createElement("button");
+      figure.type = "button";
+      figure.className = isCenter ? "cast-figure is-center" : "cast-figure";
+      figure.style.setProperty("--char-accent", c.accent || "var(--accent)");
+      figure.setAttribute("aria-label", `查看 ${c.name} 原设档案`);
+
+      const img = document.createElement("img");
+      img.alt = c.name;
+      img.loading = "eager";
+      if (isCenter) img.fetchPriority = "high";
+      applyImageFallback(img, c.lead, true, true);
+
+      const label = document.createElement("span");
+      label.className = "cast-figure-name";
+      label.textContent = c.name;
+
+      figure.append(img, label);
+      figure.addEventListener("click", () => openModal(c));
+      stage.appendChild(figure);
+    });
+
+    showcase.append(copyCol, stage);
+    return showcase;
   }
 
   function createMemeCard(item, visibleList) {
@@ -1778,169 +1914,174 @@
     return card;
   }
 
-  function createVideoSpotlight(videos, showViewAll = false) {
+  function createVideoSpotlight(videos, showViewAll = false, initialMode = null) {
     if (!videos.length) return null;
+    if (initialMode) state.videoSpotlightMode = initialMode;
     const latestSorted = sortVideos(videos, "latest");
     const popularSorted = sortVideos(videos, "views");
-    const featured = state.videoSpotlightMode === "popular" ? popularSorted[0] : latestSorted[0];
-    const queue = (state.videoSpotlightMode === "popular" ? popularSorted : latestSorted)
-      .filter(v => v.id !== featured.id)
-      .slice(0, 4);
 
     const wrap = document.createElement("section");
     wrap.className = "video-spotlight";
 
-    const topBar = document.createElement("div");
-    topBar.className = "atlas-section-head";
-    const titleGroup = document.createElement("div");
-    titleGroup.className = "atlas-section-title-group";
-    const h2 = document.createElement("h2");
-    h2.textContent = "精选剧场放映";
-    const count = document.createElement("span");
-    count.className = "atlas-section-count";
-    count.textContent = `${videos.length} 部可站内播放`;
-    titleGroup.append(h2, count);
+    function paintSpotlight() {
+      wrap.replaceChildren();
+      const mode = state.videoSpotlightMode;
+      const playList = mode === "popular" ? popularSorted : latestSorted;
+      const featured = playList[0];
+      const queue = playList.filter(v => v.id !== featured.id).slice(0, 4);
 
-    const controls = document.createElement("div");
-    controls.className = "spotlight-controls";
-    const modeSwitch = document.createElement("div");
-    modeSwitch.className = "segmented segmented-compact";
-    modeSwitch.setAttribute("role", "tablist");
-    modeSwitch.setAttribute("aria-label", "焦点视频切换");
-    [["latest", "最新上线"], ["popular", "最高播放"]].forEach(([mode, label]) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "segmented-item";
-      b.setAttribute("role", "tab");
-      selectTab(b, state.videoSpotlightMode === mode);
-      b.textContent = label;
-      b.onclick = () => {
-        state.videoSpotlightMode = mode;
-        render(false);
-      };
-      modeSwitch.appendChild(b);
-    });
-    controls.appendChild(modeSwitch);
+      const topBar = document.createElement("div");
+      topBar.className = "atlas-section-head";
+      const titleGroup = document.createElement("div");
+      titleGroup.className = "atlas-section-title-group";
+      const h2 = document.createElement("h2");
+      h2.textContent = "精选剧场放映";
+      const count = document.createElement("span");
+      count.className = "atlas-section-count";
+      count.textContent = `${videos.length} 部可站内播放`;
+      titleGroup.append(h2, count);
 
-    if (showViewAll) {
-      const goAll = document.createElement("button");
-      goAll.type = "button";
-      goAll.className = "section-link-btn";
-      goAll.append(document.createTextNode("全部视频"), icon("arrow-right"));
-      goAll.onclick = () => switchView("videos");
-      controls.appendChild(goAll);
-    }
-
-    topBar.append(titleGroup, controls);
-    wrap.appendChild(topBar);
-
-    const grid = document.createElement("div");
-    grid.className = "spotlight-grid";
-
-    // Main featured player card.
-    const hero = document.createElement("article");
-    hero.className = "spotlight-featured";
-    const playList = state.videoSpotlightMode === "popular" ? popularSorted : latestSorted;
-    const playFeatured = () => openVideoModal(playList, 0);
-
-    const heroStage = document.createElement("div");
-    heroStage.className = "video-cover-stage spotlight-stage";
-    const heroImg = document.createElement("img");
-    heroImg.alt = `${featured.title} 封面`;
-    heroImg.loading = "eager";
-    heroImg.tabIndex = 0;
-    heroImg.setAttribute("role", "button");
-    heroImg.setAttribute("aria-label", `站内播放：${featured.title}`);
-    applyImageFallback(heroImg, featured, false, false);
-    heroImg.addEventListener("click", playFeatured);
-    heroImg.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        playFeatured();
-      }
-    });
-    heroStage.appendChild(heroImg);
-
-    const playOverlay = document.createElement("span");
-    playOverlay.className = "video-play-overlay is-large";
-    playOverlay.setAttribute("aria-hidden", "true");
-    playOverlay.appendChild(icon("play"));
-    heroStage.appendChild(playOverlay);
-
-    if (featured.duration) {
-      const dur = document.createElement("span");
-      dur.className = "stage-counter video-duration-badge";
-      dur.textContent = featured.duration;
-      heroStage.appendChild(dur);
-    }
-
-    const heroBody = document.createElement("div");
-    heroBody.className = "spotlight-body";
-    const heroMeta = document.createElement("p");
-    heroMeta.className = "card-item-meta";
-    heroMeta.textContent = [featured.styleType, featured.creator, featured.publishedAt, formatVideoViews(featured.views)].filter(Boolean).join(" · ");
-
-    const heroTitle = document.createElement("h3");
-    heroTitle.className = "spotlight-title";
-    heroTitle.textContent = featured.title;
-
-    const heroCaption = document.createElement("p");
-    heroCaption.className = "spotlight-caption";
-    heroCaption.textContent = featured.caption || "";
-
-    const heroActions = document.createElement("div");
-    heroActions.className = "spotlight-actions";
-    const playBtn = document.createElement("button");
-    playBtn.type = "button";
-    playBtn.className = "primary-action-btn";
-    playBtn.append(icon("play"), document.createTextNode(" 立即站内播放"));
-    playBtn.addEventListener("click", playFeatured);
-    heroActions.appendChild(playBtn);
-
-    heroBody.append(heroMeta, heroTitle, heroCaption, heroActions, buildMediaFooter(featured, 6));
-    hero.append(heroStage, heroBody);
-
-    // Side queue.
-    const queueWrap = document.createElement("div");
-    queueWrap.className = "spotlight-queue";
-    queue.forEach((v) => {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "spotlight-queue-item";
-      const thumbWrap = document.createElement("div");
-      thumbWrap.className = "spotlight-queue-thumb";
-      const qImg = document.createElement("img");
-      qImg.alt = "";
-      qImg.loading = "lazy";
-      applyImageFallback(qImg, v, false, true);
-      thumbWrap.appendChild(qImg);
-      if (v.duration) {
-        const d = document.createElement("span");
-        d.className = "queue-dur";
-        d.textContent = v.duration;
-        thumbWrap.appendChild(d);
-      }
-
-      const info = document.createElement("div");
-      info.className = "spotlight-queue-info";
-      const t = document.createElement("span");
-      t.className = "spotlight-queue-title";
-      t.textContent = v.title;
-      const m = document.createElement("span");
-      m.className = "spotlight-queue-meta";
-      m.textContent = [v.creator, formatVideoViews(v.views) || v.publishedAt].filter(Boolean).join(" · ");
-      info.append(t, m);
-
-      row.append(thumbWrap, info);
-      row.addEventListener("click", () => {
-        const idx = playList.indexOf(v);
-        openVideoModal(playList, Math.max(0, idx));
+      const controls = document.createElement("div");
+      controls.className = "spotlight-controls";
+      const modeSwitch = document.createElement("div");
+      modeSwitch.className = "segmented segmented-compact";
+      modeSwitch.setAttribute("role", "tablist");
+      modeSwitch.setAttribute("aria-label", "焦点视频切换");
+      [["popular", "最高播放"], ["latest", "最新上线"]].forEach(([key, label]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "segmented-item";
+        b.setAttribute("role", "tab");
+        selectTab(b, mode === key);
+        b.textContent = label;
+        b.onclick = () => {
+          if (state.videoSpotlightMode === key) return;
+          state.videoSpotlightMode = key;
+          paintSpotlight();
+        };
+        modeSwitch.appendChild(b);
       });
-      queueWrap.appendChild(row);
-    });
+      controls.appendChild(modeSwitch);
 
-    grid.append(hero, queueWrap);
-    wrap.appendChild(grid);
+      if (showViewAll) {
+        const goAll = document.createElement("button");
+        goAll.type = "button";
+        goAll.className = "section-link-btn";
+        goAll.append(document.createTextNode("全部视频"), icon("arrow-right"));
+        goAll.onclick = () => switchView("videos");
+        controls.appendChild(goAll);
+      }
+
+      topBar.append(titleGroup, controls);
+      wrap.appendChild(topBar);
+
+      const grid = document.createElement("div");
+      grid.className = "spotlight-grid";
+
+      const hero = document.createElement("article");
+      hero.className = "spotlight-featured";
+      const playFeatured = () => openVideoModal(playList, 0);
+
+      const heroStage = document.createElement("div");
+      heroStage.className = "video-cover-stage spotlight-stage";
+      const heroImg = document.createElement("img");
+      heroImg.alt = `${featured.title} 封面`;
+      heroImg.loading = "eager";
+      heroImg.tabIndex = 0;
+      heroImg.setAttribute("role", "button");
+      heroImg.setAttribute("aria-label", `站内播放：${featured.title}`);
+      applyImageFallback(heroImg, featured, false, false);
+      heroImg.addEventListener("click", playFeatured);
+      heroImg.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          playFeatured();
+        }
+      });
+      heroStage.appendChild(heroImg);
+
+      const playOverlay = document.createElement("span");
+      playOverlay.className = "video-play-overlay is-large";
+      playOverlay.setAttribute("aria-hidden", "true");
+      playOverlay.appendChild(icon("play"));
+      heroStage.appendChild(playOverlay);
+
+      if (featured.duration) {
+        const dur = document.createElement("span");
+        dur.className = "stage-counter video-duration-badge";
+        dur.textContent = featured.duration;
+        heroStage.appendChild(dur);
+      }
+
+      const heroBody = document.createElement("div");
+      heroBody.className = "spotlight-body";
+      const heroMeta = document.createElement("p");
+      heroMeta.className = "card-item-meta";
+      heroMeta.textContent = [featured.styleType, featured.creator, featured.publishedAt, formatVideoViews(featured.views)].filter(Boolean).join(" · ");
+
+      const heroTitle = document.createElement("h3");
+      heroTitle.className = "spotlight-title";
+      heroTitle.textContent = featured.title;
+
+      const heroCaption = document.createElement("p");
+      heroCaption.className = "spotlight-caption";
+      heroCaption.textContent = featured.caption || "";
+
+      const heroActions = document.createElement("div");
+      heroActions.className = "spotlight-actions";
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "primary-action-btn";
+      playBtn.append(icon("play"), document.createTextNode(" 立即站内播放"));
+      playBtn.addEventListener("click", playFeatured);
+      heroActions.appendChild(playBtn);
+
+      heroBody.append(heroMeta, heroTitle, heroCaption, heroActions, buildMediaFooter(featured, 6));
+      hero.append(heroStage, heroBody);
+
+      const queueWrap = document.createElement("div");
+      queueWrap.className = "spotlight-queue";
+      queue.forEach((v) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "spotlight-queue-item";
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "spotlight-queue-thumb";
+        const qImg = document.createElement("img");
+        qImg.alt = "";
+        qImg.loading = "lazy";
+        applyImageFallback(qImg, v, false, true);
+        thumbWrap.appendChild(qImg);
+        if (v.duration) {
+          const d = document.createElement("span");
+          d.className = "queue-dur";
+          d.textContent = v.duration;
+          thumbWrap.appendChild(d);
+        }
+
+        const info = document.createElement("div");
+        info.className = "spotlight-queue-info";
+        const t = document.createElement("span");
+        t.className = "spotlight-queue-title";
+        t.textContent = v.title;
+        const m = document.createElement("span");
+        m.className = "spotlight-queue-meta";
+        m.textContent = [v.creator, formatVideoViews(v.views) || v.publishedAt].filter(Boolean).join(" · ");
+        info.append(t, m);
+
+        row.append(thumbWrap, info);
+        row.addEventListener("click", () => {
+          const idx = playList.indexOf(v);
+          openVideoModal(playList, Math.max(0, idx));
+        });
+        queueWrap.appendChild(row);
+      });
+
+      grid.append(hero, queueWrap);
+      wrap.appendChild(grid);
+    }
+
+    paintSpotlight();
     return wrap;
   }
 
@@ -2199,6 +2340,10 @@
     };
 
     if (state.hubSection === "overview") {
+      // 0. Floating cutout cast showcase anchoring ZipZipPipe's universe.
+      const showcase = createCastShowcase(zzpChars, zzpVideos, milestones, setHubTab);
+      if (showcase) container.appendChild(showcase);
+
       // 1. Core ZipZipPipe character cast.
       const leadOrder = ["deepseek", "gpt", "claude", "gemini", "kimi", "glm", "qwen", "grok", "minimax", "seed", "ernie", "llama"];
       const zzpOrdered = [...zzpChars].sort((a, b) => {
@@ -2223,7 +2368,7 @@
 
       // 2. Video theater spotlight (highlights newly added video section).
       if (zzpVideos.length) {
-        const spotlight = createVideoSpotlight(state.data.videos || [], true);
+        const spotlight = createVideoSpotlight(state.data.videos || [], true, "popular");
         if (spotlight) container.appendChild(spotlight);
       }
 
@@ -2411,22 +2556,31 @@
       byCat.forEach(([label, list]) => {
         if (!list.length) return;
         const groupKey = `hub-meme-${label}`;
-        const expanded = state.expandedGroups.has(groupKey);
-        const shown = expanded ? list : list.slice(0, 15);
+        let expanded = state.expandedGroups.has(groupKey);
+        const initialCount = 15;
         const sec = createSectionShell(`ZipZipPipe · ${label}`, `${list.length} 组`, "");
         const grid = document.createElement("div");
         grid.className = "memes-grid";
-        shown.forEach(m => grid.appendChild(createMemeCard(m, list)));
+        list.slice(0, expanded ? list.length : initialCount).forEach(m => grid.appendChild(createMemeCard(m, list)));
         sec.appendChild(grid);
-        if (list.length > 15) {
+        if (list.length > initialCount) {
           const toggle = document.createElement("button");
           toggle.type = "button";
           toggle.className = "section-expand-btn";
-          toggle.textContent = expanded ? "收起本类" : `展开剩余 ${list.length - 15} 组`;
+          toggle.textContent = expanded ? "收起本类" : `展开剩余 ${list.length - initialCount} 组`;
           toggle.onclick = () => {
-            if (expanded) state.expandedGroups.delete(groupKey);
-            else state.expandedGroups.add(groupKey);
-            render(false);
+            expanded = !expanded;
+            if (expanded) {
+              state.expandedGroups.add(groupKey);
+              const frag = document.createDocumentFragment();
+              list.slice(initialCount).forEach(m => frag.appendChild(createMemeCard(m, list)));
+              grid.appendChild(frag);
+              toggle.textContent = "收起本类";
+            } else {
+              state.expandedGroups.delete(groupKey);
+              while (grid.children.length > initialCount) grid.lastElementChild.remove();
+              toggle.textContent = `展开剩余 ${list.length - initialCount} 组`;
+            }
           };
           sec.appendChild(toggle);
         }
@@ -2560,7 +2714,7 @@
     for (const [cat, list] of buckets) {
       if (!list.length) continue;
       const groupKey = `${viewKey}-${cat}`;
-      const expanded = state.expandedGroups.has(groupKey);
+      let expanded = state.expandedGroups.has(groupKey);
       const limit = collapseLimit > 0 && !expanded ? collapseLimit : list.length;
       const shown = list.slice(0, limit);
 
@@ -2589,9 +2743,18 @@
         toggle.className = "section-expand-btn";
         toggle.textContent = expanded ? `收起「${cat}」` : `展开「${cat}」剩余 ${list.length - collapseLimit} 组`;
         toggle.onclick = () => {
-          if (expanded) state.expandedGroups.delete(groupKey);
-          else state.expandedGroups.add(groupKey);
-          render(false);
+          expanded = !expanded;
+          if (expanded) {
+            state.expandedGroups.add(groupKey);
+            const frag = document.createDocumentFragment();
+            list.slice(collapseLimit).forEach(item => frag.appendChild(createCardFn(item, list)));
+            grid.appendChild(frag);
+            toggle.textContent = `收起「${cat}」`;
+          } else {
+            state.expandedGroups.delete(groupKey);
+            while (grid.children.length > collapseLimit) grid.lastElementChild.remove();
+            toggle.textContent = `展开「${cat}」剩余 ${list.length - collapseLimit} 组`;
+          }
         };
         sec.appendChild(toggle);
       }
@@ -2606,7 +2769,7 @@
 
     const showSpotlight = state.mediaStyle === "all" && state.mediaChar === "all" && !state.query.trim();
     if (showSpotlight && items.length > 1) {
-      const spotlight = createVideoSpotlight(items, false);
+      const spotlight = createVideoSpotlight(items, false, "latest");
       if (spotlight) container.appendChild(spotlight);
     }
 
@@ -2634,6 +2797,7 @@
     els.filterToolbar.hidden = !isGallery;
     els.galleryArtFilters.hidden = !isGallery;
     els.mediaFilterBar.hidden = !isMedia;
+    if (els.randomCharBtn) els.randomCharBtn.hidden = !isGallery;
 
     if (isHub) {
       for (const btn of els.hubTabs.children) {
@@ -2726,7 +2890,9 @@
       renderVideosView(filtered);
     } else if (view === "memes") {
       els.memesView.hidden = false;
-      renderGroupedSection(els.memesView, filtered, "memes", "memes-grid", createMemeCard, 15);
+      const memeGridClass = state.memeLayout === "wall" ? "memes-grid is-wall" : "memes-grid";
+      const memeLimit = state.memeLayout === "wall" ? 24 : 15;
+      renderGroupedSection(els.memesView, filtered, "memes", memeGridClass, createMemeCard, memeLimit);
     } else if (view === "comics") {
       els.comicsView.hidden = false;
       renderGroupedSection(els.comicsView, filtered, "comics", "comics-grid", createComicCard, 0);
@@ -2794,6 +2960,78 @@
     const multi = state.videoList.length > 1;
     els.videoModalPrev.hidden = !multi;
     els.videoModalNext.hidden = !multi;
+
+    if (els.shareVideoBtn) {
+      if (videoShareTimer) {
+        clearTimeout(videoShareTimer);
+        videoShareTimer = null;
+      }
+      els.shareVideoBtn.textContent = "复制分享链接";
+      els.shareVideoBtn.classList.remove("is-copied");
+    }
+
+    // Build cinema playlist sidebar when multiple videos exist in queue.
+    if (els.videoPlaylistAside && els.videoPlaylistItems) {
+      els.videoPlaylistAside.hidden = !multi;
+      els.videoModalBody?.classList.toggle("has-playlist", multi);
+      if (multi) {
+        if (els.videoPlaylistCount) {
+          els.videoPlaylistCount.textContent = `共 ${state.videoList.length} 部`;
+        }
+        const needRebuild = els.videoPlaylistItems.dataset.playlistSig !== state.videoList.map(v => v.id).join(",");
+        if (needRebuild) {
+          els.videoPlaylistItems.dataset.playlistSig = state.videoList.map(v => v.id).join(",");
+          els.videoPlaylistItems.replaceChildren();
+          state.videoList.forEach((v, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "video-playlist-item";
+            btn.dataset.index = String(idx);
+
+            const thumb = document.createElement("div");
+            thumb.className = "video-playlist-thumb";
+            const img = document.createElement("img");
+            img.alt = "";
+            img.loading = "lazy";
+            applyImageFallback(img, v, false, true);
+            thumb.appendChild(img);
+            if (v.duration) {
+              const dur = document.createElement("span");
+              dur.className = "queue-dur";
+              dur.textContent = v.duration;
+              thumb.appendChild(dur);
+            }
+
+            const info = document.createElement("div");
+            info.className = "video-playlist-info";
+            const t = document.createElement("span");
+            t.className = "video-playlist-title";
+            t.textContent = v.title;
+            const m = document.createElement("span");
+            m.className = "video-playlist-meta";
+            m.textContent = [v.creator, formatVideoViews(v.views) || v.publishedAt].filter(Boolean).join(" · ");
+            info.append(t, m);
+
+            btn.append(thumb, info);
+            btn.addEventListener("click", () => {
+              if (state.videoIndex === idx) return;
+              state.videoIndex = idx;
+              renderVideoModal();
+              syncUrlState(true);
+            });
+            els.videoPlaylistItems.appendChild(btn);
+          });
+        }
+        for (const btn of els.videoPlaylistItems.children) {
+          const active = Number(btn.dataset.index) === state.videoIndex;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-current", active ? "true" : "false");
+          if (active) {
+            requestAnimationFrame(() => btn.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+          }
+        }
+      }
+    }
   }
 
   function openVideoModal(list, index = 0) {
@@ -2999,6 +3237,10 @@
     if (!c || !v) return;
     const hasCutout = Boolean(v.cutoutFile);
     const useCutout = hasCutout && state.bgMode === "cutout";
+
+    const hasMulti = state.activeVariants.length > 1;
+    if (els.prevVariantBtn) els.prevVariantBtn.hidden = !hasMulti;
+    if (els.nextVariantBtn) els.nextVariantBtn.hidden = !hasMulti;
 
     els.bgModeToggle.hidden = !hasCutout;
     els.openLightbox.textContent = isBundled(v.file) ? "查看大图" : "查看索引";
@@ -3632,15 +3874,28 @@
       if (state.lightboxComicId) saveComicPage(state.lightboxComicId, state.lightboxIndex, items.length);
     }
 
+    const updateDownloadLink = (stage, src) => {
+      if (!els.lightboxDownload) return;
+      const canDownload = Boolean(src && stage !== "placeholder" && stage !== "remoteUrl");
+      els.lightboxDownload.hidden = !canDownload;
+      if (canDownload) {
+        els.lightboxDownload.href = encodeRelativeAsset(src);
+        const base = src.split("/").pop() || "ai-atlas-image.webp";
+        els.lightboxDownload.setAttribute("download", base);
+      }
+    };
+
     if (item.variant) {
-      applyImageFallback(els.lightboxImage, item.variant, Boolean(item.useCutout), false, (stage) => {
+      applyImageFallback(els.lightboxImage, item.variant, Boolean(item.useCutout), false, (stage, src) => {
         if (isCutout && (stage === "file" || stage === "remoteUrl" || stage === "placeholder")) {
           els.lightboxMedia.classList.remove("is-cutout", "is-checker");
           els.lightboxBgToggle.hidden = true;
         }
+        updateDownloadLink(stage, src);
       });
     } else {
-      applyPathFallback(els.lightboxImage, item.src);
+      const variant = state.cutoutMap.get(item.src) || { file: item.src };
+      applyImageFallback(els.lightboxImage, variant, true, false, updateDownloadLink);
     }
   }
 
@@ -3888,6 +4143,64 @@
       render();
     });
 
+    if (els.memeLayoutSwitch) {
+      for (const button of els.memeLayoutSwitch.children) {
+        button.onclick = () => {
+          const mode = button.dataset.memelayout;
+          if (state.memeLayout === mode) return;
+          setMemeLayout(mode);
+          try { localStorage.setItem(MEME_LAYOUT_KEY, mode); } catch { /* session only */ }
+          if (state.view === "memes") render(false);
+        };
+      }
+    }
+
+    if (els.randomCharBtn) {
+      els.randomCharBtn.addEventListener("click", openRandomCharacter);
+    }
+
+    const stepModalVariant = (delta) => {
+      const len = state.activeVariants.length;
+      if (len <= 1) return;
+      state.activeVariantIndex = (state.activeVariantIndex + delta + len) % len;
+      renderModalVariant();
+      syncUrlState(true);
+    };
+    els.prevVariantBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepModalVariant(-1);
+    });
+    els.nextVariantBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepModalVariant(1);
+    });
+
+    // Touch swipe on modal artwork frame switches variants cleanly.
+    let modalSwipeX = 0;
+    let modalSwipeY = 0;
+    let modalSwipeActive = false;
+    els.artworkFrame.addEventListener("touchstart", (e) => {
+      if (!e.touches || e.touches.length !== 1 || state.activeVariants.length <= 1) {
+        modalSwipeActive = false;
+        return;
+      }
+      modalSwipeX = e.touches[0].clientX;
+      modalSwipeY = e.touches[0].clientY;
+      modalSwipeActive = true;
+    }, { passive: true });
+    els.artworkFrame.addEventListener("touchend", (e) => {
+      if (!modalSwipeActive || !e.changedTouches || e.changedTouches.length !== 1) {
+        modalSwipeActive = false;
+        return;
+      }
+      modalSwipeActive = false;
+      const dx = e.changedTouches[0].clientX - modalSwipeX;
+      const dy = e.changedTouches[0].clientY - modalSwipeY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        stepModalVariant(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
     const clear = () => {
       resetFilters();
       render();
@@ -3960,6 +4273,30 @@
     });
     els.videoModalPrev?.addEventListener("click", () => stepVideoModal(-1));
     els.videoModalNext?.addEventListener("click", () => stepVideoModal(1));
+    els.shareVideoBtn?.addEventListener("click", async () => {
+      const item = state.videoList[state.videoIndex];
+      if (!item) return;
+      const shareUrlObj = new URL(location.pathname, location.href);
+      const params = new URLSearchParams({ tab: "videos", video: item.id });
+      shareUrlObj.hash = params.toString();
+      const offline = location.protocol === "file:";
+      const copied = await copyTextToClipboard(offline ? "index.html" + shareUrlObj.hash : shareUrlObj.href);
+      if (copied) {
+        els.shareVideoBtn.textContent = "已复制链接";
+        els.shareVideoBtn.classList.add("is-copied");
+        showToast(offline ? "已复制相对视频链接" : `已复制视频《${item.title}》的分享链接`);
+        if (videoShareTimer) clearTimeout(videoShareTimer);
+        videoShareTimer = setTimeout(() => {
+          if (els.shareVideoBtn) {
+            els.shareVideoBtn.textContent = "复制分享链接";
+            els.shareVideoBtn.classList.remove("is-copied");
+          }
+          videoShareTimer = null;
+        }, 1800);
+      } else {
+        showToast("复制失败，请重试");
+      }
+    });
 
     els.copyContributeTemplateBtn?.addEventListener("click", async () => {
       const copied = await copyTextToClipboard(CONTRIBUTE_TEMPLATE);
@@ -4058,6 +4395,11 @@
         else if (els.videoModal && !els.videoModal.hidden) closeVideoModal();
         else if (els.contributeModal && !els.contributeModal.hidden) closeContributeModal();
         else if (!els.detailModal.hidden) closeModal();
+      } else if ((e.key === "z" || e.key === "Z") && !els.lightbox.hidden && !els.lightboxZoom.hidden) {
+        if (!e.target.matches("input, textarea, select")) {
+          e.preventDefault();
+          setReaderZoom(!els.lightboxMedia.classList.contains("is-zoomed"));
+        }
       } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
