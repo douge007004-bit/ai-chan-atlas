@@ -143,3 +143,18 @@ test("concurrent uploads have independent ingestion results", async t => {
     assert.deepEqual(JSON.parse(body).ingest.summary.files, [names[i]]);
   });
 });
+
+test("modules path exposure and admin API localhost/read-only enforcement", async t => {
+  const { request, root, write } = await fixture(t, true);
+  await fs.mkdir(path.join(root, "modules"), { recursive: true });
+  await write("modules/taxonomy.js", "window.AtlasTaxonomy = {};");
+  const modRes = await request("/modules/taxonomy.js");
+  assert.equal(modRes.status, 200);
+  const overviewRes = await request("/api/admin/overview");
+  assert.equal(overviewRes.status, 200);
+  assert.equal(JSON.parse(overviewRes.body).ok, true);
+  const blockedWrite = await request("/api/admin/save-character", {}, "POST", { id: "a", name: "x" });
+  assert.equal(blockedWrite.status, 403);
+  const blockedHost = await request("/api/admin/overview", { Host: "evil.example" });
+  assert.equal(blockedHost.status, 403);
+});

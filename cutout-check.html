@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>去背质检与点修 · AI 娘图谱</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="cutout-check.css?v=004f90f667458e55">
-  <script defer src="data/characters.js?v=8f3fe701d9598d30"></script>
-  <script defer src="cutout-check.js?v=5d9dcb88f3913440"></script>
+  <link rel="stylesheet" href="cutout-check.css?v=542202507830f8a1">
+  <script defer src="data/characters.js?v=456a29d9c35d6660"></script>
+  <script defer src="modules/taxonomy.js?v=57ffbff504522bd6"></script>
+  <script defer src="modules/admin-workbench.js?v=f277ea35b7702f36"></script>
+  <script defer src="cutout-check.js?v=17f3e49ab9a87595"></script>
 </head>
 <body class="bg-black">
   <header class="bar">
@@ -28,6 +30,7 @@
           <span>收件箱 / 待认领</span>
           <span class="badge-count" id="inboxBadge" hidden>0</span>
         </button>
+        <button type="button" class="action-btn" id="adminToggleBtn" aria-controls="adminPanel" aria-expanded="false" disabled>数据管理工作台</button>
         <button type="button" class="action-btn" id="manualSyncBtn" title="同步 assets/cutouts-manual/ 中的精修图" disabled>同步精修图</button>
       </div>
     </div>
@@ -55,6 +58,21 @@
   </header>
 
   <main>
+    <section id="adminPanel" class="inbox-panel admin-panel" hidden>
+      <div class="inbox-panel-head">
+        <div>
+          <h2>本地数据管理工作台</h2>
+          <p class="inbox-panel-meta">仅限本机 127.0.0.1 使用 · 所有修改均先预览差异并自动创建快照备份，人工确认结果永久锁定不被同步覆盖</p>
+        </div>
+        <div class="controls">
+          <button type="button" class="action-btn" id="adminRefreshBtn">刷新数据</button>
+          <button type="button" class="action-btn" id="adminCloseBtn">收起工作台</button>
+        </div>
+      </div>
+      <div class="seg admin-tabs" id="adminTabs" role="tablist" aria-label="数据管理分区"></div>
+      <div id="adminBody" class="admin-body"></div>
+    </section>
+
     <section id="inboxPanel" class="inbox-panel" hidden>
       <div class="inbox-panel-head">
         <div>

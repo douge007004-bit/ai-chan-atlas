@@ -208,6 +208,7 @@ function updateServiceUI() {
   }
   manualSyncBtn.disabled = !canWrite || isBusy;
   inboxToggleBtn.disabled = !serverOnline && inboxPanel.hidden;
+  if (adminWorkbench) adminWorkbench.updateAvailability();
   inboxRefreshBtn.disabled = !serverOnline || inboxUploading;
   inboxDropZone.setAttribute("aria-disabled", String(!canWrite || inboxUploading));
   inboxFileInput.disabled = !canWrite || inboxUploading;
@@ -1435,6 +1436,15 @@ clearDupBtn.addEventListener("click", async () => {
     clearDupBtn.disabled = false;
   }
 });
+
+const adminWorkbench = window.AtlasAdminWorkbench
+  ? window.AtlasAdminWorkbench.createAdminWorkbench({
+      isOnline: () => serverOnline,
+      isReadOnly: () => serverReadOnly,
+      showToast,
+      openInbox: () => toggleInbox(true)
+    })
+  : null;
 
 async function startWorkbench() {
   (await window.atlasMediaReady)?.(window.ATLAS_DATA, QA_DATA);

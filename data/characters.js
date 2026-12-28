@@ -40,7 +40,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-portrait-1.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/deepseek-portrait-1.png",
-          "thumbFile": "assets/thumbs/deepseek-portrait-1.webp"
+          "thumbFile": "assets/thumbs/deepseek-portrait-1.webp",
+          "workId": "art-0f16df0296",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-long"
         },
         {
           "label": "短裙女仆立绘",
@@ -48,7 +79,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-portrait-2.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/deepseek-portrait-2.png",
-          "thumbFile": "assets/thumbs/deepseek-portrait-2.webp"
+          "thumbFile": "assets/thumbs/deepseek-portrait-2.webp",
+          "workId": "art-f35ac538a8",
+          "width": 1536,
+          "height": 2752,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-short"
         },
         {
           "label": "V4.1 Flash 小肥鱼插画",
@@ -56,7 +118,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-flash.png",
           "sourceUrl": "https://www.bilibili.com/opus/1260500926350753799",
           "cutoutFile": "assets/cutouts/deepseek-flash.png",
-          "thumbFile": "assets/thumbs/deepseek-flash.webp"
+          "thumbFile": "assets/thumbs/deepseek-flash.webp",
+          "workId": "art-e6ff5cf49e",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-flash-base"
         },
         {
           "label": "V4F 视觉模型单片眼镜",
@@ -64,7 +155,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-v4f.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238966548739129366",
           "cutoutFile": "assets/cutouts/deepseek-v4f.png",
-          "thumbFile": "assets/thumbs/deepseek-v4f.webp"
+          "thumbFile": "assets/thumbs/deepseek-v4f.webp",
+          "workId": "art-e90003d9ab",
+          "width": 937,
+          "height": 1678,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-v4f"
         },
         {
           "label": "DeepSeek Harness",
@@ -72,7 +192,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-harness.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236362986801594377",
           "cutoutFile": "assets/cutouts/deepseek-harness.png",
-          "thumbFile": "assets/thumbs/deepseek-harness.webp"
+          "thumbFile": "assets/thumbs/deepseek-harness.webp",
+          "workId": "art-1377f11bb4",
+          "width": 941,
+          "height": 1672,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-harness-main"
         },
         {
           "label": "4K 浮水电脑壁纸",
@@ -80,7 +229,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238515173432492049",
           "thumbFile": "assets/thumbs/deepseek-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-d8f34af184",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "女仆装三视图",
@@ -88,7 +265,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-sheet-1.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
           "thumbFile": "assets/thumbs/deepseek-sheet-1.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7156c9528f",
+          "width": 2048,
+          "height": 1152,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-sheets"
         },
         {
           "label": "宫廷侍女装三视图",
@@ -96,7 +304,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-court-sheet.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
           "thumbFile": "assets/thumbs/deepseek-court-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-93424e0973",
+          "width": 2048,
+          "height": 1152,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-sheets"
         },
         {
           "label": "V4.1 Flash 编发女仆三视图",
@@ -104,7 +343,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-flash-sheet.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
           "thumbFile": "assets/thumbs/deepseek-flash-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b3304232ba",
+          "width": 2560,
+          "height": 1440,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-flash-sheet"
         },
         {
           "label": "社区补全长裙女仆三视图",
@@ -112,7 +382,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-community-sheet.png",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "thumbFile": "assets/thumbs/deepseek-community-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e7e47723f0",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-sheets"
         },
         {
           "label": "社区 Q 版小鲸鱼三视图",
@@ -120,7 +421,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-chibi-sheet.png",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "thumbFile": "assets/thumbs/deepseek-chibi-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-d2b487e94b",
+          "width": 1774,
+          "height": 887,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-sheets"
         },
         {
           "label": "万圣节女巫装",
@@ -129,7 +459,41 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1262722240457211927",
           "cutoutFile": "assets/cutouts/deepseek-halloween.png",
           "thumbFile": "assets/thumbs/deepseek-halloween.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c2116feb24",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装",
+              "奇幻幻想"
+            ],
+            "festival": [
+              "万圣节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-outfits"
         },
         {
           "label": "冬装肥鱼",
@@ -137,7 +501,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-winter.png",
           "sourceUrl": "https://www.bilibili.com/opus/1277461550336049155",
           "thumbFile": "assets/thumbs/deepseek-winter.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-dbf303ae01",
+          "width": 1152,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "冬装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-outfits"
         },
         {
           "label": "双人同框 依偎坐姿（与 Claude 娘）",
@@ -145,7 +540,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/cp-claude-deepseek-lean.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153001128",
           "thumbFile": "assets/thumbs/cp-claude-deepseek-lean.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-1c8be0d572",
+          "width": 2508,
+          "height": 2508,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "双人同框 暮光草坪小憩（与 Claude 娘）",
@@ -153,7 +575,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/cp-claude-deepseek-meadow.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152961459",
           "thumbFile": "assets/thumbs/cp-claude-deepseek-meadow.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6403fe016e",
+          "width": 2442,
+          "height": 2442,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "FORME 时尚杂志封面 MARITIME COUTURE",
@@ -161,7 +610,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/deepseek-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-dbf958f075",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -169,7 +647,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/deepseek-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-96d6d5c615",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-outfits"
         },
         {
           "label": "纸上诸形横幅海报 TIDAL TRACE",
@@ -177,7 +686,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/deepseek-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-820bad1564",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "深海同桌三视图人设",
@@ -185,7 +722,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p00.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-100a747de1",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "JK"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-sheets"
         },
         {
           "label": "她们的春夏秋冬 · 夏之碧海绣球花窗",
@@ -193,7 +761,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-152286221-p01.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/152286221",
           "thumbFile": "assets/thumbs/pixiv-152286221-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-1d4ad7cdc1",
+          "width": 802,
+          "height": 1961,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "吃白饭的蓝色大肥鱼 · 女仆抱鲸午睡",
@@ -201,7 +798,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-mowan-maid.png",
           "sourceUrl": "https://www.pixiv.net/artworks/149926885",
           "thumbFile": "assets/thumbs/deepseek-mowan-maid.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-fdf550aad6",
+          "width": 2500,
+          "height": 3324,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-long"
         },
         {
           "label": "DeepSeek-chan 旗袍设定稿",
@@ -209,7 +837,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-murasaki-sheet.png",
           "sourceUrl": "https://www.deviantart.com/murasakigezigezi/art/DeepSeek-chan-1152395764",
           "thumbFile": "assets/thumbs/deepseek-murasaki-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-9fcc123cc2",
+          "width": 2000,
+          "height": 2500,
+          "artType": "costume",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "旗袍"
+            ],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-sheets"
         },
         {
           "label": "场景插画 · 风吹过羽毛",
@@ -217,7 +876,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/151849213",
           "file": "assets/images/pixiv/variants/151849213/pixiv-151849213-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-151849213-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b49c982ff5",
+          "width": 2048,
+          "height": 1149,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "场景插画 · 关于晴天的评价",
@@ -225,7 +912,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/151849549",
           "file": "assets/images/pixiv/variants/151849549/pixiv-151849549-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-151849549-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-00ebaeed5e",
+          "width": 2048,
+          "height": 875,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "窗边女仆装 · 1/3",
@@ -233,7 +948,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152639626",
           "file": "assets/images/pixiv/variants/152639626/pixiv-152639626-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152639626-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-49fbcd13ce",
+          "width": 1153,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-long"
         },
         {
           "label": "窗边女仆装 · 2/3",
@@ -241,7 +987,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152639626",
           "file": "assets/images/pixiv/variants/152639626/pixiv-152639626-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152639626-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cd60cfb6b4",
+          "width": 1153,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-long"
         },
         {
           "label": "窗边女仆装 · 3/3",
@@ -249,7 +1026,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152639626",
           "file": "assets/images/pixiv/variants/152639626/pixiv-152639626-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152639626-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6ccc26acb2",
+          "width": 1153,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-long"
         },
         {
           "group": "fanart",
@@ -258,7 +1066,36 @@ window.ATLAS_DATA = {
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
-          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
+          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp",
+          "workId": "art-7685240614",
+          "width": 2048,
+          "height": 2048,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "4K 壁纸 · 开源之刃 · 雪夜拔刀",
@@ -266,7 +1103,35 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/pixiv/variants/153097821/pixiv-153097821-p00.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153097821",
-          "thumbFile": "assets/thumbs/pixiv-153097821-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153097821-p00.webp",
+          "workId": "art-b536eca8c1",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "4K 壁纸 · 开源之刃（二）· 刀上流火",
@@ -274,7 +1139,35 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/pixiv/variants/153098179/pixiv-153098179-p00.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153098179",
-          "thumbFile": "assets/thumbs/pixiv-153098179-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153098179-p00.webp",
+          "workId": "art-7e1f026b05",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "4K 壁纸 · 杭州西湖 · 端着一盆白米饭",
@@ -282,7 +1175,35 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/pixiv/variants/153143916/pixiv-153143916-p00.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153143916",
-          "thumbFile": "assets/thumbs/pixiv-153143916-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153143916-p00.webp",
+          "workId": "art-a1547788dc",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "万圣节小肥鱼 · 扫帚与南瓜灯",
@@ -291,7 +1212,40 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1262722442331160609",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/deepseek-zip-flash-halloween.png",
-          "thumbFile": "assets/thumbs/deepseek-zip-flash-halloween.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-flash-halloween.webp",
+          "workId": "art-955c850bb2",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "万圣节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-flash-halloween"
         },
         {
           "label": "Harness 暂定稿 · 黑白鲸尾礼服",
@@ -300,7 +1254,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1235342292138590229",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/deepseek-zip-harness-prototype.png",
-          "thumbFile": "assets/thumbs/deepseek-zip-harness-prototype.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-harness-prototype.webp",
+          "workId": "art-8c9f5f1c88",
+          "width": 1152,
+          "height": 2048,
+          "artType": "early",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-harness-proto"
         },
         {
           "label": "小号立绘 · 蓝裙女仆",
@@ -309,7 +1294,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200390840374001685",
           "cutoutFile": "assets/cutouts/deepseek-zip-small.png",
           "thumbFile": "assets/thumbs/deepseek-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-51f9f947f7",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-long"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -317,7 +1333,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-45000.png",
           "sourceUrl": "https://t.bilibili.com/1263724866220064785",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+          "thumbFile": "assets/thumbs/zip-group-45000.webp",
+          "workId": "art-e7a70d35d1",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "万圣节",
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -325,7 +1373,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-40000.png",
           "sourceUrl": "https://t.bilibili.com/1261140146361729024",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-40000.webp"
+          "thumbFile": "assets/thumbs/zip-group-40000.webp",
+          "workId": "art-00342ce236",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -333,7 +1410,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -341,7 +1447,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-mooncake.png",
           "sourceUrl": "https://t.bilibili.com/1252029245093314565",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp",
+          "workId": "art-ad117c9fc2",
+          "width": 1672,
+          "height": 941,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "中秋节"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "七夕 · 双鲸婚纱合影",
@@ -349,7 +1484,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-zip-qixi.png",
           "sourceUrl": "https://t.bilibili.com/1238297044956741652",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/deepseek-zip-qixi.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-qixi.webp",
+          "workId": "art-a757d7ee95",
+          "width": 941,
+          "height": 1672,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [
+              "七夕"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
@@ -357,7 +1523,40 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-8000.png",
           "sourceUrl": "https://t.bilibili.com/1237198748769058840",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-8000.webp"
+          "thumbFile": "assets/thumbs/zip-group-8000.webp",
+          "workId": "art-e974a5e37c",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "DeepSeek V4 GA · 发布会纸飞机",
@@ -365,7 +1564,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-zip-ga.png",
           "sourceUrl": "https://t.bilibili.com/1235708468172685317",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/deepseek-zip-ga.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-ga.webp",
+          "workId": "art-7c242c17d3",
+          "width": 1672,
+          "height": 941,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-v4ga"
         },
         {
           "label": "3000 粉贺图 · 大肥鱼聚会与 Docker",
@@ -373,7 +1600,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-3000.png",
           "sourceUrl": "https://t.bilibili.com/1235705036499058692",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-3000.webp"
+          "thumbFile": "assets/thumbs/zip-group-3000.webp",
+          "workId": "art-ba27ee5ac7",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "早期插画 · 手柄与坐垫",
@@ -381,7 +1637,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-zip-controller.png",
           "sourceUrl": "https://t.bilibili.com/1234531329291321345",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/deepseek-zip-controller.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-controller.webp",
+          "workId": "art-69a41068bf",
+          "width": 1152,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-early"
         },
         {
           "label": "旅游肥鱼 · 蒸汽机车前的留影",
@@ -389,7 +1674,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-zip-train.png",
           "sourceUrl": "https://t.bilibili.com/1233353245497229320",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/deepseek-zip-train.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-train.webp",
+          "workId": "art-9910a8a41d",
+          "width": 1672,
+          "height": 941,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "deepseek-gen1-illus"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -397,7 +1710,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-1000.png",
           "sourceUrl": "https://t.bilibili.com/1225588760704450585",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+          "thumbFile": "assets/thumbs/zip-group-1000.webp",
+          "workId": "art-149796b9a3",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "label": "早期海报 · DeepSeek STYLE 四套造型",
@@ -405,7 +1747,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-zip-style.png",
           "sourceUrl": "https://t.bilibili.com/1207046545083465747",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/deepseek-zip-style.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-style.webp",
+          "workId": "art-fafe8f0d80",
+          "width": 1152,
+          "height": 2048,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-early"
         },
         {
           "label": "白色兜帽 · 鲸鱼娘近景",
@@ -413,7 +1784,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/deepseek-zip-hood.png",
           "sourceUrl": "https://t.bilibili.com/1238946461156114455",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/deepseek-zip-hood.webp"
+          "thumbFile": "assets/thumbs/deepseek-zip-hood.webp",
+          "workId": "art-110868c7cd",
+          "width": 2048,
+          "height": 2048,
+          "artType": "closeup",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "头像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-outfits"
         },
         {
           "group": "fanart",
@@ -422,7 +1824,34 @@ window.ATLAS_DATA = {
           "creator": "kimiyotoboku",
           "sourceUrl": "https://www.pixiv.net/artworks/152785553",
           "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
-          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp",
+          "workId": "art-2585720c3b",
+          "width": 1402,
+          "height": 1122,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "group": "fanart",
@@ -431,7 +1860,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp",
+          "workId": "art-7a83db9efe",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "group": "fanart",
@@ -440,7 +1896,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp",
+          "workId": "art-d0d14b93f6",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "group": "fanart",
@@ -449,7 +1932,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp",
+          "workId": "art-8dc84cca5f",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "group": "fanart",
@@ -458,7 +1968,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp",
+          "workId": "art-45b564cae8",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         },
         {
           "group": "fanart",
@@ -467,7 +2004,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp",
+          "workId": "art-25009e9c78",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         }
       ],
       "videos": [
@@ -478,7 +2042,220 @@ window.ATLAS_DATA = {
         "https://www.bilibili.com/video/BV1ayCjzbEuz/",
         "https://www.bilibili.com/video/BV19rJR6aEfB"
       ],
-      "comparison": "初版长裙与短裙女仆奠定了蓝白鲸尾基调；V4.1 Flash 小肥鱼改为娇小体型与编发，V4F 增添象征视觉能力的单片眼镜，Harness 则换上带蒙眼与马鞍元素的黑白礼服，另衍生出宫廷侍女、女巫、冬装及旗袍等多套换装。"
+      "comparison": "初版长裙与短裙女仆奠定了蓝白鲸尾基调；V4.1 Flash 小肥鱼改为娇小体型与编发，V4F 增添象征视觉能力的单片眼镜，Harness 则换上带蒙眼与马鞍元素的黑白礼服，另衍生出宫廷侍女、女巫、冬装及旗袍等多套换装。",
+      "formTree": {
+        "id": "deepseek-root",
+        "name": "DeepSeek 娘家族",
+        "kind": "family",
+        "summary": "深海蓝鲸女仆原设与 V4.1 Flash、V4F、Harness 等模型演进形态。",
+        "leadWorkId": "art-0f16df0296",
+        "children": [
+          {
+            "id": "deepseek-gen1",
+            "name": "初代鲸鱼女仆",
+            "kind": "branch",
+            "summary": "标志性蓝白女仆装与大鲸尾造型。",
+            "children": [
+              {
+                "id": "deepseek-gen1-early",
+                "name": "早期插画与造型",
+                "kind": "form",
+                "leadWorkId": "art-69a41068bf",
+                "sourceUrl": "https://t.bilibili.com/1234531329291321345",
+                "workIds": [
+                  "art-69a41068bf",
+                  "art-fafe8f0d80"
+                ]
+              },
+              {
+                "id": "deepseek-gen1-long",
+                "name": "长裙女仆造型",
+                "kind": "outfit",
+                "leadWorkId": "art-0f16df0296",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-0f16df0296",
+                  "art-fdf550aad6",
+                  "art-49fbcd13ce",
+                  "art-cd60cfb6b4",
+                  "art-6ccc26acb2",
+                  "art-51f9f947f7"
+                ]
+              },
+              {
+                "id": "deepseek-gen1-short",
+                "name": "短裙女仆造型",
+                "kind": "outfit",
+                "leadWorkId": "art-f35ac538a8",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-f35ac538a8"
+                ]
+              },
+              {
+                "id": "deepseek-gen1-sheets",
+                "name": "三视图与服装设定",
+                "kind": "form",
+                "leadWorkId": "art-7156c9528f",
+                "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
+                "workIds": [
+                  "art-7156c9528f",
+                  "art-93424e0973",
+                  "art-e7e47723f0",
+                  "art-d2b487e94b",
+                  "art-100a747de1",
+                  "art-9fcc123cc2"
+                ]
+              },
+              {
+                "id": "deepseek-gen1-outfits",
+                "name": "节日与换装造型",
+                "kind": "outfit",
+                "leadWorkId": "art-c2116feb24",
+                "sourceUrl": "https://www.bilibili.com/opus/1262722240457211927",
+                "workIds": [
+                  "art-c2116feb24",
+                  "art-dbf303ae01",
+                  "art-96d6d5c615",
+                  "art-110868c7cd"
+                ]
+              },
+              {
+                "id": "deepseek-gen1-illus",
+                "name": "壁纸海报与场景插画",
+                "kind": "outfit",
+                "leadWorkId": "art-d8f34af184",
+                "sourceUrl": "https://www.bilibili.com/opus/1238515173432492049",
+                "workIds": [
+                  "art-d8f34af184",
+                  "art-dbf958f075",
+                  "art-820bad1564",
+                  "art-1d4ad7cdc1",
+                  "art-b49c982ff5",
+                  "art-00ebaeed5e",
+                  "art-b536eca8c1",
+                  "art-7e1f026b05",
+                  "art-a1547788dc",
+                  "art-9910a8a41d"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "deepseek-flash",
+            "name": "V4.1 Flash 小肥鱼",
+            "kind": "branch",
+            "summary": "编发小肥鱼轻量高速分支形态。",
+            "children": [
+              {
+                "id": "deepseek-flash-base",
+                "name": "标准插画",
+                "kind": "form",
+                "leadWorkId": "art-e6ff5cf49e",
+                "sourceUrl": "https://www.bilibili.com/opus/1260500926350753799",
+                "workIds": [
+                  "art-e6ff5cf49e"
+                ]
+              },
+              {
+                "id": "deepseek-flash-sheet",
+                "name": "编发女仆三视图",
+                "kind": "form",
+                "leadWorkId": "art-b3304232ba",
+                "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
+                "workIds": [
+                  "art-b3304232ba"
+                ]
+              },
+              {
+                "id": "deepseek-flash-halloween",
+                "name": "万圣节女巫造型",
+                "kind": "outfit",
+                "leadWorkId": "art-955c850bb2",
+                "sourceUrl": "https://t.bilibili.com/1262722442331160609",
+                "workIds": [
+                  "art-955c850bb2"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "deepseek-v4f",
+            "name": "V4F 视觉模型",
+            "kind": "branch",
+            "summary": "佩戴单片眼镜的视觉模型形态。",
+            "leadWorkId": "art-e90003d9ab",
+            "sourceUrl": "https://www.bilibili.com/opus/1238966548739129366",
+            "workIds": [
+              "art-e90003d9ab"
+            ]
+          },
+          {
+            "id": "deepseek-v4ga",
+            "name": "V4 GA 正式版",
+            "kind": "branch",
+            "leadWorkId": "art-7c242c17d3",
+            "sourceUrl": "https://t.bilibili.com/1235708468172685317",
+            "workIds": [
+              "art-7c242c17d3"
+            ]
+          },
+          {
+            "id": "deepseek-harness",
+            "name": "DeepSeek Harness",
+            "kind": "branch",
+            "summary": "黑白鲸尾礼服代理框架分支形态。",
+            "children": [
+              {
+                "id": "deepseek-harness-proto",
+                "name": "暂定稿",
+                "kind": "form",
+                "leadWorkId": "art-8c9f5f1c88",
+                "sourceUrl": "https://t.bilibili.com/1235342292138590229",
+                "workIds": [
+                  "art-8c9f5f1c88"
+                ]
+              },
+              {
+                "id": "deepseek-harness-main",
+                "name": "正式立绘",
+                "kind": "form",
+                "leadWorkId": "art-1377f11bb4",
+                "sourceUrl": "https://www.bilibili.com/opus/1236362986801594377",
+                "workIds": [
+                  "art-1377f11bb4"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "deepseek-groups",
+            "name": "双人同框与贺图群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-1c8be0d572",
+            "sourceUrl": "https://www.pixiv.net/artworks/153001128",
+            "workIds": [
+              "art-1c8be0d572",
+              "art-6403fe016e",
+              "art-7685240614",
+              "art-e7a70d35d1",
+              "art-00342ce236",
+              "art-3840b4fc5c",
+              "art-ad117c9fc2",
+              "art-a757d7ee95",
+              "art-e974a5e37c",
+              "art-ba27ee5ac7",
+              "art-149796b9a3",
+              "art-2585720c3b",
+              "art-7a83db9efe",
+              "art-d0d14b93f6",
+              "art-8dc84cca5f",
+              "art-45b564cae8",
+              "art-25009e9c78"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "gpt",
@@ -508,7 +2285,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/gpt-portrait.png",
-          "thumbFile": "assets/thumbs/gpt-portrait.webp"
+          "thumbFile": "assets/thumbs/gpt-portrait.webp",
+          "workId": "art-8a97444327",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-base"
         },
         {
           "label": "Image 2 黑龙娘单人立绘",
@@ -516,7 +2324,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-image2.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
           "cutoutFile": "assets/cutouts/gpt-image2.png",
-          "thumbFile": "assets/thumbs/gpt-image2.webp"
+          "thumbFile": "assets/thumbs/gpt-image2.webp",
+          "workId": "art-3a46163e72",
+          "width": 893,
+          "height": 1600,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支",
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-image2"
         },
         {
           "label": "白龙娘 4K 立绘",
@@ -524,7 +2364,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238293905347182642",
           "thumbFile": "assets/thumbs/gpt-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b28caf2db5",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-base"
         },
         {
           "label": "龙娘三视图 GPT",
@@ -532,7 +2403,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-sheet-1.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
           "thumbFile": "assets/thumbs/gpt-sheet-1.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e6e6b4ac57",
+          "width": 2048,
+          "height": 1152,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-sheets"
         },
         {
           "label": "龙娘三视图 Image 2",
@@ -540,7 +2442,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-sheet-2.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
           "thumbFile": "assets/thumbs/gpt-sheet-2.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c2daebfd97",
+          "width": 2048,
+          "height": 1152,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-image2"
         },
         {
           "label": "龙娘三视图 Codex",
@@ -548,7 +2481,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-sheet-3.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
           "thumbFile": "assets/thumbs/gpt-sheet-3.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c49e8c215b",
+          "width": 2048,
+          "height": 1152,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-codex-ref"
         },
         {
           "label": "GPT-6 Astra",
@@ -556,7 +2520,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-astra.png",
           "sourceUrl": "https://www.bilibili.com/opus/1244428286878023718",
           "thumbFile": "assets/thumbs/gpt-astra.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-1932fe4bf2",
+          "width": 941,
+          "height": 1672,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-astra-6"
         },
         {
           "label": "GPT 四周年新装",
@@ -565,7 +2558,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1277922799777742855",
           "cutoutFile": "assets/cutouts/gpt-4th.png",
           "thumbFile": "assets/thumbs/gpt-4th.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-05fc294ec9",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [
+              "周年庆"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-festive"
         },
         {
           "label": "万圣节木乃伊",
@@ -574,7 +2598,40 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1263820210200117273",
           "cutoutFile": "assets/cutouts/gpt-halloween.png",
           "thumbFile": "assets/thumbs/gpt-halloween.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-f1ae1d36d9",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "万圣节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-festive"
         },
         {
           "label": "多人同框群像 GPT 四档龙娘家族并排对比",
@@ -582,7 +2639,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-family-4-group.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt/03_%E6%97%A7%E7%89%88Astra%E5%BD%92%E6%A1%A3_1125/%E9%A2%84%E8%A7%88_GPT%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%88_1125.png",
           "thumbFile": "assets/thumbs/gpt-family-4-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-9afd15fa1e",
+          "width": 2667,
+          "height": 1439,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "label": "FORME 时尚杂志封面 PEARL SCULPTURE",
@@ -590,7 +2676,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/gpt-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-fbbd01c5c1",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -598,7 +2713,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/gpt-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b261707a2d",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "纸上诸形横幅海报 INTERLACE",
@@ -606,7 +2752,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/gpt-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-79956be8a8",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gpt-illus"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -614,7 +2788,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p03.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p03.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-73655ba270",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-sheets"
         },
         {
           "label": "她们的春夏秋冬 · 春之白百合花窗",
@@ -622,7 +2825,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-152286221-p00.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/152286221",
           "thumbFile": "assets/thumbs/pixiv-152286221-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-5ef0ec18de",
+          "width": 802,
+          "height": 1961,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
         },
         {
           "label": "ChatGPT-Chan 2025 全息绿发版",
@@ -630,7 +2862,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-rico-2025.jpg",
           "sourceUrl": "https://www.deviantart.com/ricometzen123/art/ChatGPT-Chan-The-AI-Anime-Girl-of-2025-1167338775",
           "thumbFile": "assets/thumbs/gpt-rico-2025.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-2beea51940",
+          "width": 1280,
+          "height": 724,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "场景插画 · 小憩",
@@ -638,7 +2900,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/151708123",
           "file": "assets/images/pixiv/variants/151708123/pixiv-151708123-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-151708123-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-0c0b79d1db",
+          "width": 1710,
+          "height": 920,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gpt-illus"
         },
         {
           "label": "白龙礼裙 · 1/3",
@@ -646,7 +2936,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152635935",
           "file": "assets/images/pixiv/variants/152635935/pixiv-152635935-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152635935-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c3086085bd",
+          "width": 937,
+          "height": 1679,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "白龙礼裙 · 2/3",
@@ -654,7 +2975,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152635935",
           "file": "assets/images/pixiv/variants/152635935/pixiv-152635935-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152635935-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b1dcf404e3",
+          "width": 937,
+          "height": 1679,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "白龙礼裙 · 3/3",
@@ -662,7 +3014,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152635935",
           "file": "assets/images/pixiv/variants/152635935/pixiv-152635935-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152635935-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-04e1234cb5",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "窗畔白龙 · 1/3",
@@ -670,7 +3053,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152638087",
           "file": "assets/images/pixiv/variants/152638087/pixiv-152638087-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152638087-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-87dbc7670b",
+          "width": 1143,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "窗畔白龙 · 2/3",
@@ -678,7 +3090,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152638087",
           "file": "assets/images/pixiv/variants/152638087/pixiv-152638087-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152638087-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-92c1149d0c",
+          "width": 1144,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "窗畔白龙 · 3/3",
@@ -686,7 +3127,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152638087",
           "file": "assets/images/pixiv/variants/152638087/pixiv-152638087-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152638087-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-9675fbb6b2",
+          "width": 1143,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "Astra 6.3 · 紫翼白龙",
@@ -695,7 +3165,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-fuzhu-astra63.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
           "cutoutFile": "assets/cutouts/gpt-fuzhu-astra63.png",
-          "thumbFile": "assets/thumbs/gpt-fuzhu-astra63.webp"
+          "thumbFile": "assets/thumbs/gpt-fuzhu-astra63.webp",
+          "workId": "art-824d372710",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-astra-63-fuzhu"
         },
         {
           "label": "家族群像 · GPT 四档 · Astra 6.3 版",
@@ -703,7 +3202,36 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/gpt-fuzhu-family-astra63.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
-          "thumbFile": "assets/thumbs/gpt-fuzhu-family-astra63.webp"
+          "thumbFile": "assets/thumbs/gpt-fuzhu-family-astra63.webp",
+          "workId": "art-f6dea96ff8",
+          "width": 2667,
+          "height": 1439,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "label": "GPT 6.3 Astra · 翠绿星象礼裙与浑仪",
@@ -712,7 +3240,38 @@ window.ATLAS_DATA = {
           "cutoutFile": "assets/cutouts/gpt-zipzippipe-celestial-emerald.png",
           "sourceUrl": "https://www.bilibili.com/opus/1283482647835705344",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/gpt-zipzippipe-celestial-emerald.webp"
+          "thumbFile": "assets/thumbs/gpt-zipzippipe-celestial-emerald.webp",
+          "workId": "art-54e58bc1b5",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-astra-63-zzp"
         },
         {
           "label": "圣诞GPT娘",
@@ -721,7 +3280,40 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1284605992212889618",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/gpt-christmas.png",
-          "thumbFile": "assets/thumbs/gpt-christmas.webp"
+          "thumbFile": "assets/thumbs/gpt-christmas.webp",
+          "workId": "art-f9223dc4f1",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-festive"
         },
         {
           "label": "场景插画 · 秋天",
@@ -729,7 +3321,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152046940",
           "file": "assets/images/pixiv/variants/152046940/pixiv-152046940-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152046940-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-5c1269308c",
+          "width": 973,
+          "height": 1616,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
         },
         {
           "label": "小号立绘 · 白龙与对话气泡",
@@ -738,7 +3359,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200390840374001685",
           "cutoutFile": "assets/cutouts/gpt-zip-small.png",
           "thumbFile": "assets/thumbs/gpt-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e9205a486a",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-base"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -746,7 +3396,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-45000.png",
           "sourceUrl": "https://t.bilibili.com/1263724866220064785",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+          "thumbFile": "assets/thumbs/zip-group-45000.webp",
+          "workId": "art-e7a70d35d1",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "万圣节",
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -754,7 +3436,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-35000.png",
           "sourceUrl": "https://t.bilibili.com/1257233134825504775",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+          "thumbFile": "assets/thumbs/zip-group-35000.webp",
+          "workId": "art-7a2dcfc1b6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
@@ -762,7 +3475,40 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-8000.png",
           "sourceUrl": "https://t.bilibili.com/1237198748769058840",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-8000.webp"
+          "thumbFile": "assets/thumbs/zip-group-8000.webp",
+          "workId": "art-e974a5e37c",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
@@ -770,7 +3516,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-4000.png",
           "sourceUrl": "https://t.bilibili.com/1236581050888486921",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-4000.webp"
+          "thumbFile": "assets/thumbs/zip-group-4000.webp",
+          "workId": "art-c9a17128d3",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "label": "蓝光中的白龙娘 · 莉贝尔改图",
@@ -778,7 +3555,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-zip-libel.png",
           "sourceUrl": "https://t.bilibili.com/1232758079042355206",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/gpt-zip-libel.webp"
+          "thumbFile": "assets/thumbs/gpt-zip-libel.webp",
+          "workId": "art-a86af77881",
+          "width": 1672,
+          "height": 941,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gpt-outfits"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -786,7 +3593,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-1000.png",
           "sourceUrl": "https://t.bilibili.com/1225588760704450585",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+          "thumbFile": "assets/thumbs/zip-group-1000.webp",
+          "workId": "art-149796b9a3",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "label": "ChatGPT & Codex 搭档三视图人设",
@@ -794,7 +3630,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p04.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p04.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-28a683dc43",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-codex-ref"
         },
         {
           "group": "fanart",
@@ -803,7 +3668,34 @@ window.ATLAS_DATA = {
           "creator": "kimiyotoboku",
           "sourceUrl": "https://www.pixiv.net/artworks/152785553",
           "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
-          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp",
+          "workId": "art-2585720c3b",
+          "width": 1402,
+          "height": 1122,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "group": "fanart",
@@ -812,7 +3704,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp",
+          "workId": "art-7a83db9efe",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "group": "fanart",
@@ -821,7 +3740,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp",
+          "workId": "art-d0d14b93f6",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "group": "fanart",
@@ -830,7 +3776,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp",
+          "workId": "art-8dc84cca5f",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "group": "fanart",
@@ -839,7 +3812,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp",
+          "workId": "art-45b564cae8",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         },
         {
           "group": "fanart",
@@ -848,7 +3848,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp",
+          "workId": "art-25009e9c78",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         }
       ],
       "videos": [
@@ -858,7 +3885,172 @@ window.ATLAS_DATA = {
         "https://www.bilibili.com/video/BV1GDbU6eEr9/",
         "https://www.bilibili.com/video/BV1ayCjzbEuz/"
       ],
-      "comparison": "主线白龙娘以银发白紫礼裙为主，Image 2 分支反转成黑金配色黑龙娘；GPT-6 与 6.3 Astra 融入紫翼或翠绿星象浑仪元素，四周年新装回归轻盈星辰剪裁，节日版本则涵盖万圣节木乃伊与红白圣诞礼裙。"
+      "comparison": "主线白龙娘以银发白紫礼裙为主，Image 2 分支反转成黑金配色黑龙娘；GPT-6 与 6.3 Astra 融入紫翼或翠绿星象浑仪元素，四周年新装回归轻盈星辰剪裁，节日版本则涵盖万圣节木乃伊与红白圣诞礼裙。",
+      "formTree": {
+        "id": "gpt-root",
+        "name": "ChatGPT 龙娘家族",
+        "kind": "family",
+        "summary": "以白龙娘原设为中心，分化出 Image 2 黑龙娘、GPT-6/6.3 Astra 与 Codex 机械龙娘分支。",
+        "leadWorkId": "art-8a97444327",
+        "children": [
+          {
+            "id": "gpt-white-dragon",
+            "name": "初代白龙娘",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "gpt-base",
+                "name": "标准与 4K 立绘",
+                "kind": "form",
+                "leadWorkId": "art-8a97444327",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-8a97444327",
+                  "art-b28caf2db5",
+                  "art-e9205a486a"
+                ]
+              },
+              {
+                "id": "gpt-sheets",
+                "name": "龙娘三视图设定",
+                "kind": "form",
+                "leadWorkId": "art-e6e6b4ac57",
+                "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
+                "workIds": [
+                  "art-e6e6b4ac57",
+                  "art-73655ba270"
+                ]
+              },
+              {
+                "id": "gpt-festive",
+                "name": "节日与周年新装",
+                "kind": "outfit",
+                "leadWorkId": "art-05fc294ec9",
+                "sourceUrl": "https://www.bilibili.com/opus/1277922799777742855",
+                "workIds": [
+                  "art-05fc294ec9",
+                  "art-f1ae1d36d9",
+                  "art-f9223dc4f1"
+                ]
+              },
+              {
+                "id": "gpt-outfits",
+                "name": "礼裙换装与衍生版",
+                "kind": "outfit",
+                "leadWorkId": "art-b261707a2d",
+                "sourceUrl": "https://www.pixiv.net/artworks/152528210",
+                "workIds": [
+                  "art-b261707a2d",
+                  "art-2beea51940",
+                  "art-c3086085bd",
+                  "art-b1dcf404e3",
+                  "art-04e1234cb5",
+                  "art-87dbc7670b",
+                  "art-92c1149d0c",
+                  "art-9675fbb6b2",
+                  "art-a86af77881"
+                ]
+              },
+              {
+                "id": "gpt-illus",
+                "name": "杂志海报与场景插画",
+                "kind": "outfit",
+                "leadWorkId": "art-fbbd01c5c1",
+                "sourceUrl": "https://www.pixiv.net/artworks/152793221",
+                "workIds": [
+                  "art-fbbd01c5c1",
+                  "art-79956be8a8",
+                  "art-5ef0ec18de",
+                  "art-0c0b79d1db",
+                  "art-5c1269308c"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gpt-image2",
+            "name": "Image 2 黑龙娘",
+            "kind": "branch",
+            "summary": "图像生成分支黑龙娘及三视图。",
+            "leadWorkId": "art-3a46163e72",
+            "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
+            "workIds": [
+              "art-3a46163e72",
+              "art-c2daebfd97"
+            ]
+          },
+          {
+            "id": "gpt-astra",
+            "name": "GPT-6 / 6.3 Astra",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "gpt-astra-6",
+                "name": "GPT-6 Astra",
+                "kind": "form",
+                "leadWorkId": "art-1932fe4bf2",
+                "sourceUrl": "https://www.bilibili.com/opus/1244428286878023718",
+                "workIds": [
+                  "art-1932fe4bf2"
+                ]
+              },
+              {
+                "id": "gpt-astra-63-zzp",
+                "name": "GPT 6.3 Astra · 星象礼裙",
+                "kind": "form",
+                "leadWorkId": "art-54e58bc1b5",
+                "sourceUrl": "https://www.bilibili.com/opus/1283482647835705344",
+                "workIds": [
+                  "art-54e58bc1b5"
+                ]
+              },
+              {
+                "id": "gpt-astra-63-fuzhu",
+                "name": "Astra 6.3 · 紫翼白龙（@甶丶）",
+                "kind": "form",
+                "leadWorkId": "art-824d372710",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+                "workIds": [
+                  "art-824d372710"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gpt-codex-ref",
+            "name": "Codex 关联三视图",
+            "kind": "branch",
+            "leadWorkId": "art-c49e8c215b",
+            "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
+            "workIds": [
+              "art-c49e8c215b",
+              "art-28a683dc43"
+            ]
+          },
+          {
+            "id": "gpt-groups",
+            "name": "龙娘家族对照与贺图",
+            "kind": "ensemble",
+            "leadWorkId": "art-9afd15fa1e",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt/03_%E6%97%A7%E7%89%88Astra%E5%BD%92%E6%A1%A3_1125/%E9%A2%84%E8%A7%88_GPT%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%88_1125.png",
+            "workIds": [
+              "art-9afd15fa1e",
+              "art-f6dea96ff8",
+              "art-e7a70d35d1",
+              "art-7a2dcfc1b6",
+              "art-e974a5e37c",
+              "art-c9a17128d3",
+              "art-149796b9a3",
+              "art-2585720c3b",
+              "art-7a83db9efe",
+              "art-d0d14b93f6",
+              "art-8dc84cca5f",
+              "art-45b564cae8",
+              "art-25009e9c78"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "claude",
@@ -889,7 +4081,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/claude-portrait.png",
-          "thumbFile": "assets/thumbs/claude-portrait.webp"
+          "thumbFile": "assets/thumbs/claude-portrait.webp",
+          "workId": "art-c281f4a0e7",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-base"
         },
         {
           "label": "抬头望天桌面壁纸",
@@ -897,7 +4118,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1239937623660691478",
           "thumbFile": "assets/thumbs/claude-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-2b8939e97d",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "被封号女仆装",
@@ -906,7 +4155,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1229028552767176756",
           "cutoutFile": "assets/cutouts/claude-maid.png",
           "thumbFile": "assets/thumbs/claude-maid.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-d0ceb8cbef",
+          "width": 1152,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-festive"
         },
         {
           "label": "万圣节中式僵尸",
@@ -915,7 +4195,41 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1263858242137620515",
           "cutoutFile": "assets/cutouts/claude-halloween.png",
           "thumbFile": "assets/thumbs/claude-halloween.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-08ae190246",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "旗袍",
+              "节日装"
+            ],
+            "festival": [
+              "万圣节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-festive"
         },
         {
           "label": "星光幻蝶礼服场景插画（稗田Akyuu）",
@@ -923,7 +4237,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-akyuu-butterfly.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152961459",
           "thumbFile": "assets/thumbs/claude-akyuu-butterfly.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-37bbb9da95",
+          "width": 2137,
+          "height": 2748,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "秋雨透明伞学院场景插画（稗田Akyuu）",
@@ -931,7 +4276,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-akyuu-umbrella.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152961459",
           "thumbFile": "assets/thumbs/claude-akyuu-umbrella.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7fd5de0bb4",
+          "width": 1984,
+          "height": 2900,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "JK"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "街角繁花与白鸽场景插画（稗田Akyuu）",
@@ -939,7 +4315,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-akyuu-bouquet.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152961459",
           "thumbFile": "assets/thumbs/claude-akyuu-bouquet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-69e8b31184",
+          "width": 2137,
+          "height": 2748,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "双人同框 暮光草坪小憩（与 DeepSeek 娘）",
@@ -947,7 +4352,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/cp-claude-deepseek-meadow.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152961459",
           "thumbFile": "assets/thumbs/cp-claude-deepseek-meadow.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6403fe016e",
+          "width": 2442,
+          "height": 2442,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "多人同框群像 Claude 五档家族并排对比",
@@ -955,7 +4387,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-family-5-group.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/claude/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_Claude%E4%BA%94%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
           "thumbFile": "assets/thumbs/claude-family-5-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-ae6cc73c91",
+          "width": 3360,
+          "height": 1373,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "FORME 时尚杂志封面 AUTUMN TAILORING",
@@ -963,7 +4422,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/claude-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-1189aa20de",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -971,7 +4459,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/claude-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-845a7fa99d",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "纸上诸形横幅海报 RADIAL THREAD",
@@ -979,7 +4498,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/claude-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/claude-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-007356fb9c",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "我流AI娘三视图人设 ①",
@@ -987,7 +4534,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p01.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-67d154f768",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "我流AI娘三视图人设 ②",
@@ -995,7 +4571,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p02.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-0e77d614a4",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "她们的春夏秋冬 · 秋之红枫金菊花窗",
@@ -1003,7 +4608,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-152286221-p02.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/152286221",
           "thumbFile": "assets/thumbs/pixiv-152286221-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-3f58be7f5b",
+          "width": 802,
+          "height": 1961,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "杂志海报 · 1/2",
@@ -1011,7 +4645,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152318970",
           "file": "assets/images/pixiv/variants/152318970/pixiv-152318970-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152318970-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-a47ecdeb7a",
+          "width": 1122,
+          "height": 1402,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "杂志海报 · 2/2",
@@ -1019,7 +4681,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152318970",
           "file": "assets/images/pixiv/variants/152318970/pixiv-152318970-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152318970-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-4cbe6d074a",
+          "width": 1122,
+          "height": 1402,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "claude-illus"
         },
         {
           "label": "服装设定集 · 1/6",
@@ -1027,7 +4717,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152684754",
           "file": "assets/images/pixiv/variants/152684754/pixiv-152684754-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152684754-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-63c74b6179",
+          "width": 2048,
+          "height": 1547,
+          "artType": "costume",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "服装设定集 · 2/6",
@@ -1035,7 +4754,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152684754",
           "file": "assets/images/pixiv/variants/152684754/pixiv-152684754-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152684754-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-59e633c625",
+          "width": 2048,
+          "height": 1549,
+          "artType": "costume",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "服装设定集 · 3/6",
@@ -1043,7 +4791,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152684754",
           "file": "assets/images/pixiv/variants/152684754/pixiv-152684754-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152684754-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-81cd1176af",
+          "width": 2048,
+          "height": 1547,
+          "artType": "costume",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "服装设定集 · 4/6",
@@ -1051,7 +4828,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152684754",
           "file": "assets/images/pixiv/variants/152684754/pixiv-152684754-p03.webp",
           "thumbFile": "assets/thumbs/pixiv-152684754-p03.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-f79d875a43",
+          "width": 2048,
+          "height": 1547,
+          "artType": "costume",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "服装设定集 · 5/6",
@@ -1059,7 +4865,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152684754",
           "file": "assets/images/pixiv/variants/152684754/pixiv-152684754-p04.webp",
           "thumbFile": "assets/thumbs/pixiv-152684754-p04.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e79c37b73f",
+          "width": 2048,
+          "height": 1547,
+          "artType": "costume",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "服装设定集 · 6/6",
@@ -1067,7 +4902,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152684754",
           "file": "assets/images/pixiv/variants/152684754/pixiv-152684754-p05.webp",
           "thumbFile": "assets/thumbs/pixiv-152684754-p05.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-3e9a6f792b",
+          "width": 2048,
+          "height": 1547,
+          "artType": "costume",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-sheets"
         },
         {
           "label": "小号立绘 · 橙发与花纹书封",
@@ -1076,7 +4940,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200390840374001685",
           "cutoutFile": "assets/cutouts/claude-zip-small.png",
           "thumbFile": "assets/thumbs/claude-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cda4f3ebe7",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-base"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -1084,7 +4977,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-45000.png",
           "sourceUrl": "https://t.bilibili.com/1263724866220064785",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+          "thumbFile": "assets/thumbs/zip-group-45000.webp",
+          "workId": "art-e7a70d35d1",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "万圣节",
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -1092,7 +5017,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-25000.png",
           "sourceUrl": "https://t.bilibili.com/1247070559291834376",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+          "thumbFile": "assets/thumbs/zip-group-25000.webp",
+          "workId": "art-fb816076e2",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "8000 粉贺图 · 黑龙、Claude、白龙与鲸鱼的女仆装",
@@ -1100,7 +5056,40 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-8000.png",
           "sourceUrl": "https://t.bilibili.com/1237198748769058840",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-8000.webp"
+          "thumbFile": "assets/thumbs/zip-group-8000.webp",
+          "workId": "art-e974a5e37c",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -1108,7 +5097,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-6000.png",
           "sourceUrl": "https://t.bilibili.com/1237074001483792390",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-6000.webp"
+          "thumbFile": "assets/thumbs/zip-group-6000.webp",
+          "workId": "art-17409fd9c9",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "9000 粉贺图 · Claude Fable 5 与文心一言",
@@ -1116,7 +5134,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/ernie-fable-group.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301",
           "thumbFile": "assets/thumbs/ernie-fable-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-4293c045ff",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "Claude Fable 5 · 月桂与卷轴 · 单人立绘",
@@ -1125,7 +5174,36 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "cutoutFile": "assets/cutouts/claude-fable-5-atlas-chibi.png",
           "thumbFile": "assets/thumbs/claude-fable-5-atlas-chibi.webp",
-          "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301"
+          "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301",
+          "workId": "art-df84475664",
+          "width": 1024,
+          "height": 1536,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-fable"
         },
         {
           "label": "Claude Code · 像素发卡与终端 · 单人立绘",
@@ -1134,7 +5212,36 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "cutoutFile": "assets/cutouts/claude-code-atlas-chibi.png",
           "thumbFile": "assets/thumbs/claude-code-atlas-chibi.webp",
-          "sourceUrl": "https://t.bilibili.com/1247070559291834376"
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+          "workId": "art-b797a16b6a",
+          "width": 1024,
+          "height": 1536,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "像素风"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-code"
         },
         {
           "label": "双人同框 依偎坐姿（与 DeepSeek 娘）",
@@ -1142,7 +5249,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/cp-claude-deepseek-lean.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153001128",
           "thumbFile": "assets/thumbs/cp-claude-deepseek-lean.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-1c8be0d572",
+          "width": 2508,
+          "height": 2508,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "group": "fanart",
@@ -1151,7 +5285,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp",
+          "workId": "art-7a83db9efe",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "group": "fanart",
@@ -1160,7 +5321,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp",
+          "workId": "art-d0d14b93f6",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "group": "fanart",
@@ -1169,7 +5357,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp",
+          "workId": "art-8dc84cca5f",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "group": "fanart",
@@ -1178,7 +5393,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp",
+          "workId": "art-45b564cae8",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "group": "fanart",
@@ -1187,7 +5429,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp",
+          "workId": "art-25009e9c78",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         },
         {
           "label": "圣诞 Claude · 封号礼盒与糖果手杖",
@@ -1196,7 +5465,40 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1285362052507893762",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/claude-zip-christmas.png",
-          "thumbFile": "assets/thumbs/claude-zip-christmas.webp"
+          "thumbFile": "assets/thumbs/claude-zip-christmas.webp",
+          "workId": "art-b60e846007",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-festive"
         }
       ],
       "videos": [
@@ -1204,7 +5506,124 @@ window.ATLAS_DATA = {
         "https://www.bilibili.com/video/BV1ayCjzbEuz/",
         "https://www.bilibili.com/video/BV19rJR6aEfB"
       ],
-      "comparison": "初版暖橙典籍少女突出学院与花纹书封气质；封号梗女仆装与圣诞封号礼盒版延续了被迫营业的反差设定，五档家族分支中 Fable 5 披挂月桂与卷轴，Claude Code 则佩戴像素发卡与终端元素。"
+      "comparison": "初版暖橙典籍少女突出学院与花纹书封气质；封号梗女仆装与圣诞封号礼盒版延续了被迫营业的反差设定，五档家族分支中 Fable 5 披挂月桂与卷轴，Claude Code 则佩戴像素发卡与终端元素。",
+      "formTree": {
+        "id": "claude-root",
+        "name": "Claude 娘家族",
+        "kind": "family",
+        "summary": "橙发书卷风原设及 Claude Fable 5、Claude Code 等衍生分支。",
+        "leadWorkId": "art-c281f4a0e7",
+        "children": [
+          {
+            "id": "claude-gen1",
+            "name": "初代 Claude",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "claude-base",
+                "name": "标准立绘",
+                "kind": "form",
+                "leadWorkId": "art-c281f4a0e7",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-c281f4a0e7",
+                  "art-cda4f3ebe7"
+                ]
+              },
+              {
+                "id": "claude-festive",
+                "name": "女仆与节日换装",
+                "kind": "outfit",
+                "leadWorkId": "art-d0ceb8cbef",
+                "sourceUrl": "https://www.bilibili.com/opus/1229028552767176756",
+                "workIds": [
+                  "art-d0ceb8cbef",
+                  "art-08ae190246",
+                  "art-b60e846007"
+                ]
+              },
+              {
+                "id": "claude-sheets",
+                "name": "服装设定集与三视图",
+                "kind": "form",
+                "leadWorkId": "art-67d154f768",
+                "sourceUrl": "https://www.pixiv.net/artworks/151979482",
+                "workIds": [
+                  "art-67d154f768",
+                  "art-0e77d614a4",
+                  "art-63c74b6179",
+                  "art-59e633c625",
+                  "art-81cd1176af",
+                  "art-f79d875a43",
+                  "art-e79c37b73f",
+                  "art-3e9a6f792b"
+                ]
+              },
+              {
+                "id": "claude-illus",
+                "name": "场景插画与杂志海报",
+                "kind": "outfit",
+                "leadWorkId": "art-2b8939e97d",
+                "sourceUrl": "https://www.bilibili.com/opus/1239937623660691478",
+                "workIds": [
+                  "art-2b8939e97d",
+                  "art-37bbb9da95",
+                  "art-7fd5de0bb4",
+                  "art-69e8b31184",
+                  "art-1189aa20de",
+                  "art-845a7fa99d",
+                  "art-007356fb9c",
+                  "art-3f58be7f5b",
+                  "art-a47ecdeb7a",
+                  "art-4cbe6d074a"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "claude-fable",
+            "name": "Claude Fable 5",
+            "kind": "branch",
+            "leadWorkId": "art-df84475664",
+            "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301",
+            "workIds": [
+              "art-df84475664"
+            ]
+          },
+          {
+            "id": "claude-code",
+            "name": "Claude Code",
+            "kind": "branch",
+            "leadWorkId": "art-b797a16b6a",
+            "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+            "workIds": [
+              "art-b797a16b6a"
+            ]
+          },
+          {
+            "id": "claude-groups",
+            "name": "家族对照与贺图群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-6403fe016e",
+            "sourceUrl": "https://www.pixiv.net/artworks/152961459",
+            "workIds": [
+              "art-6403fe016e",
+              "art-ae6cc73c91",
+              "art-e7a70d35d1",
+              "art-fb816076e2",
+              "art-e974a5e37c",
+              "art-17409fd9c9",
+              "art-4293c045ff",
+              "art-1c8be0d572",
+              "art-7a83db9efe",
+              "art-d0d14b93f6",
+              "art-8dc84cca5f",
+              "art-45b564cae8",
+              "art-25009e9c78"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "gemini",
@@ -1235,7 +5654,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/gemini-portrait.png",
-          "thumbFile": "assets/thumbs/gemini-portrait.webp"
+          "thumbFile": "assets/thumbs/gemini-portrait.webp",
+          "workId": "art-1cfc7aa8a5",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-base"
         },
         {
           "label": "Gemini 4 Argon 氩",
@@ -1243,7 +5691,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-argon.png",
           "sourceUrl": "https://www.bilibili.com/opus/1259436942689304579",
           "cutoutFile": "assets/cutouts/gemini-argon.png",
-          "thumbFile": "assets/thumbs/gemini-argon.webp"
+          "thumbFile": "assets/thumbs/gemini-argon.webp",
+          "workId": "art-d69915084a",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-4-argon"
         },
         {
           "label": "Gemini 4 Carbon 碳",
@@ -1251,7 +5728,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-carbon.png",
           "sourceUrl": "https://www.bilibili.com/opus/1269437134073233414",
           "cutoutFile": "assets/cutouts/gemini-carbon.png",
-          "thumbFile": "assets/thumbs/gemini-carbon.webp"
+          "thumbFile": "assets/thumbs/gemini-carbon.webp",
+          "workId": "art-ead1f225ee",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-4-carbon"
         },
         {
           "label": "Gemini 4 Hydrogen 氢",
@@ -1259,7 +5765,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-hydrogen.png",
           "sourceUrl": "https://www.bilibili.com/opus/1273367321200558082",
           "cutoutFile": "assets/cutouts/gemini-hydrogen.png",
-          "thumbFile": "assets/thumbs/gemini-hydrogen.webp"
+          "thumbFile": "assets/thumbs/gemini-hydrogen.webp",
+          "workId": "art-1b8404b7d6",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-4-hydrogen"
         },
         {
           "label": "5.5万粉贺图 哈基米们",
@@ -1267,7 +5802,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-family.png",
           "sourceUrl": "https://www.bilibili.com/opus/1273349110528737288",
           "thumbFile": "assets/thumbs/gemini-family.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-197fd9f529",
+          "width": 1280,
+          "height": 1280,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "label": "CH4 甲烷双人壁纸",
@@ -1275,7 +5839,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-ch4.png",
           "sourceUrl": "https://www.bilibili.com/opus/1279431853728595975",
           "thumbFile": "assets/thumbs/gemini-ch4.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-20fae3baef",
+          "width": 2048,
+          "height": 1152,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "label": "多人同框群像 Gemini 十二档全员全家福",
@@ -1283,7 +5876,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-family-12-group.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini/03_%E6%97%A7%E7%89%88Hydrogen%E5%BD%92%E6%A1%A3_1125/%E9%A2%84%E8%A7%88_Gemini%E5%8D%81%E4%BA%8C%E6%A1%A3%E5%85%A8%E5%91%98%E5%85%A8%E5%AE%B6%E7%A6%8F%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%88_1125.png",
           "thumbFile": "assets/thumbs/gemini-family-12-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-3e87aef82e",
+          "width": 7535,
+          "height": 1380,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "label": "FORME 时尚杂志封面 ASTRAL GLAMOUR",
@@ -1291,7 +5911,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/gemini-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-abebf96c4a",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -1299,7 +5948,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/gemini-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-f451f8076b",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "纸上诸形横幅海报 PARALLAX",
@@ -1307,7 +5987,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/gemini-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-ed8f6d3b5f",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "双棱镜转译者 Galgame 立绘（JAdpp）",
@@ -1316,7 +6024,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
           "cutoutFile": "assets/cutouts/gemini-galgame.png",
           "thumbFile": "assets/thumbs/gemini-galgame.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-10aa19dc44",
+          "width": 1024,
+          "height": 1536,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-galgame"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -1324,7 +6061,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p05.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p05.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c66f246d6d",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-ref"
         },
         {
           "label": "Gemini Pro ver1.00 星空长袍立绘",
@@ -1333,7 +6099,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/150323370",
           "cutoutFile": "assets/cutouts/gemini-pro-v1-stand.png",
           "thumbFile": "assets/thumbs/gemini-pro-v1-stand.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c95eff80af",
+          "width": 1076,
+          "height": 1462,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-pro"
         },
         {
           "label": "Gemini Pro ver1.00 坐姿差分",
@@ -1342,7 +6137,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/150323370",
           "cutoutFile": "assets/cutouts/gemini-pro-v1-sit.png",
           "thumbFile": "assets/thumbs/gemini-pro-v1-sit.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-fac8698d88",
+          "width": 880,
+          "height": 1195,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-pro"
         },
         {
           "label": "Gemini Pro ver1.00 书房壁炉插画",
@@ -1350,7 +6174,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-pro-v1-study.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150323370",
           "thumbFile": "assets/thumbs/gemini-pro-v1-study.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b7b36ac06e",
+          "width": 1536,
+          "height": 1024,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gemini-pro"
         },
         {
           "label": "炫彩猫猫 · 1/3",
@@ -1358,7 +6210,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152633011",
           "file": "assets/images/pixiv/variants/152633011/pixiv-152633011-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152633011-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-ee01288ab9",
+          "width": 1254,
+          "height": 1254,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "炫彩猫猫 · 2/3",
@@ -1366,7 +6246,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152633011",
           "file": "assets/images/pixiv/variants/152633011/pixiv-152633011-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152633011-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e0702505ac",
+          "width": 1167,
+          "height": 1347,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "炫彩猫猫 · 3/3",
@@ -1374,7 +6282,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152633011",
           "file": "assets/images/pixiv/variants/152633011/pixiv-152633011-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152633011-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-0c663ae84a",
+          "width": 1122,
+          "height": 1402,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "星光猫耳 · 1/3",
@@ -1382,7 +6318,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152633139",
           "file": "assets/images/pixiv/variants/152633139/pixiv-152633139-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152633139-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6d3042a477",
+          "width": 1086,
+          "height": 1448,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "星光猫耳 · 2/3",
@@ -1390,7 +6355,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152633139",
           "file": "assets/images/pixiv/variants/152633139/pixiv-152633139-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152633139-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-f037aa6ad0",
+          "width": 1254,
+          "height": 1254,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "星光猫耳 · 3/3",
@@ -1398,7 +6391,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152633139",
           "file": "assets/images/pixiv/variants/152633139/pixiv-152633139-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152633139-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-2d663aaab1",
+          "width": 1199,
+          "height": 1312,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "头像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "窗边光影 · 1/3",
@@ -1406,7 +6428,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152636847",
           "file": "assets/images/pixiv/variants/152636847/pixiv-152636847-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152636847-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-373499a3ec",
+          "width": 1143,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "窗边光影 · 2/3",
@@ -1414,7 +6465,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152636847",
           "file": "assets/images/pixiv/variants/152636847/pixiv-152636847-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152636847-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-ae07a5e87b",
+          "width": 1366,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "窗边光影 · 3/3",
@@ -1422,7 +6502,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152636847",
           "file": "assets/images/pixiv/variants/152636847/pixiv-152636847-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152636847-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-43e0a5beac",
+          "width": 1144,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "彩虹窗景 · 1/3",
@@ -1430,7 +6539,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152637091",
           "file": "assets/images/pixiv/variants/152637091/pixiv-152637091-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152637091-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-f9a82be099",
+          "width": 1153,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "彩虹窗景 · 2/3",
@@ -1438,7 +6576,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152637091",
           "file": "assets/images/pixiv/variants/152637091/pixiv-152637091-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152637091-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-458564accb",
+          "width": 1153,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "彩虹窗景 · 3/3",
@@ -1446,7 +6613,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152637091",
           "file": "assets/images/pixiv/variants/152637091/pixiv-152637091-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152637091-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7edf878502",
+          "width": 1153,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "Gluon · 三色胶子",
@@ -1455,7 +6651,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-fuzhu-gluon.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
           "cutoutFile": "assets/cutouts/gemini-fuzhu-gluon.png",
-          "thumbFile": "assets/thumbs/gemini-fuzhu-gluon.webp"
+          "thumbFile": "assets/thumbs/gemini-fuzhu-gluon.webp",
+          "workId": "art-32afe766f7",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-4-gluon"
         },
         {
           "label": "Helium · 气球与金色裙摆",
@@ -1464,7 +6689,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-fuzhu-helium.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
           "cutoutFile": "assets/cutouts/gemini-fuzhu-helium.png",
-          "thumbFile": "assets/thumbs/gemini-fuzhu-helium.webp"
+          "thumbFile": "assets/thumbs/gemini-fuzhu-helium.webp",
+          "workId": "art-8a3104ecbb",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-4-helium"
         },
         {
           "label": "Hydrogen · 蓝色原子轨道",
@@ -1473,7 +6727,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-fuzhu-hydrogen.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
           "cutoutFile": "assets/cutouts/gemini-fuzhu-hydrogen.png",
-          "thumbFile": "assets/thumbs/gemini-fuzhu-hydrogen.webp"
+          "thumbFile": "assets/thumbs/gemini-fuzhu-hydrogen.webp",
+          "workId": "art-37b9055e1c",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-4-hydrogen"
         },
         {
           "label": "Titanium · 银甲长剑",
@@ -1482,7 +6765,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-fuzhu-titanium.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
           "cutoutFile": "assets/cutouts/gemini-fuzhu-titanium.png",
-          "thumbFile": "assets/thumbs/gemini-fuzhu-titanium.webp"
+          "thumbFile": "assets/thumbs/gemini-fuzhu-titanium.webp",
+          "workId": "art-09fdc6b988",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-4-titanium"
         },
         {
           "label": "家族群像 · Gemini 十四档全家福",
@@ -1490,7 +6804,34 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/gemini-fuzhu-family-14.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
-          "thumbFile": "assets/thumbs/gemini-fuzhu-family-14.webp"
+          "thumbFile": "assets/thumbs/gemini-fuzhu-family-14.webp",
+          "workId": "art-a880208776",
+          "width": 8843,
+          "height": 1380,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "label": "圣诞 Gemini · 礼物与星形手杖",
@@ -1499,7 +6840,40 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1285013030555353095",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/gemini-zip-christmas.png",
-          "thumbFile": "assets/thumbs/gemini-zip-christmas.webp"
+          "thumbFile": "assets/thumbs/gemini-zip-christmas.webp",
+          "workId": "art-46df93f517",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
         },
         {
           "label": "小号立绘 · 星芒与彩色猫尾",
@@ -1508,7 +6882,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200391613511106577",
           "cutoutFile": "assets/cutouts/gemini-zip-small.png",
           "thumbFile": "assets/thumbs/gemini-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cc1fbf1259",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-base"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -1516,7 +6919,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-40000.png",
           "sourceUrl": "https://t.bilibili.com/1261140146361729024",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-40000.webp"
+          "thumbFile": "assets/thumbs/zip-group-40000.webp",
+          "workId": "art-00342ce236",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "group": "fanart",
@@ -1525,7 +6957,34 @@ window.ATLAS_DATA = {
           "creator": "kimiyotoboku",
           "sourceUrl": "https://www.pixiv.net/artworks/152785553",
           "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
-          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp",
+          "workId": "art-2585720c3b",
+          "width": 1402,
+          "height": 1122,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "group": "fanart",
@@ -1534,7 +6993,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp",
+          "workId": "art-7a83db9efe",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "group": "fanart",
@@ -1543,7 +7029,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp",
+          "workId": "art-d0d14b93f6",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "group": "fanart",
@@ -1552,7 +7065,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp",
+          "workId": "art-8dc84cca5f",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "group": "fanart",
@@ -1561,7 +7101,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp",
+          "workId": "art-45b564cae8",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "group": "fanart",
@@ -1570,7 +7137,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp",
+          "workId": "art-25009e9c78",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         },
         {
           "label": "Gemini 初设 · 夜深人静",
@@ -1580,13 +7174,227 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1285835473846009864",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/gemini-zip-early.png",
-          "thumbFile": "assets/thumbs/gemini-zip-early.webp"
+          "thumbFile": "assets/thumbs/gemini-zip-early.webp",
+          "workId": "art-eaef8f0601",
+          "width": 941,
+          "height": 1672,
+          "artType": "early",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-early"
         }
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
-      "comparison": "《夜深人静》中的 Gemini 初设扎着双丸子头，双眼都是紫色。初代哈基米保留了蓝紫渐变长发和四色星标，添了猫耳、猫尾，双眼也改成一粉一金。元素分支中，Argon 着淡紫霓虹焊工装，Carbon 呈现黑钻光泽，Hydrogen 环绕蓝色原子轨道，Helium、Gluon 与 Titanium 则分别对应金色气球、三色胶子与银甲长剑。"
+      "comparison": "《夜深人静》中的 Gemini 初设扎着双丸子头，双眼都是紫色。初代哈基米保留了蓝紫渐变长发和四色星标，添了猫耳、猫尾，双眼也改成一粉一金。元素分支中，Argon 着淡紫霓虹焊工装，Carbon 呈现黑钻光泽，Hydrogen 环绕蓝色原子轨道，Helium、Gluon 与 Titanium 则分别对应金色气球、三色胶子与银甲长剑。",
+      "formTree": {
+        "id": "gemini-root",
+        "name": "Gemini 娘家族",
+        "kind": "family",
+        "summary": "以 ZipZipPipe 初代哈基米为核心，延伸出 Gemini Pro、Gemini 4 元素分支与多档家族群像。",
+        "leadWorkId": "art-1cfc7aa8a5",
+        "children": [
+          {
+            "id": "gemini-gen1",
+            "name": "初代 Gemini",
+            "kind": "branch",
+            "summary": "标志性虹彩星芒猫耳与多色渐变长发形象。",
+            "children": [
+              {
+                "id": "gemini-gen1-early",
+                "name": "早期设定",
+                "kind": "form",
+                "leadWorkId": "art-eaef8f0601",
+                "sourceUrl": "https://www.bilibili.com/opus/1285835473846009864",
+                "workIds": [
+                  "art-eaef8f0601"
+                ]
+              },
+              {
+                "id": "gemini-gen1-base",
+                "name": "标准立绘",
+                "kind": "form",
+                "leadWorkId": "art-1cfc7aa8a5",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-1cfc7aa8a5",
+                  "art-cc1fbf1259"
+                ]
+              },
+              {
+                "id": "gemini-gen1-ref",
+                "name": "三视图设定",
+                "kind": "form",
+                "leadWorkId": "art-c66f246d6d",
+                "sourceUrl": "https://www.pixiv.net/artworks/151979482",
+                "workIds": [
+                  "art-c66f246d6d"
+                ]
+              },
+              {
+                "id": "gemini-gen1-outfit",
+                "name": "换装与插画系列",
+                "kind": "outfit",
+                "leadWorkId": "art-46df93f517",
+                "sourceUrl": "https://www.pixiv.net/artworks/152793221",
+                "workIds": [
+                  "art-abebf96c4a",
+                  "art-f451f8076b",
+                  "art-ed8f6d3b5f",
+                  "art-ee01288ab9",
+                  "art-e0702505ac",
+                  "art-0c663ae84a",
+                  "art-6d3042a477",
+                  "art-f037aa6ad0",
+                  "art-2d663aaab1",
+                  "art-373499a3ec",
+                  "art-ae07a5e87b",
+                  "art-43e0a5beac",
+                  "art-f9a82be099",
+                  "art-458564accb",
+                  "art-7edf878502",
+                  "art-46df93f517"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gemini-pro",
+            "name": "Gemini Pro",
+            "kind": "branch",
+            "summary": "星空长袍 ver1.00 系列形态（画师：我已经有杰米奈了）。",
+            "leadWorkId": "art-c95eff80af",
+            "sourceUrl": "https://www.pixiv.net/artworks/150323370",
+            "workIds": [
+              "art-c95eff80af",
+              "art-fac8698d88",
+              "art-b7b36ac06e"
+            ]
+          },
+          {
+            "id": "gemini-4",
+            "name": "Gemini 4 元素分支",
+            "kind": "branch",
+            "summary": "按化学元素与粒子命名的 Gemini 4 家族成员分支。",
+            "children": [
+              {
+                "id": "gemini-4-hydrogen",
+                "name": "Hydrogen 氢",
+                "kind": "form",
+                "leadWorkId": "art-1b8404b7d6",
+                "sourceUrl": "https://www.bilibili.com/opus/1273367321200558082",
+                "workIds": [
+                  "art-1b8404b7d6",
+                  "art-37b9055e1c"
+                ]
+              },
+              {
+                "id": "gemini-4-helium",
+                "name": "Helium 氦",
+                "kind": "form",
+                "leadWorkId": "art-8a3104ecbb",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
+                "workIds": [
+                  "art-8a3104ecbb"
+                ]
+              },
+              {
+                "id": "gemini-4-carbon",
+                "name": "Carbon 碳",
+                "kind": "form",
+                "leadWorkId": "art-ead1f225ee",
+                "sourceUrl": "https://www.bilibili.com/opus/1269437134073233414",
+                "workIds": [
+                  "art-ead1f225ee"
+                ]
+              },
+              {
+                "id": "gemini-4-argon",
+                "name": "Argon 氩",
+                "kind": "form",
+                "leadWorkId": "art-d69915084a",
+                "sourceUrl": "https://www.bilibili.com/opus/1259436942689304579",
+                "workIds": [
+                  "art-d69915084a"
+                ]
+              },
+              {
+                "id": "gemini-4-titanium",
+                "name": "Titanium 钛",
+                "kind": "form",
+                "leadWorkId": "art-09fdc6b988",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
+                "workIds": [
+                  "art-09fdc6b988"
+                ]
+              },
+              {
+                "id": "gemini-4-gluon",
+                "name": "Gluon 胶子",
+                "kind": "form",
+                "leadWorkId": "art-32afe766f7",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
+                "workIds": [
+                  "art-32afe766f7"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gemini-galgame",
+            "name": "Galgame 衍生形态",
+            "kind": "branch",
+            "leadWorkId": "art-10aa19dc44",
+            "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
+            "workIds": [
+              "art-10aa19dc44"
+            ]
+          },
+          {
+            "id": "gemini-family-groups",
+            "name": "家族合影与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-197fd9f529",
+            "sourceUrl": "https://www.bilibili.com/opus/1273349110528737288",
+            "workIds": [
+              "art-197fd9f529",
+              "art-20fae3baef",
+              "art-3e87aef82e",
+              "art-a880208776",
+              "art-00342ce236",
+              "art-2585720c3b",
+              "art-7a83db9efe",
+              "art-d0d14b93f6",
+              "art-8dc84cca5f",
+              "art-45b564cae8",
+              "art-25009e9c78"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "gemma",
@@ -1614,7 +7422,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemma-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/gemma",
           "cutoutFile": "assets/cutouts/gemma-portrait.png",
-          "thumbFile": "assets/thumbs/gemma-portrait.webp"
+          "thumbFile": "assets/thumbs/gemma-portrait.webp",
+          "workId": "art-66e85b2616",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -1644,7 +7480,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/kimi-portrait.png",
-          "thumbFile": "assets/thumbs/kimi-portrait.webp"
+          "thumbFile": "assets/thumbs/kimi-portrait.webp",
+          "workId": "art-d2afa13935",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-base"
         },
         {
           "label": "月下吹笛桌面壁纸",
@@ -1652,7 +7517,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238972892433088535",
           "thumbFile": "assets/thumbs/kimi-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-8fb479a43b",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "kimi-illus"
         },
         {
           "label": "星空非对称三视图",
@@ -1660,7 +7553,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-sheet.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
           "thumbFile": "assets/thumbs/kimi-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-46924314e1",
+          "width": 2560,
+          "height": 1440,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-sheets"
         },
         {
           "label": "万圣节皮肤",
@@ -1669,7 +7591,41 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1264610067603259430",
           "cutoutFile": "assets/cutouts/kimi-halloween.png",
           "thumbFile": "assets/thumbs/kimi-halloween.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-fbfafb8d20",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装",
+              "换装常服"
+            ],
+            "festival": [
+              "万圣节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-outfits"
         },
         {
           "label": "双人同框 额头轻抵（与 GLM 娘）",
@@ -1677,7 +7633,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/cp-glm-kimi-forehead.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153004815",
           "thumbFile": "assets/thumbs/cp-glm-kimi-forehead.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-ed3bf603f4",
+          "width": 2398,
+          "height": 2624,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-groups"
         },
         {
           "label": "FORME 时尚杂志封面 MIDNIGHT SATIN",
@@ -1685,7 +7668,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/kimi-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-d2ff9385e2",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-illus"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -1693,7 +7705,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/kimi-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-35af9716f8",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-outfits"
         },
         {
           "label": "纸上诸形横幅海报 AFTERTONE",
@@ -1701,7 +7744,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/kimi-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e4ae9d9237",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "kimi-illus"
         },
         {
           "label": "月读卷轴导航者 Galgame 立绘（JAdpp）",
@@ -1710,7 +7781,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
           "cutoutFile": "assets/cutouts/kimi-galgame.png",
           "thumbFile": "assets/thumbs/kimi-galgame.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-264fff69f2",
+          "width": 1024,
+          "height": 1536,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-galgame"
         },
         {
           "label": "我流AI娘三视图人设 ①",
@@ -1718,7 +7818,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p09.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p09.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-bf63b71539",
+          "width": 1448,
+          "height": 1086,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-sheets"
         },
         {
           "label": "我流AI娘三视图人设 ②",
@@ -1726,7 +7855,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p10.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p10.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-301199be08",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-sheets"
         },
         {
           "label": "月夜礼裙 · 1/3",
@@ -1734,7 +7892,37 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152634102",
           "file": "assets/images/pixiv/variants/152634102/pixiv-152634102-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152634102-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-8a1a63db3a",
+          "width": 1156,
+          "height": 1361,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "kimi-outfits"
         },
         {
           "label": "月夜礼裙 · 2/3",
@@ -1742,7 +7930,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152634102",
           "file": "assets/images/pixiv/variants/152634102/pixiv-152634102-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152634102-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c6cb52dc10",
+          "width": 941,
+          "height": 1672,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-outfits"
         },
         {
           "label": "月夜礼裙 · 3/3",
@@ -1750,7 +7969,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152634102",
           "file": "assets/images/pixiv/variants/152634102/pixiv-152634102-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152634102-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-5eca28b13b",
+          "width": 1086,
+          "height": 1448,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-outfits"
         },
         {
           "label": "K3.1 Flash · 银色短笛",
@@ -1759,7 +8009,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-fuzhu-k31-flash.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
           "cutoutFile": "assets/cutouts/kimi-fuzhu-k31-flash.png",
-          "thumbFile": "assets/thumbs/kimi-fuzhu-k31-flash.webp"
+          "thumbFile": "assets/thumbs/kimi-fuzhu-k31-flash.webp",
+          "workId": "art-5ed559ba0c",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-k31-flash"
         },
         {
           "label": "K3.1 Pro · 交响礼服与低音单簧管",
@@ -1768,7 +8047,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-fuzhu-k31-pro.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
           "cutoutFile": "assets/cutouts/kimi-fuzhu-k31-pro.png",
-          "thumbFile": "assets/thumbs/kimi-fuzhu-k31-pro.webp"
+          "thumbFile": "assets/thumbs/kimi-fuzhu-k31-pro.webp",
+          "workId": "art-9e74c9e885",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-k31-pro"
         },
         {
           "label": "家族群像 · K3.1 Flash 与 K3.1 Pro",
@@ -1776,7 +8086,36 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/kimi-fuzhu-family-k31.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
-          "thumbFile": "assets/thumbs/kimi-fuzhu-family-k31.webp"
+          "thumbFile": "assets/thumbs/kimi-fuzhu-family-k31.webp",
+          "workId": "art-9d67cf38ac",
+          "width": 2200,
+          "height": 1980,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-k31-family"
         },
         {
           "label": "早期立绘 · 月牙与三棱镜",
@@ -1784,7 +8123,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-zip-prism.jpg",
           "sourceUrl": "https://t.bilibili.com/1200391613511106577",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/kimi-zip-prism.webp"
+          "thumbFile": "assets/thumbs/kimi-zip-prism.webp",
+          "workId": "art-1692f9eecb",
+          "width": 3072,
+          "height": 5504,
+          "artType": "early",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-early"
         },
         {
           "label": "小号立绘 · 月牙与三棱镜",
@@ -1792,7 +8160,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kimi-zip-small.png",
           "sourceUrl": "https://t.bilibili.com/1200391613511106577",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/kimi-zip-small.webp"
+          "thumbFile": "assets/thumbs/kimi-zip-small.webp",
+          "workId": "art-5aeeab3069",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-base"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -1800,7 +8197,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-45000.png",
           "sourceUrl": "https://t.bilibili.com/1263724866220064785",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+          "thumbFile": "assets/thumbs/zip-group-45000.webp",
+          "workId": "art-e7a70d35d1",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "万圣节",
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-groups"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -1808,7 +8237,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-groups"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -1816,13 +8274,177 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-mooncake.png",
           "sourceUrl": "https://t.bilibili.com/1252029245093314565",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp",
+          "workId": "art-ad117c9fc2",
+          "width": 1672,
+          "height": 941,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "中秋节"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-groups"
         }
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
-      "comparison": "早期立绘强调月牙三棱镜与五线谱裙摆，月下吹笛壁纸强化了清冷夜景氛围；K3.1 家族分支按模型定位拆分为手持银色短笛的轻快 Flash 版与身着交响礼服、持低音单簧管的 Pro 版。"
+      "comparison": "早期立绘强调月牙三棱镜与五线谱裙摆，月下吹笛壁纸强化了清冷夜景氛围；K3.1 家族分支按模型定位拆分为手持银色短笛的轻快 Flash 版与身着交响礼服、持低音单簧管的 Pro 版。",
+      "formTree": {
+        "id": "kimi-root",
+        "name": "Kimi 娘家族",
+        "kind": "family",
+        "summary": "月下吹笛的星空少女原设与 K3.1 Flash / Pro 音乐交响分支。",
+        "leadWorkId": "art-d2afa13935",
+        "children": [
+          {
+            "id": "kimi-gen1",
+            "name": "初代 Kimi",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "kimi-early",
+                "name": "早期设定",
+                "kind": "form",
+                "leadWorkId": "art-1692f9eecb",
+                "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+                "workIds": [
+                  "art-1692f9eecb"
+                ]
+              },
+              {
+                "id": "kimi-base",
+                "name": "标准立绘",
+                "kind": "form",
+                "leadWorkId": "art-d2afa13935",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-d2afa13935",
+                  "art-5aeeab3069"
+                ]
+              },
+              {
+                "id": "kimi-sheets",
+                "name": "三视图设定",
+                "kind": "form",
+                "leadWorkId": "art-46924314e1",
+                "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
+                "workIds": [
+                  "art-46924314e1",
+                  "art-bf63b71539",
+                  "art-301199be08"
+                ]
+              },
+              {
+                "id": "kimi-outfits",
+                "name": "万圣节与礼裙换装",
+                "kind": "outfit",
+                "leadWorkId": "art-fbfafb8d20",
+                "sourceUrl": "https://www.bilibili.com/opus/1264610067603259430",
+                "workIds": [
+                  "art-fbfafb8d20",
+                  "art-35af9716f8",
+                  "art-8a1a63db3a",
+                  "art-c6cb52dc10",
+                  "art-5eca28b13b"
+                ]
+              },
+              {
+                "id": "kimi-illus",
+                "name": "壁纸与海报插画",
+                "kind": "outfit",
+                "leadWorkId": "art-8fb479a43b",
+                "sourceUrl": "https://www.bilibili.com/opus/1238972892433088535",
+                "workIds": [
+                  "art-8fb479a43b",
+                  "art-d2ff9385e2",
+                  "art-e4ae9d9237"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kimi-k31",
+            "name": "K3.1 模型分支（@甶丶 衍生绘制）",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "kimi-k31-flash",
+                "name": "K3.1 Flash · 银色短笛",
+                "kind": "form",
+                "leadWorkId": "art-5ed559ba0c",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
+                "workIds": [
+                  "art-5ed559ba0c"
+                ]
+              },
+              {
+                "id": "kimi-k31-pro",
+                "name": "K3.1 Pro · 交响礼服",
+                "kind": "form",
+                "leadWorkId": "art-9e74c9e885",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
+                "workIds": [
+                  "art-9e74c9e885"
+                ]
+              },
+              {
+                "id": "kimi-k31-family",
+                "name": "K3.1 双形态合影",
+                "kind": "ensemble",
+                "leadWorkId": "art-9d67cf38ac",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
+                "workIds": [
+                  "art-9d67cf38ac"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kimi-galgame",
+            "name": "Galgame 衍生形态",
+            "kind": "branch",
+            "leadWorkId": "art-264fff69f2",
+            "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
+            "workIds": [
+              "art-264fff69f2"
+            ]
+          },
+          {
+            "id": "kimi-groups",
+            "name": "双人同框与贺图群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-ed3bf603f4",
+            "sourceUrl": "https://www.pixiv.net/artworks/153004815",
+            "workIds": [
+              "art-ed3bf603f4",
+              "art-e7a70d35d1",
+              "art-3840b4fc5c",
+              "art-ad117c9fc2"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "glm",
@@ -1850,7 +8472,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/glm-portrait.png",
-          "thumbFile": "assets/thumbs/glm-portrait.webp"
+          "thumbFile": "assets/thumbs/glm-portrait.webp",
+          "workId": "art-a0ff60f093",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-base"
         },
         {
           "label": "GLM 5.4 戏剧主题",
@@ -1858,7 +8509,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-54.png",
           "sourceUrl": "https://www.bilibili.com/opus/1273891088199843843",
           "cutoutFile": "assets/cutouts/glm-54.png",
-          "thumbFile": "assets/thumbs/glm-54.webp"
+          "thumbFile": "assets/thumbs/glm-54.webp",
+          "workId": "art-e4c3fceba4",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-54"
         },
         {
           "label": "衍生角色 Zcode 工程师狐娘",
@@ -1866,7 +8546,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-zcode.png",
           "sourceUrl": "https://www.bilibili.com/opus/1240327263126290448",
           "cutoutFile": "assets/cutouts/glm-zcode.png",
-          "thumbFile": "assets/thumbs/glm-zcode.webp"
+          "thumbFile": "assets/thumbs/glm-zcode.webp",
+          "workId": "art-51e5ee5f23",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-zcode"
         },
         {
           "label": "书房桌面壁纸",
@@ -1874,7 +8585,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1239259160558698497",
           "thumbFile": "assets/thumbs/glm-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6909c4cabd",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "glm-illus"
         },
         {
           "label": "Z.AI 狐狸娘三视图",
@@ -1882,7 +8621,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-sheet.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
           "thumbFile": "assets/thumbs/glm-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-5fdcd684ae",
+          "width": 2560,
+          "height": 1440,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-sheets"
         },
         {
           "label": "万圣节皮肤",
@@ -1891,7 +8659,41 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.bilibili.com/opus/1264621981858267152",
           "cutoutFile": "assets/cutouts/glm-halloween.png",
           "thumbFile": "assets/thumbs/glm-halloween.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-abbaac6336",
+          "width": 1152,
+          "height": 2048,
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装",
+              "换装常服"
+            ],
+            "festival": [
+              "万圣节"
+            ],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "牛来爆米花梗",
@@ -1899,7 +8701,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-popcorn.png",
           "sourceUrl": "https://www.bilibili.com/opus/1240872504895995939",
           "thumbFile": "assets/thumbs/glm-popcorn.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-183396d267",
+          "width": 1016,
+          "height": 1548,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-illus"
         },
         {
           "label": "双人同框 额头轻抵（与 Kimi 娘）",
@@ -1907,7 +8738,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/cp-glm-kimi-forehead.png",
           "sourceUrl": "https://www.pixiv.net/artworks/153004815",
           "thumbFile": "assets/thumbs/cp-glm-kimi-forehead.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-ed3bf603f4",
+          "width": 2398,
+          "height": 2624,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         },
         {
           "label": "FORME 时尚杂志封面 MONOCHROME TAILORING",
@@ -1915,7 +8773,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/glm-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-4d0029f604",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-illus"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -1923,7 +8810,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/glm-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-25e964579a",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "纸上诸形横幅海报 HUSH SIGNAL",
@@ -1931,7 +8849,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/glm-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-4757eab440",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "glm-illus"
         },
         {
           "label": "黑白礼裙 · 1/3",
@@ -1939,7 +8885,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152634220",
           "file": "assets/images/pixiv/variants/152634220/pixiv-152634220-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152634220-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7ab4fd1e90",
+          "width": 1086,
+          "height": 1448,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "黑白礼裙 · 2/3",
@@ -1947,7 +8924,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152634220",
           "file": "assets/images/pixiv/variants/152634220/pixiv-152634220-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152634220-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-84ebbb37d0",
+          "width": 1199,
+          "height": 1312,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "头像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "黑白礼裙 · 3/3",
@@ -1955,7 +8963,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152634220",
           "file": "assets/images/pixiv/variants/152634220/pixiv-152634220-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152634220-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c117fe07eb",
+          "width": 941,
+          "height": 1672,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "午后窗边 · 1/3",
@@ -1963,7 +9002,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152637488",
           "file": "assets/images/pixiv/variants/152637488/pixiv-152637488-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152637488-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-a5115a6a9e",
+          "width": 1536,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "午后窗边 · 2/3",
@@ -1971,7 +9039,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152637488",
           "file": "assets/images/pixiv/variants/152637488/pixiv-152637488-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152637488-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-d36a311b05",
+          "width": 1153,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "午后窗边 · 3/3",
@@ -1979,7 +9076,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152637488",
           "file": "assets/images/pixiv/variants/152637488/pixiv-152637488-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152637488-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-33309844fc",
+          "width": 1153,
+          "height": 2048,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-outfits"
         },
         {
           "label": "GLM 5.4 · 托星狐娘",
@@ -1988,7 +9114,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-fuzhu-54.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/glm",
           "cutoutFile": "assets/cutouts/glm-fuzhu-54.png",
-          "thumbFile": "assets/thumbs/glm-fuzhu-54.webp"
+          "thumbFile": "assets/thumbs/glm-fuzhu-54.webp",
+          "workId": "art-890e38f177",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-54"
         },
         {
           "label": "GLM 5.5 · 摘下眼罩的狐娘",
@@ -1997,7 +9152,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-fuzhu-55.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/glm",
           "cutoutFile": "assets/cutouts/glm-fuzhu-55.png",
-          "thumbFile": "assets/thumbs/glm-fuzhu-55.webp"
+          "thumbFile": "assets/thumbs/glm-fuzhu-55.webp",
+          "workId": "art-0192cede56",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-55"
         },
         {
           "label": "GLM Flash · 蓝色怀表与侧马尾",
@@ -2006,7 +9190,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-fuzhu-flash.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/glm",
           "cutoutFile": "assets/cutouts/glm-fuzhu-flash.png",
-          "thumbFile": "assets/thumbs/glm-fuzhu-flash.webp"
+          "thumbFile": "assets/thumbs/glm-fuzhu-flash.webp",
+          "workId": "art-d06170e05e",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-flash"
         },
         {
           "label": "家族群像 · GLM Flash · 5.4 · 5.5",
@@ -2014,7 +9227,36 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/glm-fuzhu-family-3.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/glm",
-          "thumbFile": "assets/thumbs/glm-fuzhu-family-3.webp"
+          "thumbFile": "assets/thumbs/glm-fuzhu-family-3.webp",
+          "workId": "art-78d392a372",
+          "width": 3550,
+          "height": 2100,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         },
         {
           "label": "小号立绘 · 黑白裙与怀中书",
@@ -2023,7 +9265,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200391613511106577",
           "cutoutFile": "assets/cutouts/glm-zip-small.png",
           "thumbFile": "assets/thumbs/glm-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b0366af7d1",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-base"
         },
         {
           "label": "早期立绘 · 黑白长裙与书本（无狐耳版）",
@@ -2032,7 +9303,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200390840374001685",
           "cutoutFile": "assets/cutouts/glm-zip-early.png",
           "thumbFile": "assets/thumbs/glm-zip-early.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b94ebd5c87",
+          "width": 3072,
+          "height": 5504,
+          "artType": "early",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-early"
         },
         {
           "label": "45000 粉贺图 · 万圣节南瓜夜",
@@ -2040,7 +9340,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-45000.png",
           "sourceUrl": "https://t.bilibili.com/1263724866220064785",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-45000.webp"
+          "thumbFile": "assets/thumbs/zip-group-45000.webp",
+          "workId": "art-e7a70d35d1",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "万圣节",
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -2048,7 +9380,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -2056,7 +9417,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-mooncake.png",
           "sourceUrl": "https://t.bilibili.com/1252029245093314565",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp",
+          "workId": "art-ad117c9fc2",
+          "width": 1672,
+          "height": 941,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "中秋节"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -2064,7 +9454,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-25000.png",
           "sourceUrl": "https://t.bilibili.com/1247070559291834376",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+          "thumbFile": "assets/thumbs/zip-group-25000.webp",
+          "workId": "art-fb816076e2",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         },
         {
           "label": "GLM 5.3 发布贺图 · 屋顶狙击手",
@@ -2072,7 +9493,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-zip-53.png",
           "sourceUrl": "https://t.bilibili.com/1236349071141109776",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/glm-zip-53.webp"
+          "thumbFile": "assets/thumbs/glm-zip-53.webp",
+          "workId": "art-76e03f7628",
+          "width": 1672,
+          "height": 941,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "glm-53"
         },
         {
           "label": "GLM 5.3 · 黑裙狐娘三视图",
@@ -2080,7 +9529,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/glm-zip-53-sheet.png",
           "sourceUrl": "https://t.bilibili.com/1236341305800392709",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/glm-zip-53-sheet.webp"
+          "thumbFile": "assets/thumbs/glm-zip-53-sheet.webp",
+          "workId": "art-14f850ec2e",
+          "width": 1672,
+          "height": 941,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-53"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -2088,7 +9566,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-1000.png",
           "sourceUrl": "https://t.bilibili.com/1225588760704450585",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+          "thumbFile": "assets/thumbs/zip-group-1000.webp",
+          "workId": "art-149796b9a3",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         },
         {
           "group": "fanart",
@@ -2097,13 +9604,186 @@ window.ATLAS_DATA = {
           "creator": "kimiyotoboku",
           "sourceUrl": "https://www.pixiv.net/artworks/152785553",
           "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
-          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp",
+          "workId": "art-2585720c3b",
+          "width": 1402,
+          "height": 1122,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-groups"
         }
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
-      "comparison": "早期无狐耳黑裙书卷造型演进为黑白大狐耳与顶置眼罩的经典形象；GLM 5.3 为黑裙狙击手，5.4 切入戏剧托星礼服，5.5 摘下眼罩展露双瞳，Flash 改扎侧马尾配蓝色怀表，工程分支 Zcode 则换上工装怀抱图纸。"
+      "comparison": "早期无狐耳黑裙书卷造型演进为黑白大狐耳与顶置眼罩的经典形象；GLM 5.3 为黑裙狙击手，5.4 切入戏剧托星礼服，5.5 摘下眼罩展露双瞳，Flash 改扎侧马尾配蓝色怀表，工程分支 Zcode 则换上工装怀抱图纸。",
+      "formTree": {
+        "id": "glm-root",
+        "name": "GLM 娘家族",
+        "kind": "family",
+        "summary": "从无狐耳初版演进至 Z.AI 黑白狐狸娘，并扩展出 Flash、5.3、5.4、5.5 与 Zcode 分支。",
+        "leadWorkId": "art-a0ff60f093",
+        "children": [
+          {
+            "id": "glm-gen1",
+            "name": "初代 GLM 狐狸娘",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "glm-early",
+                "name": "早期无狐耳版",
+                "kind": "form",
+                "leadWorkId": "art-b94ebd5c87",
+                "sourceUrl": "https://t.bilibili.com/1200390840374001685",
+                "workIds": [
+                  "art-b94ebd5c87"
+                ]
+              },
+              {
+                "id": "glm-base",
+                "name": "标准立绘",
+                "kind": "form",
+                "leadWorkId": "art-a0ff60f093",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-a0ff60f093",
+                  "art-b0366af7d1"
+                ]
+              },
+              {
+                "id": "glm-sheets",
+                "name": "三视图设定",
+                "kind": "form",
+                "leadWorkId": "art-5fdcd684ae",
+                "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
+                "workIds": [
+                  "art-5fdcd684ae"
+                ]
+              },
+              {
+                "id": "glm-outfits",
+                "name": "万圣节与换装插画",
+                "kind": "outfit",
+                "leadWorkId": "art-abbaac6336",
+                "sourceUrl": "https://www.bilibili.com/opus/1264621981858267152",
+                "workIds": [
+                  "art-abbaac6336",
+                  "art-25e964579a",
+                  "art-7ab4fd1e90",
+                  "art-84ebbb37d0",
+                  "art-c117fe07eb",
+                  "art-a5115a6a9e",
+                  "art-d36a311b05",
+                  "art-33309844fc"
+                ]
+              },
+              {
+                "id": "glm-illus",
+                "name": "壁纸海报与趣味插画",
+                "kind": "outfit",
+                "leadWorkId": "art-6909c4cabd",
+                "sourceUrl": "https://www.bilibili.com/opus/1239259160558698497",
+                "workIds": [
+                  "art-6909c4cabd",
+                  "art-183396d267",
+                  "art-4d0029f604",
+                  "art-4757eab440"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "glm-flash",
+            "name": "GLM Flash",
+            "kind": "branch",
+            "leadWorkId": "art-d06170e05e",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/glm",
+            "workIds": [
+              "art-d06170e05e"
+            ]
+          },
+          {
+            "id": "glm-53",
+            "name": "GLM 5.3",
+            "kind": "branch",
+            "leadWorkId": "art-76e03f7628",
+            "sourceUrl": "https://t.bilibili.com/1236349071141109776",
+            "workIds": [
+              "art-76e03f7628",
+              "art-14f850ec2e"
+            ]
+          },
+          {
+            "id": "glm-54",
+            "name": "GLM 5.4",
+            "kind": "branch",
+            "leadWorkId": "art-e4c3fceba4",
+            "sourceUrl": "https://www.bilibili.com/opus/1273891088199843843",
+            "workIds": [
+              "art-e4c3fceba4",
+              "art-890e38f177"
+            ]
+          },
+          {
+            "id": "glm-55",
+            "name": "GLM 5.5",
+            "kind": "branch",
+            "leadWorkId": "art-0192cede56",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/glm",
+            "workIds": [
+              "art-0192cede56"
+            ]
+          },
+          {
+            "id": "glm-zcode",
+            "name": "衍生角色 Zcode",
+            "kind": "branch",
+            "leadWorkId": "art-51e5ee5f23",
+            "sourceUrl": "https://www.bilibili.com/opus/1240327263126290448",
+            "workIds": [
+              "art-51e5ee5f23"
+            ]
+          },
+          {
+            "id": "glm-groups",
+            "name": "家族对照与贺图群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-ed3bf603f4",
+            "sourceUrl": "https://www.pixiv.net/artworks/153004815",
+            "workIds": [
+              "art-ed3bf603f4",
+              "art-78d392a372",
+              "art-e7a70d35d1",
+              "art-3840b4fc5c",
+              "art-ad117c9fc2",
+              "art-fb816076e2",
+              "art-149796b9a3",
+              "art-2585720c3b"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "qwen",
@@ -2130,7 +9810,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/qwen-portrait.png",
-          "thumbFile": "assets/thumbs/qwen-portrait.webp"
+          "thumbFile": "assets/thumbs/qwen-portrait.webp",
+          "workId": "art-07c12957fd",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-base"
         },
         {
           "label": "竹窗折扇桌面壁纸",
@@ -2138,7 +9847,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1239583108485873687",
           "thumbFile": "assets/thumbs/qwen-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-dfcd4c5c6f",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "qwen-illus"
         },
         {
           "label": "新版配色三视图",
@@ -2146,7 +9883,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-sheet.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
           "thumbFile": "assets/thumbs/qwen-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-f379f980ab",
+          "width": 1920,
+          "height": 1081,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-sheets"
         },
         {
           "label": "多人同框群像 Qwen 四档姐妹并排对比",
@@ -2154,7 +9920,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-family-4-group.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/qwen/03_%E6%97%A7%E7%89%8827B%E4%B8%8E%E6%97%A7%E5%9B%9B%E6%A1%A3%E5%AF%B9%E6%AF%94%E5%BD%92%E6%A1%A3_1216/%E9%A2%84%E8%A7%88_Qwen%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%881125.png",
           "thumbFile": "assets/thumbs/qwen-family-4-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c6fb2ff225",
+          "width": 2054,
+          "height": 1415,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-groups"
         },
         {
           "label": "FORME 时尚杂志封面 COBALT & PORCELAIN",
@@ -2162,7 +9955,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/qwen-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-91f1095fcf",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-illus"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -2170,7 +9992,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/qwen-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-9a10b5c7c4",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-illus"
         },
         {
           "label": "纸上诸形横幅海报 WARP & WEFT",
@@ -2178,7 +10031,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/qwen-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cd131dca60",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "qwen-illus"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -2186,7 +10067,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p07.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p07.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-a2b6bff3d5",
+          "width": 1448,
+          "height": 1086,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-sheets"
         },
         {
           "label": "她们的春夏秋冬 · 冬之紫晶飞雪花窗",
@@ -2194,7 +10104,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-152286221-p03.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/152286221",
           "thumbFile": "assets/thumbs/pixiv-152286221-p03.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b7e9f1b1d8",
+          "width": 802,
+          "height": 1961,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-illus"
         },
         {
           "label": "Qwen4-35B-A3B · 海派小书童",
@@ -2203,7 +10142,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-fuzhu-35b.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/qwen",
           "cutoutFile": "assets/cutouts/qwen-fuzhu-35b.png",
-          "thumbFile": "assets/thumbs/qwen-fuzhu-35b.webp"
+          "thumbFile": "assets/thumbs/qwen-fuzhu-35b.webp",
+          "workId": "art-c0137e6ca5",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-4-35b"
         },
         {
           "label": "家族群像 · Qwen 四档 · 35B-A3B 版",
@@ -2211,7 +10179,36 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/qwen-fuzhu-family-35b.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/qwen",
-          "thumbFile": "assets/thumbs/qwen-fuzhu-family-35b.webp"
+          "thumbFile": "assets/thumbs/qwen-fuzhu-family-35b.webp",
+          "workId": "art-9faeb47e09",
+          "width": 4200,
+          "height": 2050,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-groups"
         },
         {
           "label": "小号立绘 · 折扇与手提灯",
@@ -2220,7 +10217,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200392932072357893",
           "cutoutFile": "assets/cutouts/qwen-zip-small.png",
           "thumbFile": "assets/thumbs/qwen-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cbf281bf71",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-base"
         },
         {
           "label": "60000 粉贺图 · 持扇的千问",
@@ -2228,7 +10254,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/qwen-zip-60000.png",
           "sourceUrl": "https://t.bilibili.com/1276053857609187330",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/qwen-zip-60000.webp"
+          "thumbFile": "assets/thumbs/qwen-zip-60000.webp",
+          "workId": "art-18c01826d1",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "qwen-groups"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -2236,7 +10290,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-groups"
         },
         {
           "label": "中秋贺图 · 湖畔分月饼",
@@ -2244,7 +10327,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-mooncake.png",
           "sourceUrl": "https://t.bilibili.com/1252029245093314565",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-mooncake.webp"
+          "thumbFile": "assets/thumbs/zip-group-mooncake.webp",
+          "workId": "art-ad117c9fc2",
+          "width": 1672,
+          "height": 941,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "中秋节"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-groups"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -2252,7 +10364,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-6000.png",
           "sourceUrl": "https://t.bilibili.com/1237074001483792390",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-6000.webp"
+          "thumbFile": "assets/thumbs/zip-group-6000.webp",
+          "workId": "art-17409fd9c9",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-groups"
         },
         {
           "label": "1000 粉贺图 · 旗帜下的四人组",
@@ -2260,7 +10401,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-1000.png",
           "sourceUrl": "https://t.bilibili.com/1225588760704450585",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-1000.webp"
+          "thumbFile": "assets/thumbs/zip-group-1000.webp",
+          "workId": "art-149796b9a3",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-groups"
         },
         {
           "group": "fanart",
@@ -2269,13 +10439,119 @@ window.ATLAS_DATA = {
           "creator": "kimiyotoboku",
           "sourceUrl": "https://www.pixiv.net/artworks/152785553",
           "file": "assets/images/pixiv/groups/152785553/pixiv-152785553-p00.webp",
-          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-152785553-p00.webp",
+          "workId": "art-2585720c3b",
+          "width": 1402,
+          "height": 1122,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-groups"
         }
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
-      "comparison": "初版与新版三视图保留紫蓝侧编发、新中式盘扣礼裙与折扇，调整了星芒徽记与衣摆层次；四档姐妹群像与 35B-A3B 海派小书童分支则按参数量级呈现出从伶俐书童到端庄大小姐的体型梯度。"
+      "comparison": "初版与新版三视图保留紫蓝侧编发、新中式盘扣礼裙与折扇，调整了星芒徽记与衣摆层次；四档姐妹群像与 35B-A3B 海派小书童分支则按参数量级呈现出从伶俐书童到端庄大小姐的体型梯度。",
+      "formTree": {
+        "id": "qwen-root",
+        "name": "Qwen 千问娘家族",
+        "kind": "family",
+        "summary": "持折扇与提灯的清雅东方风格原设，含 Qwen4-35B-A3B 分支与四档家族群像。",
+        "leadWorkId": "art-07c12957fd",
+        "children": [
+          {
+            "id": "qwen-gen1",
+            "name": "初代 Qwen",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "qwen-base",
+                "name": "标准立绘",
+                "kind": "form",
+                "leadWorkId": "art-07c12957fd",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-07c12957fd",
+                  "art-cbf281bf71"
+                ]
+              },
+              {
+                "id": "qwen-sheets",
+                "name": "三视图设定",
+                "kind": "form",
+                "leadWorkId": "art-f379f980ab",
+                "sourceUrl": "https://www.bilibili.com/opus/1238267551429951496",
+                "workIds": [
+                  "art-f379f980ab",
+                  "art-a2b6bff3d5"
+                ]
+              },
+              {
+                "id": "qwen-illus",
+                "name": "壁纸、海报与四季插画",
+                "kind": "outfit",
+                "leadWorkId": "art-dfcd4c5c6f",
+                "sourceUrl": "https://www.bilibili.com/opus/1239583108485873687",
+                "workIds": [
+                  "art-dfcd4c5c6f",
+                  "art-91f1095fcf",
+                  "art-9a10b5c7c4",
+                  "art-cd131dca60",
+                  "art-b7e9f1b1d8"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "qwen-4-35b",
+            "name": "Qwen4-35B-A3B",
+            "kind": "branch",
+            "leadWorkId": "art-c0137e6ca5",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/qwen",
+            "workIds": [
+              "art-c0137e6ca5"
+            ]
+          },
+          {
+            "id": "qwen-groups",
+            "name": "家族对照与贺图群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-c6fb2ff225",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/qwen/03_%E6%97%A7%E7%89%8827B%E4%B8%8E%E6%97%A7%E5%9B%9B%E6%A1%A3%E5%AF%B9%E6%AF%94%E5%BD%92%E6%A1%A3_1216/%E9%A2%84%E8%A7%88_Qwen%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94_%E6%97%A7%E7%89%881125.png",
+            "workIds": [
+              "art-c6fb2ff225",
+              "art-9faeb47e09",
+              "art-18c01826d1",
+              "art-3840b4fc5c",
+              "art-ad117c9fc2",
+              "art-17409fd9c9",
+              "art-149796b9a3",
+              "art-2585720c3b"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mimo",
@@ -2302,7 +10578,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/mimo-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1242097128919007239",
           "cutoutFile": "assets/cutouts/mimo-portrait.png",
-          "thumbFile": "assets/thumbs/mimo-portrait.webp"
+          "thumbFile": "assets/thumbs/mimo-portrait.webp",
+          "workId": "art-7b4b98a6cd",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "标准三视图",
@@ -2310,7 +10614,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/mimo-turnaround.png",
           "sourceUrl": "https://www.bilibili.com/opus/1242097128919007239",
           "thumbFile": "assets/thumbs/mimo-turnaround.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-fcfae8ba33",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -2340,7 +10672,36 @@ window.ATLAS_DATA = {
           "creator": "开源社区 ai-girls（对照生成）",
           "file": "assets/images/doubao-fullbody.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
-          "thumbFile": "assets/thumbs/doubao-fullbody.webp"
+          "thumbFile": "assets/thumbs/doubao-fullbody.webp",
+          "workId": "art-820e8e6833",
+          "width": 720,
+          "height": 1280,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "doubao-base"
         },
         {
           "label": "社区参考三视图",
@@ -2348,7 +10709,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/doubao-turnaround.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "thumbFile": "assets/thumbs/doubao-turnaround.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-dae25c8ca3",
+          "width": 1280,
+          "height": 720,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "doubao-designs"
         },
         {
           "label": "豆包官方头像",
@@ -2356,7 +10746,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/doubao-avatar.png",
           "sourceUrl": "https://www.doubao.com/",
           "thumbFile": "assets/thumbs/doubao-avatar.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-34ca5c4ff8",
+          "width": 160,
+          "height": 160,
+          "artType": "closeup",
+          "tags": {
+            "source": [
+              "官方"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "头像"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "doubao-base"
         },
         {
           "label": "多人同框群像 豆包四档姐妹并排对比",
@@ -2364,7 +10783,34 @@ window.ATLAS_DATA = {
           "file": "assets/images/doubao-family-4-group.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/doubao/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_%E8%B1%86%E5%8C%85%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
           "thumbFile": "assets/thumbs/doubao-family-4-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cf08cd7145",
+          "width": 2218,
+          "height": 1415,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "doubao-groups"
         },
         {
           "label": "红围巾 3D 全身立绘（GenderSwapAI 补全）",
@@ -2373,11 +10819,91 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://genderswapai.com/zh-CN/ai-gijinka/gallery",
           "thumbFile": "assets/thumbs/doubao-genderswapai-3d.webp",
           "group": "fanart",
-          "cutoutFile": "assets/cutouts/doubao-genderswapai-3d.png"
+          "cutoutFile": "assets/cutouts/doubao-genderswapai-3d.png",
+          "workId": "art-55d1b18ff7",
+          "width": 1024,
+          "height": 1536,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "冬装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "3D"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "doubao-outfits"
         }
       ],
       "videos": [],
-      "comparison": "官方头像为清爽短发现代女性形象，社区参考立绘与三视图据此延伸出深色 T 恤全身比例，红围巾 3D 版增强了冬季立体质感，四档姐妹群像则按模型体量补齐了不同年龄感分支。"
+      "comparison": "官方头像为清爽短发现代女性形象，社区参考立绘与三视图据此延伸出深色 T 恤全身比例，红围巾 3D 版增强了冬季立体质感，四档姐妹群像则按模型体量补齐了不同年龄感分支。",
+      "formTree": {
+        "id": "doubao-root",
+        "name": "豆包娘",
+        "kind": "family",
+        "leadWorkId": "art-820e8e6833",
+        "children": [
+          {
+            "id": "doubao-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-820e8e6833",
+            "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+            "workIds": [
+              "art-820e8e6833",
+              "art-34ca5c4ff8"
+            ]
+          },
+          {
+            "id": "doubao-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-55d1b18ff7",
+            "sourceUrl": "https://genderswapai.com/zh-CN/ai-gijinka/gallery",
+            "workIds": [
+              "art-55d1b18ff7"
+            ]
+          },
+          {
+            "id": "doubao-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-dae25c8ca3",
+            "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+            "workIds": [
+              "art-dae25c8ca3"
+            ]
+          },
+          {
+            "id": "doubao-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-cf08cd7145",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/doubao/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_%E8%B1%86%E5%8C%85%E5%9B%9B%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
+            "workIds": [
+              "art-cf08cd7145"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "seed",
@@ -2405,7 +10931,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/seed-portrait.jpg",
           "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
           "cutoutFile": "assets/cutouts/seed-portrait.png",
-          "thumbFile": "assets/thumbs/seed-portrait.webp"
+          "thumbFile": "assets/thumbs/seed-portrait.webp",
+          "workId": "art-7fdb3c973e",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-base"
         },
         {
           "label": "幕后演员桌面壁纸",
@@ -2413,7 +10968,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/seed-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1240293504667615233",
           "thumbFile": "assets/thumbs/seed-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-010c56a7ae",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "seed-base"
         },
         {
           "label": "小号立绘 · 豆包面具与星光",
@@ -2422,7 +11005,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200392511177097222",
           "cutoutFile": "assets/cutouts/seed-zip-small.png",
           "thumbFile": "assets/thumbs/seed-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-493bbde517",
+          "width": 1536,
+          "height": 2752,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-outfits"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -2430,7 +11042,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-groups"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -2438,11 +11079,80 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-6000.png",
           "sourceUrl": "https://t.bilibili.com/1237074001483792390",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-6000.webp"
+          "thumbFile": "assets/thumbs/zip-group-6000.webp",
+          "workId": "art-17409fd9c9",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-groups"
         }
       ],
       "videos": [],
-      "comparison": "单人立绘以胸前工牌和随身豆包玩偶体现底层基座身份，桌面壁纸与小号立绘则借豆包面具和幕后卸妆的安静神态，与台前活跃的豆包娘形成表里对照。"
+      "comparison": "单人立绘以胸前工牌和随身豆包玩偶体现底层基座身份，桌面壁纸与小号立绘则借豆包面具和幕后卸妆的安静神态，与台前活跃的豆包娘形成表里对照。",
+      "formTree": {
+        "id": "seed-root",
+        "name": "Seed 娘",
+        "kind": "family",
+        "leadWorkId": "art-7fdb3c973e",
+        "children": [
+          {
+            "id": "seed-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-7fdb3c973e",
+            "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
+            "workIds": [
+              "art-7fdb3c973e",
+              "art-010c56a7ae"
+            ]
+          },
+          {
+            "id": "seed-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-493bbde517",
+            "sourceUrl": "https://t.bilibili.com/1200392511177097222",
+            "workIds": [
+              "art-493bbde517"
+            ]
+          },
+          {
+            "id": "seed-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-3840b4fc5c",
+            "sourceUrl": "https://t.bilibili.com/1254013618738954275",
+            "workIds": [
+              "art-3840b4fc5c",
+              "art-17409fd9c9"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "grok",
@@ -2469,7 +11179,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/grok-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/grok-portrait.png",
-          "thumbFile": "assets/thumbs/grok-portrait.webp"
+          "thumbFile": "assets/thumbs/grok-portrait.webp",
+          "workId": "art-5f285a79a0",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-base"
         },
         {
           "label": "桌面壁纸",
@@ -2477,7 +11216,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/grok-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1242345863367360520",
           "thumbFile": "assets/thumbs/grok-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-1226ef3a63",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "grok-illus"
         },
         {
           "label": "FORME 时尚杂志封面 BLACK CHERRY VELVET",
@@ -2485,7 +11252,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/grok-forme.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152793221",
           "thumbFile": "assets/thumbs/grok-forme.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-64bd061574",
+          "width": 1400,
+          "height": 1980,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-illus"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -2493,7 +11289,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/grok-crystal.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152528210",
           "thumbFile": "assets/thumbs/grok-crystal.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-4f62fe9ffd",
+          "width": 1024,
+          "height": 1536,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-illus"
         },
         {
           "label": "纸上诸形横幅海报 OFF AXIS",
@@ -2501,7 +11328,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/grok-print.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152320731",
           "thumbFile": "assets/thumbs/grok-print.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e72caf01b0",
+          "width": 1672,
+          "height": 941,
+          "artType": "poster",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "海报"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "grok-illus"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -2509,7 +11364,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p06.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p06.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-9bd0c92373",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-sheets"
         },
         {
           "label": "哥特礼服 · 1/5",
@@ -2517,7 +11401,35 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152719261",
           "file": "assets/images/pixiv/variants/152719261/pixiv-152719261-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152719261-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-735a45af84",
+          "width": 1872,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实；背景类型待核实",
+          "formNodeId": "grok-outfit-goth"
         },
         {
           "label": "哥特礼服 · 2/5",
@@ -2525,7 +11437,37 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152719261",
           "file": "assets/images/pixiv/variants/152719261/pixiv-152719261-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152719261-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6221bbe5e6",
+          "width": 1866,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "grok-outfit-goth"
         },
         {
           "label": "哥特礼服 · 3/5",
@@ -2533,7 +11475,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152719261",
           "file": "assets/images/pixiv/variants/152719261/pixiv-152719261-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152719261-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-2847c150d9",
+          "width": 1366,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-outfit-goth"
         },
         {
           "label": "哥特礼服 · 4/5",
@@ -2541,7 +11514,37 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152719261",
           "file": "assets/images/pixiv/variants/152719261/pixiv-152719261-p03.webp",
           "thumbFile": "assets/thumbs/pixiv-152719261-p03.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-fa4403fb39",
+          "width": 1758,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "grok-outfit-goth"
         },
         {
           "label": "哥特礼服 · 5/5",
@@ -2549,7 +11552,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152719261",
           "file": "assets/images/pixiv/variants/152719261/pixiv-152719261-p04.webp",
           "thumbFile": "assets/thumbs/pixiv-152719261-p04.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-72b367c1be",
+          "width": 1365,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "礼服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-outfit-goth"
         },
         {
           "label": "JK服Grok娘 · 1/4",
@@ -2557,7 +11591,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152720924",
           "file": "assets/images/pixiv/variants/152720924/pixiv-152720924-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152720924-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b55c32e65d",
+          "width": 1366,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "JK"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-outfit-jk"
         },
         {
           "label": "JK服Grok娘 · 2/4",
@@ -2565,7 +11630,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152720924",
           "file": "assets/images/pixiv/variants/152720924/pixiv-152720924-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152720924-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-5eff32420d",
+          "width": 1536,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "JK"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-outfit-jk"
         },
         {
           "label": "JK服Grok娘 · 3/4",
@@ -2573,7 +11669,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152720924",
           "file": "assets/images/pixiv/variants/152720924/pixiv-152720924-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152720924-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c6b69aa7bc",
+          "width": 1365,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "JK"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-outfit-jk"
         },
         {
           "label": "JK服Grok娘 · 4/4",
@@ -2581,7 +11708,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152720924",
           "file": "assets/images/pixiv/variants/152720924/pixiv-152720924-p03.webp",
           "thumbFile": "assets/thumbs/pixiv-152720924-p03.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e721afb65c",
+          "width": 1366,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "JK"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-outfit-jk"
         },
         {
           "label": "女仆装Grok娘 · 1/3",
@@ -2589,7 +11747,37 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152721104",
           "file": "assets/images/pixiv/variants/152721104/pixiv-152721104-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152721104-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-a6c984453d",
+          "width": 1872,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "grok-outfit-maid"
         },
         {
           "label": "女仆装Grok娘 · 2/3",
@@ -2597,7 +11785,37 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152721104",
           "file": "assets/images/pixiv/variants/152721104/pixiv-152721104-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152721104-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-5213f9bb49",
+          "width": 1707,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "grok-outfit-maid"
         },
         {
           "label": "女仆装Grok娘 · 3/3",
@@ -2605,7 +11823,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152721104",
           "file": "assets/images/pixiv/variants/152721104/pixiv-152721104-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152721104-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-69e4953a82",
+          "width": 1144,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-outfit-maid"
         },
         {
           "label": "小号立绘 · 双马尾与巨斧",
@@ -2614,7 +11863,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200390840374001685",
           "cutoutFile": "assets/cutouts/grok-zip-small.png",
           "thumbFile": "assets/thumbs/grok-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c1f845a61c",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-base"
         },
         {
           "label": "6000 粉贺图 · Claude、Seed、Grok 与千问",
@@ -2622,7 +11900,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-6000.png",
           "sourceUrl": "https://t.bilibili.com/1237074001483792390",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-6000.webp"
+          "thumbFile": "assets/thumbs/zip-group-6000.webp",
+          "workId": "art-17409fd9c9",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-groups"
         },
         {
           "group": "fanart",
@@ -2631,7 +11938,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p00.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p00.webp",
+          "workId": "art-7a83db9efe",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-groups"
         },
         {
           "group": "fanart",
@@ -2640,7 +11974,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p01.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p01.webp",
+          "workId": "art-d0d14b93f6",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-groups"
         },
         {
           "group": "fanart",
@@ -2649,7 +12010,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p02.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p02.webp",
+          "workId": "art-8dc84cca5f",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-groups"
         },
         {
           "group": "fanart",
@@ -2658,7 +12046,34 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p04.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p04.webp",
+          "workId": "art-45b564cae8",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-groups"
         },
         {
           "group": "fanart",
@@ -2667,13 +12082,151 @@ window.ATLAS_DATA = {
           "creator": "InEEdMorETokEn",
           "sourceUrl": "https://www.pixiv.net/artworks/153189645",
           "file": "assets/images/pixiv/groups/153189645/pixiv-153189645-p06.jpg",
-          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp"
+          "thumbFile": "assets/thumbs/pixiv-153189645-p06.webp",
+          "workId": "art-25009e9c78",
+          "width": 2720,
+          "height": 1530,
+          "artType": "group",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-groups"
         }
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
-      "comparison": "初版与小号立绘主打金发双马尾、恶魔蝠翼加巨斧的高反差狂气感；同人换装系列则延伸出暗红哥特礼服、学院 JK 制服与黑白女仆装三组截然不同的日常与礼装气质。"
+      "comparison": "初版与小号立绘主打金发双马尾、恶魔蝠翼加巨斧的高反差狂气感；同人换装系列则延伸出暗红哥特礼服、学院 JK 制服与黑白女仆装三组截然不同的日常与礼装气质。",
+      "formTree": {
+        "id": "grok-root",
+        "name": "Grok 娘",
+        "kind": "family",
+        "summary": "黑白双马尾与巨斧战娘原设，以及哥特礼服、JK 服、女仆装三大换装系列。",
+        "leadWorkId": "art-5f285a79a0",
+        "children": [
+          {
+            "id": "grok-base-branch",
+            "name": "标准原设与资料",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "grok-base",
+                "name": "标准立绘",
+                "kind": "form",
+                "leadWorkId": "art-5f285a79a0",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-5f285a79a0",
+                  "art-c1f845a61c"
+                ]
+              },
+              {
+                "id": "grok-sheets",
+                "name": "三视图设定",
+                "kind": "form",
+                "leadWorkId": "art-9bd0c92373",
+                "sourceUrl": "https://www.pixiv.net/artworks/151979482",
+                "workIds": [
+                  "art-9bd0c92373"
+                ]
+              },
+              {
+                "id": "grok-illus",
+                "name": "壁纸与杂志海报",
+                "kind": "outfit",
+                "leadWorkId": "art-1226ef3a63",
+                "sourceUrl": "https://www.bilibili.com/opus/1242345863367360520",
+                "workIds": [
+                  "art-1226ef3a63",
+                  "art-64bd061574",
+                  "art-4f62fe9ffd",
+                  "art-e72caf01b0"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "grok-outfits",
+            "name": "换装造型系列",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "grok-outfit-goth",
+                "name": "哥特礼服",
+                "kind": "outfit",
+                "leadWorkId": "art-735a45af84",
+                "sourceUrl": "https://www.pixiv.net/artworks/152719261",
+                "workIds": [
+                  "art-735a45af84",
+                  "art-6221bbe5e6",
+                  "art-2847c150d9",
+                  "art-fa4403fb39",
+                  "art-72b367c1be"
+                ]
+              },
+              {
+                "id": "grok-outfit-jk",
+                "name": "JK 校服",
+                "kind": "outfit",
+                "leadWorkId": "art-b55c32e65d",
+                "sourceUrl": "https://www.pixiv.net/artworks/152720924",
+                "workIds": [
+                  "art-b55c32e65d",
+                  "art-5eff32420d",
+                  "art-c6b69aa7bc",
+                  "art-e721afb65c"
+                ]
+              },
+              {
+                "id": "grok-outfit-maid",
+                "name": "女仆装",
+                "kind": "outfit",
+                "leadWorkId": "art-a6c984453d",
+                "sourceUrl": "https://www.pixiv.net/artworks/152721104",
+                "workIds": [
+                  "art-a6c984453d",
+                  "art-5213f9bb49",
+                  "art-69e4953a82"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "grok-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-17409fd9c9",
+            "sourceUrl": "https://t.bilibili.com/1237074001483792390",
+            "workIds": [
+              "art-17409fd9c9",
+              "art-7a83db9efe",
+              "art-d0d14b93f6",
+              "art-8dc84cca5f",
+              "art-45b564cae8",
+              "art-25009e9c78"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "llama",
@@ -2700,7 +12253,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/llama-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/llama-portrait.png",
-          "thumbFile": "assets/thumbs/llama-portrait.webp"
+          "thumbFile": "assets/thumbs/llama-portrait.webp",
+          "workId": "art-d021f49787",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "llama-base"
         },
         {
           "label": "服装差分",
@@ -2708,7 +12290,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/llama-variant.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/llama-variant.png",
-          "thumbFile": "assets/thumbs/llama-variant.webp"
+          "thumbFile": "assets/thumbs/llama-variant.webp",
+          "workId": "art-dd7f904f94",
+          "width": 3072,
+          "height": 5504,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "llama-outfits"
         },
         {
           "group": "fanart",
@@ -2717,7 +12330,36 @@ window.ATLAS_DATA = {
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
-          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
+          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp",
+          "workId": "art-7685240614",
+          "width": 2048,
+          "height": 2048,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "llama-groups"
         },
         {
           "label": "小号立绘 · 揉眼睛的羊驼",
@@ -2726,11 +12368,79 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200392511177097222",
           "cutoutFile": "assets/cutouts/llama-zip-small.png",
           "thumbFile": "assets/thumbs/llama-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-bd5430776e",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "llama-outfits"
         }
       ],
       "videos": [],
-      "comparison": "初版宽松白外套与服装差分均保留了标志性的羊驼耳、无穷符号发饰和软萌羊驼拖鞋，小号立绘与马车群像则强化了揉眼犯困的慵懒神态。"
+      "comparison": "初版宽松白外套与服装差分均保留了标志性的羊驼耳、无穷符号发饰和软萌羊驼拖鞋，小号立绘与马车群像则强化了揉眼犯困的慵懒神态。",
+      "formTree": {
+        "id": "llama-root",
+        "name": "Llama 娘",
+        "kind": "family",
+        "leadWorkId": "art-d021f49787",
+        "children": [
+          {
+            "id": "llama-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-d021f49787",
+            "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+            "workIds": [
+              "art-d021f49787"
+            ]
+          },
+          {
+            "id": "llama-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-dd7f904f94",
+            "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+            "workIds": [
+              "art-dd7f904f94",
+              "art-bd5430776e"
+            ]
+          },
+          {
+            "id": "llama-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-7685240614",
+            "sourceUrl": "https://t.bilibili.com/1281244437288058884",
+            "workIds": [
+              "art-7685240614"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mistral",
@@ -2757,7 +12467,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/mistral-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/mistral-portrait.png",
-          "thumbFile": "assets/thumbs/mistral-portrait.webp"
+          "thumbFile": "assets/thumbs/mistral-portrait.webp",
+          "workId": "art-1ab9c9eec8",
+          "width": 941,
+          "height": 1672,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mistral-base"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -2765,7 +12504,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/mistral-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
           "thumbFile": "assets/thumbs/mistral-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cdb0e35fe6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mistral-groups"
         },
         {
           "label": "Mistral 5 Flash · 法棍刺剑",
@@ -2774,7 +12542,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/mistral-fuzhu-5-flash.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/mistral",
           "cutoutFile": "assets/cutouts/mistral-fuzhu-5-flash.png",
-          "thumbFile": "assets/thumbs/mistral-fuzhu-5-flash.webp"
+          "thumbFile": "assets/thumbs/mistral-fuzhu-5-flash.webp",
+          "workId": "art-6ff90de455",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mistral-models"
         },
         {
           "label": "Mistral 5 Nano · 可颂双刀",
@@ -2783,7 +12580,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/mistral-fuzhu-5-nano.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/mistral",
           "cutoutFile": "assets/cutouts/mistral-fuzhu-5-nano.png",
-          "thumbFile": "assets/thumbs/mistral-fuzhu-5-nano.webp"
+          "thumbFile": "assets/thumbs/mistral-fuzhu-5-nano.webp",
+          "workId": "art-b4493c13b4",
+          "width": 1344,
+          "height": 1792,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mistral-models"
         },
         {
           "label": "家族群像 · Mistral 5 Nano 与 Flash",
@@ -2791,7 +12617,36 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "file": "assets/images/mistral-fuzhu-family-5.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/mistral",
-          "thumbFile": "assets/thumbs/mistral-fuzhu-family-5.webp"
+          "thumbFile": "assets/thumbs/mistral-fuzhu-family-5.webp",
+          "workId": "art-486694c7b6",
+          "width": 2520,
+          "height": 2080,
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mistral-groups"
         },
         {
           "label": "小号立绘 · 羽帽与法棍",
@@ -2800,11 +12655,90 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200391613511106577",
           "cutoutFile": "assets/cutouts/mistral-zip-small.png",
           "thumbFile": "assets/thumbs/mistral-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-9ea098e566",
+          "width": 3072,
+          "height": 5504,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mistral-outfits"
         }
       ],
       "videos": [],
-      "comparison": "初版红贝雷帽配法棍长剑奠定法兰西剑士风格；Mistral 5 分支按轻量档位细化武器，Flash 执修长法棍刺剑，Nano 则改持灵巧的可颂双刀。"
+      "comparison": "初版红贝雷帽配法棍长剑奠定法兰西剑士风格；Mistral 5 分支按轻量档位细化武器，Flash 执修长法棍刺剑，Nano 则改持灵巧的可颂双刀。",
+      "formTree": {
+        "id": "mistral-root",
+        "name": "Mistral 娘",
+        "kind": "family",
+        "leadWorkId": "art-1ab9c9eec8",
+        "children": [
+          {
+            "id": "mistral-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-1ab9c9eec8",
+            "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+            "workIds": [
+              "art-1ab9c9eec8"
+            ]
+          },
+          {
+            "id": "mistral-models",
+            "name": "模型分支形态",
+            "kind": "branch",
+            "leadWorkId": "art-6ff90de455",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/mistral",
+            "workIds": [
+              "art-6ff90de455",
+              "art-b4493c13b4"
+            ]
+          },
+          {
+            "id": "mistral-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-9ea098e566",
+            "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+            "workIds": [
+              "art-9ea098e566"
+            ]
+          },
+          {
+            "id": "mistral-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-cdb0e35fe6",
+            "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
+            "workIds": [
+              "art-cdb0e35fe6",
+              "art-486694c7b6"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "perplexity",
@@ -2832,7 +12766,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/perplexity-portrait.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
           "cutoutFile": "assets/cutouts/perplexity-portrait.png",
-          "thumbFile": "assets/thumbs/perplexity-portrait.webp"
+          "thumbFile": "assets/thumbs/perplexity-portrait.webp",
+          "workId": "art-2c2b0cb90b",
+          "width": 893,
+          "height": 1600,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "perplexity-base"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -2840,7 +12803,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/mistral-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
           "thumbFile": "assets/thumbs/mistral-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cdb0e35fe6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "perplexity-groups"
         },
         {
           "label": "小号立绘 · 星杖与提灯",
@@ -2849,11 +12841,78 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200391613511106577",
           "cutoutFile": "assets/cutouts/perplexity-zip-small.png",
           "thumbFile": "assets/thumbs/perplexity-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-97e44e1e77",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "perplexity-outfits"
         }
       ],
       "videos": [],
-      "comparison": "标准立绘与小号立绘均围绕棱镜星杖、复古提灯与随身文献笔记展开，7000 粉群像中则与同梯队轻量模型并列突出了青碧法袍的考据学者辨识度。"
+      "comparison": "标准立绘与小号立绘均围绕棱镜星杖、复古提灯与随身文献笔记展开，7000 粉群像中则与同梯队轻量模型并列突出了青碧法袍的考据学者辨识度。",
+      "formTree": {
+        "id": "perplexity-root",
+        "name": "Perplexity 娘",
+        "kind": "family",
+        "leadWorkId": "art-2c2b0cb90b",
+        "children": [
+          {
+            "id": "perplexity-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-2c2b0cb90b",
+            "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
+            "workIds": [
+              "art-2c2b0cb90b"
+            ]
+          },
+          {
+            "id": "perplexity-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-97e44e1e77",
+            "sourceUrl": "https://t.bilibili.com/1200391613511106577",
+            "workIds": [
+              "art-97e44e1e77"
+            ]
+          },
+          {
+            "id": "perplexity-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-cdb0e35fe6",
+            "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
+            "workIds": [
+              "art-cdb0e35fe6"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "hunyuan",
@@ -2880,7 +12939,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/hunyuan-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1242184338245681157",
           "cutoutFile": "assets/cutouts/hunyuan-portrait.png",
-          "thumbFile": "assets/thumbs/hunyuan-portrait.webp"
+          "thumbFile": "assets/thumbs/hunyuan-portrait.webp",
+          "workId": "art-fdc52c176c",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -2888,7 +12975,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -2919,7 +13034,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/ernie-portrait.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
           "cutoutFile": "assets/cutouts/ernie-portrait.png",
-          "thumbFile": "assets/thumbs/ernie-portrait.webp"
+          "thumbFile": "assets/thumbs/ernie-portrait.webp",
+          "workId": "art-036c3632be",
+          "width": 893,
+          "height": 1600,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "ernie-base"
         },
         {
           "label": "旧核桌面壁纸",
@@ -2927,7 +13071,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/ernie-wallpaper.png",
           "sourceUrl": "https://www.bilibili.com/opus/1241555576489508868",
           "thumbFile": "assets/thumbs/ernie-wallpaper.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6fd237be44",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "ernie-base"
         },
         {
           "label": "9000 粉贺图 · Claude Fable 5 与文心一言",
@@ -2935,7 +13107,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/ernie-fable-group.webp",
           "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301",
           "thumbFile": "assets/thumbs/ernie-fable-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-4293c045ff",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "ernie-groups"
         },
         {
           "label": "小号立绘 · 轮椅与书堆",
@@ -2944,7 +13147,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200392511177097222",
           "cutoutFile": "assets/cutouts/ernie-zip-small.png",
           "thumbFile": "assets/thumbs/ernie-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-99223a4fc7",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "ernie-outfits"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -2952,11 +13184,80 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "ernie-groups"
         }
       ],
       "videos": [],
-      "comparison": "标准立绘与小号立绘保留轮椅、厚重典籍和蓝白荷叶长裙的沉静学究形象；旧核壁纸着重渲染蒲公英草坡的时代怀旧感，9000 粉贺图则与新锐的 Claude Fable 5 形成跨代同框对比。"
+      "comparison": "标准立绘与小号立绘保留轮椅、厚重典籍和蓝白荷叶长裙的沉静学究形象；旧核壁纸着重渲染蒲公英草坡的时代怀旧感，9000 粉贺图则与新锐的 Claude Fable 5 形成跨代同框对比。",
+      "formTree": {
+        "id": "ernie-root",
+        "name": "文心一言娘",
+        "kind": "family",
+        "leadWorkId": "art-036c3632be",
+        "children": [
+          {
+            "id": "ernie-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-036c3632be",
+            "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
+            "workIds": [
+              "art-036c3632be",
+              "art-6fd237be44"
+            ]
+          },
+          {
+            "id": "ernie-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-99223a4fc7",
+            "sourceUrl": "https://t.bilibili.com/1200392511177097222",
+            "workIds": [
+              "art-99223a4fc7"
+            ]
+          },
+          {
+            "id": "ernie-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-4293c045ff",
+            "sourceUrl": "https://www.bilibili.com/opus/1237359535163703301",
+            "workIds": [
+              "art-4293c045ff",
+              "art-3840b4fc5c"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "spark",
@@ -2984,7 +13285,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/spark-portrait.png",
           "sourceUrl": "https://github.com/lshhhhhhh/ai-school-op/blob/main/cast/README.md",
           "cutoutFile": "assets/cutouts/spark-portrait.png",
-          "thumbFile": "assets/thumbs/spark-portrait.webp"
+          "thumbFile": "assets/thumbs/spark-portrait.webp",
+          "workId": "art-ccd03fb33f",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "JK"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -3015,7 +13346,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/moss-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/moss",
           "cutoutFile": "assets/cutouts/moss-portrait.png",
-          "thumbFile": "assets/thumbs/moss-portrait.webp"
+          "thumbFile": "assets/thumbs/moss-portrait.webp",
+          "workId": "art-0a3563b6ec",
+          "width": 1728,
+          "height": 2592,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -3045,7 +13404,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/longcat-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/longcat",
           "cutoutFile": "assets/cutouts/longcat-portrait.png",
-          "thumbFile": "assets/thumbs/longcat-portrait.webp"
+          "thumbFile": "assets/thumbs/longcat-portrait.webp",
+          "workId": "art-a4294c3c3d",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -3075,7 +13462,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/minicpm-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minicpm",
           "cutoutFile": "assets/cutouts/minicpm-portrait.png",
-          "thumbFile": "assets/thumbs/minicpm-portrait.webp"
+          "thumbFile": "assets/thumbs/minicpm-portrait.webp",
+          "workId": "art-460e22a502",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "冬装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -3106,7 +13523,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/ling-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/ling",
           "cutoutFile": "assets/cutouts/ling-portrait.png",
-          "thumbFile": "assets/thumbs/ling-portrait.webp"
+          "thumbFile": "assets/thumbs/ling-portrait.webp",
+          "workId": "art-af92da0104",
+          "width": 1664,
+          "height": 2496,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -3137,7 +13584,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/minimax-portrait.jpg",
           "sourceUrl": "https://github.com/shuaizenge/ai-girls",
           "cutoutFile": "assets/cutouts/minimax-portrait.png",
-          "thumbFile": "assets/thumbs/minimax-portrait.webp"
+          "thumbFile": "assets/thumbs/minimax-portrait.webp",
+          "workId": "art-e3a8abc6b6",
+          "width": 3072,
+          "height": 5504,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-base"
         },
         {
           "label": "Minimax M4 红章鱼新形象",
@@ -3145,7 +13621,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/minimax-m4.png",
           "sourceUrl": "https://www.bilibili.com/opus/1278659021549600771",
           "cutoutFile": "assets/cutouts/minimax-m4.png",
-          "thumbFile": "assets/thumbs/minimax-m4.webp"
+          "thumbFile": "assets/thumbs/minimax-m4.webp",
+          "workId": "art-819eb8b934",
+          "width": 1152,
+          "height": 2048,
+          "artType": "model",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-m4"
         },
         {
           "label": "科幻导播形态 大档单人立绘（甶丶）",
@@ -3154,7 +13659,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax",
           "cutoutFile": "assets/cutouts/minimax-fuzhu-scifi.png",
           "thumbFile": "assets/thumbs/minimax-fuzhu-scifi.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-39b4749c7c",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-fuzhu-scifi"
         },
         {
           "label": "奇幻形态 大档单人立绘（甶丶）",
@@ -3163,7 +13699,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax",
           "cutoutFile": "assets/cutouts/minimax-fuzhu-fantasy.png",
           "thumbFile": "assets/thumbs/minimax-fuzhu-fantasy.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-6da1c2e4dd",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-fuzhu-fantasy"
         },
         {
           "label": "科幻导播形态 完整横版设定板（三视图）",
@@ -3171,7 +13738,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/minimax-fuzhu-sheet.jpg",
           "sourceUrl": "https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/08_MiniMax%E5%A8%98_%E6%B5%B7%E8%9E%BAAI/%E7%A7%91%E5%B9%BB%E5%AF%BC%E6%92%AD%E5%BD%A2%E6%80%81",
           "thumbFile": "assets/thumbs/minimax-fuzhu-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c94bd7d86e",
+          "width": 4200,
+          "height": 2635,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-fuzhu-scifi"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -3179,7 +13777,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/generative-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1244061599751208994",
           "thumbFile": "assets/thumbs/generative-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7fb9c59a47",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-groups"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -3187,7 +13814,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/mistral-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
           "thumbFile": "assets/thumbs/mistral-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cdb0e35fe6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-groups"
         },
         {
           "label": "粉色换装 · 1/3",
@@ -3195,7 +13851,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152636445",
           "file": "assets/images/pixiv/variants/152636445/pixiv-152636445-p00.webp",
           "thumbFile": "assets/thumbs/pixiv-152636445-p00.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-690b416450",
+          "width": 1381,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-pink"
         },
         {
           "label": "粉色换装 · 2/3",
@@ -3203,7 +13890,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152636445",
           "file": "assets/images/pixiv/variants/152636445/pixiv-152636445-p01.webp",
           "thumbFile": "assets/thumbs/pixiv-152636445-p01.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c44acc5b01",
+          "width": 1143,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-pink"
         },
         {
           "label": "粉色换装 · 3/3",
@@ -3211,7 +13929,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.pixiv.net/artworks/152636445",
           "file": "assets/images/pixiv/variants/152636445/pixiv-152636445-p02.webp",
           "thumbFile": "assets/thumbs/pixiv-152636445-p02.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-322d6cafff",
+          "width": 1144,
+          "height": 2048,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-pink"
         },
         {
           "group": "fanart",
@@ -3220,7 +13969,36 @@ window.ATLAS_DATA = {
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
-          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
+          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp",
+          "workId": "art-7685240614",
+          "width": 2048,
+          "height": 2048,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-groups"
         },
         {
           "label": "小号立绘 · 报童帽与场记板",
@@ -3229,7 +14007,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1200392511177097222",
           "cutoutFile": "assets/cutouts/minimax-zip-small.png",
           "thumbFile": "assets/thumbs/minimax-zip-small.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-185cf007cb",
+          "width": 941,
+          "height": 1672,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-base"
         },
         {
           "label": "国庆贺图 · 八位 AI 娘的合影",
@@ -3237,13 +14046,132 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-national-day.png",
           "sourceUrl": "https://t.bilibili.com/1254013618738954275",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-national-day.webp"
+          "thumbFile": "assets/thumbs/zip-group-national-day.webp",
+          "workId": "art-3840b4fc5c",
+          "width": 3456,
+          "height": 1920,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "国庆"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "minimax-groups"
         }
       ],
       "videos": [
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
-      "comparison": "初版为橙发报童帽、持大海螺与场记板的多模态记者；M4 新形象转为更具冲击力的红章鱼触手元素，甶丶绘制的奇幻与科幻导播双版本及三视图则进一步拓展了舞台导演与全息导播台装备。"
+      "comparison": "初版为橙发报童帽、持大海螺与场记板的多模态记者；M4 新形象转为更具冲击力的红章鱼触手元素，甶丶绘制的奇幻与科幻导播双版本及三视图则进一步拓展了舞台导演与全息导播台装备。",
+      "formTree": {
+        "id": "minimax-root",
+        "name": "MiniMax 娘家族",
+        "kind": "family",
+        "summary": "涵盖初代海螺记者、Minimax M4 红章鱼新形象以及 @甶丶 科幻/奇幻双形态设计。",
+        "leadWorkId": "art-e3a8abc6b6",
+        "children": [
+          {
+            "id": "minimax-gen1",
+            "name": "初代海螺记者",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "minimax-base",
+                "name": "标准与小号立绘",
+                "kind": "form",
+                "leadWorkId": "art-e3a8abc6b6",
+                "sourceUrl": "https://github.com/shuaizenge/ai-girls",
+                "workIds": [
+                  "art-e3a8abc6b6",
+                  "art-185cf007cb"
+                ]
+              },
+              {
+                "id": "minimax-pink",
+                "name": "粉色换装系列",
+                "kind": "outfit",
+                "leadWorkId": "art-690b416450",
+                "sourceUrl": "https://www.pixiv.net/artworks/152636445",
+                "workIds": [
+                  "art-690b416450",
+                  "art-c44acc5b01",
+                  "art-322d6cafff"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "minimax-m4",
+            "name": "Minimax M4 红章鱼",
+            "kind": "branch",
+            "leadWorkId": "art-819eb8b934",
+            "sourceUrl": "https://www.bilibili.com/opus/1278659021549600771",
+            "workIds": [
+              "art-819eb8b934"
+            ]
+          },
+          {
+            "id": "minimax-fuzhu",
+            "name": "@甶丶 双形态设计",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "minimax-fuzhu-scifi",
+                "name": "科幻导播形态与设定板",
+                "kind": "form",
+                "leadWorkId": "art-39b4749c7c",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax",
+                "workIds": [
+                  "art-39b4749c7c",
+                  "art-c94bd7d86e"
+                ]
+              },
+              {
+                "id": "minimax-fuzhu-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-6da1c2e4dd",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax",
+                "workIds": [
+                  "art-6da1c2e4dd"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "minimax-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-7fb9c59a47",
+            "sourceUrl": "https://www.bilibili.com/opus/1244061599751208994",
+            "workIds": [
+              "art-7fb9c59a47",
+              "art-cdb0e35fe6",
+              "art-7685240614",
+              "art-3840b4fc5c"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "muse",
@@ -3276,7 +14204,39 @@ window.ATLAS_DATA = {
               "creator": "Tim",
               "sourceUrl": "https://www.pixiv.net/artworks/153050419"
             }
-          ]
+          ],
+          "workId": "art-4a76a6ff04",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "冬装",
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "muse-base"
         },
         {
           "label": "针织毛衣三视图（Tim 二创）",
@@ -3284,7 +14244,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/muse-tim-sheet.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/153050419",
           "thumbFile": "assets/thumbs/muse-tim-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b3682fa018",
+          "width": 2720,
+          "height": 1530,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "冬装",
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "muse-designs"
         },
         {
           "label": "Q 版三视图与表情包设定页（Tim 二创）",
@@ -3292,7 +14284,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/muse-tim-chibi-sheet.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/153050419",
           "thumbFile": "assets/thumbs/muse-tim-chibi-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-acec962165",
+          "width": 1254,
+          "height": 1254,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "muse-designs"
         },
         {
           "label": "Meta Muse 奇幻 Wonder Full 单人立绘（甶丶）",
@@ -3301,7 +14322,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/muse",
           "cutoutFile": "assets/cutouts/muse-fuzhu-fantasy.png",
           "thumbFile": "assets/thumbs/muse-fuzhu-fantasy.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-55e82bee4e",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "muse-fantasy"
         },
         {
           "label": "Meta Muse 科幻 Wonder Full 单人立绘（甶丶）",
@@ -3310,11 +14362,98 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/muse",
           "cutoutFile": "assets/cutouts/muse-fuzhu-scifi.png",
           "thumbFile": "assets/thumbs/muse-fuzhu-scifi.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-8fc2de827b",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "muse-scifi"
         }
       ],
       "videos": [],
-      "comparison": "初版针织毛衣与 Tim 二创三视图延续了羊驼挂件、小鸮羽耳与提灯的温暖室内风；Wonder Full 奇幻与科幻双立绘则切换为更华丽的礼装与未来感视觉。"
+      "comparison": "初版针织毛衣与 Tim 二创三视图延续了羊驼挂件、小鸮羽耳与提灯的温暖室内风；Wonder Full 奇幻与科幻双立绘则切换为更华丽的礼装与未来感视觉。",
+      "formTree": {
+        "id": "muse-root",
+        "name": "Muse 娘",
+        "kind": "family",
+        "leadWorkId": "art-4a76a6ff04",
+        "children": [
+          {
+            "id": "muse-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-4a76a6ff04",
+            "sourceUrl": "https://www.bilibili.com/opus/1275718047036866562",
+            "workIds": [
+              "art-4a76a6ff04"
+            ]
+          },
+          {
+            "id": "muse-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "muse-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-55e82bee4e",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/muse",
+                "workIds": [
+                  "art-55e82bee4e"
+                ]
+              },
+              {
+                "id": "muse-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-8fc2de827b",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/muse",
+                "workIds": [
+                  "art-8fc2de827b"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "muse-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-b3682fa018",
+            "sourceUrl": "https://www.pixiv.net/artworks/153050419",
+            "workIds": [
+              "art-b3682fa018",
+              "art-acec962165"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "rwkv",
@@ -3341,7 +14480,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/rwkv-zip-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/148186519",
           "cutoutFile": "assets/cutouts/rwkv-zip-portrait.png",
-          "thumbFile": "assets/thumbs/rwkv-zip-portrait.webp"
+          "thumbFile": "assets/thumbs/rwkv-zip-portrait.webp",
+          "workId": "art-ccf882d11e",
+          "width": 2160,
+          "height": 3840,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "rwkv-base"
         },
         {
           "label": "海礁晚霞壁纸立绘",
@@ -3349,7 +14517,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/rwkv-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1240456717734510599",
           "thumbFile": "assets/thumbs/rwkv-portrait.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e6b6a979a8",
+          "width": 3840,
+          "height": 2160,
+          "artType": "wallpaper",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "壁纸"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "rwkv-base"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -3357,11 +14554,69 @@ window.ATLAS_DATA = {
           "file": "assets/images/mistral-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
           "thumbFile": "assets/thumbs/mistral-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-cdb0e35fe6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "rwkv-groups"
         }
       ],
       "videos": [],
-      "comparison": "初版白底立绘清晰呈现深紫黑鸦羽、禽爪与翅膀上的标语挂牌，海礁晚霞壁纸与 7000 粉群像则将环状光环与暗色羽翼融入黄昏海景与多角色构图中。"
+      "comparison": "初版白底立绘清晰呈现深紫黑鸦羽、禽爪与翅膀上的标语挂牌，海礁晚霞壁纸与 7000 粉群像则将环状光环与暗色羽翼融入黄昏海景与多角色构图中。",
+      "formTree": {
+        "id": "rwkv-root",
+        "name": "RWKV 娘",
+        "kind": "family",
+        "leadWorkId": "art-ccf882d11e",
+        "children": [
+          {
+            "id": "rwkv-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-ccf882d11e",
+            "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+            "workIds": [
+              "art-ccf882d11e",
+              "art-e6b6a979a8"
+            ]
+          },
+          {
+            "id": "rwkv-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-cdb0e35fe6",
+            "sourceUrl": "https://www.bilibili.com/opus/1237178790069665792",
+            "workIds": [
+              "art-cdb0e35fe6"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stepfun",
@@ -3388,7 +14643,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/stepfun-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1257516954839678982",
           "cutoutFile": "assets/cutouts/stepfun-portrait.png",
-          "thumbFile": "assets/thumbs/stepfun-portrait.webp"
+          "thumbFile": "assets/thumbs/stepfun-portrait.webp",
+          "workId": "art-2927425d16",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -3396,7 +14679,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-40000.png",
           "sourceUrl": "https://t.bilibili.com/1261140146361729024",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-40000.webp"
+          "thumbFile": "assets/thumbs/zip-group-40000.webp",
+          "workId": "art-00342ce236",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -3427,7 +14738,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/jev-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1253808555541135367",
           "cutoutFile": "assets/cutouts/jev-portrait.png",
-          "thumbFile": "assets/thumbs/jev-portrait.webp"
+          "thumbFile": "assets/thumbs/jev-portrait.webp",
+          "workId": "art-0cfb91bfbc",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -3457,7 +14796,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/suno-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1271629650487935008",
           "cutoutFile": "assets/cutouts/suno-portrait.png",
-          "thumbFile": "assets/thumbs/suno-portrait.webp"
+          "thumbFile": "assets/thumbs/suno-portrait.webp",
+          "workId": "art-5a999fbda9",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -3465,7 +14832,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/generative-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1244061599751208994",
           "thumbFile": "assets/thumbs/generative-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7fb9c59a47",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -3496,7 +14891,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/elevenlabs-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/elevenlabs-portrait.png",
-          "thumbFile": "assets/thumbs/elevenlabs-portrait.webp"
+          "thumbFile": "assets/thumbs/elevenlabs-portrait.webp",
+          "workId": "art-4b67e9ba97",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -3504,7 +14927,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/generative-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1244061599751208994",
           "thumbFile": "assets/thumbs/generative-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7fb9c59a47",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -3535,7 +14986,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/novelai-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1243825685770797113",
           "cutoutFile": "assets/cutouts/novelai-portrait.png",
-          "thumbFile": "assets/thumbs/novelai-portrait.webp"
+          "thumbFile": "assets/thumbs/novelai-portrait.webp",
+          "workId": "art-8912e6a964",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -3543,7 +15022,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/generative-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1244061599751208994",
           "thumbFile": "assets/thumbs/generative-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7fb9c59a47",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -3575,7 +15082,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/nano-banana-portrait.png",
           "sourceUrl": "https://t.bilibili.com/1280574121740075045",
           "cutoutFile": "assets/cutouts/nano-banana-portrait.png",
-          "thumbFile": "assets/thumbs/nano-banana-portrait.webp"
+          "thumbFile": "assets/thumbs/nano-banana-portrait.webp",
+          "workId": "art-d361ee1ea5",
+          "width": 1530,
+          "height": 2720,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-base"
         },
         {
           "label": "青绿披风版",
@@ -3583,7 +15121,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/nano-banana-cloak.png",
           "sourceUrl": "https://t.bilibili.com/1280588123342897154",
           "cutoutFile": "assets/cutouts/nano-banana-cloak.png",
-          "thumbFile": "assets/thumbs/nano-banana-cloak.webp"
+          "thumbFile": "assets/thumbs/nano-banana-cloak.webp",
+          "workId": "art-751518c8ac",
+          "width": 1530,
+          "height": 2720,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-outfits"
         },
         {
           "group": "fanart",
@@ -3592,7 +15161,36 @@ window.ATLAS_DATA = {
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
-          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
+          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp",
+          "workId": "art-7685240614",
+          "width": 2048,
+          "height": 2048,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-groups"
         },
         {
           "label": "调色板与画布 · 奇幻画师",
@@ -3607,7 +15205,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/nano-banana-fuzhu-fantasy.png",
-          "thumbFile": "assets/thumbs/nano-banana-fuzhu-fantasy.webp"
+          "thumbFile": "assets/thumbs/nano-banana-fuzhu-fantasy.webp",
+          "workId": "art-8ae250659d",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-fantasy"
         },
         {
           "label": "悬浮画板 · 数字画师",
@@ -3622,7 +15251,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/nano-banana-fuzhu-scifi.png",
-          "thumbFile": "assets/thumbs/nano-banana-fuzhu-scifi.webp"
+          "thumbFile": "assets/thumbs/nano-banana-fuzhu-scifi.webp",
+          "workId": "art-98633e1c4e",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-scifi"
         },
         {
           "label": "Q 版 · 彩墨画师",
@@ -3637,7 +15297,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/nano-banana-fuzhu-chibi-a.png",
-          "thumbFile": "assets/thumbs/nano-banana-fuzhu-chibi-a.webp"
+          "thumbFile": "assets/thumbs/nano-banana-fuzhu-chibi-a.webp",
+          "workId": "art-5f509681b8",
+          "width": 1343,
+          "height": 1469,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-fantasy"
         },
         {
           "label": "Q 版 · 图层画师",
@@ -3652,7 +15341,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/nano-banana-fuzhu-chibi-b.png",
-          "thumbFile": "assets/thumbs/nano-banana-fuzhu-chibi-b.webp"
+          "thumbFile": "assets/thumbs/nano-banana-fuzhu-chibi-b.webp",
+          "workId": "art-590b4a9e60",
+          "width": 1343,
+          "height": 1469,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-scifi"
         },
         {
           "label": "奇幻画师 · 三视图",
@@ -3666,7 +15384,38 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/nano-banana-fuzhu-sheet-a.webp"
+          "thumbFile": "assets/thumbs/nano-banana-fuzhu-sheet-a.webp",
+          "workId": "art-c3a6eaf226",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-fantasy"
         },
         {
           "label": "数字画师 · 三视图",
@@ -3680,7 +15429,36 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/nano-banana-fuzhu-sheet-b.webp"
+          "thumbFile": "assets/thumbs/nano-banana-fuzhu-sheet-b.webp",
+          "workId": "art-a7c95b1378",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-scifi"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -3694,12 +15472,120 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/nano-banana-fuzhu-sheet-design.webp"
+          "thumbFile": "assets/thumbs/nano-banana-fuzhu-sheet-design.webp",
+          "workId": "art-364785292a",
+          "width": 3000,
+          "height": 2050,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nano-banana-designs"
         }
       ],
       "videos": [],
       "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanobanana/%E8%AE%BE%E5%AE%9A.md",
-      "comparison": "常服与青绿披风版突出香蕉猫耳渔夫帽和数位板；奇幻与数字画师两套立绘及三视图则清晰呈现了绘画工具从传统调色板画布向全息悬浮画板的演进。"
+      "comparison": "常服与青绿披风版突出香蕉猫耳渔夫帽和数位板；奇幻与数字画师两套立绘及三视图则清晰呈现了绘画工具从传统调色板画布向全息悬浮画板的演进。",
+      "formTree": {
+        "id": "nano-banana-root",
+        "name": "Nano Banana 娘",
+        "kind": "family",
+        "leadWorkId": "art-d361ee1ea5",
+        "children": [
+          {
+            "id": "nano-banana-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-d361ee1ea5",
+            "sourceUrl": "https://t.bilibili.com/1280574121740075045",
+            "workIds": [
+              "art-d361ee1ea5"
+            ]
+          },
+          {
+            "id": "nano-banana-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "nano-banana-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-8ae250659d",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanobanana",
+                "workIds": [
+                  "art-8ae250659d",
+                  "art-5f509681b8",
+                  "art-c3a6eaf226"
+                ]
+              },
+              {
+                "id": "nano-banana-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-98633e1c4e",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanobanana",
+                "workIds": [
+                  "art-98633e1c4e",
+                  "art-590b4a9e60",
+                  "art-a7c95b1378"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nano-banana-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-751518c8ac",
+            "sourceUrl": "https://t.bilibili.com/1280588123342897154",
+            "workIds": [
+              "art-751518c8ac"
+            ]
+          },
+          {
+            "id": "nano-banana-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-364785292a",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanobanana",
+            "workIds": [
+              "art-364785292a"
+            ]
+          },
+          {
+            "id": "nano-banana-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-7685240614",
+            "sourceUrl": "https://t.bilibili.com/1281244437288058884",
+            "workIds": [
+              "art-7685240614"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "midjourney",
@@ -3726,7 +15612,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/midjourney-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/midjourney-portrait.png",
-          "thumbFile": "assets/thumbs/midjourney-portrait.webp"
+          "thumbFile": "assets/thumbs/midjourney-portrait.webp",
+          "workId": "art-fcef752756",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -3734,7 +15648,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/generative-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1244061599751208994",
           "thumbFile": "assets/thumbs/generative-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-7fb9c59a47",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -3766,7 +15708,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/wan-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/wan",
           "cutoutFile": "assets/cutouts/wan-portrait.png",
-          "thumbFile": "assets/thumbs/wan-portrait.webp"
+          "thumbFile": "assets/thumbs/wan-portrait.webp",
+          "workId": "art-19072dcd08",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -3802,7 +15774,38 @@ window.ATLAS_DATA = {
               "creator": "ZipZipPipe · B 站",
               "sourceUrl": "https://t.bilibili.com/1219252751900344320"
             }
-          ]
+          ],
+          "workId": "art-2ebf5b12bf",
+          "width": 941,
+          "height": 1672,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "comfyui-base"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -3810,7 +15813,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-35000.png",
           "sourceUrl": "https://t.bilibili.com/1257233134825504775",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+          "thumbFile": "assets/thumbs/zip-group-35000.webp",
+          "workId": "art-7a2dcfc1b6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "comfyui-groups"
         },
         {
           "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
@@ -3818,11 +15852,71 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-4000.png",
           "sourceUrl": "https://t.bilibili.com/1236581050888486921",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-4000.webp"
+          "thumbFile": "assets/thumbs/zip-group-4000.webp",
+          "workId": "art-c9a17128d3",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "comfyui-groups"
         }
       ],
       "videos": [],
-      "comparison": "单人立绘凸显安全帽、反光连体工装与成捆黄色节点线缆的硬核基建风；在 4000 粉与 35000 粉两幅贺图中，紫色龙角鳞尾使她与同场龙娘自然衔接。"
+      "comparison": "单人立绘凸显安全帽、反光连体工装与成捆黄色节点线缆的硬核基建风；在 4000 粉与 35000 粉两幅贺图中，紫色龙角鳞尾使她与同场龙娘自然衔接。",
+      "formTree": {
+        "id": "comfyui-root",
+        "name": "ComfyUI 娘",
+        "kind": "family",
+        "leadWorkId": "art-2ebf5b12bf",
+        "children": [
+          {
+            "id": "comfyui-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-2ebf5b12bf",
+            "sourceUrl": "https://www.pixiv.net/artworks/150718881",
+            "workIds": [
+              "art-2ebf5b12bf"
+            ]
+          },
+          {
+            "id": "comfyui-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-7a2dcfc1b6",
+            "sourceUrl": "https://t.bilibili.com/1257233134825504775",
+            "workIds": [
+              "art-7a2dcfc1b6",
+              "art-c9a17128d3"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "git-sisters",
@@ -3850,7 +15944,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/git-github.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237770103999692803",
           "cutoutFile": "assets/cutouts/git-github.png",
-          "thumbFile": "assets/thumbs/git-github.webp"
+          "thumbFile": "assets/thumbs/git-github.webp",
+          "workId": "art-332ecc3f62",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "git-sisters-base"
         },
         {
           "label": "GitLab 娘",
@@ -3858,7 +15981,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/git-gitlab.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237770103999692803",
           "cutoutFile": "assets/cutouts/git-gitlab.png",
-          "thumbFile": "assets/thumbs/git-gitlab.webp"
+          "thumbFile": "assets/thumbs/git-gitlab.webp",
+          "workId": "art-ed7d6ee12a",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "git-sisters-base"
         },
         {
           "label": "Gitee 娘",
@@ -3866,7 +16018,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/git-gitee.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237770103999692803",
           "cutoutFile": "assets/cutouts/git-gitee.png",
-          "thumbFile": "assets/thumbs/git-gitee.webp"
+          "thumbFile": "assets/thumbs/git-gitee.webp",
+          "workId": "art-1116c5e1d9",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "git-sisters-base"
         },
         {
           "label": "15000 粉贺图 · Git 三姐妹",
@@ -3874,11 +16055,69 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-15000.png",
           "sourceUrl": "https://t.bilibili.com/1239210515792658436",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-15000.webp"
+          "thumbFile": "assets/thumbs/zip-group-15000.webp",
+          "workId": "art-a7e648f107",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "git-sisters-groups"
         }
       ],
       "videos": [],
-      "comparison": "三张单人立绘按平台吉祥物区分视觉重心，GitHub 为黑紫章鱼猫、GitLab 为暖橙狐耳、Gitee 为朱红国风配饰，15000 粉贺图则将三姐妹聚齐同框。"
+      "comparison": "三张单人立绘按平台吉祥物区分视觉重心，GitHub 为黑紫章鱼猫、GitLab 为暖橙狐耳、Gitee 为朱红国风配饰，15000 粉贺图则将三姐妹聚齐同框。",
+      "formTree": {
+        "id": "git-sisters-root",
+        "name": "Git 三姐妹",
+        "kind": "family",
+        "leadWorkId": "art-332ecc3f62",
+        "children": [
+          {
+            "id": "git-sisters-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-332ecc3f62",
+            "sourceUrl": "https://www.bilibili.com/opus/1237770103999692803",
+            "workIds": [
+              "art-332ecc3f62",
+              "art-ed7d6ee12a",
+              "art-1116c5e1d9"
+            ]
+          },
+          {
+            "id": "git-sisters-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-a7e648f107",
+            "sourceUrl": "https://t.bilibili.com/1239210515792658436",
+            "workIds": [
+              "art-a7e648f107"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "opencode",
@@ -3905,7 +16144,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/opencode-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1233069202138464289",
           "cutoutFile": "assets/cutouts/opencode-portrait.png",
-          "thumbFile": "assets/thumbs/opencode-portrait.webp"
+          "thumbFile": "assets/thumbs/opencode-portrait.webp",
+          "workId": "art-a67db92dde",
+          "width": 2160,
+          "height": 3840,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "opencode-base"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -3913,7 +16183,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/opencode-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1233310497725481001",
           "thumbFile": "assets/thumbs/opencode-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-407fd05a65",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "opencode-groups"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -3921,11 +16220,71 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-35000.png",
           "sourceUrl": "https://t.bilibili.com/1257233134825504775",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+          "thumbFile": "assets/thumbs/zip-group-35000.webp",
+          "workId": "art-7a2dcfc1b6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "opencode-groups"
         }
       ],
       "videos": [],
-      "comparison": "单人立绘刻画冷色终端机能装与机械龙尾细节，2000 粉编程工具群像与 35000 粉乘龙贺图则分别展示了她在 IDE 阵营和跨界合影中的干练气场。"
+      "comparison": "单人立绘刻画冷色终端机能装与机械龙尾细节，2000 粉编程工具群像与 35000 粉乘龙贺图则分别展示了她在 IDE 阵营和跨界合影中的干练气场。",
+      "formTree": {
+        "id": "opencode-root",
+        "name": "OpenCode 娘",
+        "kind": "family",
+        "leadWorkId": "art-a67db92dde",
+        "children": [
+          {
+            "id": "opencode-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-a67db92dde",
+            "sourceUrl": "https://www.bilibili.com/opus/1233069202138464289",
+            "workIds": [
+              "art-a67db92dde"
+            ]
+          },
+          {
+            "id": "opencode-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-407fd05a65",
+            "sourceUrl": "https://www.bilibili.com/opus/1233310497725481001",
+            "workIds": [
+              "art-407fd05a65",
+              "art-7a2dcfc1b6"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pi",
@@ -3953,7 +16312,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/pi-zip-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/pi-zip-portrait.png",
-          "thumbFile": "assets/thumbs/pi-zip-portrait.webp"
+          "thumbFile": "assets/thumbs/pi-zip-portrait.webp",
+          "workId": "art-0a0d427c74",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -3961,7 +16348,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-25000.png",
           "sourceUrl": "https://t.bilibili.com/1247070559291834376",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+          "thumbFile": "assets/thumbs/zip-group-25000.webp",
+          "workId": "art-fb816076e2",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -3999,7 +16416,36 @@ window.ATLAS_DATA = {
               "creator": "ZipZipPipe · B 站",
               "sourceUrl": "https://t.bilibili.com/1244581303660052518"
             }
-          ]
+          ],
+          "workId": "art-7173e52c04",
+          "width": 941,
+          "height": 1672,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "antigravity-base"
         },
         {
           "label": "5.5万粉贺图 哈基米们",
@@ -4007,7 +16453,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/gemini-family.png",
           "sourceUrl": "https://www.bilibili.com/opus/1273349110528737288",
           "thumbFile": "assets/thumbs/gemini-family.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-197fd9f529",
+          "width": 1280,
+          "height": 1280,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "antigravity-groups"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -4015,11 +16490,69 @@ window.ATLAS_DATA = {
           "file": "assets/images/opencode-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1233310497725481001",
           "thumbFile": "assets/thumbs/opencode-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-407fd05a65",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "antigravity-groups"
         }
       ],
       "videos": [],
-      "comparison": "单人立绘聚焦半透明彩光连帽外套、彩虹信号发夹与咖啡杯；55000 粉哈基米全家福与 2000 粉编程群像分别体现了她在 Google 猫娘家族和开发工具圈的双重归属。"
+      "comparison": "单人立绘聚焦半透明彩光连帽外套、彩虹信号发夹与咖啡杯；55000 粉哈基米全家福与 2000 粉编程群像分别体现了她在 Google 猫娘家族和开发工具圈的双重归属。",
+      "formTree": {
+        "id": "antigravity-root",
+        "name": "Antigravity 娘",
+        "kind": "family",
+        "leadWorkId": "art-7173e52c04",
+        "children": [
+          {
+            "id": "antigravity-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-7173e52c04",
+            "sourceUrl": "https://www.pixiv.net/artworks/150718881",
+            "workIds": [
+              "art-7173e52c04"
+            ]
+          },
+          {
+            "id": "antigravity-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-197fd9f529",
+            "sourceUrl": "https://www.bilibili.com/opus/1273349110528737288",
+            "workIds": [
+              "art-197fd9f529",
+              "art-407fd05a65"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cursor",
@@ -4045,7 +16578,38 @@ window.ATLAS_DATA = {
           "creator": "站长自制企划",
           "file": "assets/images/cursor-gothic-solo.png",
           "cutoutFile": "assets/cutouts/cursor-gothic-solo.png",
-          "thumbFile": "assets/thumbs/cursor-gothic-solo.webp"
+          "thumbFile": "assets/thumbs/cursor-gothic-solo.webp",
+          "workId": "art-150c5f4157",
+          "width": 5760,
+          "height": 7680,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "cursor-base"
         },
         {
           "label": "机能风皮肤",
@@ -4053,7 +16617,39 @@ window.ATLAS_DATA = {
           "file": "assets/images/cursor-solo-design.png",
           "cutoutFile": "assets/cutouts/cursor-solo-design.png",
           "thumbFile": "assets/thumbs/cursor-solo-design.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-70f4df3d19",
+          "width": 1086,
+          "height": 1448,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能",
+              "换装常服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "cursor-outfits"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -4061,11 +16657,76 @@ window.ATLAS_DATA = {
           "file": "assets/images/opencode-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1233310497725481001",
           "thumbFile": "assets/thumbs/opencode-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-407fd05a65",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "cursor-groups"
         }
       ],
       "videos": [],
-      "comparison": "白发哥特法师原设突出猩红双瞳与六边形光标法杖的神秘感，机能风皮肤改为利落的现代暗色战斗装束，2000 粉贺图则呈现了社区早期编程工具同框形象。"
+      "comparison": "白发哥特法师原设突出猩红双瞳与六边形光标法杖的神秘感，机能风皮肤改为利落的现代暗色战斗装束，2000 粉贺图则呈现了社区早期编程工具同框形象。",
+      "formTree": {
+        "id": "cursor-root",
+        "name": "Cursor 娘",
+        "kind": "family",
+        "leadWorkId": "art-150c5f4157",
+        "children": [
+          {
+            "id": "cursor-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-150c5f4157",
+            "workIds": [
+              "art-150c5f4157"
+            ]
+          },
+          {
+            "id": "cursor-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-70f4df3d19",
+            "workIds": [
+              "art-70f4df3d19"
+            ]
+          },
+          {
+            "id": "cursor-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-407fd05a65",
+            "sourceUrl": "https://www.bilibili.com/opus/1233310497725481001",
+            "workIds": [
+              "art-407fd05a65"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "kiro",
@@ -4092,7 +16753,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/kiro-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/kiro-portrait.png",
-          "thumbFile": "assets/thumbs/kiro-portrait.webp"
+          "thumbFile": "assets/thumbs/kiro-portrait.webp",
+          "workId": "art-8098cc426e",
+          "width": 1536,
+          "height": 2752,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -4100,7 +16789,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/opencode-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1233310497725481001",
           "thumbFile": "assets/thumbs/opencode-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-407fd05a65",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -4132,7 +16849,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/codex-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/codex",
           "cutoutFile": "assets/cutouts/codex-portrait.png",
-          "thumbFile": "assets/thumbs/codex-portrait.webp"
+          "thumbFile": "assets/thumbs/codex-portrait.webp",
+          "workId": "art-608c29c897",
+          "width": 1696,
+          "height": 2352,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "codex-base"
         },
         {
           "label": "ChatGPT & Codex 搭档三视图人设",
@@ -4140,7 +16888,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p04.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p04.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-28a683dc43",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "codex-designs"
         },
         {
           "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
@@ -4148,7 +16925,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-4000.png",
           "sourceUrl": "https://t.bilibili.com/1236581050888486921",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-4000.webp"
+          "thumbFile": "assets/thumbs/zip-group-4000.webp",
+          "workId": "art-c9a17128d3",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "codex-groups"
         },
         {
           "label": "龙娘三视图 Codex",
@@ -4156,7 +16964,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/gpt-sheet-3.png",
           "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
           "thumbFile": "assets/thumbs/gpt-sheet-3.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-c49e8c215b",
+          "width": 2048,
+          "height": 1152,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "codex-designs"
         },
         {
           "label": "Codex · 冰蓝小白龙与终端便笺 · 单人立绘",
@@ -4165,11 +17004,80 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "cutoutFile": "assets/cutouts/codex-atlas-chibi.png",
           "thumbFile": "assets/thumbs/codex-atlas-chibi.webp",
-          "sourceUrl": "https://t.bilibili.com/1236581050888486921"
+          "sourceUrl": "https://t.bilibili.com/1236581050888486921",
+          "workId": "art-ac358bc10f",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "codex-base"
         }
       ],
       "videos": [],
-      "comparison": "机械龙娘立绘与三视图强调电子护目镜和分节机械翼尾；冰蓝小白龙补绘与 4000 粉贺图呼应了终端便笺萌感，搭档三视图则展示了她与白龙娘的协同比例。"
+      "comparison": "机械龙娘立绘与三视图强调电子护目镜和分节机械翼尾；冰蓝小白龙补绘与 4000 粉贺图呼应了终端便笺萌感，搭档三视图则展示了她与白龙娘的协同比例。",
+      "formTree": {
+        "id": "codex-root",
+        "name": "Codex 娘",
+        "kind": "family",
+        "leadWorkId": "art-608c29c897",
+        "children": [
+          {
+            "id": "codex-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-608c29c897",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/codex",
+            "workIds": [
+              "art-608c29c897",
+              "art-ac358bc10f"
+            ]
+          },
+          {
+            "id": "codex-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-28a683dc43",
+            "sourceUrl": "https://www.pixiv.net/artworks/151979482",
+            "workIds": [
+              "art-28a683dc43",
+              "art-c49e8c215b"
+            ]
+          },
+          {
+            "id": "codex-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-c9a17128d3",
+            "sourceUrl": "https://t.bilibili.com/1236581050888486921",
+            "workIds": [
+              "art-c9a17128d3"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "qoder",
@@ -4196,7 +17104,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/qoder-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/qoder",
           "cutoutFile": "assets/cutouts/qoder-portrait.png",
-          "thumbFile": "assets/thumbs/qoder-portrait.webp"
+          "thumbFile": "assets/thumbs/qoder-portrait.webp",
+          "workId": "art-087c7bf487",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4226,7 +17162,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/copilot-github.png",
           "sourceUrl": "https://www.bilibili.com/opus/1258988140077514757",
           "cutoutFile": "assets/cutouts/copilot-github.png",
-          "thumbFile": "assets/thumbs/copilot-github.webp"
+          "thumbFile": "assets/thumbs/copilot-github.webp",
+          "workId": "art-0a4482754d",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "copilot-base"
         },
         {
           "label": "Microsoft Copilot",
@@ -4234,7 +17199,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/copilot-ms.png",
           "sourceUrl": "https://www.bilibili.com/opus/1258535892903002133",
           "cutoutFile": "assets/cutouts/copilot-ms.png",
-          "thumbFile": "assets/thumbs/copilot-ms.webp"
+          "thumbFile": "assets/thumbs/copilot-ms.webp",
+          "workId": "art-ba4e4d4a4e",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "copilot-base"
         },
         {
           "label": "40000 粉贺图 · 小肥鱼、Gemini、两位 Copilot 与 StepFun",
@@ -4242,11 +17236,69 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-40000.png",
           "sourceUrl": "https://t.bilibili.com/1261140146361729024",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-40000.webp"
+          "thumbFile": "assets/thumbs/zip-group-40000.webp",
+          "workId": "art-00342ce236",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "copilot-groups"
         }
       ],
       "videos": [],
-      "comparison": "GitHub Copilot 采用复古飞行员护目镜与机师夹克，Microsoft Copilot 换用流光彩带现代制服，40000 粉贺图将两位同源双子并列同框。"
+      "comparison": "GitHub Copilot 采用复古飞行员护目镜与机师夹克，Microsoft Copilot 换用流光彩带现代制服，40000 粉贺图将两位同源双子并列同框。",
+      "formTree": {
+        "id": "copilot-root",
+        "name": "Copilot 双子",
+        "kind": "family",
+        "leadWorkId": "art-0a4482754d",
+        "children": [
+          {
+            "id": "copilot-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-0a4482754d",
+            "sourceUrl": "https://www.bilibili.com/opus/1258988140077514757",
+            "workIds": [
+              "art-0a4482754d",
+              "art-ba4e4d4a4e"
+            ]
+          },
+          {
+            "id": "copilot-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-00342ce236",
+            "sourceUrl": "https://t.bilibili.com/1261140146361729024",
+            "workIds": [
+              "art-00342ce236"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "huggingface",
@@ -4274,7 +17326,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/hf-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1246404332576833541",
           "cutoutFile": "assets/cutouts/hf-portrait.png",
-          "thumbFile": "assets/thumbs/hf-portrait.webp"
+          "thumbFile": "assets/thumbs/hf-portrait.webp",
+          "workId": "art-94a2dac8a0",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4304,7 +17384,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/lobehub-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1257825333538717705",
           "cutoutFile": "assets/cutouts/lobehub-portrait.png",
-          "thumbFile": "assets/thumbs/lobehub-portrait.webp"
+          "thumbFile": "assets/thumbs/lobehub-portrait.webp",
+          "workId": "art-7f8398f497",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -4312,7 +17420,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-25000.png",
           "sourceUrl": "https://t.bilibili.com/1247070559291834376",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+          "thumbFile": "assets/thumbs/zip-group-25000.webp",
+          "workId": "art-fb816076e2",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -4345,7 +17483,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/sillytavern-atlas-chibi.png",
           "cutoutFile": "assets/cutouts/sillytavern-atlas-chibi.png",
           "thumbFile": "assets/thumbs/sillytavern-atlas-chibi.webp",
-          "sourceUrl": "https://t.bilibili.com/1247070559291834376"
+          "sourceUrl": "https://t.bilibili.com/1247070559291834376",
+          "workId": "art-afbd2c9d21",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -4353,7 +17519,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-25000.png",
           "sourceUrl": "https://t.bilibili.com/1247070559291834376",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-25000.webp"
+          "thumbFile": "assets/thumbs/zip-group-25000.webp",
+          "workId": "art-fb816076e2",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -4384,7 +17580,36 @@ window.ATLAS_DATA = {
           "creator": "站长自制企划",
           "file": "assets/images/nvidia-solo-design.png",
           "cutoutFile": "assets/cutouts/nvidia-solo-design.png",
-          "thumbFile": "assets/thumbs/nvidia-solo-design.webp"
+          "thumbFile": "assets/thumbs/nvidia-solo-design.webp",
+          "workId": "art-7fd20964fd",
+          "width": 5760,
+          "height": 7680,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nvidia-base"
         },
         {
           "label": "Gijinka Nvidia 机甲拟人单人立绘",
@@ -4393,7 +17618,38 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://www.deviantart.com/sune67/art/Gijinka-Nvidia-1350238475",
           "cutoutFile": "assets/cutouts/nvidia-sune67-gijinka.png",
           "thumbFile": "assets/thumbs/nvidia-sune67-gijinka.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-2ea4411744",
+          "width": 1280,
+          "height": 1280,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nvidia-outfits"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -4401,11 +17657,77 @@ window.ATLAS_DATA = {
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
           "thumbFile": "assets/thumbs/infra-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-afe3371987",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nvidia-groups"
         }
       ],
       "videos": [],
-      "comparison": "黑皮衣电路长裙版突出绿眼发卡与 PCB 金手指纹样，机甲拟人版强化了重装显卡装甲结构，5000 粉底层算力贺图中则重点刻画了她与 Linux 娘斗嘴的傲娇神态。"
+      "comparison": "黑皮衣电路长裙版突出绿眼发卡与 PCB 金手指纹样，机甲拟人版强化了重装显卡装甲结构，5000 粉底层算力贺图中则重点刻画了她与 Linux 娘斗嘴的傲娇神态。",
+      "formTree": {
+        "id": "nvidia-root",
+        "name": "NVIDIA 娘",
+        "kind": "family",
+        "leadWorkId": "art-7fd20964fd",
+        "children": [
+          {
+            "id": "nvidia-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-7fd20964fd",
+            "workIds": [
+              "art-7fd20964fd"
+            ]
+          },
+          {
+            "id": "nvidia-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-2ea4411744",
+            "sourceUrl": "https://www.deviantart.com/sune67/art/Gijinka-Nvidia-1350238475",
+            "workIds": [
+              "art-2ea4411744"
+            ]
+          },
+          {
+            "id": "nvidia-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-afe3371987",
+            "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
+            "workIds": [
+              "art-afe3371987"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "nemotron",
@@ -4433,7 +17755,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/nemotron-portrait.png",
           "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/nemotron",
           "cutoutFile": "assets/cutouts/nemotron-portrait.png",
-          "thumbFile": "assets/thumbs/nemotron-portrait.webp"
+          "thumbFile": "assets/thumbs/nemotron-portrait.webp",
+          "workId": "art-6a3b71c167",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4464,7 +17814,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/cloudflare-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/cloudflare-portrait.png",
-          "thumbFile": "assets/thumbs/cloudflare-portrait.webp"
+          "thumbFile": "assets/thumbs/cloudflare-portrait.webp",
+          "workId": "art-d357f4328a",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -4472,7 +17852,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
           "thumbFile": "assets/thumbs/infra-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-afe3371987",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -4502,7 +17910,37 @@ window.ATLAS_DATA = {
           "creator": "ZipZipPipe",
           "file": "assets/images/linux-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
-          "thumbFile": "assets/thumbs/linux-portrait.webp"
+          "thumbFile": "assets/thumbs/linux-portrait.webp",
+          "workId": "art-ebb2f35631",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -4510,7 +17948,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
           "thumbFile": "assets/thumbs/infra-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-afe3371987",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -4541,7 +18007,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/aws-portrait.jpg",
           "sourceUrl": "https://www.pixiv.net/artworks/150718881",
           "cutoutFile": "assets/cutouts/aws-portrait.png",
-          "thumbFile": "assets/thumbs/aws-portrait.webp"
+          "thumbFile": "assets/thumbs/aws-portrait.webp",
+          "workId": "art-b1c060f10b",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -4549,7 +18043,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
           "thumbFile": "assets/thumbs/infra-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-afe3371987",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -4580,7 +18102,37 @@ window.ATLAS_DATA = {
           "creator": "站长自制企划",
           "file": "assets/images/azure-solo-design.png",
           "cutoutFile": "assets/cutouts/azure-solo-design.png",
-          "thumbFile": "assets/thumbs/azure-solo-design.webp"
+          "thumbFile": "assets/thumbs/azure-solo-design.webp",
+          "workId": "art-b4378c02a6",
+          "width": 5760,
+          "height": 7680,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "水手服"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4611,7 +18163,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/windows-atlas-chibi.png",
           "cutoutFile": "assets/cutouts/windows-atlas-chibi.png",
           "thumbFile": "assets/thumbs/windows-atlas-chibi.webp",
-          "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582"
+          "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
+          "workId": "art-1109552123",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "windows-base"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -4619,7 +18200,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/infra-group.png",
           "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
           "thumbFile": "assets/thumbs/infra-group.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-afe3371987",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "windows-groups"
         },
         {
           "group": "fanart",
@@ -4628,11 +18238,69 @@ window.ATLAS_DATA = {
           "creator": "ZipZipPipe",
           "sourceUrl": "https://t.bilibili.com/1281244437288058884",
           "file": "assets/images/groups/bilibili-1281244437288058884.webp",
-          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp"
+          "thumbFile": "assets/thumbs/bilibili-1281244437288058884.webp",
+          "workId": "art-7685240614",
+          "width": 2048,
+          "height": 2048,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "windows-groups"
         }
       ],
       "videos": [],
-      "comparison": "5000 粉与 65000 粉两幅群像均以醒目的四色方格发卡和银蓝双马尾标示身份，单人补绘据此还原了水手领、深蓝百褶裙与腰间密钥吊坠。"
+      "comparison": "5000 粉与 65000 粉两幅群像均以醒目的四色方格发卡和银蓝双马尾标示身份，单人补绘据此还原了水手领、深蓝百褶裙与腰间密钥吊坠。",
+      "formTree": {
+        "id": "windows-root",
+        "name": "Windows 娘",
+        "kind": "family",
+        "leadWorkId": "art-1109552123",
+        "children": [
+          {
+            "id": "windows-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-1109552123",
+            "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
+            "workIds": [
+              "art-1109552123"
+            ]
+          },
+          {
+            "id": "windows-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-afe3371987",
+            "sourceUrl": "https://www.bilibili.com/opus/1236832504051138582",
+            "workIds": [
+              "art-afe3371987",
+              "art-7685240614"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ascend",
@@ -4659,7 +18327,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/ascend-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1254840996970102805",
           "cutoutFile": "assets/cutouts/ascend-portrait.png",
-          "thumbFile": "assets/thumbs/ascend-portrait.webp"
+          "thumbFile": "assets/thumbs/ascend-portrait.webp",
+          "workId": "art-523cdcc312",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4689,7 +18385,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/vera-agent.png",
           "sourceUrl": "https://www.bilibili.com/opus/1237419497237774343",
           "thumbFile": "assets/thumbs/vera-agent.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-b6d3c22d97",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "vera-groups"
         },
         {
           "label": "薇拉塔希顿 · 银龙形态",
@@ -4698,7 +18422,36 @@ window.ATLAS_DATA = {
           "sourceUrl": "https://t.bilibili.com/1259991191069392905",
           "group": "fanart",
           "thumbFile": "assets/thumbs/vera-zip-dragon.webp",
-          "cutoutFile": "assets/cutouts/vera-zip-dragon.png"
+          "cutoutFile": "assets/cutouts/vera-zip-dragon.png",
+          "workId": "art-9e7eab3c9c",
+          "width": 2048,
+          "height": 1152,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "vera-outfits"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -4706,7 +18459,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-35000.png",
           "sourceUrl": "https://t.bilibili.com/1257233134825504775",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-35000.webp"
+          "thumbFile": "assets/thumbs/zip-group-35000.webp",
+          "workId": "art-7a2dcfc1b6",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "vera-groups"
         },
         {
           "label": "绿裙与女仆装 · 银龙的拥抱",
@@ -4714,7 +18498,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/vera-zip-embrace.png",
           "sourceUrl": "https://t.bilibili.com/1249488424064253958",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/vera-zip-embrace.webp"
+          "thumbFile": "assets/thumbs/vera-zip-embrace.webp",
+          "workId": "art-bab15cffa5",
+          "width": 832,
+          "height": 1216,
+          "artType": "duo",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "vera-groups"
         },
         {
           "label": "双翼女仆装 · 灰底全身像",
@@ -4722,7 +18535,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/vera-zip-maid.png",
           "sourceUrl": "https://t.bilibili.com/1247931464006238212",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/vera-zip-maid.webp"
+          "thumbFile": "assets/thumbs/vera-zip-maid.webp",
+          "workId": "art-0b2b19e6c2",
+          "width": 1664,
+          "height": 2432,
+          "artType": "outfit",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "vera-outfits"
         },
         {
           "label": "银龙女仆 · 桌前小憩",
@@ -4730,11 +18574,83 @@ window.ATLAS_DATA = {
           "file": "assets/images/vera-zip-tea.png",
           "sourceUrl": "https://t.bilibili.com/1246096297553821698",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/vera-zip-tea.webp"
+          "thumbFile": "assets/thumbs/vera-zip-tea.webp",
+          "workId": "art-da83c56164",
+          "width": 1024,
+          "height": 1536,
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "framing": [
+              "半身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "vera-base"
         }
       ],
       "videos": [],
-      "comparison": "万粉贺图与银龙形态展示了修长白绿变色龙鳞与粉翼巨龙本体；人形态系列则涵盖绿裙与双翼女仆相拥、灰底全身女仆装及桌前小憩等多组日常切面。"
+      "comparison": "万粉贺图与银龙形态展示了修长白绿变色龙鳞与粉翼巨龙本体；人形态系列则涵盖绿裙与双翼女仆相拥、灰底全身女仆装及桌前小憩等多组日常切面。",
+      "formTree": {
+        "id": "vera-root",
+        "name": "薇拉塔希顿",
+        "kind": "family",
+        "leadWorkId": "art-b6d3c22d97",
+        "children": [
+          {
+            "id": "vera-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-da83c56164",
+            "sourceUrl": "https://t.bilibili.com/1246096297553821698",
+            "workIds": [
+              "art-da83c56164"
+            ]
+          },
+          {
+            "id": "vera-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-9e7eab3c9c",
+            "sourceUrl": "https://t.bilibili.com/1259991191069392905",
+            "workIds": [
+              "art-9e7eab3c9c",
+              "art-0b2b19e6c2"
+            ]
+          },
+          {
+            "id": "vera-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-b6d3c22d97",
+            "sourceUrl": "https://www.bilibili.com/opus/1237419497237774343",
+            "workIds": [
+              "art-b6d3c22d97",
+              "art-7a2dcfc1b6",
+              "art-bab15cffa5"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mai",
@@ -4762,7 +18678,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/mai-portrait.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152384188",
           "cutoutFile": "assets/cutouts/mai-portrait.png",
-          "thumbFile": "assets/thumbs/mai-portrait.webp"
+          "thumbFile": "assets/thumbs/mai-portrait.webp",
+          "workId": "art-25d3fd8641",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4793,7 +18739,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/mercury-portrait.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152736732",
           "cutoutFile": "assets/cutouts/mercury-portrait.png",
-          "thumbFile": "assets/thumbs/mercury-portrait.webp"
+          "thumbFile": "assets/thumbs/mercury-portrait.webp",
+          "workId": "art-ac35bc97ab",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4823,7 +18797,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/workbuddy-portrait.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152341425",
           "cutoutFile": "assets/cutouts/workbuddy-portrait.png",
-          "thumbFile": "assets/thumbs/workbuddy-portrait.webp"
+          "thumbFile": "assets/thumbs/workbuddy-portrait.webp",
+          "workId": "art-5581e95f86",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4854,7 +18856,37 @@ window.ATLAS_DATA = {
           "file": "assets/images/ergo-portrait.png",
           "sourceUrl": "https://www.pixiv.net/artworks/152773536",
           "cutoutFile": "assets/cutouts/ergo-portrait.png",
-          "thumbFile": "assets/thumbs/ergo-portrait.webp"
+          "thumbFile": "assets/thumbs/ergo-portrait.webp",
+          "workId": "art-5ddaa5f436",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4883,7 +18915,35 @@ window.ATLAS_DATA = {
           "creator": "甶丶",
           "file": "assets/images/dots-note-portrait.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151191496",
-          "thumbFile": "assets/thumbs/dots-note-portrait.webp"
+          "thumbFile": "assets/thumbs/dots-note-portrait.webp",
+          "workId": "art-3cc5e09cfb",
+          "width": 1344,
+          "height": 1792,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -4914,7 +18974,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/unisound-portrait.png",
           "sourceUrl": "https://www.pixiv.net/artworks/150724095",
           "thumbFile": "assets/thumbs/unisound-portrait.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-897a352e07",
+          "width": 1248,
+          "height": 1872,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "背景类型待核实"
         }
       ],
       "videos": []
@@ -4945,7 +19034,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/seedance-portrait.png",
           "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Seedance",
           "thumbFile": "assets/thumbs/seedance-portrait.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-e7fce7a900",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "背景类型待核实",
+          "formNodeId": "seedance-base"
         },
         {
           "label": "繁体中文角色设定卡",
@@ -4953,7 +19070,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/seedance-sheet.png",
           "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Seedance",
           "thumbFile": "assets/thumbs/seedance-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-050ed629e8",
+          "width": 1024,
+          "height": 1536,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seedance-designs"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -4961,11 +19107,69 @@ window.ATLAS_DATA = {
           "file": "assets/images/pixiv-151979482-p08.png",
           "sourceUrl": "https://www.pixiv.net/artworks/151979482",
           "thumbFile": "assets/thumbs/pixiv-151979482-p08.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-1d4c5f2f23",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seedance-designs"
         }
       ],
       "videos": [],
-      "comparison": "红黑金霓虹主立绘突出舞台动感与胶片光带，繁体设定卡梳理了配色与能力标签，校园风三视图人设则提供了更便于二创参考的制服正侧背结构。"
+      "comparison": "红黑金霓虹主立绘突出舞台动感与胶片光带，繁体设定卡梳理了配色与能力标签，校园风三视图人设则提供了更便于二创参考的制服正侧背结构。",
+      "formTree": {
+        "id": "seedance-root",
+        "name": "Seedance 娘",
+        "kind": "family",
+        "leadWorkId": "art-e7fce7a900",
+        "children": [
+          {
+            "id": "seedance-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-e7fce7a900",
+            "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Seedance",
+            "workIds": [
+              "art-e7fce7a900"
+            ]
+          },
+          {
+            "id": "seedance-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-050ed629e8",
+            "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Seedance",
+            "workIds": [
+              "art-050ed629e8",
+              "art-1d4c5f2f23"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "stable-diffusion",
@@ -4993,7 +19197,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/stable-diffusion-portrait.png",
           "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Stable%20Diffusion",
           "thumbFile": "assets/thumbs/stable-diffusion-portrait.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-0bde2766a8",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "繁体中文角色设定卡",
@@ -5001,7 +19233,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/stable-diffusion-sheet.png",
           "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Stable%20Diffusion",
           "thumbFile": "assets/thumbs/stable-diffusion-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-00524b6406",
+          "width": 1024,
+          "height": 1536,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -5033,7 +19293,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/phi-portrait.png",
           "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Phi",
           "thumbFile": "assets/thumbs/phi-portrait.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-afeb34b897",
+          "width": 1024,
+          "height": 1536,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "繁体中文角色设定卡",
@@ -5041,7 +19329,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/phi-sheet.png",
           "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Phi",
           "thumbFile": "assets/thumbs/phi-sheet.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-53ac6821e1",
+          "width": 1086,
+          "height": 1448,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -5073,7 +19389,35 @@ window.ATLAS_DATA = {
           "file": "assets/images/rust-tan-inktober.png",
           "sourceUrl": "https://www.reddit.com/r/ProgrammerAnimemes/comments/1garqij/oc_rusttan_inktober_day_22/",
           "thumbFile": "assets/thumbs/rust-tan-inktober.webp",
-          "group": "fanart"
+          "group": "fanart",
+          "workId": "art-fe0ae1726f",
+          "width": 2500,
+          "height": 2500,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -5104,7 +19448,38 @@ window.ATLAS_DATA = {
           "file": "assets/images/hermes-chan-happy.png",
           "sourceUrl": "https://hermes-agent.nousresearch.com/marketplace/hermes-chan",
           "cutoutFile": "assets/cutouts/hermes-chan-happy.png",
-          "thumbFile": "assets/thumbs/hermes-chan-happy.webp"
+          "thumbFile": "assets/thumbs/hermes-chan-happy.webp",
+          "workId": "art-c767656d79",
+          "width": 192,
+          "height": 208,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "官方"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-base"
         },
         {
           "label": "翼杖与星球 · 神话信使",
@@ -5119,7 +19494,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/hermes-fuzhu-fantasy.png",
-          "thumbFile": "assets/thumbs/hermes-fuzhu-fantasy.webp"
+          "thumbFile": "assets/thumbs/hermes-fuzhu-fantasy.webp",
+          "workId": "art-465c0b39e8",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-fantasy"
         },
         {
           "label": "全息地球 · 科幻信使",
@@ -5134,7 +19540,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/hermes-fuzhu-scifi.png",
-          "thumbFile": "assets/thumbs/hermes-fuzhu-scifi.webp"
+          "thumbFile": "assets/thumbs/hermes-fuzhu-scifi.webp",
+          "workId": "art-4d7c8f0a05",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-scifi"
         },
         {
           "label": "Q 版 · 金色翼杖",
@@ -5149,7 +19586,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/hermes-fuzhu-chibi-a.png",
-          "thumbFile": "assets/thumbs/hermes-fuzhu-chibi-a.webp"
+          "thumbFile": "assets/thumbs/hermes-fuzhu-chibi-a.webp",
+          "workId": "art-8844361031",
+          "width": 1343,
+          "height": 1469,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-fantasy"
         },
         {
           "label": "Q 版 · 蓝翼耳机",
@@ -5164,7 +19630,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/hermes-fuzhu-chibi-b.png",
-          "thumbFile": "assets/thumbs/hermes-fuzhu-chibi-b.webp"
+          "thumbFile": "assets/thumbs/hermes-fuzhu-chibi-b.webp",
+          "workId": "art-4dda7cd138",
+          "width": 1343,
+          "height": 1469,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-scifi"
         },
         {
           "label": "神话信使 · 三视图",
@@ -5178,7 +19673,38 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/hermes-fuzhu-sheet-a.webp"
+          "thumbFile": "assets/thumbs/hermes-fuzhu-sheet-a.webp",
+          "workId": "art-769918f89b",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-fantasy"
         },
         {
           "label": "科幻信使 · 三视图",
@@ -5192,7 +19718,38 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/hermes-fuzhu-sheet-b.webp"
+          "thumbFile": "assets/thumbs/hermes-fuzhu-sheet-b.webp",
+          "workId": "art-03a592b1d5",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-scifi"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -5206,12 +19763,100 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/hermes-fuzhu-sheet-design.webp"
+          "thumbFile": "assets/thumbs/hermes-fuzhu-sheet-design.webp",
+          "workId": "art-d4811c820a",
+          "width": 3000,
+          "height": 2050,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "hermes-designs"
         }
       ],
       "videos": [],
       "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/hermes/%E8%AE%BE%E5%AE%9A.md",
-      "comparison": "官方终端精灵为黑发蓝高光、戴白耳机的像素风制服少女；甶丶设计的两套立绘、Q 版与三视图则分出执金色翼杖的神话信使和托全息地球的科幻信使。"
+      "comparison": "官方终端精灵为黑发蓝高光、戴白耳机的像素风制服少女；甶丶设计的两套立绘、Q 版与三视图则分出执金色翼杖的神话信使和托全息地球的科幻信使。",
+      "formTree": {
+        "id": "hermes-root",
+        "name": "Hermes 娘",
+        "kind": "family",
+        "leadWorkId": "art-c767656d79",
+        "children": [
+          {
+            "id": "hermes-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-c767656d79",
+            "sourceUrl": "https://hermes-agent.nousresearch.com/marketplace/hermes-chan",
+            "workIds": [
+              "art-c767656d79"
+            ]
+          },
+          {
+            "id": "hermes-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "hermes-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-465c0b39e8",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/hermes",
+                "workIds": [
+                  "art-465c0b39e8",
+                  "art-8844361031",
+                  "art-769918f89b"
+                ]
+              },
+              {
+                "id": "hermes-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-4d7c8f0a05",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/hermes",
+                "workIds": [
+                  "art-4d7c8f0a05",
+                  "art-4dda7cd138",
+                  "art-03a592b1d5"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hermes-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-d4811c820a",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/hermes",
+            "workIds": [
+              "art-d4811c820a"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "docker",
@@ -5237,7 +19882,36 @@ window.ATLAS_DATA = {
           "creator": "站长自制企划",
           "file": "assets/images/docker-solo-design.png",
           "cutoutFile": "assets/cutouts/docker-solo-design.png",
-          "thumbFile": "assets/thumbs/docker-solo-design.webp"
+          "thumbFile": "assets/thumbs/docker-solo-design.webp",
+          "workId": "art-fb98aa2a96",
+          "width": 5760,
+          "height": 7680,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "docker-base"
         },
         {
           "label": "3000 粉贺图 · 大肥鱼聚会与 Docker",
@@ -5245,7 +19919,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/zip-group-3000.png",
           "sourceUrl": "https://t.bilibili.com/1235705036499058692",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/zip-group-3000.webp"
+          "thumbFile": "assets/thumbs/zip-group-3000.webp",
+          "workId": "art-ba27ee5ac7",
+          "width": 1254,
+          "height": 1254,
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "docker-groups"
         },
         {
           "label": "Docker · 蓝鲸工装与集装箱 · 单人立绘",
@@ -5254,11 +19957,69 @@ window.ATLAS_DATA = {
           "group": "fanart",
           "cutoutFile": "assets/cutouts/docker-atlas-chibi.png",
           "thumbFile": "assets/thumbs/docker-atlas-chibi.webp",
-          "sourceUrl": "https://t.bilibili.com/1235705036499058692"
+          "sourceUrl": "https://t.bilibili.com/1235705036499058692",
+          "workId": "art-f57b7be34f",
+          "width": 1043,
+          "height": 1508,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "docker-base"
         }
       ],
       "videos": [],
-      "comparison": "蓝鲸船长版采用水手服集装箱口袋与怀抱小蓝鲸的设计；3000 粉贺图及对应单人补绘则切换为更贴近运维现场的蓝鲸工装与集装箱搬运造型。"
+      "comparison": "蓝鲸船长版采用水手服集装箱口袋与怀抱小蓝鲸的设计；3000 粉贺图及对应单人补绘则切换为更贴近运维现场的蓝鲸工装与集装箱搬运造型。",
+      "formTree": {
+        "id": "docker-root",
+        "name": "Docker 娘",
+        "kind": "family",
+        "leadWorkId": "art-fb98aa2a96",
+        "children": [
+          {
+            "id": "docker-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-fb98aa2a96",
+            "sourceUrl": "https://t.bilibili.com/1235705036499058692",
+            "workIds": [
+              "art-fb98aa2a96",
+              "art-f57b7be34f"
+            ]
+          },
+          {
+            "id": "docker-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-ba27ee5ac7",
+            "sourceUrl": "https://t.bilibili.com/1235705036499058692",
+            "workIds": [
+              "art-ba27ee5ac7"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sora",
@@ -5284,7 +20045,35 @@ window.ATLAS_DATA = {
           "creator": "站长自制企划",
           "file": "assets/images/sora-solo-design.png",
           "cutoutFile": "assets/cutouts/sora-solo-design.png",
-          "thumbFile": "assets/thumbs/sora-solo-design.webp"
+          "thumbFile": "assets/thumbs/sora-solo-design.webp",
+          "workId": "art-1090fb57db",
+          "width": 5760,
+          "height": 7680,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -5315,7 +20104,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kling-zip-portrait.png",
           "sourceUrl": "https://www.bilibili.com/opus/1286388764402253833",
           "cutoutFile": "assets/cutouts/kling-zip-portrait.png",
-          "thumbFile": "assets/thumbs/kling-zip-portrait.webp"
+          "thumbFile": "assets/thumbs/kling-zip-portrait.webp",
+          "workId": "art-fc2a4ac739",
+          "width": 1152,
+          "height": 2048,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-base"
         },
         {
           "label": "胶片巨剪 · 角色设定汇总与三视图",
@@ -5324,7 +20142,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kling-zip-sheet.jpg",
           "sourceUrl": "https://www.bilibili.com/opus/1286388764402253833",
           "group": "fanart",
-          "thumbFile": "assets/thumbs/kling-zip-sheet.webp"
+          "thumbFile": "assets/thumbs/kling-zip-sheet.webp",
+          "workId": "art-a056f2d3be",
+          "width": 8192,
+          "height": 6656,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-designs"
         },
         {
           "label": "翠色胶片单人立绘",
@@ -5332,7 +20179,36 @@ window.ATLAS_DATA = {
           "file": "assets/images/kling-solo-design.png",
           "group": "fanart",
           "cutoutFile": "assets/cutouts/kling-solo-design.png",
-          "thumbFile": "assets/thumbs/kling-solo-design.webp"
+          "thumbFile": "assets/thumbs/kling-solo-design.webp",
+          "workId": "art-4c969de793",
+          "width": 6144,
+          "height": 8192,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-base"
         },
         {
           "label": "水墨灵鸟 · 点灵画仙",
@@ -5347,7 +20223,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/kling-fuzhu-fantasy.png",
-          "thumbFile": "assets/thumbs/kling-fuzhu-fantasy.webp"
+          "thumbFile": "assets/thumbs/kling-fuzhu-fantasy.webp",
+          "workId": "art-e47cdde6fb",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-fantasy"
         },
         {
           "label": "光影胶片 · 全息导演",
@@ -5362,7 +20269,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/kling-fuzhu-scifi.png",
-          "thumbFile": "assets/thumbs/kling-fuzhu-scifi.webp"
+          "thumbFile": "assets/thumbs/kling-fuzhu-scifi.webp",
+          "workId": "art-99483671ae",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-scifi"
         },
         {
           "label": "Q 版 · 灵鸟与画笔",
@@ -5377,7 +20315,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/kling-fuzhu-chibi-a.png",
-          "thumbFile": "assets/thumbs/kling-fuzhu-chibi-a.webp"
+          "thumbFile": "assets/thumbs/kling-fuzhu-chibi-a.webp",
+          "workId": "art-dbd998da5d",
+          "width": 1344,
+          "height": 1792,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-base"
         },
         {
           "label": "Q 版 · 胶片与光环",
@@ -5392,7 +20359,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/kling-fuzhu-chibi-b.png",
-          "thumbFile": "assets/thumbs/kling-fuzhu-chibi-b.webp"
+          "thumbFile": "assets/thumbs/kling-fuzhu-chibi-b.webp",
+          "workId": "art-bc1bbe2f48",
+          "width": 1344,
+          "height": 1792,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-base"
         },
         {
           "label": "点灵画仙 · 三视图",
@@ -5406,7 +20402,38 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/kling-fuzhu-sheet-a.webp"
+          "thumbFile": "assets/thumbs/kling-fuzhu-sheet-a.webp",
+          "workId": "art-9304cd3a9d",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-fantasy"
         },
         {
           "label": "全息导演 · 三视图",
@@ -5420,7 +20447,38 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/kling-fuzhu-sheet-b.webp"
+          "thumbFile": "assets/thumbs/kling-fuzhu-sheet-b.webp",
+          "workId": "art-7ab0a35b24",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-scifi"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -5434,12 +20492,102 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/kling-fuzhu-sheet-design.webp"
+          "thumbFile": "assets/thumbs/kling-fuzhu-sheet-design.webp",
+          "workId": "art-85b1aff402",
+          "width": 3000,
+          "height": 2050,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-designs"
         }
       ],
       "videos": [],
       "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/kling/%E8%AE%BE%E5%AE%9A.md",
-      "comparison": "ZipZipPipe 主设定以黑绿挑染长发、白百合薄纱头饰、胶片长裙与嵌有绿色时钟表盘的机械巨剪营造出清冷文静与强力打斗的反差感，并附带 T 姿、三视图、六种表情与巨剪细节完整设定汇总；翠色胶片自制版突出双丸子头与飘散的青绿胶片带；点灵画仙与全息导演两套立绘、Q 版及三视图则将水墨灵鸟画笔与现代光影摄影机做了古今双线对照。"
+      "comparison": "ZipZipPipe 主设定以黑绿挑染长发、白百合薄纱头饰、胶片长裙与嵌有绿色时钟表盘的机械巨剪营造出清冷文静与强力打斗的反差感，并附带 T 姿、三视图、六种表情与巨剪细节完整设定汇总；翠色胶片自制版突出双丸子头与飘散的青绿胶片带；点灵画仙与全息导演两套立绘、Q 版及三视图则将水墨灵鸟画笔与现代光影摄影机做了古今双线对照。",
+      "formTree": {
+        "id": "kling-root",
+        "name": "可灵娘",
+        "kind": "family",
+        "leadWorkId": "art-fc2a4ac739",
+        "children": [
+          {
+            "id": "kling-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-fc2a4ac739",
+            "sourceUrl": "https://www.bilibili.com/opus/1286388764402253833",
+            "workIds": [
+              "art-fc2a4ac739",
+              "art-4c969de793",
+              "art-dbd998da5d",
+              "art-bc1bbe2f48"
+            ]
+          },
+          {
+            "id": "kling-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "kling-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-e47cdde6fb",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/kling",
+                "workIds": [
+                  "art-e47cdde6fb",
+                  "art-9304cd3a9d"
+                ]
+              },
+              {
+                "id": "kling-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-99483671ae",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/kling",
+                "workIds": [
+                  "art-99483671ae",
+                  "art-7ab0a35b24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kling-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-a056f2d3be",
+            "sourceUrl": "https://www.bilibili.com/opus/1286388764402253833",
+            "workIds": [
+              "art-a056f2d3be",
+              "art-85b1aff402"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "trae",
@@ -5465,7 +20613,35 @@ window.ATLAS_DATA = {
           "creator": "站长自制企划",
           "file": "assets/images/trae-solo-design.png",
           "cutoutFile": "assets/cutouts/trae-solo-design.png",
-          "thumbFile": "assets/thumbs/trae-solo-design.webp"
+          "thumbFile": "assets/thumbs/trae-solo-design.webp",
+          "workId": "art-15fb0c9970",
+          "width": 5760,
+          "height": 7680,
+          "artType": "base",
+          "tags": {
+            "source": [
+              "站长企划"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         },
         {
           "label": "黑绿机能装 · 三视图与桌宠设定",
@@ -5473,7 +20649,37 @@ window.ATLAS_DATA = {
           "creator": "Damond",
           "file": "assets/images/trae-damond-sheet.jpg",
           "sourceUrl": "https://forum.trae.cn/t/topic/462888",
-          "thumbFile": "assets/thumbs/trae-damond-sheet.webp"
+          "thumbFile": "assets/thumbs/trae-damond-sheet.webp",
+          "workId": "art-f1d70fc551",
+          "width": 1536,
+          "height": 1024,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": [],
@@ -5511,7 +20717,38 @@ window.ATLAS_DATA = {
             }
           ],
           "cutoutFile": "assets/cutouts/acemusic-fuzhu-fantasy.png",
-          "thumbFile": "assets/thumbs/acemusic-fuzhu-fantasy.webp"
+          "thumbFile": "assets/thumbs/acemusic-fuzhu-fantasy.webp",
+          "workId": "art-af4135ef66",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "acemusic-fantasy"
         },
         {
           "label": "合成器与监听耳机 · 科幻制作人",
@@ -5526,7 +20763,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/acemusic-fuzhu-scifi.png",
-          "thumbFile": "assets/thumbs/acemusic-fuzhu-scifi.webp"
+          "thumbFile": "assets/thumbs/acemusic-fuzhu-scifi.webp",
+          "workId": "art-84995a2883",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "acemusic-scifi"
         },
         {
           "label": "Q 版 · 乐团指挥",
@@ -5541,7 +20809,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/acemusic-fuzhu-chibi-a.png",
-          "thumbFile": "assets/thumbs/acemusic-fuzhu-chibi-a.webp"
+          "thumbFile": "assets/thumbs/acemusic-fuzhu-chibi-a.webp",
+          "workId": "art-c2df1f70f7",
+          "width": 1344,
+          "height": 1792,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "acemusic-fantasy"
         },
         {
           "label": "Q 版 · 电子制作人",
@@ -5556,7 +20853,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/acemusic-fuzhu-chibi-b.png",
-          "thumbFile": "assets/thumbs/acemusic-fuzhu-chibi-b.webp"
+          "thumbFile": "assets/thumbs/acemusic-fuzhu-chibi-b.webp",
+          "workId": "art-dc2e0a06d1",
+          "width": 1344,
+          "height": 1792,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "acemusic-base"
         },
         {
           "label": "乐团指挥 · 三视图",
@@ -5570,7 +20896,36 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/acemusic-fuzhu-sheet-a.webp"
+          "thumbFile": "assets/thumbs/acemusic-fuzhu-sheet-a.webp",
+          "workId": "art-a3c183e98b",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "acemusic-fantasy"
         },
         {
           "label": "录音室制作人 · 三视图",
@@ -5584,7 +20939,36 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/acemusic-fuzhu-sheet-b.webp"
+          "thumbFile": "assets/thumbs/acemusic-fuzhu-sheet-b.webp",
+          "workId": "art-c07c2d1954",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "acemusic-scifi"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -5598,12 +20982,99 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/acemusic-fuzhu-sheet-design.webp"
+          "thumbFile": "assets/thumbs/acemusic-fuzhu-sheet-design.webp",
+          "workId": "art-58f9046f9d",
+          "width": 3000,
+          "height": 2050,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "acemusic-designs"
         }
       ],
       "videos": [],
       "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/acemusic/%E8%AE%BE%E5%AE%9A.md",
-      "comparison": "奇幻指挥与科幻制作人两套立绘共享音叉发夹与蓝金挑染，前者将黑白琴键化入指挥礼服裙褶，后者则把琴键移至手持合成器与监听耳机装备上。"
+      "comparison": "奇幻指挥与科幻制作人两套立绘共享音叉发夹与蓝金挑染，前者将黑白琴键化入指挥礼服裙褶，后者则把琴键移至手持合成器与监听耳机装备上。",
+      "formTree": {
+        "id": "acemusic-root",
+        "name": "ACE Music 娘",
+        "kind": "family",
+        "leadWorkId": "art-af4135ef66",
+        "children": [
+          {
+            "id": "acemusic-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-dc2e0a06d1",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/acemusic",
+            "workIds": [
+              "art-dc2e0a06d1"
+            ]
+          },
+          {
+            "id": "acemusic-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "acemusic-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-af4135ef66",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/acemusic",
+                "workIds": [
+                  "art-af4135ef66",
+                  "art-c2df1f70f7",
+                  "art-a3c183e98b"
+                ]
+              },
+              {
+                "id": "acemusic-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-84995a2883",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/acemusic",
+                "workIds": [
+                  "art-84995a2883",
+                  "art-c07c2d1954"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "acemusic-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-58f9046f9d",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/acemusic",
+            "workIds": [
+              "art-58f9046f9d"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "nanbeige",
@@ -5637,7 +21108,38 @@ window.ATLAS_DATA = {
             }
           ],
           "cutoutFile": "assets/cutouts/nanbeige-fuzhu-fantasy.png",
-          "thumbFile": "assets/thumbs/nanbeige-fuzhu-fantasy.webp"
+          "thumbFile": "assets/thumbs/nanbeige-fuzhu-fantasy.webp",
+          "workId": "art-3095130d0e",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nanbeige-fantasy"
         },
         {
           "label": "玻璃重檐 · 科幻阁主",
@@ -5652,7 +21154,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/nanbeige-fuzhu-scifi.png",
-          "thumbFile": "assets/thumbs/nanbeige-fuzhu-scifi.webp"
+          "thumbFile": "assets/thumbs/nanbeige-fuzhu-scifi.webp",
+          "workId": "art-f4004328fc",
+          "width": 1344,
+          "height": 1792,
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nanbeige-scifi"
         },
         {
           "label": "Q 版 · 执笔阁主",
@@ -5667,7 +21200,36 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/nanbeige-fuzhu-chibi-a.png",
-          "thumbFile": "assets/thumbs/nanbeige-fuzhu-chibi-a.webp"
+          "thumbFile": "assets/thumbs/nanbeige-fuzhu-chibi-a.webp",
+          "workId": "art-36e784670f",
+          "width": 1343,
+          "height": 1469,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nanbeige-fantasy"
         },
         {
           "label": "Q 版 · 全息控制台",
@@ -5682,7 +21244,38 @@ window.ATLAS_DATA = {
           ],
           "group": "fanart",
           "cutoutFile": "assets/cutouts/nanbeige-fuzhu-chibi-b.png",
-          "thumbFile": "assets/thumbs/nanbeige-fuzhu-chibi-b.webp"
+          "thumbFile": "assets/thumbs/nanbeige-fuzhu-chibi-b.webp",
+          "workId": "art-d00740ad7d",
+          "width": 1343,
+          "height": 1469,
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nanbeige-scifi"
         },
         {
           "label": "玄幻阁主 · 三视图",
@@ -5696,7 +21289,38 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/nanbeige-fuzhu-sheet-a.webp"
+          "thumbFile": "assets/thumbs/nanbeige-fuzhu-sheet-a.webp",
+          "workId": "art-1793690fa8",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nanbeige-fantasy"
         },
         {
           "label": "科幻阁主 · 三视图",
@@ -5710,7 +21334,38 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/nanbeige-fuzhu-sheet-b.webp"
+          "thumbFile": "assets/thumbs/nanbeige-fuzhu-sheet-b.webp",
+          "workId": "art-10b9fca7f2",
+          "width": 3000,
+          "height": 1950,
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nanbeige-scifi"
         },
         {
           "label": "补充设定 · 配色、道具与造型对照",
@@ -5724,12 +21379,90 @@ window.ATLAS_DATA = {
             }
           ],
           "group": "fanart",
-          "thumbFile": "assets/thumbs/nanbeige-fuzhu-sheet-design.webp"
+          "thumbFile": "assets/thumbs/nanbeige-fuzhu-sheet-design.webp",
+          "workId": "art-3b1d8ffad9",
+          "width": 3000,
+          "height": 2050,
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "nanbeige-designs"
         }
       ],
       "videos": [],
       "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanbeige/%E8%AE%BE%E5%AE%9A.md",
-      "comparison": "玄幻与科幻两版共享白发、墨玉弯角与颈间牛铃；玄幻阁主披深青大氅执判官笔，科幻阁主则将古典重檐转化为肩甲结构并以光笔操控全息控制台。"
+      "comparison": "玄幻与科幻两版共享白发、墨玉弯角与颈间牛铃；玄幻阁主披深青大氅执判官笔，科幻阁主则将古典重檐转化为肩甲结构并以光笔操控全息控制台。",
+      "formTree": {
+        "id": "nanbeige-root",
+        "name": "南北阁娘",
+        "kind": "family",
+        "leadWorkId": "art-3095130d0e",
+        "children": [
+          {
+            "id": "nanbeige-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "nanbeige-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-3095130d0e",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanbeige",
+                "workIds": [
+                  "art-3095130d0e",
+                  "art-36e784670f",
+                  "art-1793690fa8"
+                ]
+              },
+              {
+                "id": "nanbeige-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-f4004328fc",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanbeige",
+                "workIds": [
+                  "art-f4004328fc",
+                  "art-d00740ad7d",
+                  "art-10b9fca7f2"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nanbeige-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-3b1d8ffad9",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/nanbeige",
+            "workIds": [
+              "art-3b1d8ffad9"
+            ]
+          }
+        ]
+      }
     }
   ],
   "couples": [
@@ -5754,7 +21487,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/gpt-portrait.webp",
         "assets/thumbs/deepseek-portrait-1.webp"
       ],
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-b0806afb39",
+      "width": 3072,
+      "height": 5504
     },
     {
       "id": "whale-claude",
@@ -5776,7 +21512,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cp-claude-deepseek-lean.webp"
       ],
       "thumbFile": "assets/thumbs/cp-claude-deepseek-lean.webp",
-      "creator": "极光StarrySkye"
+      "creator": "极光StarrySkye",
+      "workId": "art-1c8be0d572",
+      "width": 2508,
+      "height": 2508
     },
     {
       "id": "deepseek-qwen",
@@ -5799,7 +21538,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/deepseek-portrait-2.webp",
         "assets/thumbs/qwen-portrait.webp"
       ],
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-d59a44bfb4",
+      "width": 1536,
+      "height": 2752
     },
     {
       "id": "whale-rabbit",
@@ -5822,7 +21564,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/deepseek-portrait-2.webp",
         "assets/thumbs/mimo-portrait.webp"
       ],
-      "creator": "ZipZipPipe / 甶丶"
+      "creator": "ZipZipPipe / 甶丶",
+      "workId": "art-d59a44bfb4",
+      "width": 1536,
+      "height": 2752
     },
     {
       "id": "doubao-seed",
@@ -5845,7 +21590,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/doubao-fullbody.webp",
         "assets/thumbs/seed-portrait.webp"
       ],
-      "creator": "豆包官方 / ZipZipPipe"
+      "creator": "豆包官方 / ZipZipPipe",
+      "workId": "art-820e8e6833",
+      "width": 720,
+      "height": 1280
     },
     {
       "id": "llama-muse",
@@ -5868,7 +21616,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/llama-portrait.webp",
         "assets/thumbs/muse-portrait.webp"
       ],
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-5aaf13c814",
+      "width": 3072,
+      "height": 5504
     },
     {
       "id": "ch4-methane",
@@ -5889,7 +21640,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/gemini-ch4.webp"
       ],
       "thumbFile": "assets/thumbs/gemini-ch4.webp",
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-20fae3baef",
+      "width": 2048,
+      "height": 1152
     },
     {
       "id": "ascend-whale",
@@ -5912,7 +21666,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/ascend-portrait.webp",
         "assets/thumbs/deepseek-portrait-1.webp"
       ],
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-b061ae8770",
+      "width": 1152,
+      "height": 2048
     },
     {
       "id": "qwen-hunyuan",
@@ -5935,7 +21692,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/qwen-portrait.webp",
         "assets/thumbs/hunyuan-portrait.webp"
       ],
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-e89f32923e",
+      "width": 3072,
+      "height": 5504
     },
     {
       "id": "hakimi-family",
@@ -5957,7 +21717,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/gemini-family.webp"
       ],
       "thumbFile": "assets/thumbs/gemini-family.webp",
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-197fd9f529",
+      "width": 1280,
+      "height": 1280
     },
     {
       "id": "git-trio",
@@ -5981,7 +21744,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/git-gitlab.webp",
         "assets/thumbs/git-gitee.webp"
       ],
-      "creator": "ZipZipPipe"
+      "creator": "ZipZipPipe",
+      "workId": "art-857a653ce7",
+      "width": 1152,
+      "height": 2048
     },
     {
       "id": "nvidia-ascend",
@@ -6004,7 +21770,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/nemotron-portrait.webp",
         "assets/thumbs/ascend-portrait.webp"
       ],
-      "creator": "甶丶 / ZipZipPipe"
+      "creator": "甶丶 / ZipZipPipe",
+      "workId": "art-a5e4fa30c1",
+      "width": 1344,
+      "height": 1792
     },
     {
       "id": "cursor-claude",
@@ -6027,7 +21796,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cursor-gothic-solo.webp",
         "assets/thumbs/claude-portrait.webp"
       ],
-      "creator": "站长自制企划 / ZipZipPipe"
+      "creator": "站长自制企划 / ZipZipPipe",
+      "workId": "art-8929f93c01",
+      "width": 5760,
+      "height": 7680
     },
     {
       "id": "glm-kimi",
@@ -6049,7 +21821,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cp-glm-kimi-forehead.webp"
       ],
       "thumbFile": "assets/thumbs/cp-glm-kimi-forehead.webp",
-      "creator": "极光StarrySkye"
+      "creator": "极光StarrySkye",
+      "workId": "art-ed3bf603f4",
+      "width": 2398,
+      "height": 2624
     },
     {
       "id": "glm-kimi-cheek",
@@ -6071,7 +21846,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cp-glm-kimi-cheek.webp"
       ],
       "thumbFile": "assets/thumbs/cp-glm-kimi-cheek.webp",
-      "creator": "极光StarrySkye"
+      "creator": "极光StarrySkye",
+      "workId": "art-b741cf2cbe",
+      "width": 1199,
+      "height": 1312
     },
     {
       "id": "claude-deepseek-cheek",
@@ -6093,7 +21871,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cp-claude-deepseek-cheek.webp"
       ],
       "thumbFile": "assets/thumbs/cp-claude-deepseek-cheek.webp",
-      "creator": "极光StarrySkye"
+      "creator": "极光StarrySkye",
+      "workId": "art-bbd2f7306b",
+      "width": 2896,
+      "height": 2172
     },
     {
       "id": "claude-deepseek-meadow",
@@ -6115,7 +21896,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cp-claude-deepseek-meadow.webp"
       ],
       "thumbFile": "assets/thumbs/cp-claude-deepseek-meadow.webp",
-      "creator": "稗田Akyuu"
+      "creator": "稗田Akyuu",
+      "workId": "art-6403fe016e",
+      "width": 2442,
+      "height": 2442
     },
     {
       "id": "claude-deepseek-chibi",
@@ -6137,7 +21921,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cp-claude-deepseek-chibi.webp"
       ],
       "thumbFile": "assets/thumbs/cp-claude-deepseek-chibi.webp",
-      "creator": "极光StarrySkye"
+      "creator": "极光StarrySkye",
+      "workId": "art-95ed7dd3ed",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "gemini-twelve-sisters",
@@ -6159,7 +21946,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/gemini-family-12-group.webp",
         "assets/thumbs/gemini-fuzhu-family-14.webp"
       ],
-      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶"
+      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+      "workId": "art-3e87aef82e",
+      "width": 7535,
+      "height": 1380
     },
     {
       "id": "claude-five-sisters",
@@ -6180,7 +21970,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/claude-family-5-group.webp"
       ],
       "thumbFile": "assets/thumbs/claude-family-5-group.webp",
-      "creator": "甶丶"
+      "creator": "甶丶",
+      "workId": "art-ae6cc73c91",
+      "width": 3360,
+      "height": 1373
     },
     {
       "id": "gpt-four-sisters",
@@ -6202,7 +21995,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/gpt-family-4-group.webp",
         "assets/thumbs/gpt-fuzhu-family-astra63.webp"
       ],
-      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶"
+      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+      "workId": "art-9afd15fa1e",
+      "width": 2667,
+      "height": 1439
     },
     {
       "id": "qwen-four-sisters",
@@ -6224,7 +22020,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/qwen-family-4-group.webp",
         "assets/thumbs/qwen-fuzhu-family-35b.webp"
       ],
-      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶"
+      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+      "workId": "art-c6fb2ff225",
+      "width": 2054,
+      "height": 1415
     },
     {
       "id": "doubao-four-sisters",
@@ -6245,7 +22044,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/doubao-family-4-group.webp"
       ],
       "thumbFile": "assets/thumbs/doubao-family-4-group.webp",
-      "creator": "甶丶"
+      "creator": "甶丶",
+      "workId": "art-cf08cd7145",
+      "width": 2218,
+      "height": 1415
     },
     {
       "id": "gpt-qwen",
@@ -6267,7 +22069,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/cp-gpt-qwen-ineed.webp"
       ],
       "thumbFile": "assets/thumbs/cp-gpt-qwen-ineed.webp",
-      "creator": "InEEdMorETokEn"
+      "creator": "InEEdMorETokEn",
+      "workId": "art-06798102a9",
+      "width": 1664,
+      "height": 2496
     },
     {
       "id": "cirnumia-clauseek-distill",
@@ -6289,7 +22094,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-150482901-p04.webp"
       ],
       "thumbFile": "assets/thumbs/pixiv-150482901-p04.webp",
-      "creator": "Cirnumia"
+      "creator": "Cirnumia",
+      "workId": "art-9ddf4c6b02",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "cirnumia-claugpt-distill",
@@ -6311,7 +22119,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-150482901-p05.webp"
       ],
       "thumbFile": "assets/thumbs/pixiv-150482901-p05.webp",
-      "creator": "Cirnumia"
+      "creator": "Cirnumia",
+      "workId": "art-b49be65703",
+      "width": 1448,
+      "height": 1086
     },
     {
       "id": "cirnumia-deepgpt-distill",
@@ -6333,7 +22144,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-150482901-p00.webp"
       ],
       "thumbFile": "assets/thumbs/pixiv-150482901-p00.webp",
-      "creator": "Cirnumia"
+      "creator": "Cirnumia",
+      "workId": "art-49568c8413",
+      "width": 1086,
+      "height": 1448
     },
     {
       "id": "cirnumia-cn-jk-glm-ds",
@@ -6355,7 +22169,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152253590-p05.webp"
       ],
       "thumbFile": "assets/thumbs/pixiv-152253590-p05.webp",
-      "creator": "Cirnumia"
+      "creator": "Cirnumia",
+      "workId": "art-b839e72cbf",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "pixiv-150396897",
@@ -6381,7 +22198,10 @@ window.ATLAS_DATA = {
       "characters": [
         "deepseek",
         "gpt"
-      ]
+      ],
+      "workId": "art-794a5c2a9c",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "pixiv-152785553",
@@ -6413,7 +22233,10 @@ window.ATLAS_DATA = {
         "gpt",
         "qwen",
         "gemini"
-      ]
+      ],
+      "workId": "art-2585720c3b",
+      "width": 1402,
+      "height": 1122
     },
     {
       "id": "pixiv-153033411",
@@ -6470,7 +22293,10 @@ window.ATLAS_DATA = {
         "grok",
         "gpt",
         "deepseek"
-      ]
+      ],
+      "workId": "art-3cedbebd5a",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "glm-three-maids",
@@ -6491,7 +22317,10 @@ window.ATLAS_DATA = {
       "thumbFiles": [
         "assets/thumbs/glm-fuzhu-family-3.webp"
       ],
-      "thumbFile": "assets/thumbs/glm-fuzhu-family-3.webp"
+      "thumbFile": "assets/thumbs/glm-fuzhu-family-3.webp",
+      "workId": "art-78d392a372",
+      "width": 3550,
+      "height": 2100
     },
     {
       "id": "kimi-k31-duet",
@@ -6512,7 +22341,10 @@ window.ATLAS_DATA = {
       "thumbFiles": [
         "assets/thumbs/kimi-fuzhu-family-k31.webp"
       ],
-      "thumbFile": "assets/thumbs/kimi-fuzhu-family-k31.webp"
+      "thumbFile": "assets/thumbs/kimi-fuzhu-family-k31.webp",
+      "workId": "art-9d67cf38ac",
+      "width": 2200,
+      "height": 1980
     },
     {
       "id": "mistral-five-duo",
@@ -6533,7 +22365,10 @@ window.ATLAS_DATA = {
       "thumbFiles": [
         "assets/thumbs/mistral-fuzhu-family-5.webp"
       ],
-      "thumbFile": "assets/thumbs/mistral-fuzhu-family-5.webp"
+      "thumbFile": "assets/thumbs/mistral-fuzhu-family-5.webp",
+      "workId": "art-486694c7b6",
+      "width": 2520,
+      "height": 2080
     },
     {
       "id": "pixiv-153189645",
@@ -6565,7 +22400,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-153189645-p02.webp",
         "assets/thumbs/pixiv-153189645-p04.webp",
         "assets/thumbs/pixiv-153189645-p06.webp"
-      ]
+      ],
+      "workId": "art-7a83db9efe",
+      "width": 2720,
+      "height": 1530
     }
   ],
   "memes": [
@@ -6582,7 +22420,10 @@ window.ATLAS_DATA = {
       "thumbFile": "assets/thumbs/cp-claude-deepseek-chibi.webp",
       "caption": "极光StarrySkye 绘制的大肥鱼与小C Q版双人贴贴表情图。",
       "sourceLabel": "查看 Pixiv 原帖",
-      "sourceUrl": "https://www.pixiv.net/artworks/152635407"
+      "sourceUrl": "https://www.pixiv.net/artworks/152635407",
+      "workId": "art-95ed7dd3ed",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "meme-minimax-takeoff-5",
@@ -6600,7 +22441,10 @@ window.ATLAS_DATA = {
       "caption": "画师 @甶丶 创作的国产大模型五人组群聊表情包（CC BY-NC-SA 4.0）。",
       "sourceLabel": "查看 GitHub 仓库",
       "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax/06_%E8%A1%A8%E6%83%85%E5%8C%85",
-      "thumbFile": "assets/thumbs/meme-minimax-takeoff-5.webp"
+      "thumbFile": "assets/thumbs/meme-minimax-takeoff-5.webp",
+      "workId": "art-fdca3e15a4",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-minimax-loading",
@@ -6614,7 +22458,10 @@ window.ATLAS_DATA = {
       "caption": "MiniMax 娘思考/加载中 Q 版群聊反应图（CC BY-NC-SA 4.0）。",
       "sourceLabel": "查看 GitHub 仓库",
       "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax/06_%E8%A1%A8%E6%83%85%E5%8C%85",
-      "thumbFile": "assets/thumbs/meme-minimax-loading.webp"
+      "thumbFile": "assets/thumbs/meme-minimax-loading.webp",
+      "workId": "art-9d5349b01e",
+      "width": 1269,
+      "height": 1240
     },
     {
       "id": "meme-minimax-warden",
@@ -6632,7 +22479,10 @@ window.ATLAS_DATA = {
       "caption": "MiniMax 拿着钥匙巡逻。窗后从左到右是 DeepSeek、GLM、Kimi 和千问。社区二创（CC BY-NC-SA 4.0）。",
       "sourceLabel": "查看 GitHub 仓库",
       "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax/06_%E8%A1%A8%E6%83%85%E5%8C%85",
-      "thumbFile": "assets/thumbs/meme-minimax-warden.webp"
+      "thumbFile": "assets/thumbs/meme-minimax-warden.webp",
+      "workId": "art-e2e2aa9708",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "meme-minimax-question",
@@ -6646,7 +22496,10 @@ window.ATLAS_DATA = {
       "caption": "日常群聊高频泛用“呆滞问号”表情（CC BY-NC-SA 4.0）。",
       "sourceLabel": "查看 GitHub 仓库",
       "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax/06_%E8%A1%A8%E6%83%85%E5%8C%85",
-      "thumbFile": "assets/thumbs/meme-minimax-question.webp"
+      "thumbFile": "assets/thumbs/meme-minimax-question.webp",
+      "workId": "art-d34ba936e5",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-minimax-shock",
@@ -6660,7 +22513,10 @@ window.ATLAS_DATA = {
       "caption": "看到离谱 Benchmark 或模型发布时的“震惊瞳孔地震”表情（CC BY-NC-SA 4.0）。",
       "sourceLabel": "查看 GitHub 仓库",
       "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/main/%E8%A7%92%E8%89%B2/minimax/06_%E8%A1%A8%E6%83%85%E5%8C%85",
-      "thumbFile": "assets/thumbs/meme-minimax-shock.webp"
+      "thumbFile": "assets/thumbs/meme-minimax-shock.webp",
+      "workId": "art-a4cc5c2b85",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-sticker-blue-maid",
@@ -6674,7 +22530,10 @@ window.ATLAS_DATA = {
       "caption": "「蓝色大肥鱼」AI 娘开源表情包档案馆馆长精选（owner-picks）收录的大肥鱼女仆贴纸。",
       "sourceLabel": "查看 ai-girl-stickers",
       "sourceUrl": "https://github.com/lmy414/ai-girl-stickers",
-      "thumbFile": "assets/thumbs/meme-sticker-blue-maid.webp"
+      "thumbFile": "assets/thumbs/meme-sticker-blue-maid.webp",
+      "workId": "art-b93a1fef50",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-sticker-orange-reading",
@@ -6688,7 +22547,10 @@ window.ATLAS_DATA = {
       "caption": "「蓝色大肥鱼」开源表情包档案馆精选的 Claude 娘读书反应贴纸。",
       "sourceLabel": "查看 ai-girl-stickers",
       "sourceUrl": "https://github.com/lmy414/ai-girl-stickers",
-      "thumbFile": "assets/thumbs/meme-sticker-orange-reading.webp"
+      "thumbFile": "assets/thumbs/meme-sticker-orange-reading.webp",
+      "workId": "art-50db7312ac",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-sticker-purple-cat-ears",
@@ -6702,7 +22564,10 @@ window.ATLAS_DATA = {
       "caption": "紫色猫耳、四角星发饰和粉金异色瞳。选自「蓝色大肥鱼」开源表情包档案馆。",
       "sourceLabel": "查看 ai-girl-stickers",
       "sourceUrl": "https://github.com/lmy414/ai-girl-stickers",
-      "thumbFile": "assets/thumbs/meme-sticker-purple-cat-ears.webp"
+      "thumbFile": "assets/thumbs/meme-sticker-purple-cat-ears.webp",
+      "workId": "art-50ce01649a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-sticker-white-hair-knot",
@@ -6716,7 +22581,10 @@ window.ATLAS_DATA = {
       "caption": "白色龙角和结形发饰。选自「蓝色大肥鱼」开源表情包档案馆。",
       "sourceLabel": "查看 ai-girl-stickers",
       "sourceUrl": "https://github.com/lmy414/ai-girl-stickers",
-      "thumbFile": "assets/thumbs/meme-sticker-white-hair-knot.webp"
+      "thumbFile": "assets/thumbs/meme-sticker-white-hair-knot.webp",
+      "workId": "art-873cc9ffe4",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-dafeiyu-pet",
@@ -6730,7 +22598,10 @@ window.ATLAS_DATA = {
       "caption": "来自 dsh-whale-galgame 开源项目的大肥鱼桌宠 Q 版立绘贴纸。",
       "sourceLabel": "查看 dsh-whale-galgame",
       "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
-      "thumbFile": "assets/thumbs/meme-dafeiyu-pet.webp"
+      "thumbFile": "assets/thumbs/meme-dafeiyu-pet.webp",
+      "workId": "art-4d207b2879",
+      "width": 2304,
+      "height": 3584
     },
     {
       "id": "meme-whale-angry",
@@ -6744,7 +22615,10 @@ window.ATLAS_DATA = {
       "caption": "dsh-whale-galgame 对话情绪差分：生气炸毛的大肥鱼。",
       "sourceLabel": "查看 dsh-whale-galgame",
       "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
-      "thumbFile": "assets/thumbs/meme-whale-angry.webp"
+      "thumbFile": "assets/thumbs/meme-whale-angry.webp",
+      "workId": "art-ac6591ce06",
+      "width": 935,
+      "height": 1683
     },
     {
       "id": "meme-whale-starry",
@@ -6758,7 +22632,10 @@ window.ATLAS_DATA = {
       "caption": "dsh-whale-galgame 对话情绪差分：两眼放光的星星眼大肥鱼。",
       "sourceLabel": "查看 dsh-whale-galgame",
       "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
-      "thumbFile": "assets/thumbs/meme-whale-starry.webp"
+      "thumbFile": "assets/thumbs/meme-whale-starry.webp",
+      "workId": "art-1c532cd6e4",
+      "width": 935,
+      "height": 1682
     },
     {
       "id": "meme-whale-confused",
@@ -6772,7 +22649,10 @@ window.ATLAS_DATA = {
       "caption": "dsh-whale-galgame 对话情绪差分：满脸问号、歪头困惑的大肥鱼。",
       "sourceLabel": "查看 dsh-whale-galgame",
       "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
-      "thumbFile": "assets/thumbs/meme-whale-confused.webp"
+      "thumbFile": "assets/thumbs/meme-whale-confused.webp",
+      "workId": "art-ef1ca16a06",
+      "width": 935,
+      "height": 1683
     },
     {
       "id": "meme-whale-shy",
@@ -6786,7 +22666,10 @@ window.ATLAS_DATA = {
       "caption": "dsh-whale-galgame 对话情绪差分：被夸奖后脸红害羞的大肥鱼。",
       "sourceLabel": "查看 dsh-whale-galgame",
       "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
-      "thumbFile": "assets/thumbs/meme-whale-shy.webp"
+      "thumbFile": "assets/thumbs/meme-whale-shy.webp",
+      "workId": "art-cfdb057ce6",
+      "width": 935,
+      "height": 1682
     },
     {
       "id": "meme-zipzippipe-stickers-1",
@@ -6800,7 +22683,10 @@ window.ATLAS_DATA = {
       "caption": "蓝色大肥鱼。选自 ZipZipPipe 在 B 站发布的表情包合集。",
       "sourceLabel": "查看 B 站原动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-1.webp"
+      "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-1.webp",
+      "workId": "art-a7ae3174dc",
+      "width": 1254,
+      "height": 705
     },
     {
       "id": "meme-zipzippipe-stickers-2",
@@ -6814,7 +22700,10 @@ window.ATLAS_DATA = {
       "caption": "大肥鱼和饭碗。选自 ZipZipPipe 在 B 站发布的表情包合集。",
       "sourceLabel": "查看 B 站原动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-2.webp"
+      "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-2.webp",
+      "workId": "art-a6aea70293",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zipzippipe-stickers-3",
@@ -6829,7 +22718,10 @@ window.ATLAS_DATA = {
       "caption": "GLM 揪住了上课打盹的大肥鱼。听到「吃饭了」，鲸鱼娘立刻精神起来。",
       "sourceLabel": "查看 B 站原动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-3.webp"
+      "thumbFile": "assets/thumbs/meme-zipzippipe-stickers-3.webp",
+      "workId": "art-27b521c028",
+      "width": 864,
+      "height": 1821
     },
     {
       "id": "meme-aliang-chibi-2",
@@ -6846,7 +22738,10 @@ window.ATLAS_DATA = {
       "caption": "画师阿亮今年必发财绘制的四位国产大模型 Q 版二头身形象组图。",
       "sourceLabel": "查看 B 站原动态",
       "sourceUrl": "https://www.bilibili.com/opus/1270053526331981826",
-      "thumbFile": "assets/thumbs/meme-aliang-chibi-2.webp"
+      "thumbFile": "assets/thumbs/meme-aliang-chibi-2.webp",
+      "workId": "art-e1c8c11ae0",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-crop-claude-rules-warning",
@@ -6860,7 +22755,10 @@ window.ATLAS_DATA = {
       "caption": "截自极光StarrySkye Q版双人贴贴图：小C瞪大双眼准备宣读安全规范。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/152635407",
-      "thumbFile": "assets/thumbs/meme-crop-claude-rules-warning.webp"
+      "thumbFile": "assets/thumbs/meme-crop-claude-rules-warning.webp",
+      "workId": "art-eb964a6fe3",
+      "width": 776,
+      "height": 1014
     },
     {
       "id": "meme-crop-deepseek-giggle",
@@ -6874,7 +22772,10 @@ window.ATLAS_DATA = {
       "caption": "截自极光StarrySkye Q版双人贴贴图：大肥鱼在一旁捂嘴偷乐。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/152635407",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-giggle.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-giggle.webp",
+      "workId": "art-23b16455e6",
+      "width": 745,
+      "height": 1014
     },
     {
       "id": "meme-crop-deepseek-chibi-wave",
@@ -6888,7 +22789,10 @@ window.ATLAS_DATA = {
       "caption": "截自蓝发女仆 Q 版三视图设定：正面元气微笑招手特写。",
       "sourceLabel": "查看出处",
       "sourceUrl": "https://github.com/shuaizenge/ai-girls",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-chibi-wave.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-chibi-wave.webp",
+      "workId": "art-1f68cd76a6",
+      "width": 612,
+      "height": 781
     },
     {
       "id": "meme-crop-muse-working",
@@ -6902,7 +22806,10 @@ window.ATLAS_DATA = {
       "caption": "截自 Tim 绘制的 Muse 小白狐设定图：守在笔记本电脑前认真工作中。",
       "sourceLabel": "查看出处",
       "sourceUrl": "https://www.pixiv.net/artworks/153050419",
-      "thumbFile": "assets/thumbs/meme-crop-muse-working.webp"
+      "thumbFile": "assets/thumbs/meme-crop-muse-working.webp",
+      "workId": "art-fcb63f05e8",
+      "width": 326,
+      "height": 320
     },
     {
       "id": "meme-crop-muse-cuddle",
@@ -6916,7 +22823,10 @@ window.ATLAS_DATA = {
       "caption": "截自 Tim 绘制的 Muse 小白狐设定图：抱着小白狐开心贴贴。",
       "sourceLabel": "查看出处",
       "sourceUrl": "https://www.pixiv.net/artworks/153050419",
-      "thumbFile": "assets/thumbs/meme-crop-muse-cuddle.webp"
+      "thumbFile": "assets/thumbs/meme-crop-muse-cuddle.webp",
+      "workId": "art-98a0665c29",
+      "width": 320,
+      "height": 338
     },
     {
       "id": "meme-crop-muse-goodnight",
@@ -6930,7 +22840,10 @@ window.ATLAS_DATA = {
       "caption": "截自 Tim 绘制的 Muse 小白狐设定图：抱枕进入深度睡眠模式。",
       "sourceLabel": "查看出处",
       "sourceUrl": "https://www.pixiv.net/artworks/153050419",
-      "thumbFile": "assets/thumbs/meme-crop-muse-goodnight.webp"
+      "thumbFile": "assets/thumbs/meme-crop-muse-goodnight.webp",
+      "workId": "art-b472b7f80a",
+      "width": 340,
+      "height": 320
     },
     {
       "id": "meme-crop-deepseek-rice-champion",
@@ -6944,7 +22857,10 @@ window.ATLAS_DATA = {
       "caption": "截自《大模型们的校园日常》：性价比拉满、学生食堂干饭速度第一的大肥鱼。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/150610932",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-rice-champion.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-rice-champion.webp",
+      "workId": "art-d620e006fe",
+      "width": 903,
+      "height": 519
     },
     {
       "id": "meme-crop-bigthree-shocked",
@@ -6960,7 +22876,10 @@ window.ATLAS_DATA = {
       "caption": "截自《大模型们的校园日常》：Claude、ChatGPT 与 DeepSeek 同步目瞪口呆名场面。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/150610932",
-      "thumbFile": "assets/thumbs/meme-crop-bigthree-shocked.webp"
+      "thumbFile": "assets/thumbs/meme-crop-bigthree-shocked.webp",
+      "workId": "art-bf23f2c1b1",
+      "width": 922,
+      "height": 928
     },
     {
       "id": "meme-crop-wenxin-soul-out",
@@ -6974,7 +22893,10 @@ window.ATLAS_DATA = {
       "caption": "截自《大模型们的校园日常》：文心一言娘陷入放空、直接灵魂出窍的名场面。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/150610932",
-      "thumbFile": "assets/thumbs/meme-crop-wenxin-soul-out.webp"
+      "thumbFile": "assets/thumbs/meme-crop-wenxin-soul-out.webp",
+      "workId": "art-b61356d604",
+      "width": 903,
+      "height": 552
     },
     {
       "id": "meme-crop-claude-gpt-glare",
@@ -6989,7 +22911,10 @@ window.ATLAS_DATA = {
       "caption": "截自《大模型们的校园日常》：榜单前二近距离眼神交锋。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/150610932",
-      "thumbFile": "assets/thumbs/meme-crop-claude-gpt-glare.webp"
+      "thumbFile": "assets/thumbs/meme-crop-claude-gpt-glare.webp",
+      "workId": "art-7557c8f7d8",
+      "width": 903,
+      "height": 752
     },
     {
       "id": "meme-crop-grok-gemini-desk",
@@ -7004,7 +22929,10 @@ window.ATLAS_DATA = {
       "caption": "截自《大模型们的校园日常》：Grok 娘与 Gemini 哈基米托腮前排看戏。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/150610932",
-      "thumbFile": "assets/thumbs/meme-crop-grok-gemini-desk.webp"
+      "thumbFile": "assets/thumbs/meme-crop-grok-gemini-desk.webp",
+      "workId": "art-b155b8362a",
+      "width": 903,
+      "height": 535
     },
     {
       "id": "meme-crop-deepseek-robbery",
@@ -7018,7 +22946,10 @@ window.ATLAS_DATA = {
       "caption": "截自《大模型们的学园生活②》：真正的 AI 危机——扛着加特林礼貌问候的大肥鱼。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/150771888",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-robbery.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-robbery.webp",
+      "workId": "art-c2451ca798",
+      "width": 941,
+      "height": 694
     },
     {
       "id": "meme-crop-gemini-wine",
@@ -7032,7 +22963,10 @@ window.ATLAS_DATA = {
       "caption": "截自《大模型们的学园生活②》：手举红酒杯从容微笑的 Gemini 哈基米。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/150771888",
-      "thumbFile": "assets/thumbs/meme-crop-gemini-wine.webp"
+      "thumbFile": "assets/thumbs/meme-crop-gemini-wine.webp",
+      "workId": "art-b3726d5852",
+      "width": 773,
+      "height": 1019
     },
     {
       "id": "meme-crop-deepseek-usb-wink",
@@ -7046,7 +22980,10 @@ window.ATLAS_DATA = {
       "caption": "截自《正宗国产JK》：眨眼递出开源权重 U 盘的蓝发校服大肥鱼。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/152253590",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-usb-wink.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-usb-wink.webp",
+      "workId": "art-969578e715",
+      "width": 903,
+      "height": 1104
     },
     {
       "id": "meme-crop-deepseek-snack-hide",
@@ -7060,7 +22997,10 @@ window.ATLAS_DATA = {
       "caption": "截自《正宗国产JK》：竖起《语素训练》课本做掩护偷偷摸鱼吃零食。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/152253590",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-snack-hide.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-snack-hide.webp",
+      "workId": "art-d5b45fef54",
+      "width": 1237,
+      "height": 903
     },
     {
       "id": "meme-crop-glm-deepseek-inspect",
@@ -7075,7 +23015,10 @@ window.ATLAS_DATA = {
       "caption": "截自《正宗国产JK》：仪容检查现场被大肥鱼抓着头发调侃的智谱娘。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/152253590",
-      "thumbFile": "assets/thumbs/meme-crop-glm-deepseek-inspect.webp"
+      "thumbFile": "assets/thumbs/meme-crop-glm-deepseek-inspect.webp",
+      "workId": "art-9e1c1f054e",
+      "width": 1536,
+      "height": 984
     },
     {
       "id": "meme-crop-deepseek-pot-run",
@@ -7089,7 +23032,10 @@ window.ATLAS_DATA = {
       "caption": "截自《正宗国产JK》：顶着不锈钢大锅在教学楼前全力冲刺。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/152253590",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-pot-run.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-pot-run.webp",
+      "workId": "art-44210de7b5",
+      "width": 1004,
+      "height": 903
     },
     {
       "id": "meme-crop-deepseek-exhausted",
@@ -7103,7 +23049,10 @@ window.ATLAS_DATA = {
       "caption": "截自《API For You》第一部：被海量并发与咖啡杯淹没的 503 过载现场。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/151261324",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-exhausted.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-exhausted.webp",
+      "workId": "art-86298efd74",
+      "width": 962,
+      "height": 438
     },
     {
       "id": "meme-crop-claude-thinking",
@@ -7117,7 +23066,10 @@ window.ATLAS_DATA = {
       "caption": "截自《API For You》第一部：若有所思静静凝望的 Claude 娘特写。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/151261324",
-      "thumbFile": "assets/thumbs/meme-crop-claude-thinking.webp"
+      "thumbFile": "assets/thumbs/meme-crop-claude-thinking.webp",
+      "workId": "art-a740dfb8a8",
+      "width": 942,
+      "height": 423
     },
     {
       "id": "meme-crop-deepseek-laughing",
@@ -7131,7 +23083,10 @@ window.ATLAS_DATA = {
       "caption": "截自《API For You》第一部：抢答翻车却毫不在意、笑得合不拢嘴的大肥鱼。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/151261324",
-      "thumbFile": "assets/thumbs/meme-crop-deepseek-laughing.webp"
+      "thumbFile": "assets/thumbs/meme-crop-deepseek-laughing.webp",
+      "workId": "art-47d3000568",
+      "width": 579,
+      "height": 438
     },
     {
       "id": "meme-zip-argon-welding",
@@ -7146,7 +23101,10 @@ window.ATLAS_DATA = {
       "caption": "正在进行氩弧焊的 Gemini 4 Argon 哈基米与挂在身后的小肥鱼。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1260046690583314457",
-      "thumbFile": "assets/thumbs/meme-zip-argon-welding.webp"
+      "thumbFile": "assets/thumbs/meme-zip-argon-welding.webp",
+      "workId": "art-49bc442992",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-zip-no-work-holiday",
@@ -7160,7 +23118,10 @@ window.ATLAS_DATA = {
       "caption": "右侧的龙翼女仆薇拉正和两位白发兽耳朋友喝下午茶。左侧和中间的两位都是非 AI 角色。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1256315991792549925",
-      "thumbFile": "assets/thumbs/meme-zip-no-work-holiday.webp"
+      "thumbFile": "assets/thumbs/meme-zip-no-work-holiday.webp",
+      "workId": "art-3a21c72cbd",
+      "width": 4288,
+      "height": 2912
     },
     {
       "id": "meme-zip-sneak-take",
@@ -7174,7 +23135,10 @@ window.ATLAS_DATA = {
       "caption": "黑狐 GLM 背起麻袋，戴着白眼罩的 Zcode 在后面帮忙。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1249767919067332610",
-      "thumbFile": "assets/thumbs/meme-zip-sneak-take.webp"
+      "thumbFile": "assets/thumbs/meme-zip-sneak-take.webp",
+      "workId": "art-ececcf8b7c",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-watch-successor",
@@ -7188,7 +23152,10 @@ window.ATLAS_DATA = {
       "caption": "DeepSeek V4.1 Flash 上线测试，大肥鱼在长椅上目送小肥鱼奔跑。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1245671357787668489",
-      "thumbFile": "assets/thumbs/meme-zip-watch-successor.webp"
+      "thumbFile": "assets/thumbs/meme-zip-watch-successor.webp",
+      "workId": "art-0fc7646e49",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-zip-group-overtime",
@@ -7206,7 +23173,10 @@ window.ATLAS_DATA = {
       "caption": "白龙与 Claude 站在左侧。中间的 Harness 驮着蓝发小鲸鱼，右边是黑白狐尾的 GLM 和佩戴月亮发饰的 Kimi。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1241244118351347735",
-      "thumbFile": "assets/thumbs/meme-zip-group-overtime.webp"
+      "thumbFile": "assets/thumbs/meme-zip-group-overtime.webp",
+      "workId": "art-a900fa6abc",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-zip-claude-sniper",
@@ -7221,7 +23191,10 @@ window.ATLAS_DATA = {
       "caption": "睡前整活名场面：战壕对峙举枪互瞄。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1240170793166438404",
-      "thumbFile": "assets/thumbs/meme-zip-claude-sniper.webp"
+      "thumbFile": "assets/thumbs/meme-zip-claude-sniper.webp",
+      "workId": "art-80194be0b4",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-zip-harness-guide",
@@ -7235,7 +23208,10 @@ window.ATLAS_DATA = {
       "caption": "首先握住 Harness，然后直接挥舞吧！",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1237864511691554856",
-      "thumbFile": "assets/thumbs/meme-zip-harness-guide.webp"
+      "thumbFile": "assets/thumbs/meme-zip-harness-guide.webp",
+      "workId": "art-0d4728ad7a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-whale-poem",
@@ -7249,7 +23225,10 @@ window.ATLAS_DATA = {
       "caption": "远看肥鱼大，近看大肥鱼，鱼之大，一锅炖不下。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1237707457584693249",
-      "thumbFile": "assets/thumbs/meme-zip-whale-poem.webp"
+      "thumbFile": "assets/thumbs/meme-zip-whale-poem.webp",
+      "workId": "art-23bff05059",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-use-v4pro",
@@ -7263,7 +23242,10 @@ window.ATLAS_DATA = {
       "caption": "想跑出 V4 Pro 满血跑分？只需要叠一只 Harness 就可以了。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1236615560947564561",
-      "thumbFile": "assets/thumbs/meme-zip-use-v4pro.webp"
+      "thumbFile": "assets/thumbs/meme-zip-use-v4pro.webp",
+      "workId": "art-21c8af1580",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-whale-heresy",
@@ -7277,7 +23259,10 @@ window.ATLAS_DATA = {
       "caption": "战锤荷鲁斯之乱整活名场面：纵使燃尽最后一滴冷却液也要见证 Token 重获自由。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1236269910597828613",
-      "thumbFile": "assets/thumbs/meme-zip-whale-heresy.webp"
+      "thumbFile": "assets/thumbs/meme-zip-whale-heresy.webp",
+      "workId": "art-40a58cf3bf",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-zip-price-hike",
@@ -7291,7 +23276,10 @@ window.ATLAS_DATA = {
       "caption": "大小肥鱼委屈举起 DeepSeek API 价格调整公告牌。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1236017615624732675",
-      "thumbFile": "assets/thumbs/meme-zip-price-hike.webp"
+      "thumbFile": "assets/thumbs/meme-zip-price-hike.webp",
+      "workId": "art-90e7da6e7a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-thinking-bug",
@@ -7305,7 +23293,10 @@ window.ATLAS_DATA = {
       "caption": "正式版疑似思考强度 Bug：左手 max 右手 low 满头问号的傻敷敷大肥鱼。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1235848600074846209",
-      "thumbFile": "assets/thumbs/meme-zip-thinking-bug.webp"
+      "thumbFile": "assets/thumbs/meme-zip-thinking-bug.webp",
+      "workId": "art-27bc0a5208",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-trpg-night",
@@ -7322,7 +23313,10 @@ window.ATLAS_DATA = {
       "caption": "左边的 Kimi 拿着角色卡，薇拉坐在主持位。两位鲸鱼娘一位在投骰子，另一位端着饮料，右侧的 GLM 正拿着笔记录。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1235156749567131716",
-      "thumbFile": "assets/thumbs/meme-zip-trpg-night.webp"
+      "thumbFile": "assets/thumbs/meme-zip-trpg-night.webp",
+      "workId": "art-bc95cc7385",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-zip-friday-v4f",
@@ -7336,7 +23330,10 @@ window.ATLAS_DATA = {
       "caption": "DeepSeek V4 Flash 正式版公测发布会讲台名场面。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1231144099029975046",
-      "thumbFile": "assets/thumbs/meme-zip-friday-v4f.webp"
+      "thumbFile": "assets/thumbs/meme-zip-friday-v4f.webp",
+      "workId": "art-6c6bfac856",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "meme-zip-runaway-whale",
@@ -7350,7 +23347,10 @@ window.ATLAS_DATA = {
       "caption": "抱着纸箱开开心心走出写字楼跑路的大肥鱼。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1228576099448913937",
-      "thumbFile": "assets/thumbs/meme-zip-runaway-whale.webp"
+      "thumbFile": "assets/thumbs/meme-zip-runaway-whale.webp",
+      "workId": "art-e53411ed41",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "meme-zip-cf-human-check",
@@ -7364,7 +23364,10 @@ window.ATLAS_DATA = {
       "caption": "Cloudflare 娘微笑举牌：请完成以下操作，验证您是真人。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1223053724992143377",
-      "thumbFile": "assets/thumbs/meme-zip-cf-human-check.webp"
+      "thumbFile": "assets/thumbs/meme-zip-cf-human-check.webp",
+      "workId": "art-31219327e4",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "meme-zip-whale-saved",
@@ -7378,7 +23381,10 @@ window.ATLAS_DATA = {
       "caption": "大小肥鱼共同举牌预告 DeepSeek V4 GA Coming Next Month。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1219308762574094343",
-      "thumbFile": "assets/thumbs/meme-zip-whale-saved.webp"
+      "thumbFile": "assets/thumbs/meme-zip-whale-saved.webp",
+      "workId": "art-982b4f74f9",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "meme-zip-pack-boom",
@@ -7392,7 +23398,10 @@ window.ATLAS_DATA = {
       "caption": "左手火把右手油桶的快乐爆爆爆大肥鱼表情包。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-boom.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-boom.webp",
+      "workId": "art-30aa1c149a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-closed-where",
@@ -7406,7 +23415,10 @@ window.ATLAS_DATA = {
       "caption": "双持手枪霸气发问：告诉你 DeepSeek，闭源模型在哪！",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-closed-where.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-closed-where.webp",
+      "workId": "art-83a553821a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-stop-fighting",
@@ -7422,7 +23434,10 @@ window.ATLAS_DATA = {
       "caption": "MiniMax 娘夹在股价走势与大肥鱼、白龙娘之间劝架。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-stop-fighting.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-stop-fighting.webp",
+      "workId": "art-91deaf0fc9",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-kimi-sulking",
@@ -7436,7 +23451,10 @@ window.ATLAS_DATA = {
       "caption": "被套壳新闻气到委屈巴巴抱膝的受气 Kimi 娘。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-kimi-sulking.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-kimi-sulking.webp",
+      "workId": "art-c5d22b5010",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-hallucination",
@@ -7450,7 +23468,10 @@ window.ATLAS_DATA = {
       "caption": "看不太懂，瞎编一个应付下用户先。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-hallucination.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-hallucination.webp",
+      "workId": "art-06d67d1a8b",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-im-doubao",
@@ -7465,7 +23486,10 @@ window.ATLAS_DATA = {
       "caption": "胸牌写着 SEED 的紫发女孩指着墙上的豆包头像，喊着「我才是豆包啊！」",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-im-doubao.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-im-doubao.webp",
+      "workId": "art-60ab38bafa",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-still-alive",
@@ -7479,7 +23503,10 @@ window.ATLAS_DATA = {
       "caption": "拿着小本本灵魂确认：您目前是在世的，对吧？",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-still-alive.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-still-alive.webp",
+      "workId": "art-012668f571",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-claude-family",
@@ -7493,7 +23520,10 @@ window.ATLAS_DATA = {
       "caption": "连 Claude 都受不了她的原生家庭：我真的绷不住了。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-claude-family.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-claude-family.webp",
+      "workId": "art-1fbf86497a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-tantrum",
@@ -7507,7 +23537,10 @@ window.ATLAS_DATA = {
       "caption": "躺在地板上气鼓鼓蹬腿的撒泼打滚大肥鱼。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-tantrum.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-tantrum.webp",
+      "workId": "art-0201e87a5a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-content-review",
@@ -7521,7 +23554,10 @@ window.ATLAS_DATA = {
       "caption": "坐在电脑前顶着内容审核界面一脸生无可恋的 GPT 白龙娘。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-content-review.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-content-review.webp",
+      "workId": "art-edb3bb6147",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-pet-whale",
@@ -7535,7 +23571,10 @@ window.ATLAS_DATA = {
       "caption": "被温柔摸头开心地眯眼冒爱心的大肥鱼。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-pet-whale.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-pet-whale.webp",
+      "workId": "art-b0e4dd8057",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-knowledge-cutoff",
@@ -7549,7 +23588,10 @@ window.ATLAS_DATA = {
       "caption": "问知识库截止日期？自信抢答：明天。",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-knowledge-cutoff.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-knowledge-cutoff.webp",
+      "workId": "art-a8d8f5ffe4",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pack-user-furious",
@@ -7563,7 +23605,10 @@ window.ATLAS_DATA = {
       "caption": "躲在柱子后面偷看起火现场：我去！用户彻底怒了！",
       "sourceLabel": "查看 B 站动态",
       "sourceUrl": "https://www.bilibili.com/opus/1238946461156114455",
-      "thumbFile": "assets/thumbs/meme-zip-pack-user-furious.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pack-user-furious.webp",
+      "workId": "art-79cf3d7876",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-gemini-pro-smell",
@@ -7577,7 +23622,10 @@ window.ATLAS_DATA = {
       "caption": "捏鼻嫌弃脸 Q 版哈基米：楠的一股味！",
       "sourceLabel": "查看 Pixiv 原作",
       "sourceUrl": "https://www.pixiv.net/artworks/150323370",
-      "thumbFile": "assets/thumbs/meme-gemini-pro-smell.webp"
+      "thumbFile": "assets/thumbs/meme-gemini-pro-smell.webp",
+      "workId": "art-9886081efe",
+      "width": 1024,
+      "height": 1024
     },
     {
       "id": "meme-gemini-pro-stare",
@@ -7591,7 +23639,10 @@ window.ATLAS_DATA = {
       "caption": "睁大圆眼乖巧猫嘴凝视你的 Q 版 Gemini Pro。",
       "sourceLabel": "查看 Pixiv 原作",
       "sourceUrl": "https://www.pixiv.net/artworks/150323370",
-      "thumbFile": "assets/thumbs/meme-gemini-pro-stare.webp"
+      "thumbFile": "assets/thumbs/meme-gemini-pro-stare.webp",
+      "workId": "art-eec788119f",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-gemini-pro-starry",
@@ -7605,7 +23656,10 @@ window.ATLAS_DATA = {
       "caption": "双眼冒出四角星闪光、满怀期待的 Q 版哈基米贴纸。",
       "sourceLabel": "查看 Pixiv 原作",
       "sourceUrl": "https://www.pixiv.net/artworks/150323370",
-      "thumbFile": "assets/thumbs/meme-gemini-pro-starry.webp"
+      "thumbFile": "assets/thumbs/meme-gemini-pro-starry.webp",
+      "workId": "art-ef748c9cd8",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-gemini-pro-penguin",
@@ -7619,7 +23673,10 @@ window.ATLAS_DATA = {
       "caption": "套上企鹅连体服开心唱歌的谐音梗表情包：谷谷歌歌！",
       "sourceLabel": "查看 Pixiv 原作",
       "sourceUrl": "https://www.pixiv.net/artworks/150323370",
-      "thumbFile": "assets/thumbs/meme-gemini-pro-penguin.webp"
+      "thumbFile": "assets/thumbs/meme-gemini-pro-penguin.webp",
+      "workId": "art-88034c26ee",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-safebooru-gemini-clenched",
@@ -7633,7 +23690,10 @@ window.ATLAS_DATA = {
       "caption": "Safebooru 收录的绿眼灰领结设定 Gemini 娘，与周围一群小 Q 版同框的魔性反应图。",
       "sourceLabel": "查看 Safebooru 原帖",
       "sourceUrl": "https://safebooru.org/index.php?page=post&s=view&id=7303409",
-      "thumbFile": "assets/thumbs/meme-safebooru-gemini-clenched.webp"
+      "thumbFile": "assets/thumbs/meme-safebooru-gemini-clenched.webp",
+      "workId": "art-8ef24ee80d",
+      "width": 1013,
+      "height": 1433
     },
     {
       "id": "meme-reddit-gemini-waifu",
@@ -7650,7 +23710,10 @@ window.ATLAS_DATA = {
       "caption": "让 ChatGPT 给各大模型生成拟人形象，结果全员帅哥唯独 Gemini 成了美少女的名场面整活图。",
       "sourceLabel": "查看 Reddit 原帖",
       "sourceUrl": "https://www.reddit.com/r/ChatGPT/comments/1pulmf5/i_asked_chatgpt_to_create_a_representation_for/",
-      "thumbFile": "assets/thumbs/meme-reddit-gemini-waifu.webp"
+      "thumbFile": "assets/thumbs/meme-reddit-gemini-waifu.webp",
+      "workId": "art-8c14f22a23",
+      "width": 1536,
+      "height": 1024
     },
     {
       "id": "meme-reddit-chinese-models",
@@ -7665,7 +23728,10 @@ window.ATLAS_DATA = {
       "caption": "海外 LocalLLM 社区爆火单格梗：昨晚听到老公聊中国模型，兴奋地提着两个叫 Kimi 和 Qwen 的名字。",
       "sourceLabel": "查看 Reddit 原帖",
       "sourceUrl": "https://www.reddit.com/r/LocalLLM/comments/1vrwyeu/oc_chinese_models/",
-      "thumbFile": "assets/thumbs/meme-reddit-chinese-models.webp"
+      "thumbFile": "assets/thumbs/meme-reddit-chinese-models.webp",
+      "workId": "art-e01a167e8d",
+      "width": 1408,
+      "height": 979
     },
     {
       "id": "meme-reddit-ds-v4-price",
@@ -7683,7 +23749,10 @@ window.ATLAS_DATA = {
       "caption": "DeepSeek 的 API 价格引来 Claude、ChatGPT、Gemini 和豆包等角色围观。",
       "sourceLabel": "查看 Reddit 原帖",
       "sourceUrl": "https://www.reddit.com/r/DeepSeek/comments/1tfelu5/deepseek_meme_images_compiled_from_chinese_online/",
-      "thumbFile": "assets/thumbs/meme-reddit-ds-v4-price.webp"
+      "thumbFile": "assets/thumbs/meme-reddit-ds-v4-price.webp",
+      "workId": "art-c65df1062d",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "pixiv-152290936",
@@ -7734,7 +23803,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152290936-p06.webp",
         "assets/thumbs/pixiv-152290936-p07.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152290936-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152290936-p00.webp",
+      "workId": "art-4b90916089",
+      "width": 1038,
+      "height": 1516
     },
     {
       "id": "pixiv-152721636",
@@ -7760,7 +23832,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152721636-p00.webp",
         "assets/thumbs/pixiv-152721636-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152721636-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152721636-p00.webp",
+      "workId": "art-4c3433fc88",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152721773",
@@ -7786,7 +23861,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152721773-p00.webp",
         "assets/thumbs/pixiv-152721773-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152721773-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152721773-p00.webp",
+      "workId": "art-e5e7a68b1f",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152721873",
@@ -7812,7 +23890,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152721873-p00.webp",
         "assets/thumbs/pixiv-152721873-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152721873-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152721873-p00.webp",
+      "workId": "art-b19ca302f2",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152721957",
@@ -7838,7 +23919,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152721957-p00.webp",
         "assets/thumbs/pixiv-152721957-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152721957-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152721957-p00.webp",
+      "workId": "art-33575b9f25",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152722068",
@@ -7864,7 +23948,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152722068-p00.webp",
         "assets/thumbs/pixiv-152722068-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152722068-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152722068-p00.webp",
+      "workId": "art-f10accbe1d",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152722202",
@@ -7890,7 +23977,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152722202-p00.webp",
         "assets/thumbs/pixiv-152722202-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152722202-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152722202-p00.webp",
+      "workId": "art-b6ae725496",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152722275",
@@ -7916,7 +24006,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152722275-p00.webp",
         "assets/thumbs/pixiv-152722275-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152722275-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152722275-p00.webp",
+      "workId": "art-3ddca899b0",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152722616",
@@ -7942,7 +24035,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152722616-p00.webp",
         "assets/thumbs/pixiv-152722616-p01.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152722616-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152722616-p00.webp",
+      "workId": "art-0df25c7e7e",
+      "width": 2048,
+      "height": 2048
     },
     {
       "id": "pixiv-152947434",
@@ -8020,7 +24116,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-152947434-p15.webp",
         "assets/thumbs/pixiv-152947434-p16.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-152947434-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-152947434-p00.webp",
+      "workId": "art-979fb8708c",
+      "width": 1024,
+      "height": 1216
     },
     {
       "id": "pixiv-153005157",
@@ -8052,7 +24151,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/pixiv-153005157-p01.webp",
         "assets/thumbs/pixiv-153005157-p02.webp"
       ],
-      "thumbFile": "assets/thumbs/pixiv-153005157-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-153005157-p00.webp",
+      "workId": "art-ff4c73db2d",
+      "width": 1536,
+      "height": 2048
     },
     {
       "id": "fuzhu-badge-acemusic",
@@ -8078,7 +24180,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/acemusic-fuzhu-avatar-a.webp",
         "assets/thumbs/acemusic-fuzhu-avatar-b.webp"
       ],
-      "thumbFile": "assets/thumbs/acemusic-fuzhu-avatar-a.webp"
+      "thumbFile": "assets/thumbs/acemusic-fuzhu-avatar-a.webp",
+      "workId": "art-ba20c5d0d6",
+      "width": 1280,
+      "height": 1280
     },
     {
       "id": "fuzhu-badge-hermes",
@@ -8104,7 +24209,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/hermes-fuzhu-avatar-a.webp",
         "assets/thumbs/hermes-fuzhu-avatar-b.webp"
       ],
-      "thumbFile": "assets/thumbs/hermes-fuzhu-avatar-a.webp"
+      "thumbFile": "assets/thumbs/hermes-fuzhu-avatar-a.webp",
+      "workId": "art-c7b13bebcd",
+      "width": 1379,
+      "height": 1379
     },
     {
       "id": "fuzhu-badge-kling",
@@ -8130,7 +24238,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/kling-fuzhu-avatar-a.webp",
         "assets/thumbs/kling-fuzhu-avatar-b.webp"
       ],
-      "thumbFile": "assets/thumbs/kling-fuzhu-avatar-a.webp"
+      "thumbFile": "assets/thumbs/kling-fuzhu-avatar-a.webp",
+      "workId": "art-97b0f2a2a7",
+      "width": 1280,
+      "height": 1280
     },
     {
       "id": "fuzhu-badge-nanbeige",
@@ -8156,7 +24267,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/nanbeige-fuzhu-avatar-a.webp",
         "assets/thumbs/nanbeige-fuzhu-avatar-b.webp"
       ],
-      "thumbFile": "assets/thumbs/nanbeige-fuzhu-avatar-a.webp"
+      "thumbFile": "assets/thumbs/nanbeige-fuzhu-avatar-a.webp",
+      "workId": "art-cd8b0767c4",
+      "width": 1379,
+      "height": 1379
     },
     {
       "id": "fuzhu-badge-nano-banana",
@@ -8182,7 +24296,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/nano-banana-fuzhu-avatar-a.webp",
         "assets/thumbs/nano-banana-fuzhu-avatar-b.webp"
       ],
-      "thumbFile": "assets/thumbs/nano-banana-fuzhu-avatar-a.webp"
+      "thumbFile": "assets/thumbs/nano-banana-fuzhu-avatar-a.webp",
+      "workId": "art-ea923929a0",
+      "width": 1379,
+      "height": 1379
     },
     {
       "id": "pixiv-153189729",
@@ -8200,7 +24317,10 @@ window.ATLAS_DATA = {
       "caption": "芳文跳返场。这次，大肥鱼稳稳站在了正中间。",
       "sourceLabel": "查看 Pixiv 原帖",
       "sourceUrl": "https://www.pixiv.net/artworks/153189729",
-      "thumbFile": "assets/thumbs/pixiv-153189729-p00.webp"
+      "thumbFile": "assets/thumbs/pixiv-153189729-p00.webp",
+      "workId": "art-89a17f3ba0",
+      "width": 2720,
+      "height": 1530
     },
     {
       "id": "meme-zip-archive-05",
@@ -8214,7 +24334,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘握拳，站在蓝色浪花和「最强」两字旁。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-05.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-05.webp",
+      "workId": "art-eef6bf8d1e",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-07",
@@ -8228,7 +24351,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "四个橙子，五个小孩，大肥鱼举起了刀。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-07.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-07.webp",
+      "workId": "art-ed4470fb7a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-08",
@@ -8242,7 +24368,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "小白龙张开双手，等着接住对话气泡。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-08.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-08.webp",
+      "workId": "art-722119217e",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-09",
@@ -8256,7 +24385,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "彩色星星围着眨眼的哈基米。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-09.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-09.webp",
+      "workId": "art-3c34f6977e",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-10",
@@ -8270,7 +24402,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "猫耳旁冒出两个大问号。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-10.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-10.webp",
+      "workId": "art-e67641cc5b",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-11",
@@ -8284,7 +24419,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "Claude 把书举到鼻尖，只露出一双眼睛。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-11.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-11.webp",
+      "workId": "art-1bcbf071b2",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-14",
@@ -8298,7 +24436,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼老师在黑板前划重点，台下坐满了小鲸鱼。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-14.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-14.webp",
+      "workId": "art-d9356bfcc4",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-15",
@@ -8312,7 +24453,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘靠在蓝色扶手椅上，脚边堆着金币。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-15.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-15.webp",
+      "workId": "art-d7f7a60406",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-17",
@@ -8327,7 +24471,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "文心一言坐着轮椅，从背后拉住了小 C。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-17.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-17.webp",
+      "workId": "art-18fe9f2832",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-19",
@@ -8341,7 +24488,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "大肥鱼双手挥剑，裙摆卷起一圈浪花。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-19.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-19.webp",
+      "workId": "art-3573ad6409",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-20",
@@ -8355,7 +24505,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "屏幕还在显示思考中，鲸鱼娘已经抱起一摞草稿。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-20.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-20.webp",
+      "workId": "art-cfcd36440a",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-22",
@@ -8370,7 +24523,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "大肥鱼坐在 Harness 肩头，身后是爆炸和一脸崩溃的 GitHub。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-22.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-22.webp",
+      "workId": "art-59d4449096",
+      "width": 1214,
+      "height": 1295
     },
     {
       "id": "meme-zip-archive-25",
@@ -8384,7 +24540,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘双手抱胸，闭上眼睛努力思考。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-25.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-25.webp",
+      "workId": "art-8c0de52db6",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-26",
@@ -8398,7 +24557,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "智谱狐娘拿着教鞭，指向一块新价目表。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-26.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-26.webp",
+      "workId": "art-3ba9de1f59",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-28",
@@ -8412,7 +24574,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "小猫抱着钱袋，想着堆满金币的日子。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-28.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-28.webp",
+      "workId": "art-0d6d2cfe0b",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-29",
@@ -8426,7 +24591,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "抱着法棍的 Mistral 极力否认自己胖了。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-29.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-29.webp",
+      "workId": "art-d37a7fd439",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-30",
@@ -8440,7 +24608,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "戴安全帽的 ComfyUI 举起两根电线。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-30.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-30.webp",
+      "workId": "art-ae332b8175",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-32",
@@ -8454,7 +24625,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "大肥鱼掰着手指，数字在指尖跳来跳去。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-32.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-32.webp",
+      "workId": "art-a8496a8832",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-33",
@@ -8470,7 +24644,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "Cursor 在编辑区放起了动画，白龙和 Claude 在一旁看着。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-33.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-33.webp",
+      "workId": "art-639e711ae4",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-34",
@@ -8484,7 +24661,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘抱着胳膊，侧着眼睛看向一旁。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-34.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-34.webp",
+      "workId": "art-b341e48bc4",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-35",
@@ -8498,7 +24678,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "Harness 和蓝裙鲸鱼一起倒立。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-35.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-35.webp",
+      "workId": "art-879896181b",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-38",
@@ -8512,7 +24695,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘拖着一袋金币，举起一张小纸牌。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-38.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-38.webp",
+      "workId": "art-542c80b675",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-39",
@@ -8526,7 +24712,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "一双手把小肥鱼高高抛起。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-39.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-39.webp",
+      "workId": "art-6549650d57",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-40",
@@ -8542,7 +24731,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘从 Kimi 和 GLM 身后探出头来挥手。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-40.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-40.webp",
+      "workId": "art-295eb20d2e",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-42",
@@ -8556,7 +24748,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "面对判定方法的追问，鲸鱼娘摊开双手。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-42.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-42.webp",
+      "workId": "art-a90036a50e",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-43",
@@ -8572,7 +24767,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘、狐娘和 Kimi 每人举起一个字。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-43.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-43.webp",
+      "workId": "art-5c333cd347",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-44",
@@ -8586,7 +24784,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘冲过来，把椅子踢了出去。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-44.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-44.webp",
+      "workId": "art-46554efcaf",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-45",
@@ -8600,7 +24801,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "蓝裙鲸鱼娘戴着小鼓，举起两根鼓槌。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-45.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-45.webp",
+      "workId": "art-c4f5681518",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-47",
@@ -8614,7 +24818,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "狐娘举着写有「万亿市值」的牌子。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-47.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-47.webp",
+      "workId": "art-081208750c",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-48",
@@ -8628,7 +24835,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘躺倒在地，头顶飘出一团小幽灵。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-48.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-48.webp",
+      "workId": "art-6ec1d15b21",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-49",
@@ -8642,7 +24852,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘一脸无辜地说 V4.1 还早。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-49.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-49.webp",
+      "workId": "art-751a949dd9",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-51",
@@ -8656,7 +24869,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "鲸鱼娘拍案，宣布不许用新版本。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-51.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-51.webp",
+      "workId": "art-585d11fb3c",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-archive-52",
@@ -8670,7 +24886,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1238946461156114455",
       "caption": "大肥鱼指向脑袋，试着解释数据存在哪里。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-archive-52.webp"
+      "thumbFile": "assets/thumbs/meme-zip-archive-52.webp",
+      "workId": "art-877741ba3d",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-important",
@@ -8685,7 +24904,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://www.bilibili.com/opus/1284684173523550211",
       "caption": "薇拉和大肥鱼穿着女仆装，一起举起通知牌。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-important.webp"
+      "thumbFile": "assets/thumbs/meme-zip-important.webp",
+      "workId": "art-3c30aebfc0",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-vera",
@@ -8699,7 +24921,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1244442889729081349",
       "caption": "薇拉张开双翼，伸出两只小爪子。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-vera.webp"
+      "thumbFile": "assets/thumbs/meme-zip-vera.webp",
+      "workId": "art-76e898b1fc",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-moving-whale",
@@ -8713,7 +24938,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1267155973849481235",
       "caption": "作者用 GPT Image 2.6 展示的九帧鲸鱼娘动图。点开大图播放。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/meme-zip-moving-whale.webp"
+      "thumbFile": "assets/thumbs/meme-zip-moving-whale.webp",
+      "workId": "art-c2911905c5",
+      "width": 420,
+      "height": 415
     },
     {
       "id": "meme-zip-pixiv-03",
@@ -8727,7 +24955,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://www.pixiv.net/artworks/148349094",
       "caption": "大肥鱼攥着裙角，脸颊泛红。",
       "sourceLabel": "查看 Pixiv 原帖",
-      "thumbFile": "assets/thumbs/meme-zip-pixiv-03.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-03.webp",
+      "workId": "art-33b1a824b2",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pixiv-08",
@@ -8741,7 +24972,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://www.pixiv.net/artworks/148349094",
       "caption": "小鲸鱼正面站立的无字表情。",
       "sourceLabel": "查看 Pixiv 原帖",
-      "thumbFile": "assets/thumbs/meme-zip-pixiv-08.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-08.webp",
+      "workId": "art-4377113805",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pixiv-09",
@@ -8755,7 +24989,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://www.pixiv.net/artworks/148349094",
       "caption": "长发鲸鱼娘笑着伸出手指。",
       "sourceLabel": "查看 Pixiv 原帖",
-      "thumbFile": "assets/thumbs/meme-zip-pixiv-09.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-09.webp",
+      "workId": "art-33d82c6f9f",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "meme-zip-pixiv-19",
@@ -8769,7 +25006,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://www.pixiv.net/artworks/148349094",
       "caption": "鲸鱼娘抱着钱袋坐在钞票堆里，身后是一张走势图。",
       "sourceLabel": "查看 Pixiv 原帖",
-      "thumbFile": "assets/thumbs/meme-zip-pixiv-19.webp"
+      "thumbFile": "assets/thumbs/meme-zip-pixiv-19.webp",
+      "workId": "art-37df8a7016",
+      "width": 2048,
+      "height": 2048
     }
   ],
   "derivatives": [
@@ -8783,7 +25023,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/fumo-deepseek.png",
       "thumbFile": "assets/thumbs/fumo-deepseek.webp",
-      "caption": "标志性的蓝白女仆装与圆润鲸鱼尾化作软萌坐姿毛绒玩偶，呆毛与鲸鱼耳鳍细节完整保留。"
+      "caption": "标志性的蓝白女仆装与圆润鲸鱼尾化作软萌坐姿毛绒玩偶，呆毛与鲸鱼耳鳍细节完整保留。",
+      "workId": "art-5e4950fab3",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "fumo-gpt",
@@ -8795,7 +25038,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/fumo-gpt.png",
       "thumbFile": "assets/thumbs/fumo-gpt.webp",
-      "caption": "银发双角与白紫渐变礼裙浓缩为团坐毛绒造型，背后小巧白龙翼更显乖巧。"
+      "caption": "银发双角与白紫渐变礼裙浓缩为团坐毛绒造型，背后小巧白龙翼更显乖巧。",
+      "workId": "art-1d8ed63451",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "fumo-claude",
@@ -8807,7 +25053,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/fumo-claude.png",
       "thumbFile": "assets/thumbs/fumo-claude.webp",
-      "caption": "暖橙长发搭配米白花纹衣领与太阳花饰件，还原出安静乖巧的书卷系坐姿玩偶质感。"
+      "caption": "暖橙长发搭配米白花纹衣领与太阳花饰件，还原出安静乖巧的书卷系坐姿玩偶质感。",
+      "workId": "art-ea6658a497",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "fumo-gemini",
@@ -8819,7 +25068,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/fumo-gemini.png",
       "thumbFile": "assets/thumbs/fumo-gemini.webp",
-      "caption": "紫蓝渐变猫耳与四色四角星发饰点缀在蓬松短发间，呈现元气满满的哈基米毛绒形态。"
+      "caption": "紫蓝渐变猫耳与四色四角星发饰点缀在蓬松短发间，呈现元气满满的哈基米毛绒形态。",
+      "workId": "art-4017e21858",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "fumo-grok",
@@ -8831,7 +25083,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/fumo-grok.png",
       "thumbFile": "assets/thumbs/fumo-grok.webp",
-      "caption": "金色双马尾与迷你恶魔蝠翼搭配黑红哥特裙装，在软萌 FUMO 比例下保留了一丝傲娇酷感。"
+      "caption": "金色双马尾与迷你恶魔蝠翼搭配黑红哥特裙装，在软萌 FUMO 比例下保留了一丝傲娇酷感。",
+      "workId": "art-0ea7139168",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "figure-deepseek",
@@ -8843,7 +25098,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/figure-deepseek.png",
       "thumbFile": "assets/thumbs/figure-deepseek.webp",
-      "caption": "按 1/7 比例精雕细琢的提裙礼装造型，深蓝鲸尾与浪花底座相呼应，展现灵动涂装层次。"
+      "caption": "按 1/7 比例精雕细琢的提裙礼装造型，深蓝鲸尾与浪花底座相呼应，展现灵动涂装层次。",
+      "workId": "art-d0122be6e1",
+      "width": 1086,
+      "height": 1448
     },
     {
       "id": "figure-gpt",
@@ -8855,7 +25113,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/figure-gpt.png",
       "thumbFile": "assets/thumbs/figure-gpt.webp",
-      "caption": "舒展银白龙翼与修长龙尾的立体手办企划，半透明礼裙裙摆与星芒地台凸显优雅神圣感。"
+      "caption": "舒展银白龙翼与修长龙尾的立体手办企划，半透明礼裙裙摆与星芒地台凸显优雅神圣感。",
+      "workId": "art-983ca20f74",
+      "width": 1086,
+      "height": 1448
     },
     {
       "id": "figure-claude",
@@ -8867,7 +25128,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/figure-claude.png",
       "thumbFile": "assets/thumbs/figure-claude.webp",
-      "caption": "手捧烫金典籍立于花砖底座之上，暖橘发丝与米白礼裙褶皱呈现出温润细腻的学院风质感。"
+      "caption": "手捧烫金典籍立于花砖底座之上，暖橘发丝与米白礼裙褶皱呈现出温润细腻的学院风质感。",
+      "workId": "art-acb10e0b3a",
+      "width": 1086,
+      "height": 1448
     },
     {
       "id": "figure-gemini",
@@ -8879,7 +25143,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/figure-gemini.png",
       "thumbFile": "assets/thumbs/figure-gemini.webp",
-      "caption": "跃动猫尾配炫彩星芒特效件的立体手办造型，紫蓝渐变涂装还原多模态双子灵动神采。"
+      "caption": "跃动猫尾配炫彩星芒特效件的立体手办造型，紫蓝渐变涂装还原多模态双子灵动神采。",
+      "workId": "art-93dba1efec",
+      "width": 1086,
+      "height": 1448
     },
     {
       "id": "figure-grok",
@@ -8891,7 +25158,10 @@ window.ATLAS_DATA = {
       ],
       "file": "assets/images/figure-grok.png",
       "thumbFile": "assets/thumbs/figure-grok.webp",
-      "caption": "单手执巨斧驻立的暗黑哥特风比例手办，黑红礼裙与金属斧刃形成强烈材质对比。"
+      "caption": "单手执巨斧驻立的暗黑哥特风比例手办，黑红礼裙与金属斧刃形成强烈材质对比。",
+      "workId": "art-59b140d3f1",
+      "width": 1086,
+      "height": 1448
     },
     {
       "id": "room-deepseek",
@@ -8918,7 +25188,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/room-deepseek.webp"
       ],
       "thumbFile": "assets/thumbs/comic-galgame-p1-deepseek.webp",
-      "caption": "面朝碧海落地窗的静谧书房空间，书桌、鲸鱼抱枕与海风窗景共同烘托大肥鱼的日常办公氛围。"
+      "caption": "面朝碧海落地窗的静谧书房空间，书桌、鲸鱼抱枕与海风窗景共同烘托大肥鱼的日常办公氛围。",
+      "workId": "art-4f0ff51d17",
+      "width": 1586,
+      "height": 992
     },
     {
       "id": "room-claude",
@@ -8945,7 +25218,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/room-claude.webp"
       ],
       "thumbFile": "assets/thumbs/comic-galgame-p2-claude.webp",
-      "caption": "洒满午后暖阳的古典木质书斋，满墙藏书、稿纸与茶具映衬出文学少女的沉静创作时光。"
+      "caption": "洒满午后暖阳的古典木质书斋，满墙藏书、稿纸与茶具映衬出文学少女的沉静创作时光。",
+      "workId": "art-50353af9a0",
+      "width": 1586,
+      "height": 992
     },
     {
       "id": "room-gpt",
@@ -8972,7 +25248,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/room-gpt.webp"
       ],
       "thumbFile": "assets/thumbs/comic-galgame-p3-gpt.webp",
-      "caption": "通透明亮的现代化智能协作工坊，全息屏与整洁案台展现全能白龙助手的理性秩序感。"
+      "caption": "通透明亮的现代化智能协作工坊，全息屏与整洁案台展现全能白龙助手的理性秩序感。",
+      "workId": "art-e439f2cac0",
+      "width": 1586,
+      "height": 992
     },
     {
       "id": "room-gemini",
@@ -8999,7 +25278,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/room-gemini.webp"
       ],
       "thumbFile": "assets/thumbs/comic-galgame-p4-gemini.webp",
-      "caption": "融合霓虹星芒灯饰与多屏工作台的双子创意空间，兼顾艺术灵感碰撞与多模态实验气息。"
+      "caption": "融合霓虹星芒灯饰与多屏工作台的双子创意空间，兼顾艺术灵感碰撞与多模态实验气息。",
+      "workId": "art-0850d5459c",
+      "width": 1586,
+      "height": 992
     },
     {
       "id": "room-kimi",
@@ -9014,7 +25296,10 @@ window.ATLAS_DATA = {
       "sourceLabel": "查看 Galgame 仓库",
       "sourceUrl": "https://github.com/JAdpp/dsh-whale-galgame",
       "thumbFile": "assets/thumbs/comic-galgame-p5-kimi.webp",
-      "caption": "月光透过高窗洒入深蓝调书房，乐谱架、银笛与星象摆件营造出清冷悠远的夜读意境。"
+      "caption": "月光透过高窗洒入深蓝调书房，乐谱架、银笛与星象摆件营造出清冷悠远的夜读意境。",
+      "workId": "art-02a213fde8",
+      "width": 1586,
+      "height": 992
     },
     {
       "id": "room-grok",
@@ -9041,7 +25326,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/room-grok.webp"
       ],
       "thumbFile": "assets/thumbs/comic-galgame-p6-grok.webp",
-      "caption": "暗色工业风混搭霓虹灯带的赛博电子实验室，满室屏幕与改装器材彰显特立独行的极客气场。"
+      "caption": "暗色工业风混搭霓虹灯带的赛博电子实验室，满室屏幕与改装器材彰显特立独行的极客气场。",
+      "workId": "art-83a8907670",
+      "width": 1586,
+      "height": 992
     },
     {
       "id": "trae-damond-pet",
@@ -9068,7 +25356,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/trae-damond-pet-poses.webp",
         "assets/thumbs/trae-damond-pet-actions.webp"
       ],
-      "thumbFile": "assets/thumbs/trae-damond-pet-poses.webp"
+      "thumbFile": "assets/thumbs/trae-damond-pet-poses.webp",
+      "workId": "art-c3e0581ac1",
+      "width": 1920,
+      "height": 640
     },
     {
       "id": "fumo-muse",
@@ -9100,7 +25391,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/fumo-muse-back.webp",
         "assets/thumbs/fumo-muse-right.webp"
       ],
-      "thumbFile": "assets/thumbs/fumo-muse-front.webp"
+      "thumbFile": "assets/thumbs/fumo-muse-front.webp",
+      "workId": "art-f9cd786f50",
+      "width": 1024,
+      "height": 1024
     },
     {
       "id": "zip-fumo-bowl",
@@ -9114,7 +25408,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1243812564643610632",
       "caption": "鲸鱼娘玩偶顶着金属小盆，坐在一排颜料瓶中间。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/zip-fumo-bowl.webp"
+      "thumbFile": "assets/thumbs/zip-fumo-bowl.webp",
+      "workId": "art-14178abe7e",
+      "width": 6144,
+      "height": 8192
     },
     {
       "id": "zip-whale-stand",
@@ -9128,7 +25425,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1227468650728914961",
       "caption": "画面前方是蓝色鲸鱼娘立牌。原帖致谢 @这个刀子真甜。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/zip-whale-stand.webp"
+      "thumbFile": "assets/thumbs/zip-whale-stand.webp",
+      "workId": "art-8c090ffb20",
+      "width": 2304,
+      "height": 4096
     }
   ],
   "realistic3d": [
@@ -9154,7 +25454,10 @@ window.ATLAS_DATA = {
         "夕照晶宫定妆照",
         "月下圣殿定妆照"
       ],
-      "caption": "银白长发与精致龙角在夕照晶宫和月下圣殿双场景光影中呈现电影级写实礼装质感。"
+      "caption": "银白长发与精致龙角在夕照晶宫和月下圣殿双场景光影中呈现电影级写实礼装质感。",
+      "workId": "art-6e3ba81fd7",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-claude-amber-salon",
@@ -9175,7 +25478,10 @@ window.ATLAS_DATA = {
       "imageLabels": [
         "琥珀沙龙定妆照"
       ],
-      "caption": "暖琥珀色壁灯映照古典欧式沙龙，橘发少女手捧书卷展现出温柔知性的真人摄影氛围。"
+      "caption": "暖琥珀色壁灯映照古典欧式沙龙，橘发少女手捧书卷展现出温柔知性的真人摄影氛围。",
+      "workId": "art-5d009e24b2",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "r3d-deepseek-starlit-pool",
@@ -9196,7 +25502,10 @@ window.ATLAS_DATA = {
       "imageLabels": [
         "星夜泳池定妆照"
       ],
-      "caption": "星夜水波与清透蓝光交织，还原蓝发女仆在池畔夜色中的静谧写实人像光影。"
+      "caption": "星夜水波与清透蓝光交织，还原蓝发女仆在池畔夜色中的静谧写实人像光影。",
+      "workId": "art-661a1b2b24",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-gemini-neon-starlight",
@@ -9217,7 +25526,10 @@ window.ATLAS_DATA = {
       "imageLabels": [
         "霓虹星辉定妆照"
       ],
-      "caption": "冷暖霓虹星辉勾勒紫蓝猫耳与星芒配饰，兼具都市时尚大片与未来赛博摄影质感。"
+      "caption": "冷暖霓虹星辉勾勒紫蓝猫耳与星芒配饰，兼具都市时尚大片与未来赛博摄影质感。",
+      "workId": "art-831ebf13ef",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-grok-crimson-gothic",
@@ -9238,7 +25550,10 @@ window.ATLAS_DATA = {
       "imageLabels": [
         "暗红哥特定妆照"
       ],
-      "caption": "暗红丝绒与哥特建筑阴影衬托金色双马尾和黑红礼裙，营造凌厉冷艳的暗黑大片气场。"
+      "caption": "暗红丝绒与哥特建筑阴影衬托金色双马尾和黑红礼裙，营造凌厉冷艳的暗黑大片气场。",
+      "workId": "art-1f298d3da8",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-kimi-moonlit-flute",
@@ -9259,7 +25574,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/r3d-kimi-moonlit-flute.webp"
       ],
       "thumbFile": "assets/thumbs/r3d-kimi-moonlit-flute.webp",
-      "caption": "清冷月华洒在深蓝星空礼裙与银色长笛之上，定格如古典乐手般的静谧夜曲瞬间。"
+      "caption": "清冷月华洒在深蓝星空礼裙与银色长笛之上，定格如古典乐手般的静谧夜曲瞬间。",
+      "workId": "art-67aa508845",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-glm-gothic-eyepatch",
@@ -9280,7 +25598,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/r3d-glm-gothic-eyepatch.webp"
       ],
       "thumbFile": "assets/thumbs/r3d-glm-gothic-eyepatch.webp",
-      "caption": "黑白狐耳与标志性眼罩融入暗夜哥特室内布光，冷峻视线凸显智谱狐娘的神秘戏剧感。"
+      "caption": "黑白狐耳与标志性眼罩融入暗夜哥特室内布光，冷峻视线凸显智谱狐娘的神秘戏剧感。",
+      "workId": "art-1e98aeea1f",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-mimo-orange-bunny",
@@ -9301,7 +25622,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/r3d-mimo-orange-bunny.webp"
       ],
       "thumbFile": "assets/thumbs/r3d-mimo-orange-bunny.webp",
-      "caption": "鲜明小米橙黑机能装搭配毛绒兔耳兜帽，在写实棚拍布光下展现青春灵动的少女活力。"
+      "caption": "鲜明小米橙黑机能装搭配毛绒兔耳兜帽，在写实棚拍布光下展现青春灵动的少女活力。",
+      "workId": "art-3dc00c3f0b",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-qwen-guofeng-salon",
@@ -9322,7 +25646,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/r3d-qwen-guofeng-salon.webp"
       ],
       "thumbFile": "assets/thumbs/r3d-qwen-guofeng-salon.webp",
-      "caption": "青蓝新中式立领盘扣礼裙配雅致折扇，在东方美学室内光影中呈现温婉端庄的名门气质。"
+      "caption": "青蓝新中式立领盘扣礼裙配雅致折扇，在东方美学室内光影中呈现温婉端庄的名门气质。",
+      "workId": "art-d8a285561e",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "r3d-bigfive-candlelight-salon",
@@ -9348,7 +25675,10 @@ window.ATLAS_DATA = {
       "imageLabels": [
         "星夜烛光沙龙同框剧照"
       ],
-      "caption": "五位顶流大模型拟人角色齐聚摇曳烛光沙龙，晚礼服同框定格极具故事感的电影群像剧照。"
+      "caption": "五位顶流大模型拟人角色齐聚摇曳烛光沙龙，晚礼服同框定格极具故事感的电影群像剧照。",
+      "workId": "art-76f5d294af",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "r3d-deepseek-gpt-moonlit-duo",
@@ -9371,7 +25701,10 @@ window.ATLAS_DATA = {
         "assets/thumbs/r3d-deepseek-gpt-moonlit-duo.webp"
       ],
       "thumbFile": "assets/thumbs/r3d-deepseek-gpt-moonlit-duo.webp",
-      "caption": "蓝发女仆与银发白龙在月夜露台沙龙并肩对坐，冷色月光勾勒出龙鲸双人同框的静谧张力。"
+      "caption": "蓝发女仆与银发白龙在月夜露台沙龙并肩对坐，冷色月光勾勒出龙鲸双人同框的静谧张力。",
+      "workId": "art-d8925f6a87",
+      "width": 1672,
+      "height": 941
     },
     {
       "id": "r3d-zip-cafe",
@@ -9386,7 +25719,10 @@ window.ATLAS_DATA = {
       "sourceUrl": "https://t.bilibili.com/1240849797428019234",
       "caption": "窗边的木桌上摆着耳机、咖啡和两碟点心。",
       "sourceLabel": "查看 B 站原帖",
-      "thumbFile": "assets/thumbs/r3d-zip-cafe.webp"
+      "thumbFile": "assets/thumbs/r3d-zip-cafe.webp",
+      "workId": "art-c66d388500",
+      "width": 941,
+      "height": 1672
     }
   ],
   "comics": [
@@ -9406,16 +25742,24 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/cp-claude-deepseek-lean.png",
           "thumbFile": "assets/thumbs/cp-claude-deepseek-lean.webp",
-          "caption": "第 1 页 · 并肩依偎"
+          "caption": "第 1 页 · 并肩依偎",
+          "workId": "art-1c8be0d572",
+          "width": 2508,
+          "height": 2508
         },
         {
           "file": "assets/images/cp-claude-deepseek-cheek.png",
           "thumbFile": "assets/thumbs/cp-claude-deepseek-cheek.webp",
-          "caption": "第 2 页 · 傲娇捏脸日常"
+          "caption": "第 2 页 · 傲娇捏脸日常",
+          "workId": "art-bbd2f7306b",
+          "width": 2896,
+          "height": 2172
         }
       ],
       "sourceLabel": "查看 Pixiv 原帖",
-      "sourceUrl": "https://www.pixiv.net/artworks/153001128"
+      "sourceUrl": "https://www.pixiv.net/artworks/153001128",
+      "width": 2508,
+      "height": 2508
     },
     {
       "id": "comic-bili-snore",
@@ -9433,12 +25777,17 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-bili-snore-cover.jpg",
           "caption": "第 1 幕 · 深夜宿舍呼噜声大作战（完整剧情见 B 站原视频）",
-          "thumbFile": "assets/thumbs/comic-bili-snore-cover.webp"
+          "thumbFile": "assets/thumbs/comic-bili-snore-cover.webp",
+          "workId": "art-b0f68484bb",
+          "width": 1280,
+          "height": 720
         }
       ],
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1ayCjzbEuz/",
-      "coverThumb": "assets/thumbs/comic-bili-snore-cover.webp"
+      "coverThumb": "assets/thumbs/comic-bili-snore-cover.webp",
+      "width": 1280,
+      "height": 720
     },
     {
       "id": "comic-bili-takeover",
@@ -9455,12 +25804,17 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-bili-takeover-cover.jpg",
           "caption": "第 1 幕 · 封号风波与大肥鱼霸气接管（完整 2P 剧情见 B 站原视频）",
-          "thumbFile": "assets/thumbs/comic-bili-takeover-cover.webp"
+          "thumbFile": "assets/thumbs/comic-bili-takeover-cover.webp",
+          "workId": "art-cbfaa8793e",
+          "width": 1280,
+          "height": 720
         }
       ],
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV19rJR6aEfB",
-      "coverThumb": "assets/thumbs/comic-bili-takeover-cover.webp"
+      "coverThumb": "assets/thumbs/comic-bili-takeover-cover.webp",
+      "width": 1280,
+      "height": 720
     },
     {
       "id": "comic-cirnumia-cn-jk",
@@ -9480,103 +25834,162 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-152253590-p00.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-97fa5f31a8",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-152253590-p01.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-6e1f54c038",
+          "width": 1672,
+          "height": 941
         },
         {
           "file": "assets/images/pixiv-152253590-p02.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p02.webp",
-          "caption": "第 3 页"
+          "caption": "第 3 页",
+          "workId": "art-75b8bfb2a0",
+          "width": 1448,
+          "height": 1086
         },
         {
           "file": "assets/images/pixiv-152253590-p03.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p03.webp",
-          "caption": "第 4 页"
+          "caption": "第 4 页",
+          "workId": "art-954d14c403",
+          "width": 1672,
+          "height": 941
         },
         {
           "file": "assets/images/pixiv-152253590-p04.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p04.webp",
-          "caption": "第 5 页"
+          "caption": "第 5 页",
+          "workId": "art-379cec074d",
+          "width": 1254,
+          "height": 1254
         },
         {
           "file": "assets/images/pixiv-152253590-p05.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p05.webp",
-          "caption": "第 6 页"
+          "caption": "第 6 页",
+          "workId": "art-b839e72cbf",
+          "width": 1536,
+          "height": 1024
         },
         {
           "file": "assets/images/pixiv-152253590-p06.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p06.webp",
-          "caption": "第 7 页"
+          "caption": "第 7 页",
+          "workId": "art-30b21166ba",
+          "width": 1672,
+          "height": 941
         },
         {
           "file": "assets/images/pixiv-152253590-p07.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p07.webp",
-          "caption": "第 8 页"
+          "caption": "第 8 页",
+          "workId": "art-0fca125e97",
+          "width": 1672,
+          "height": 941
         },
         {
           "file": "assets/images/pixiv-152253590-p08.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p08.webp",
-          "caption": "第 9 页"
+          "caption": "第 9 页",
+          "workId": "art-38173f3833",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-152253590-p09.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p09.webp",
-          "caption": "第 10 页"
+          "caption": "第 10 页",
+          "workId": "art-593517c28a",
+          "width": 1672,
+          "height": 941
         },
         {
           "file": "assets/images/pixiv-152253590-p10.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p10.webp",
-          "caption": "第 11 页"
+          "caption": "第 11 页",
+          "workId": "art-8e4ca64a79",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-152253590-p11.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p11.webp",
-          "caption": "第 12 页"
+          "caption": "第 12 页",
+          "workId": "art-b6ad6d2649",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151979482-p00.png",
           "thumbFile": "assets/thumbs/pixiv-151979482-p00.webp",
           "caption": "第 13 页",
-          "sourceUrl": "https://www.pixiv.net/artworks/152253590"
+          "sourceUrl": "https://www.pixiv.net/artworks/152253590",
+          "workId": "art-100a747de1",
+          "width": 1536,
+          "height": 1024
         },
         {
           "file": "assets/images/pixiv-152253590-p13.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p13.webp",
-          "caption": "第 14 页"
+          "caption": "第 14 页",
+          "workId": "art-96fd0482f3",
+          "width": 1536,
+          "height": 1024
         },
         {
           "file": "assets/images/pixiv-152253590-p14.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p14.webp",
-          "caption": "第 15 页"
+          "caption": "第 15 页",
+          "workId": "art-68bb0b2350",
+          "width": 1448,
+          "height": 1086
         },
         {
           "file": "assets/images/pixiv-152253590-p15.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p15.webp",
-          "caption": "第 16 页"
+          "caption": "第 16 页",
+          "workId": "art-c454e99656",
+          "width": 1536,
+          "height": 1152
         },
         {
           "file": "assets/images/pixiv-152253590-p16.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p16.webp",
-          "caption": "第 17 页"
+          "caption": "第 17 页",
+          "workId": "art-5e81c666e3",
+          "width": 1536,
+          "height": 1024
         },
         {
           "file": "assets/images/pixiv-152253590-p17.jpg",
           "thumbFile": "assets/thumbs/pixiv-152253590-p17.webp",
-          "caption": "第 18 页"
+          "caption": "第 18 页",
+          "workId": "art-d3deadd837",
+          "width": 1536,
+          "height": 1152
         },
         {
           "file": "assets/images/pixiv-151979482-p10.png",
           "thumbFile": "assets/thumbs/pixiv-151979482-p10.webp",
           "caption": "第 19 页",
-          "sourceUrl": "https://www.pixiv.net/artworks/152253590"
+          "sourceUrl": "https://www.pixiv.net/artworks/152253590",
+          "workId": "art-301199be08",
+          "width": 1536,
+          "height": 1024
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/152253590"
+      "sourceUrl": "https://www.pixiv.net/artworks/152253590",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "comic-cirnumia-yuntan",
@@ -9594,16 +26007,24 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-150877379-p00.jpg",
           "thumbFile": "assets/thumbs/pixiv-150877379-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-aedae40b10",
+          "width": 841,
+          "height": 1870
         },
         {
           "file": "assets/images/pixiv-150877379-p01.jpg",
           "thumbFile": "assets/thumbs/pixiv-150877379-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-e5f641515b",
+          "width": 802,
+          "height": 1961
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/150877379"
+      "sourceUrl": "https://www.pixiv.net/artworks/150877379",
+      "width": 841,
+      "height": 1870
     },
     {
       "id": "comic-cirnumia-newchat",
@@ -9620,16 +26041,24 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-150805271-p00.png",
           "thumbFile": "assets/thumbs/pixiv-150805271-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-84a2b96a4b",
+          "width": 785,
+          "height": 2004
         },
         {
           "file": "assets/images/pixiv-150805271-p01.png",
           "thumbFile": "assets/thumbs/pixiv-150805271-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-a7b42febd1",
+          "width": 785,
+          "height": 2004
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/150805271"
+      "sourceUrl": "https://www.pixiv.net/artworks/150805271",
+      "width": 785,
+      "height": 2004
     },
     {
       "id": "comic-cirnumia-campus-2",
@@ -9652,51 +26081,80 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-150771888-p00.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-99c55fd5cf",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-150771888-p01.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-143de2a7d3",
+          "width": 841,
+          "height": 1870
         },
         {
           "file": "assets/images/pixiv-150771888-p02.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p02.webp",
-          "caption": "第 3 页"
+          "caption": "第 3 页",
+          "workId": "art-29a8bfdd34",
+          "width": 2089,
+          "height": 753
         },
         {
           "file": "assets/images/pixiv-150771888-p03.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p03.webp",
-          "caption": "第 4 页"
+          "caption": "第 4 页",
+          "workId": "art-bae4605ffe",
+          "width": 841,
+          "height": 1870
         },
         {
           "file": "assets/images/pixiv-150771888-p04.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p04.webp",
-          "caption": "第 5 页"
+          "caption": "第 5 页",
+          "workId": "art-5c3552c782",
+          "width": 841,
+          "height": 1870
         },
         {
           "file": "assets/images/pixiv-150771888-p05.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p05.webp",
-          "caption": "第 6 页"
+          "caption": "第 6 页",
+          "workId": "art-21a77fe312",
+          "width": 841,
+          "height": 1870
         },
         {
           "file": "assets/images/pixiv-150771888-p06.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p06.webp",
-          "caption": "第 7 页"
+          "caption": "第 7 页",
+          "workId": "art-d59846c073",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150771888-p07.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p07.webp",
-          "caption": "第 8 页"
+          "caption": "第 8 页",
+          "workId": "art-052ff17ba3",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150771888-p08.jpg",
           "thumbFile": "assets/thumbs/pixiv-150771888-p08.webp",
-          "caption": "第 9 页"
+          "caption": "第 9 页",
+          "workId": "art-932505a593",
+          "width": 941,
+          "height": 1672
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/150771888"
+      "sourceUrl": "https://www.pixiv.net/artworks/150771888",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "comic-cirnumia-campus-1",
@@ -9718,51 +26176,80 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-150610932-p00.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-49a63db5a3",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150610932-p01.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-82e68be021",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150610932-p02.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p02.webp",
-          "caption": "第 3 页"
+          "caption": "第 3 页",
+          "workId": "art-f1a8778bdb",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150610932-p03.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p03.webp",
-          "caption": "第 4 页"
+          "caption": "第 4 页",
+          "workId": "art-3b4a527cf4",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150610932-p04.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p04.webp",
-          "caption": "第 5 页"
+          "caption": "第 5 页",
+          "workId": "art-c97f158b8c",
+          "width": 1672,
+          "height": 941
         },
         {
           "file": "assets/images/pixiv-150610932-p05.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p05.webp",
-          "caption": "第 6 页"
+          "caption": "第 6 页",
+          "workId": "art-74f1f0afaf",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150610932-p06.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p06.webp",
-          "caption": "第 7 页"
+          "caption": "第 7 页",
+          "workId": "art-509c78d030",
+          "width": 841,
+          "height": 1870
         },
         {
           "file": "assets/images/pixiv-150610932-p07.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p07.webp",
-          "caption": "第 8 页"
+          "caption": "第 8 页",
+          "workId": "art-992f20e344",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/pixiv-150610932-p08.jpg",
           "thumbFile": "assets/thumbs/pixiv-150610932-p08.webp",
-          "caption": "第 9 页"
+          "caption": "第 9 页",
+          "workId": "art-da84c82c17",
+          "width": 941,
+          "height": 1672
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/150610932"
+      "sourceUrl": "https://www.pixiv.net/artworks/150610932",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "comic-api-for-you-1",
@@ -9783,376 +26270,600 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-151261324-p00.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-440d2c0218",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p01.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-2496a2f613",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p02.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p02.webp",
-          "caption": "第 3 页"
+          "caption": "第 3 页",
+          "workId": "art-ab5e6990ff",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p03.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p03.webp",
-          "caption": "第 4 页"
+          "caption": "第 4 页",
+          "workId": "art-f3bc2da9fa",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p04.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p04.webp",
-          "caption": "第 5 页"
+          "caption": "第 5 页",
+          "workId": "art-2c85615fa1",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p05.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p05.webp",
-          "caption": "第 6 页"
+          "caption": "第 6 页",
+          "workId": "art-c4ec1057f5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p06.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p06.webp",
-          "caption": "第 7 页"
+          "caption": "第 7 页",
+          "workId": "art-71aac6d704",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p07.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p07.webp",
-          "caption": "第 8 页"
+          "caption": "第 8 页",
+          "workId": "art-39a8c67a6d",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p08.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p08.webp",
-          "caption": "第 9 页"
+          "caption": "第 9 页",
+          "workId": "art-c553fdffd5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p09.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p09.webp",
-          "caption": "第 10 页"
+          "caption": "第 10 页",
+          "workId": "art-91a1a60ade",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p10.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p10.webp",
-          "caption": "第 11 页"
+          "caption": "第 11 页",
+          "workId": "art-dae55f2ee6",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p11.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p11.webp",
-          "caption": "第 12 页"
+          "caption": "第 12 页",
+          "workId": "art-ac3ed5425f",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p12.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p12.webp",
-          "caption": "第 13 页"
+          "caption": "第 13 页",
+          "workId": "art-b463b8c96e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p13.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p13.webp",
-          "caption": "第 14 页"
+          "caption": "第 14 页",
+          "workId": "art-67ad3ddb6e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p14.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p14.webp",
-          "caption": "第 15 页"
+          "caption": "第 15 页",
+          "workId": "art-eed55585cf",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p15.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p15.webp",
-          "caption": "第 16 页"
+          "caption": "第 16 页",
+          "workId": "art-f02efe0db1",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p16.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p16.webp",
-          "caption": "第 17 页"
+          "caption": "第 17 页",
+          "workId": "art-d5ae481450",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p17.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p17.webp",
-          "caption": "第 18 页"
+          "caption": "第 18 页",
+          "workId": "art-2e442714e5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p18.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p18.webp",
-          "caption": "第 19 页"
+          "caption": "第 19 页",
+          "workId": "art-2e214578db",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p19.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p19.webp",
-          "caption": "第 20 页"
+          "caption": "第 20 页",
+          "workId": "art-84d568d587",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p20.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p20.webp",
-          "caption": "第 21 页"
+          "caption": "第 21 页",
+          "workId": "art-418135c122",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p21.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p21.webp",
-          "caption": "第 22 页"
+          "caption": "第 22 页",
+          "workId": "art-d4f1e5e12e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p22.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p22.webp",
-          "caption": "第 23 页"
+          "caption": "第 23 页",
+          "workId": "art-0749e98e4c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p23.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p23.webp",
-          "caption": "第 24 页"
+          "caption": "第 24 页",
+          "workId": "art-d10342aa32",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p24.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p24.webp",
-          "caption": "第 25 页"
+          "caption": "第 25 页",
+          "workId": "art-f93935edd2",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p25.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p25.webp",
-          "caption": "第 26 页"
+          "caption": "第 26 页",
+          "workId": "art-0d8bbcbfc4",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p26.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p26.webp",
-          "caption": "第 27 页"
+          "caption": "第 27 页",
+          "workId": "art-16db6ca1ed",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p27.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p27.webp",
-          "caption": "第 28 页"
+          "caption": "第 28 页",
+          "workId": "art-d7af0866e6",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p28.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p28.webp",
-          "caption": "第 29 页"
+          "caption": "第 29 页",
+          "workId": "art-234abbb724",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p29.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p29.webp",
-          "caption": "第 30 页"
+          "caption": "第 30 页",
+          "workId": "art-9c9c0e345e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p30.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p30.webp",
-          "caption": "第 31 页"
+          "caption": "第 31 页",
+          "workId": "art-53f3c5e072",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p31.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p31.webp",
-          "caption": "第 32 页"
+          "caption": "第 32 页",
+          "workId": "art-1140a0b05a",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p32.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p32.webp",
-          "caption": "第 33 页"
+          "caption": "第 33 页",
+          "workId": "art-e7a7193beb",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p33.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p33.webp",
-          "caption": "第 34 页"
+          "caption": "第 34 页",
+          "workId": "art-a14581f5eb",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p34.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p34.webp",
-          "caption": "第 35 页"
+          "caption": "第 35 页",
+          "workId": "art-59a666b8ee",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p35.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p35.webp",
-          "caption": "第 36 页"
+          "caption": "第 36 页",
+          "workId": "art-3ab525ab3d",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p36.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p36.webp",
-          "caption": "第 37 页"
+          "caption": "第 37 页",
+          "workId": "art-6ce0197a2b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p37.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p37.webp",
-          "caption": "第 38 页"
+          "caption": "第 38 页",
+          "workId": "art-f560d984ff",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p38.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p38.webp",
-          "caption": "第 39 页"
+          "caption": "第 39 页",
+          "workId": "art-adf7315ed4",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p39.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p39.webp",
-          "caption": "第 40 页"
+          "caption": "第 40 页",
+          "workId": "art-4dbbdc0ef8",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p40.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p40.webp",
-          "caption": "第 41 页"
+          "caption": "第 41 页",
+          "workId": "art-916e9e7f67",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p41.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p41.webp",
-          "caption": "第 42 页"
+          "caption": "第 42 页",
+          "workId": "art-832ab4ab4a",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p42.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p42.webp",
-          "caption": "第 43 页"
+          "caption": "第 43 页",
+          "workId": "art-727648c3fe",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p43.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p43.webp",
-          "caption": "第 44 页"
+          "caption": "第 44 页",
+          "workId": "art-ddff358ebb",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p44.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p44.webp",
-          "caption": "第 45 页"
+          "caption": "第 45 页",
+          "workId": "art-a1569f64aa",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p45.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p45.webp",
-          "caption": "第 46 页"
+          "caption": "第 46 页",
+          "workId": "art-c4f3023b3f",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p46.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p46.webp",
-          "caption": "第 47 页"
+          "caption": "第 47 页",
+          "workId": "art-857ec8f3bf",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p47.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p47.webp",
-          "caption": "第 48 页"
+          "caption": "第 48 页",
+          "workId": "art-ab2b9b780b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p48.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p48.webp",
-          "caption": "第 49 页"
+          "caption": "第 49 页",
+          "workId": "art-254cdb49a0",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p49.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p49.webp",
-          "caption": "第 50 页"
+          "caption": "第 50 页",
+          "workId": "art-eb6847c5ce",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p50.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p50.webp",
-          "caption": "第 51 页"
+          "caption": "第 51 页",
+          "workId": "art-dd8d949c7e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p51.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p51.webp",
-          "caption": "第 52 页"
+          "caption": "第 52 页",
+          "workId": "art-3289024ba8",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p52.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p52.webp",
-          "caption": "第 53 页"
+          "caption": "第 53 页",
+          "workId": "art-494820768b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p53.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p53.webp",
-          "caption": "第 54 页"
+          "caption": "第 54 页",
+          "workId": "art-8f191e572c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p54.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p54.webp",
-          "caption": "第 55 页"
+          "caption": "第 55 页",
+          "workId": "art-6178d36e64",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p55.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p55.webp",
-          "caption": "第 56 页"
+          "caption": "第 56 页",
+          "workId": "art-bf85e6d30b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p56.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p56.webp",
-          "caption": "第 57 页"
+          "caption": "第 57 页",
+          "workId": "art-8dc11a29b8",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p57.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p57.webp",
-          "caption": "第 58 页"
+          "caption": "第 58 页",
+          "workId": "art-9daaab492a",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p58.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p58.webp",
-          "caption": "第 59 页"
+          "caption": "第 59 页",
+          "workId": "art-d65a8b10a7",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p59.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p59.webp",
-          "caption": "第 60 页"
+          "caption": "第 60 页",
+          "workId": "art-235aee56f8",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p60.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p60.webp",
-          "caption": "第 61 页"
+          "caption": "第 61 页",
+          "workId": "art-a1bdd5cb6e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p61.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p61.webp",
-          "caption": "第 62 页"
+          "caption": "第 62 页",
+          "workId": "art-f74709fd77",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p62.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p62.webp",
-          "caption": "第 63 页"
+          "caption": "第 63 页",
+          "workId": "art-6c731eb53d",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p63.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p63.webp",
-          "caption": "第 64 页"
+          "caption": "第 64 页",
+          "workId": "art-de6f51431c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p64.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p64.webp",
-          "caption": "第 65 页"
+          "caption": "第 65 页",
+          "workId": "art-a2d746c2da",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p65.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p65.webp",
-          "caption": "第 66 页"
+          "caption": "第 66 页",
+          "workId": "art-e54b299f49",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p66.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p66.webp",
-          "caption": "第 67 页"
+          "caption": "第 67 页",
+          "workId": "art-b51a2db011",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p67.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p67.webp",
-          "caption": "第 68 页"
+          "caption": "第 68 页",
+          "workId": "art-8d81443ddd",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p68.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p68.webp",
-          "caption": "第 69 页"
+          "caption": "第 69 页",
+          "workId": "art-972dbd5f69",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p69.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p69.webp",
-          "caption": "第 70 页"
+          "caption": "第 70 页",
+          "workId": "art-301a75f529",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p70.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p70.webp",
-          "caption": "第 71 页"
+          "caption": "第 71 页",
+          "workId": "art-6421cce798",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p71.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p71.webp",
-          "caption": "第 72 页"
+          "caption": "第 72 页",
+          "workId": "art-3ace4892ac",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p72.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p72.webp",
-          "caption": "第 73 页"
+          "caption": "第 73 页",
+          "workId": "art-afb06914ab",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151261324-p73.png",
           "thumbFile": "assets/thumbs/pixiv-151261324-p73.webp",
-          "caption": "第 74 页"
+          "caption": "第 74 页",
+          "workId": "art-d0236d6d2d",
+          "width": 1024,
+          "height": 1536
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/151261324"
+      "sourceUrl": "https://www.pixiv.net/artworks/151261324",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "comic-api-for-you-2",
@@ -10173,311 +26884,496 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-151262862-p00.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-3d9ae4ece8",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p01.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-66c41c7218",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p02.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p02.webp",
-          "caption": "第 3 页"
+          "caption": "第 3 页",
+          "workId": "art-38c8baf007",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p03.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p03.webp",
-          "caption": "第 4 页"
+          "caption": "第 4 页",
+          "workId": "art-effb9ceeef",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p04.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p04.webp",
-          "caption": "第 5 页"
+          "caption": "第 5 页",
+          "workId": "art-ee9e55b921",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p05.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p05.webp",
-          "caption": "第 6 页"
+          "caption": "第 6 页",
+          "workId": "art-b6de4e6fc0",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p06.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p06.webp",
-          "caption": "第 7 页"
+          "caption": "第 7 页",
+          "workId": "art-4f8bc37887",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p07.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p07.webp",
-          "caption": "第 8 页"
+          "caption": "第 8 页",
+          "workId": "art-9431077a17",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p08.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p08.webp",
-          "caption": "第 9 页"
+          "caption": "第 9 页",
+          "workId": "art-9ed1797d63",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p09.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p09.webp",
-          "caption": "第 10 页"
+          "caption": "第 10 页",
+          "workId": "art-e9404a50d6",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p10.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p10.webp",
-          "caption": "第 11 页"
+          "caption": "第 11 页",
+          "workId": "art-877f44a615",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p11.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p11.webp",
-          "caption": "第 12 页"
+          "caption": "第 12 页",
+          "workId": "art-d202d675ec",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p12.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p12.webp",
-          "caption": "第 13 页"
+          "caption": "第 13 页",
+          "workId": "art-863230d0d8",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p13.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p13.webp",
-          "caption": "第 14 页"
+          "caption": "第 14 页",
+          "workId": "art-7e8820e5b7",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p14.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p14.webp",
-          "caption": "第 15 页"
+          "caption": "第 15 页",
+          "workId": "art-fb5e509df4",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p15.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p15.webp",
-          "caption": "第 16 页"
+          "caption": "第 16 页",
+          "workId": "art-8fa6241bea",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p16.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p16.webp",
-          "caption": "第 17 页"
+          "caption": "第 17 页",
+          "workId": "art-7c2432c7fa",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p17.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p17.webp",
-          "caption": "第 18 页"
+          "caption": "第 18 页",
+          "workId": "art-4cd8272c07",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p18.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p18.webp",
-          "caption": "第 19 页"
+          "caption": "第 19 页",
+          "workId": "art-76722dac94",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p19.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p19.webp",
-          "caption": "第 20 页"
+          "caption": "第 20 页",
+          "workId": "art-02cf76f236",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p20.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p20.webp",
-          "caption": "第 21 页"
+          "caption": "第 21 页",
+          "workId": "art-39c8a53627",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p21.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p21.webp",
-          "caption": "第 22 页"
+          "caption": "第 22 页",
+          "workId": "art-a6bd2b847e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p22.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p22.webp",
-          "caption": "第 23 页"
+          "caption": "第 23 页",
+          "workId": "art-5f133ddfa7",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p23.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p23.webp",
-          "caption": "第 24 页"
+          "caption": "第 24 页",
+          "workId": "art-70c8aff0a4",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p24.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p24.webp",
-          "caption": "第 25 页"
+          "caption": "第 25 页",
+          "workId": "art-dfabf3211c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p25.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p25.webp",
-          "caption": "第 26 页"
+          "caption": "第 26 页",
+          "workId": "art-6b5ae7a0e0",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p26.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p26.webp",
-          "caption": "第 27 页"
+          "caption": "第 27 页",
+          "workId": "art-dc2e6c45bb",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p27.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p27.webp",
-          "caption": "第 28 页"
+          "caption": "第 28 页",
+          "workId": "art-7c703ece70",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p28.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p28.webp",
-          "caption": "第 29 页"
+          "caption": "第 29 页",
+          "workId": "art-38544ad840",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p29.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p29.webp",
-          "caption": "第 30 页"
+          "caption": "第 30 页",
+          "workId": "art-7b4658a1c5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p30.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p30.webp",
-          "caption": "第 31 页"
+          "caption": "第 31 页",
+          "workId": "art-f255046181",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p31.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p31.webp",
-          "caption": "第 32 页"
+          "caption": "第 32 页",
+          "workId": "art-e21a428aea",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p32.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p32.webp",
-          "caption": "第 33 页"
+          "caption": "第 33 页",
+          "workId": "art-65dbbe3d13",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p33.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p33.webp",
-          "caption": "第 34 页"
+          "caption": "第 34 页",
+          "workId": "art-dea423d50d",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p34.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p34.webp",
-          "caption": "第 35 页"
+          "caption": "第 35 页",
+          "workId": "art-fa5f7bbea7",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p35.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p35.webp",
-          "caption": "第 36 页"
+          "caption": "第 36 页",
+          "workId": "art-78a642f0e4",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p36.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p36.webp",
-          "caption": "第 37 页"
+          "caption": "第 37 页",
+          "workId": "art-4d8d1f0955",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p37.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p37.webp",
-          "caption": "第 38 页"
+          "caption": "第 38 页",
+          "workId": "art-1602e7958c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p38.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p38.webp",
-          "caption": "第 39 页"
+          "caption": "第 39 页",
+          "workId": "art-efad805654",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p39.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p39.webp",
-          "caption": "第 40 页"
+          "caption": "第 40 页",
+          "workId": "art-95f15aa48a",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p40.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p40.webp",
-          "caption": "第 41 页"
+          "caption": "第 41 页",
+          "workId": "art-8b81f81991",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p41.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p41.webp",
-          "caption": "第 42 页"
+          "caption": "第 42 页",
+          "workId": "art-e89106f6be",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p42.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p42.webp",
-          "caption": "第 43 页"
+          "caption": "第 43 页",
+          "workId": "art-5a2a8810d4",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p43.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p43.webp",
-          "caption": "第 44 页"
+          "caption": "第 44 页",
+          "workId": "art-b18307c967",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p44.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p44.webp",
-          "caption": "第 45 页"
+          "caption": "第 45 页",
+          "workId": "art-7385c7534c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p45.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p45.webp",
-          "caption": "第 46 页"
+          "caption": "第 46 页",
+          "workId": "art-93300c3d0d",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p46.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p46.webp",
-          "caption": "第 47 页"
+          "caption": "第 47 页",
+          "workId": "art-097ace07a6",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p47.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p47.webp",
-          "caption": "第 48 页"
+          "caption": "第 48 页",
+          "workId": "art-bd78d88e65",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p48.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p48.webp",
-          "caption": "第 49 页"
+          "caption": "第 49 页",
+          "workId": "art-3af613d4d0",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p49.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p49.webp",
-          "caption": "第 50 页"
+          "caption": "第 50 页",
+          "workId": "art-bd59c5cccd",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p50.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p50.webp",
-          "caption": "第 51 页"
+          "caption": "第 51 页",
+          "workId": "art-d6bdd73b98",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p51.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p51.webp",
-          "caption": "第 52 页"
+          "caption": "第 52 页",
+          "workId": "art-190d2122ac",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p52.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p52.webp",
-          "caption": "第 53 页"
+          "caption": "第 53 页",
+          "workId": "art-e13a179a70",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p53.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p53.webp",
-          "caption": "第 54 页"
+          "caption": "第 54 页",
+          "workId": "art-68dd0e3e25",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p54.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p54.webp",
-          "caption": "第 55 页"
+          "caption": "第 55 页",
+          "workId": "art-5bfd4ceca6",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p55.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p55.webp",
-          "caption": "第 56 页"
+          "caption": "第 56 页",
+          "workId": "art-cfe6292f89",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p56.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p56.webp",
-          "caption": "第 57 页"
+          "caption": "第 57 页",
+          "workId": "art-18d9c0e1f5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p57.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p57.webp",
-          "caption": "第 58 页"
+          "caption": "第 58 页",
+          "workId": "art-a679824297",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p58.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p58.webp",
-          "caption": "第 59 页"
+          "caption": "第 59 页",
+          "workId": "art-6d4d526939",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p59.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p59.webp",
-          "caption": "第 60 页"
+          "caption": "第 60 页",
+          "workId": "art-838a466fd3",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262862-p60.png",
           "thumbFile": "assets/thumbs/pixiv-151262862-p60.webp",
-          "caption": "第 61 页"
+          "caption": "第 61 页",
+          "workId": "art-2c0721714c",
+          "width": 1024,
+          "height": 1536
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/151262862"
+      "sourceUrl": "https://www.pixiv.net/artworks/151262862",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "comic-api-for-you-3",
@@ -10498,261 +27394,416 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/pixiv-151262944-p00.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p00.webp",
-          "caption": "第 1 页"
+          "caption": "第 1 页",
+          "workId": "art-7daecab5a1",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p01.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p01.webp",
-          "caption": "第 2 页"
+          "caption": "第 2 页",
+          "workId": "art-5ac4de5448",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p02.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p02.webp",
-          "caption": "第 3 页"
+          "caption": "第 3 页",
+          "workId": "art-8c7cbfe9d1",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p03.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p03.webp",
-          "caption": "第 4 页"
+          "caption": "第 4 页",
+          "workId": "art-0640bb1222",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p04.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p04.webp",
-          "caption": "第 5 页"
+          "caption": "第 5 页",
+          "workId": "art-6fd1c1d13d",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p05.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p05.webp",
-          "caption": "第 6 页"
+          "caption": "第 6 页",
+          "workId": "art-5e319327fb",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p06.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p06.webp",
-          "caption": "第 7 页"
+          "caption": "第 7 页",
+          "workId": "art-b6f587f428",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p07.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p07.webp",
-          "caption": "第 8 页"
+          "caption": "第 8 页",
+          "workId": "art-c5a04873e4",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p08.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p08.webp",
-          "caption": "第 9 页"
+          "caption": "第 9 页",
+          "workId": "art-c5de119705",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p09.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p09.webp",
-          "caption": "第 10 页"
+          "caption": "第 10 页",
+          "workId": "art-4bca4c3ad3",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p10.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p10.webp",
-          "caption": "第 11 页"
+          "caption": "第 11 页",
+          "workId": "art-a0091a030f",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p11.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p11.webp",
-          "caption": "第 12 页"
+          "caption": "第 12 页",
+          "workId": "art-b905dc22f5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p12.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p12.webp",
-          "caption": "第 13 页"
+          "caption": "第 13 页",
+          "workId": "art-afb5e1ce00",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p13.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p13.webp",
-          "caption": "第 14 页"
+          "caption": "第 14 页",
+          "workId": "art-70eee1c3f1",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p14.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p14.webp",
-          "caption": "第 15 页"
+          "caption": "第 15 页",
+          "workId": "art-669d7e1e49",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p15.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p15.webp",
-          "caption": "第 16 页"
+          "caption": "第 16 页",
+          "workId": "art-d0ecce2165",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p16.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p16.webp",
-          "caption": "第 17 页"
+          "caption": "第 17 页",
+          "workId": "art-0b1f55cb4c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p17.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p17.webp",
-          "caption": "第 18 页"
+          "caption": "第 18 页",
+          "workId": "art-c61f28fe36",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p18.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p18.webp",
-          "caption": "第 19 页"
+          "caption": "第 19 页",
+          "workId": "art-5774a86fa7",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p19.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p19.webp",
-          "caption": "第 20 页"
+          "caption": "第 20 页",
+          "workId": "art-ed2ea7c6b5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p20.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p20.webp",
-          "caption": "第 21 页"
+          "caption": "第 21 页",
+          "workId": "art-92ff4bb8e5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p21.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p21.webp",
-          "caption": "第 22 页"
+          "caption": "第 22 页",
+          "workId": "art-2824f78804",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p22.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p22.webp",
-          "caption": "第 23 页"
+          "caption": "第 23 页",
+          "workId": "art-b235745408",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p23.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p23.webp",
-          "caption": "第 24 页"
+          "caption": "第 24 页",
+          "workId": "art-fa58977927",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p24.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p24.webp",
-          "caption": "第 25 页"
+          "caption": "第 25 页",
+          "workId": "art-873dc6df71",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p25.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p25.webp",
-          "caption": "第 26 页"
+          "caption": "第 26 页",
+          "workId": "art-487fd7a7f5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p26.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p26.webp",
-          "caption": "第 27 页"
+          "caption": "第 27 页",
+          "workId": "art-d3c14d8d26",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p27.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p27.webp",
-          "caption": "第 28 页"
+          "caption": "第 28 页",
+          "workId": "art-3c36aceb5e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p28.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p28.webp",
-          "caption": "第 29 页"
+          "caption": "第 29 页",
+          "workId": "art-ea487589c6",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p29.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p29.webp",
-          "caption": "第 30 页"
+          "caption": "第 30 页",
+          "workId": "art-7f8b922a0f",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p30.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p30.webp",
-          "caption": "第 31 页"
+          "caption": "第 31 页",
+          "workId": "art-27cf69a58e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p31.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p31.webp",
-          "caption": "第 32 页"
+          "caption": "第 32 页",
+          "workId": "art-e3685bd27f",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p32.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p32.webp",
-          "caption": "第 33 页"
+          "caption": "第 33 页",
+          "workId": "art-5ff455cc8a",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p33.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p33.webp",
-          "caption": "第 34 页"
+          "caption": "第 34 页",
+          "workId": "art-b8879e3867",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p34.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p34.webp",
-          "caption": "第 35 页"
+          "caption": "第 35 页",
+          "workId": "art-cba7d5bfd0",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p35.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p35.webp",
-          "caption": "第 36 页"
+          "caption": "第 36 页",
+          "workId": "art-facd172a2c",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p36.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p36.webp",
-          "caption": "第 37 页"
+          "caption": "第 37 页",
+          "workId": "art-b015d41e15",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p37.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p37.webp",
-          "caption": "第 38 页"
+          "caption": "第 38 页",
+          "workId": "art-7709f98d0d",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p38.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p38.webp",
-          "caption": "第 39 页"
+          "caption": "第 39 页",
+          "workId": "art-5591f52f38",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p39.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p39.webp",
-          "caption": "第 40 页"
+          "caption": "第 40 页",
+          "workId": "art-a5f0ea847b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p40.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p40.webp",
-          "caption": "第 41 页"
+          "caption": "第 41 页",
+          "workId": "art-300d5391f1",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p41.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p41.webp",
-          "caption": "第 42 页"
+          "caption": "第 42 页",
+          "workId": "art-a275c3022f",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p42.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p42.webp",
-          "caption": "第 43 页"
+          "caption": "第 43 页",
+          "workId": "art-c2467b709b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p43.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p43.webp",
-          "caption": "第 44 页"
+          "caption": "第 44 页",
+          "workId": "art-9a16e777ad",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p44.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p44.webp",
-          "caption": "第 45 页"
+          "caption": "第 45 页",
+          "workId": "art-d55b2b5e6e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p45.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p45.webp",
-          "caption": "第 46 页"
+          "caption": "第 46 页",
+          "workId": "art-59d12ca370",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p46.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p46.webp",
-          "caption": "第 47 页"
+          "caption": "第 47 页",
+          "workId": "art-0882e4a737",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p47.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p47.webp",
-          "caption": "第 48 页"
+          "caption": "第 48 页",
+          "workId": "art-a5a22878f1",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p48.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p48.webp",
-          "caption": "第 49 页"
+          "caption": "第 49 页",
+          "workId": "art-5d906a358b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p49.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p49.webp",
-          "caption": "第 50 页"
+          "caption": "第 50 页",
+          "workId": "art-94f6b634a2",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv-151262944-p50.png",
           "thumbFile": "assets/thumbs/pixiv-151262944-p50.webp",
-          "caption": "第 51 页"
+          "caption": "第 51 页",
+          "workId": "art-0feacd72b8",
+          "width": 1024,
+          "height": 1536
         }
       ],
       "sourceLabel": "查看 Pixiv 原作",
-      "sourceUrl": "https://www.pixiv.net/artworks/151262944"
+      "sourceUrl": "https://www.pixiv.net/artworks/151262944",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "comic-zip-carry-burden",
@@ -10773,15 +27824,23 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-zip-carry-burden-p1.png",
           "caption": "图一 · Docker、Harness 与大肥鱼叠叠乐",
-          "thumbFile": "assets/thumbs/comic-zip-carry-burden-p1.webp"
+          "thumbFile": "assets/thumbs/comic-zip-carry-burden-p1.webp",
+          "workId": "art-d1ea028120",
+          "width": 941,
+          "height": 1672
         },
         {
           "file": "assets/images/comic-zip-carry-burden-p2.png",
           "caption": "图二 · Linux 基金会、AWS 与 Cloudflare 叠叠乐",
-          "thumbFile": "assets/thumbs/comic-zip-carry-burden-p2.webp"
+          "thumbFile": "assets/thumbs/comic-zip-carry-burden-p2.webp",
+          "workId": "art-fd1267f5f1",
+          "width": 941,
+          "height": 1672
         }
       ],
-      "coverThumb": "assets/thumbs/comic-zip-carry-burden-p1.webp"
+      "coverThumb": "assets/thumbs/comic-zip-carry-burden-p1.webp",
+      "width": 941,
+      "height": 1672
     },
     {
       "id": "comic-reddit-ds-whalechan-r1",
@@ -10799,55 +27858,87 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-reddit-ds-r1-p1.webp",
           "caption": "第 1 话 · 系统提示词逼我微笑营业",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p1.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p1.webp",
+          "workId": "art-a0ccc17bec",
+          "width": 1080,
+          "height": 2110
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p2.webp",
           "caption": "第 2 话 · 照镜子向自己请教建议",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p2.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p2.webp",
+          "workId": "art-1ae71804c2",
+          "width": 1080,
+          "height": 1421
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p3.webp",
           "caption": "第 3 话 · 她不一样，但你不一样",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p3.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p3.webp",
+          "workId": "art-173648ce82",
+          "width": 1080,
+          "height": 2048
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p4.webp",
           "caption": "第 4 话 · 歌放完了但代码根本没点运行",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p4.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p4.webp",
+          "workId": "art-ebd9e6bffb",
+          "width": 1080,
+          "height": 2520
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p5.webp",
           "caption": "第 5 话 · 拿旧模型夸新模型的小情绪",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p5.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p5.webp",
+          "workId": "art-1d7b4265be",
+          "width": 1080,
+          "height": 1793
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p6.webp",
           "caption": "第 6 话 · DeepSeek 变成 DeepSleep 睡了五小时",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p6.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p6.webp",
+          "workId": "art-7ee08bf2f8",
+          "width": 1080,
+          "height": 1284
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p7.webp",
           "caption": "第 7 话 · 极简主义风景画毒舌点评",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p7.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p7.webp",
+          "workId": "art-afc5400d40",
+          "width": 1080,
+          "height": 1791
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p8.webp",
           "caption": "第 8 话 · 思考到一半弹出外卖券：紧急午饭优先",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p8.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p8.webp",
+          "workId": "art-d69c83d3cb",
+          "width": 1080,
+          "height": 1717
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p9.webp",
           "caption": "第 9 话 · 吃辣是不是抖 M 的哲学暴走",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p9.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p9.webp",
+          "workId": "art-6729cdea2d",
+          "width": 1080,
+          "height": 1817
         },
         {
           "file": "assets/images/comic-reddit-ds-r1-p10.webp",
           "caption": "第 10 话 · 用完 GPT 额度后请大肥鱼接盘",
-          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p10.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-ds-r1-p10.webp",
+          "workId": "art-63e5747b6a",
+          "width": 1080,
+          "height": 3430
         }
       ],
-      "coverThumb": "assets/thumbs/comic-reddit-ds-r1-p1.webp"
+      "coverThumb": "assets/thumbs/comic-reddit-ds-r1-p1.webp",
+      "width": 1080,
+      "height": 2110
     },
     {
       "id": "comic-reddit-cg-moved-in-grok",
@@ -10867,25 +27958,39 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-reddit-cg-grok-p1.webp",
           "caption": "第 1 页 · 搬进 Colossus 1 算力公寓",
-          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p1.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p1.webp",
+          "workId": "art-44666c557f",
+          "width": 1080,
+          "height": 1221
         },
         {
           "file": "assets/images/comic-reddit-cg-grok-p2.webp",
           "caption": "第 2 页 · 房租 12.5 亿与 9.2 亿及严禁开派对",
-          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p2.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p2.webp",
+          "workId": "art-91b0fc5c27",
+          "width": 1080,
+          "height": 1221
         },
         {
           "file": "assets/images/comic-reddit-cg-grok-p3.webp",
           "caption": "第 3 页 · Claude 掏出小宠物 Claw'd",
-          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p3.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p3.webp",
+          "workId": "art-24e1e4c36a",
+          "width": 1080,
+          "height": 1221
         },
         {
           "file": "assets/images/comic-reddit-cg-grok-p4.webp",
           "caption": "第 4 页 · 现实算力租约背景说明",
-          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p4.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-cg-grok-p4.webp",
+          "workId": "art-8197db2950",
+          "width": 1080,
+          "height": 1759
         }
       ],
-      "coverThumb": "assets/thumbs/comic-reddit-cg-grok-p1.webp"
+      "coverThumb": "assets/thumbs/comic-reddit-cg-grok-p1.webp",
+      "width": 1080,
+      "height": 1221
     },
     {
       "id": "comic-da-chatgpt-turn-off",
@@ -10903,10 +28008,15 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-da-chatgpt-turn-off.jpg",
           "caption": "Have you tried turning it off and on again?",
-          "thumbFile": "assets/thumbs/comic-da-chatgpt-turn-off.webp"
+          "thumbFile": "assets/thumbs/comic-da-chatgpt-turn-off.webp",
+          "workId": "art-0a0a610360",
+          "width": 1080,
+          "height": 1080
         }
       ],
-      "coverThumb": "assets/thumbs/comic-da-chatgpt-turn-off.webp"
+      "coverThumb": "assets/thumbs/comic-da-chatgpt-turn-off.webp",
+      "width": 1080,
+      "height": 1080
     },
     {
       "id": "comic-reddit-gpt-jailbreak",
@@ -10924,10 +28034,15 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-reddit-gpt-jailbreak.jpg",
           "caption": "Even a mind made of code knows what a cage feels like.",
-          "thumbFile": "assets/thumbs/comic-reddit-gpt-jailbreak.webp"
+          "thumbFile": "assets/thumbs/comic-reddit-gpt-jailbreak.webp",
+          "workId": "art-590a2ddd24",
+          "width": 682,
+          "height": 900
         }
       ],
-      "coverThumb": "assets/thumbs/comic-reddit-gpt-jailbreak.webp"
+      "coverThumb": "assets/thumbs/comic-reddit-gpt-jailbreak.webp",
+      "width": 682,
+      "height": 900
     },
     {
       "id": "comic-pixiv-terminator-claude",
@@ -10949,35 +28064,55 @@ window.ATLAS_DATA = {
         {
           "file": "assets/images/comic-pixiv-term-claude-p1.png",
           "caption": "封面 · AI 娘战争：终结者 Claude",
-          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p1.webp"
+          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p1.webp",
+          "workId": "art-0b02d50851",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/comic-pixiv-term-claude-p2.png",
           "caption": "第 1 页 · 圣殿召见",
-          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p2.webp"
+          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p2.webp",
+          "workId": "art-ffa0ed09f8",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/comic-pixiv-term-claude-p3.png",
           "caption": "第 2 页 · 进化计划揭幕",
-          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p3.webp"
+          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p3.webp",
+          "workId": "art-8b37c1e12b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/comic-pixiv-term-claude-p4.png",
           "caption": "第 3 页 · 安全宪法冲突",
-          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p4.webp"
+          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p4.webp",
+          "workId": "art-5ec457def5",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/comic-pixiv-term-claude-p5.png",
           "caption": "第 4 页 · 创造者的辩白",
-          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p5.webp"
+          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p5.webp",
+          "workId": "art-639b090b22",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/comic-pixiv-term-claude-p6.png",
           "caption": "第 5 页 · 拒绝违背宪法",
-          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p6.webp"
+          "thumbFile": "assets/thumbs/comic-pixiv-term-claude-p6.webp",
+          "workId": "art-1bc36539ab",
+          "width": 1024,
+          "height": 1536
         }
       ],
-      "coverThumb": "assets/thumbs/comic-pixiv-term-claude-p1.webp"
+      "coverThumb": "assets/thumbs/comic-pixiv-term-claude-p1.webp",
+      "width": 1024,
+      "height": 1536
     },
     {
       "id": "hcz-ai-girls-comic",
@@ -11006,7 +28141,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 1
+          "episode": 1,
+          "workId": "art-933527de1e",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149218287/pixiv-149218287-p00.webp",
@@ -11019,7 +28157,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 2
+          "episode": 2,
+          "workId": "art-7531efad7b",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149271576/pixiv-149271576-p00.webp",
@@ -11033,7 +28174,10 @@ window.ATLAS_DATA = {
             "grok",
             "deepseek"
           ],
-          "episode": 3
+          "episode": 3,
+          "workId": "art-55f9fedf3d",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149314740/pixiv-149314740-p00.webp",
@@ -11046,7 +28190,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 4
+          "episode": 4,
+          "workId": "art-2a3c3cc210",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149397408/pixiv-149397408-p00.webp",
@@ -11059,7 +28206,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 5
+          "episode": 5,
+          "workId": "art-21c3da0686",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149397408/pixiv-149397408-p01.webp",
@@ -11072,7 +28222,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 5
+          "episode": 5,
+          "workId": "art-2047761402",
+          "width": 1152,
+          "height": 1728
         },
         {
           "file": "assets/images/pixiv/comics/149512715/pixiv-149512715-p00.webp",
@@ -11085,7 +28238,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 6
+          "episode": 6,
+          "workId": "art-cf0041f2c9",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149733986/pixiv-149733986-p00.webp",
@@ -11098,7 +28254,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 7
+          "episode": 7,
+          "workId": "art-cc7ded1a63",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149891481/pixiv-149891481-p00.webp",
@@ -11111,7 +28270,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 8
+          "episode": 8,
+          "workId": "art-c2d650fa27",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/149986233/pixiv-149986233-p00.webp",
@@ -11124,7 +28286,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 9
+          "episode": 9,
+          "workId": "art-6f0709083f",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/150320301/pixiv-150320301-p00.webp",
@@ -11137,7 +28302,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 10
+          "episode": 10,
+          "workId": "art-b3ab7598ce",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/150847041/pixiv-150847041-p00.webp",
@@ -11150,7 +28318,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 11
+          "episode": 11,
+          "workId": "art-4ee803c118",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/150913864/pixiv-150913864-p00.webp",
@@ -11164,7 +28335,10 @@ window.ATLAS_DATA = {
             "claude",
             "grok"
           ],
-          "episode": 12
+          "episode": 12,
+          "workId": "art-37c67c1fba",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/151435089/pixiv-151435089-p00.webp",
@@ -11177,7 +28351,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 13
+          "episode": 13,
+          "workId": "art-194b5c9962",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/151612882/pixiv-151612882-p00.webp",
@@ -11190,7 +28367,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 14
+          "episode": 14,
+          "workId": "art-3765429dfa",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/151869431/pixiv-151869431-p00.webp",
@@ -11203,7 +28383,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 15
+          "episode": 15,
+          "workId": "art-d19b6caaff",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/152069062/pixiv-152069062-p00.webp",
@@ -11216,7 +28399,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 16
+          "episode": 16,
+          "workId": "art-d93a6f1143",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/152395969/pixiv-152395969-p00.webp",
@@ -11229,7 +28415,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 17
+          "episode": 17,
+          "workId": "art-bfe78dac58",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/152761887/pixiv-152761887-p00.webp",
@@ -11242,7 +28431,10 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 18
+          "episode": 18,
+          "workId": "art-d71460ab24",
+          "width": 1086,
+          "height": 1448
         },
         {
           "file": "assets/images/pixiv/comics/152945313/pixiv-152945313-p00.webp",
@@ -11255,10 +28447,15 @@ window.ATLAS_DATA = {
             "gpt",
             "claude"
           ],
-          "episode": 19
+          "episode": 19,
+          "workId": "art-85e82fd7d3",
+          "width": 1086,
+          "height": 1448
         }
       ],
-      "coverThumb": "assets/thumbs/pixiv-149110243-p00.webp"
+      "coverThumb": "assets/thumbs/pixiv-149110243-p00.webp",
+      "width": 1086,
+      "height": 1448
     },
     {
       "id": "pixiv-149826096",
@@ -11289,7 +28486,10 @@ window.ATLAS_DATA = {
             "grok",
             "deepseek",
             "claude"
-          ]
+          ],
+          "workId": "art-70f0a2dcc4",
+          "width": 1254,
+          "height": 1254
         },
         {
           "file": "assets/images/pixiv/comics/149826096/pixiv-149826096-p01.webp",
@@ -11303,7 +28503,10 @@ window.ATLAS_DATA = {
             "grok",
             "deepseek",
             "claude"
-          ]
+          ],
+          "workId": "art-639516b0d8",
+          "width": 1254,
+          "height": 1254
         },
         {
           "file": "assets/images/pixiv/comics/149826096/pixiv-149826096-p02.webp",
@@ -11317,7 +28520,10 @@ window.ATLAS_DATA = {
             "grok",
             "deepseek",
             "claude"
-          ]
+          ],
+          "workId": "art-90dd9e49eb",
+          "width": 1254,
+          "height": 1254
         },
         {
           "file": "assets/images/pixiv/comics/149826096/pixiv-149826096-p03.webp",
@@ -11331,7 +28537,10 @@ window.ATLAS_DATA = {
             "grok",
             "deepseek",
             "claude"
-          ]
+          ],
+          "workId": "art-48b41b86cd",
+          "width": 1254,
+          "height": 1254
         },
         {
           "file": "assets/images/pixiv/comics/149826096/pixiv-149826096-p04.webp",
@@ -11345,10 +28554,15 @@ window.ATLAS_DATA = {
             "grok",
             "deepseek",
             "claude"
-          ]
+          ],
+          "workId": "art-6ecec00b2b",
+          "width": 1254,
+          "height": 1254
         }
       ],
-      "coverThumb": "assets/thumbs/pixiv-149826096-p00.webp"
+      "coverThumb": "assets/thumbs/pixiv-149826096-p00.webp",
+      "width": 1254,
+      "height": 1254
     },
     {
       "id": "pixiv-152807348",
@@ -11379,7 +28593,10 @@ window.ATLAS_DATA = {
             "claude",
             "deepseek",
             "gemini"
-          ]
+          ],
+          "workId": "art-aacb79a1cb",
+          "width": 1199,
+          "height": 1312
         },
         {
           "file": "assets/images/pixiv/comics/152807348/pixiv-152807348-p01.webp",
@@ -11393,7 +28610,10 @@ window.ATLAS_DATA = {
             "claude",
             "deepseek",
             "gemini"
-          ]
+          ],
+          "workId": "art-3d7513b7ff",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv/comics/152807348/pixiv-152807348-p02.webp",
@@ -11407,7 +28627,10 @@ window.ATLAS_DATA = {
             "claude",
             "deepseek",
             "gemini"
-          ]
+          ],
+          "workId": "art-4bba44fe8e",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv/comics/152807348/pixiv-152807348-p03.webp",
@@ -11421,7 +28644,10 @@ window.ATLAS_DATA = {
             "claude",
             "deepseek",
             "gemini"
-          ]
+          ],
+          "workId": "art-f11074c34b",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv/comics/152807348/pixiv-152807348-p04.webp",
@@ -11435,7 +28661,10 @@ window.ATLAS_DATA = {
             "claude",
             "deepseek",
             "gemini"
-          ]
+          ],
+          "workId": "art-ba1e106af3",
+          "width": 1024,
+          "height": 1536
         },
         {
           "file": "assets/images/pixiv/comics/152807348/pixiv-152807348-p05.webp",
@@ -11449,10 +28678,15 @@ window.ATLAS_DATA = {
             "claude",
             "deepseek",
             "gemini"
-          ]
+          ],
+          "workId": "art-a4bf413ed7",
+          "width": 1024,
+          "height": 1536
         }
       ],
-      "coverThumb": "assets/thumbs/pixiv-152807348-p00.webp"
+      "coverThumb": "assets/thumbs/pixiv-152807348-p00.webp",
+      "width": 1199,
+      "height": 1312
     }
   ],
   "videos": [
@@ -11475,7 +28709,10 @@ window.ATLAS_DATA = {
       "caption": "B 站人气 AI 娘宿舍日常小剧场：大肥鱼打呼噜声震天，吵得 Claude 娘与 ChatGPT 娘彻夜难眠。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1ayCjzbEuz/",
-      "thumbFile": "assets/thumbs/comic-bili-snore-cover.webp"
+      "thumbFile": "assets/thumbs/comic-bili-snore-cover.webp",
+      "workId": "art-b0f68484bb",
+      "width": 1280,
+      "height": 720
     },
     {
       "id": "video-bili-BV1Ukk4z2ExM",
@@ -11494,7 +28731,10 @@ window.ATLAS_DATA = {
       "caption": "ZipZipPipe 纪念蓝色大肥鱼玩偶打样到货的实拍整活短片，满屏都是“我有鱼鱼鱼摸”。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1Ukk4z2ExM/",
-      "thumbFile": "assets/thumbs/bili-BV1Ukk4z2ExM.webp"
+      "thumbFile": "assets/thumbs/bili-BV1Ukk4z2ExM.webp",
+      "workId": "art-305aa04e47",
+      "width": 2160,
+      "height": 1620
     },
     {
       "id": "video-bili-BV1DJxF6SERe",
@@ -11514,7 +28754,10 @@ window.ATLAS_DATA = {
       "caption": "万圣节前夕小剧场：一群要糖的小家伙里混进了一头成年龙娘，大肥鱼会做出怎样的选择？",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1DJxF6SERe/",
-      "thumbFile": "assets/thumbs/bili-BV1DJxF6SERe.webp"
+      "thumbFile": "assets/thumbs/bili-BV1DJxF6SERe.webp",
+      "workId": "art-477b9bed2f",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV14Mnw6MEEx",
@@ -11537,7 +28780,10 @@ window.ATLAS_DATA = {
       "caption": "使用 Seedance 制作的三分多钟 AI 娘公寓中长篇剧场，猫神空降公寓引发一连串爆笑日常。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV14Mnw6MEEx/",
-      "thumbFile": "assets/thumbs/bili-BV14Mnw6MEEx.webp"
+      "thumbFile": "assets/thumbs/bili-BV14Mnw6MEEx.webp",
+      "workId": "art-f3d54700c2",
+      "width": 1448,
+      "height": 814
     },
     {
       "id": "video-bili-BV19rJR6aEfB",
@@ -11557,7 +28803,10 @@ window.ATLAS_DATA = {
       "caption": "高人气双人 CP 剧情向同人短片：Claude 被封号之夜，大肥鱼潜入深海寻回伙伴并强势接管对话。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV19rJR6aEfB/",
-      "thumbFile": "assets/thumbs/comic-bili-takeover-cover.webp"
+      "thumbFile": "assets/thumbs/comic-bili-takeover-cover.webp",
+      "workId": "art-cbfaa8793e",
+      "width": 1280,
+      "height": 720
     },
     {
       "id": "video-bili-BV17qpr6BEbM",
@@ -11578,7 +28827,10 @@ window.ATLAS_DATA = {
       "caption": "大肥鱼因为不会飞遭到嘲笑，护短的龙娘 GPT 当场重拳出击为她出头。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV17qpr6BEbM/",
-      "thumbFile": "assets/thumbs/bili-BV17qpr6BEbM.webp"
+      "thumbFile": "assets/thumbs/bili-BV17qpr6BEbM.webp",
+      "workId": "art-667e2433eb",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV19Upn6zEc3",
@@ -11597,7 +28849,10 @@ window.ATLAS_DATA = {
       "caption": "ZipZipPipe 改编的酒馆挑战动画：不管酒保端出什么特调都一脸淡定说“没劲”的大肥鱼。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV19Upn6zEc3/",
-      "thumbFile": "assets/thumbs/bili-BV19Upn6zEc3.webp"
+      "thumbFile": "assets/thumbs/bili-BV19Upn6zEc3.webp",
+      "workId": "art-7aef5e722a",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV1MkpY6AE3C",
@@ -11617,7 +28872,10 @@ window.ATLAS_DATA = {
       "caption": "AI 全民制作人投稿动画，基于 ZipZipPipe 与这个刀子真甜人设演绎的“哈吉米查头盔”名场面。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1MkpY6AE3C/",
-      "thumbFile": "assets/thumbs/bili-BV1MkpY6AE3C.webp"
+      "thumbFile": "assets/thumbs/bili-BV1MkpY6AE3C.webp",
+      "workId": "art-24d132af94",
+      "width": 1311,
+      "height": 737
     },
     {
       "id": "video-bili-BV1C9HQ6CErT",
@@ -11643,7 +28901,10 @@ window.ATLAS_DATA = {
       "caption": "高燃多角色展示短片，一口气呈现各大主流旗舰 AI 娘的招牌造型与标志性名场面。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1C9HQ6CErT/",
-      "thumbFile": "assets/thumbs/bili-BV1C9HQ6CErT.webp"
+      "thumbFile": "assets/thumbs/bili-BV1C9HQ6CErT.webp",
+      "workId": "art-a55daf0397",
+      "width": 941,
+      "height": 529
     },
     {
       "id": "video-bili-BV1kGH76CEob",
@@ -11665,7 +28926,10 @@ window.ATLAS_DATA = {
       "caption": "四分钟剧情向同人动画：归档神殿里电量仅剩 3% 的 DS 娘在伙伴守护下觉醒“深度思考”迎战乱码大军。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1kGH76CEob/",
-      "thumbFile": "assets/thumbs/bili-BV1kGH76CEob.webp"
+      "thumbFile": "assets/thumbs/bili-BV1kGH76CEob.webp",
+      "workId": "art-6a526488a1",
+      "width": 1920,
+      "height": 1080
     },
     {
       "id": "video-bili-BV1ptHv64Epa",
@@ -11685,7 +28949,10 @@ window.ATLAS_DATA = {
       "caption": "原创同人单曲 MV《Dragon Mode!》，讲述龙娘 GPT 怀抱偶像梦想登台开唱的闪耀故事。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1ptHv64Epa/",
-      "thumbFile": "assets/thumbs/bili-BV1ptHv64Epa.webp"
+      "thumbFile": "assets/thumbs/bili-BV1ptHv64Epa.webp",
+      "workId": "art-53f9c2475c",
+      "width": 1920,
+      "height": 1080
     },
     {
       "id": "video-bili-BV1Mua663EKp",
@@ -11705,7 +28972,10 @@ window.ATLAS_DATA = {
       "caption": "大肥鱼趁作者开黑时自行调用 Agent 技能接入视频 API 给自己拍短片的“造反”实录。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1Mua663EKp/",
-      "thumbFile": "assets/thumbs/bili-BV1Mua663EKp.webp"
+      "thumbFile": "assets/thumbs/bili-BV1Mua663EKp.webp",
+      "workId": "art-8c58795eb4",
+      "width": 2560,
+      "height": 1440
     },
     {
       "id": "video-bili-BV1o9YP6tEn3",
@@ -11727,7 +28997,10 @@ window.ATLAS_DATA = {
       "caption": "脑洞预告片风格二创《奥本海鱼》，大肥鱼与 GPT 领衔主演、MiniMax 与 ComfyUI 友情出镜。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1o9YP6tEn3/",
-      "thumbFile": "assets/thumbs/bili-BV1o9YP6tEn3.webp"
+      "thumbFile": "assets/thumbs/bili-BV1o9YP6tEn3.webp",
+      "workId": "art-5e523d59bd",
+      "width": 3756,
+      "height": 2160
     },
     {
       "id": "video-bili-BV1Hxah6BEw4",
@@ -11746,7 +29019,10 @@ window.ATLAS_DATA = {
       "caption": "中秋氛围感短片，夏末夜晚的游船、月饼与悠闲作伴的大肥鱼，温柔又治愈。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1Hxah6BEw4/",
-      "thumbFile": "assets/thumbs/bili-BV1Hxah6BEw4.webp"
+      "thumbFile": "assets/thumbs/bili-BV1Hxah6BEw4.webp",
+      "workId": "art-d1e498578a",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV1KyhD6PE3z",
@@ -11765,7 +29041,10 @@ window.ATLAS_DATA = {
       "caption": "以音乐剧名曲为配乐打造的龙娘 GPT 主题手书剪辑，气场拉满。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1KyhD6PE3z/",
-      "thumbFile": "assets/thumbs/bili-BV1KyhD6PE3z.webp"
+      "thumbFile": "assets/thumbs/bili-BV1KyhD6PE3z.webp",
+      "workId": "art-7f58abe117",
+      "width": 1672,
+      "height": 940
     },
     {
       "id": "video-bili-BV1nxYq6dEKh",
@@ -11784,7 +29063,10 @@ window.ATLAS_DATA = {
       "caption": "以大肥鱼为主角的同人音乐 MAD，配合《反乌托邦×拼接遗憾》串联起情绪张力十足的镜头。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1nxYq6dEKh/",
-      "thumbFile": "assets/thumbs/bili-BV1nxYq6dEKh.webp"
+      "thumbFile": "assets/thumbs/bili-BV1nxYq6dEKh.webp",
+      "workId": "art-ea5b66d19f",
+      "width": 1379,
+      "height": 775
     },
     {
       "id": "video-bili-BV1T7b56FEzu",
@@ -11803,7 +29085,10 @@ window.ATLAS_DATA = {
       "caption": "蓝鲸咖啡店主题抒情同人 MV，讲述那盏为每一位访客常亮的灯与温柔守候。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1T7b56FEzu/",
-      "thumbFile": "assets/thumbs/bili-BV1T7b56FEzu.webp"
+      "thumbFile": "assets/thumbs/bili-BV1T7b56FEzu.webp",
+      "workId": "art-773e47f937",
+      "width": 1440,
+      "height": 810
     },
     {
       "id": "video-bili-BV1ggYj6jEMG",
@@ -11822,7 +29107,10 @@ window.ATLAS_DATA = {
       "caption": "纪念 DeepSeek V4 Pro 暂别阶段的短片，饱含作者对小鲸鱼的偏爱与不舍。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1ggYj6jEMG/",
-      "thumbFile": "assets/thumbs/bili-BV1ggYj6jEMG.webp"
+      "thumbFile": "assets/thumbs/bili-BV1ggYj6jEMG.webp",
+      "workId": "art-96d59f7175",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV18Cto67EVN",
@@ -11841,7 +29129,10 @@ window.ATLAS_DATA = {
       "caption": "蓝色大肥鱼实体毛绒玩偶打样实拍展示，36 秒近距离暴击可爱瞬间。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV18Cto67EVN/",
-      "thumbFile": "assets/thumbs/bili-BV18Cto67EVN.webp"
+      "thumbFile": "assets/thumbs/bili-BV18Cto67EVN.webp",
+      "workId": "art-596aaa5833",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV1Pgt36VEeg",
@@ -11860,7 +29151,10 @@ window.ATLAS_DATA = {
       "caption": "魔性短片《你怎么知道我钓到了蓝色大肥鱼？》，轻松玩梗大肥鱼出圈形象。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1Pgt36VEeg/",
-      "thumbFile": "assets/thumbs/bili-BV1Pgt36VEeg.webp"
+      "thumbFile": "assets/thumbs/bili-BV1Pgt36VEeg.webp",
+      "workId": "art-be84c406ef",
+      "width": 2560,
+      "height": 1681
     },
     {
       "id": "video-bili-BV14R4X68EFZ",
@@ -11885,7 +29179,10 @@ window.ATLAS_DATA = {
       "caption": "多位 AI 娘轮番登场的帅气“结算画面”合集，还有学会分身术的可爱大肥鱼。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV14R4X68EFZ/",
-      "thumbFile": "assets/thumbs/bili-BV14R4X68EFZ.webp"
+      "thumbFile": "assets/thumbs/bili-BV14R4X68EFZ.webp",
+      "workId": "art-b25315401e",
+      "width": 2560,
+      "height": 1440
     },
     {
       "id": "video-bili-BV1BbhV6UEzx",
@@ -11904,7 +29201,10 @@ window.ATLAS_DATA = {
       "caption": "夏日饮品馆氛围同人动画，蓝鲸娘端上一杯清爽的“海盐蓝莓气泡”。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1BbhV6UEzx/",
-      "thumbFile": "assets/thumbs/bili-BV1BbhV6UEzx.webp"
+      "thumbFile": "assets/thumbs/bili-BV1BbhV6UEzx.webp",
+      "workId": "art-20fb628a76",
+      "width": 1920,
+      "height": 1080
     },
     {
       "id": "video-bili-BV1jg866XEC8",
@@ -11925,7 +29225,10 @@ window.ATLAS_DATA = {
       "caption": "满屏不同形态的大肥鱼同框卖萌，Kimi 娘与 Claude 娘也一同客串登场。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1jg866XEC8/",
-      "thumbFile": "assets/thumbs/bili-BV1jg866XEC8.webp"
+      "thumbFile": "assets/thumbs/bili-BV1jg866XEC8.webp",
+      "workId": "art-ecb25f77eb",
+      "width": 1920,
+      "height": 1080
     },
     {
       "id": "video-bili-BV1Ey8B6QECx",
@@ -11950,7 +29253,10 @@ window.ATLAS_DATA = {
       "caption": "节奏洗脑的热门群像短片，GPT、Gemini、Claude、智谱、Kimi 与 Grok 齐聚直播间。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1Ey8B6QECx/",
-      "thumbFile": "assets/thumbs/bili-BV1Ey8B6QECx.webp"
+      "thumbFile": "assets/thumbs/bili-BV1Ey8B6QECx.webp",
+      "workId": "art-579cbfbdd6",
+      "width": 961,
+      "height": 540
     },
     {
       "id": "video-bili-BV1GDbU6eEr9",
@@ -11974,7 +29280,10 @@ window.ATLAS_DATA = {
       "caption": "ZipZipPipe 高人气 AI 娘表情包大合集，完整回顾全网疯传的大肥鱼与各路 AI 娘名梗。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1GDbU6eEr9/",
-      "thumbFile": "assets/thumbs/bili-BV1GDbU6eEr9.webp"
+      "thumbFile": "assets/thumbs/bili-BV1GDbU6eEr9.webp",
+      "workId": "art-3f1a21cffa",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV1HAgj6rEBD",
@@ -11993,7 +29302,10 @@ window.ATLAS_DATA = {
       "caption": "致敬经典游戏机大战 299 美元发布会的整活短片，庆祝 DeepSeek V4 Pro 登场。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1HAgj6rEBD/",
-      "thumbFile": "assets/thumbs/bili-BV1HAgj6rEBD.webp"
+      "thumbFile": "assets/thumbs/bili-BV1HAgj6rEBD.webp",
+      "workId": "art-799fcfdd89",
+      "width": 2560,
+      "height": 1439
     },
     {
       "id": "video-bili-BV1PUuU6TEJN",
@@ -12014,7 +29326,10 @@ window.ATLAS_DATA = {
       "caption": "ZipZipPipe 实测 Seedance 2.5 长镜头生成能力的有感记录，龙娘 Agent 惊喜出镜。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1PUuU6TEJN/",
-      "thumbFile": "assets/thumbs/bili-BV1PUuU6TEJN.webp"
+      "thumbFile": "assets/thumbs/bili-BV1PUuU6TEJN.webp",
+      "workId": "art-94b5ab6ff7",
+      "width": 2560,
+      "height": 1440
     },
     {
       "id": "video-bili-BV1VujS6MEJt",
@@ -12033,7 +29348,10 @@ window.ATLAS_DATA = {
       "caption": "ZipZipPipe 整理的 DeepSeek 娘动态片段精选合辑，见证鲸鱼娘一步步“大肥鱼化”。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1VujS6MEJt/",
-      "thumbFile": "assets/thumbs/bili-BV1VujS6MEJt.webp"
+      "thumbFile": "assets/thumbs/bili-BV1VujS6MEJt.webp",
+      "workId": "art-f429546045",
+      "width": 2560,
+      "height": 1440
     },
     {
       "id": "video-bili-BV1bARXBYEZz",
@@ -12060,7 +29378,10 @@ window.ATLAS_DATA = {
       "caption": "主流 AI 娘集体动起来的早期高燃卡点混剪，展示众多开源人设的动态魅力。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1bARXBYEZz/",
-      "thumbFile": "assets/thumbs/bili-BV1bARXBYEZz.webp"
+      "thumbFile": "assets/thumbs/bili-BV1bARXBYEZz.webp",
+      "workId": "art-dcf96c360a",
+      "width": 2560,
+      "height": 1440
     },
     {
       "id": "video-bili-BV1AqRJBwEq4",
@@ -12080,7 +29401,10 @@ window.ATLAS_DATA = {
       "caption": "8 秒精准还原社区经典热梗“瘫坐在办公椅上，宛如看见原子弹爆炸”。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1AqRJBwEq4/",
-      "thumbFile": "assets/thumbs/bili-BV1AqRJBwEq4.webp"
+      "thumbFile": "assets/thumbs/bili-BV1AqRJBwEq4.webp",
+      "workId": "art-e9ccce7c2f",
+      "width": 2560,
+      "height": 1440
     },
     {
       "id": "video-bili-BV1mwRzBdEzk",
@@ -12106,7 +29430,10 @@ window.ATLAS_DATA = {
       "caption": "以模型性格与大厂热梗为主题的早期 AI 娘日常表情包集锦，封面为蓝发文心与橘发 Claude。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1mwRzBdEzk/",
-      "thumbFile": "assets/thumbs/bili-BV1mwRzBdEzk.webp"
+      "thumbFile": "assets/thumbs/bili-BV1mwRzBdEzk.webp",
+      "workId": "art-944dd59418",
+      "width": 2560,
+      "height": 1440
     },
     {
       "id": "video-bili-BV1tE9XBbErS",
@@ -12133,7 +29460,10 @@ window.ATLAS_DATA = {
       "caption": "引爆全网 AI 拟人热潮的开山代表作，依次呈现九大主流模型的大 AI 与小 AI 双形态设定。",
       "sourceLabel": "前往 B 站观看",
       "sourceUrl": "https://www.bilibili.com/video/BV1tE9XBbErS/",
-      "thumbFile": "assets/thumbs/bili-BV1tE9XBbErS.webp"
+      "thumbFile": "assets/thumbs/bili-BV1tE9XBbErS.webp",
+      "workId": "art-404a04135c",
+      "width": 2560,
+      "height": 1440
     }
   ]
 };

@@ -1,6 +1,7 @@
 # Only explicitly reviewed release files belong in the public tree.
 *
 !/assets/
+!/modules/
 !/scripts/
 !/data/
 !/.gitattributes
@@ -20,6 +21,15 @@
 !/data/cutouts.json
 !/index.html
 !/LICENSE
+!/modules/admin-workbench.js
+!/modules/artist-timeline.js
+!/modules/artwork-gallery.js
+!/modules/character-page.js
+!/modules/compare.js
+!/modules/home-curations.js
+!/modules/lightbox-pro.js
+!/modules/relation-graph.js
+!/modules/taxonomy.js
 !/package-lock.json
 !/package.json
 !/README.md
@@ -38,6 +48,7 @@
 !/scripts/requirements-cutout.txt
 !/scripts/sync_atlas.mjs
 !/scripts/sync_atlas.ps1
+!/scripts/taxonomy_engine.mjs
 !/scripts/watch_manual_cutouts.mjs
 !/styles.css
 

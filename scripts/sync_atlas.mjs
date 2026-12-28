@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { buildOrLoadImageIndex } from "./ingest_inbox.mjs";
+import { applyTaxonomy } from "./taxonomy_engine.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -299,6 +300,10 @@ async function main() {
     }
   }
 
+  // 2c. Apply taxonomy, stable workIds, image pixel dimensions, multi-dim tags & curated form trees
+  // (manual overrides in data/taxonomy_overrides.json are always preserved with highest priority).
+  const taxonomySummary = await applyTaxonomy(data, { root });
+
   // Refresh only the fingerprint cache. Never process inbox files during sync.
   await buildOrLoadImageIndex();
 
@@ -314,6 +319,9 @@ async function main() {
 
   console.log(
     `SYNC COMPLETE: ${data.characters.length} characters, ${(data.couples || []).length} couples, ${(data.memes || []).length} memes, ${(data.derivatives || []).length} derivatives, ${(data.realistic3d || []).length} realistic3d, ${(data.comics || []).length} comics, ${(data.videos || []).length} videos`
+  );
+  console.log(
+    `TAXONOMY: ${taxonomySummary.uniqueWorks} unique works (${taxonomySummary.totalVariantRecords} records), ${taxonomySummary.formTreeCount} form trees, manual=${taxonomySummary.manualCount}, explicit=${taxonomySummary.explicitCount}, inferred=${taxonomySummary.inferredCount}, needs_review=${taxonomySummary.needsReviewCount}`
   );
   console.log(`MANUAL OVERRIDES: ${manualOverwritten.length} overwritten${cutoutsJsonUpdated ? " (data/cutouts.json updated)" : ""}`);
   for (const item of manualOverwritten) {

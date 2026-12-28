@@ -28,10 +28,23 @@ const GIT_AUTHOR = [
 const CSP_META =
   '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; frame-src https://player.bilibili.com; connect-src \'self\'; base-uri \'none\'; form-action \'none\'">';
 
+const PUBLIC_MODULES = [
+  "modules/taxonomy.js",
+  "modules/artwork-gallery.js",
+  "modules/lightbox-pro.js",
+  "modules/compare.js",
+  "modules/character-page.js",
+  "modules/artist-timeline.js",
+  "modules/relation-graph.js",
+  "modules/home-curations.js",
+  "modules/admin-workbench.js"
+];
+
 const CODE_COPY_LIST = [
   "LICENSE",
   "app.js",
   "styles.css",
+  ...PUBLIC_MODULES,
   "cutout-check.css",
   "cutout-check.js",
   "package.json",
@@ -51,6 +64,7 @@ const CODE_COPY_LIST = [
   "scripts/requirements-cutout.txt",
   "scripts/crop_memes.py",
   "scripts/cleanup_orphans.mjs",
+  "scripts/taxonomy_engine.mjs",
   "scripts/sync_atlas.mjs",
   "scripts/sync_atlas.ps1",
   "scripts/check_atlas.mjs",
@@ -386,7 +400,7 @@ function scanPendingChanges() {
 // Cache each published asset by its final bytes (including sanitized data).
 // Keep stable file names so older bookmarks and file:// previews still work.
 function versionAssets(html) {
-  return html.replace(/(src|href)="(app\.js|styles\.css|data\/characters\.js|cutout-check\.(?:css|js))(?:\?v=[\w-]+)?"/g,
+  return html.replace(/(src|href)="(app\.js|styles\.css|data\/characters\.js|modules\/[a-z0-9._-]+\.(?:js|css)|cutout-check\.(?:css|js))(?:\?v=[\w-]+)?"/g,
     (_, attr, file) => {
       const hash = createHash("sha256").update(fs.readFileSync(path.join(repo, file))).digest("hex");
       return `${attr}="${file}?v=${hash.slice(0, 16)}"`;
@@ -501,6 +515,7 @@ function syncPublicRepoFiles() {
     "# Only explicitly reviewed release files belong in the public tree.",
     "*",
     "!/assets/",
+    "!/modules/",
     "!/scripts/",
     "!/data/",
     "!/.gitattributes",
@@ -522,7 +537,7 @@ function syncPublicRepoFiles() {
   fs.writeFileSync(giPath, giContent, "utf8");
 
   // Syntax & full data/WebP integrity verification on the public repository
-  for (const jsFile of ["app.js", "cutout-check.js"]) {
+  for (const jsFile of ["app.js", "cutout-check.js", ...PUBLIC_MODULES.filter(f => f.endsWith(".js"))]) {
     runCmd(repo, process.execPath, ["--check", jsFile]);
   }
   runCmd(repo, process.execPath, ["scripts/check_atlas.mjs"]);

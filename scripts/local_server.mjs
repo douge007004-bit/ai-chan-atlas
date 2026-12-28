@@ -13,6 +13,8 @@ const MANUAL_DIR = path.join(ROOT, "assets", "cutouts-manual");
 const INBOX_RAW_DIR = path.join(ROOT, "inbox_raw");
 const INBOX_DUP_DIR = path.join(ROOT, "inbox_duplicates");
 const DATA_JSON = path.join(ROOT, "data", "characters.json");
+const OVERRIDES_JSON = path.join(ROOT, "data", "taxonomy_overrides.json");
+const BACKUPS_DIR = path.join(ROOT, "data", "backups");
 const PENDING_JSON = path.join(ROOT, "data", "inbox_pending.json");
 const LAST_RUN_JSON = path.join(ROOT, "data", "inbox_last_run.json");
 const WATCHLIST_JSON = path.join(ROOT, "data", "sources_watchlist.json");
@@ -20,6 +22,7 @@ const FINGERPRINTS_JSON = path.join(ROOT, "data", "image_fingerprints.json");
 const DUP_REPORT_JSON = path.join(INBOX_DUP_DIR, "dedup_report_latest.json");
 
 const SYNC_SCRIPT = path.join(ROOT, "scripts", "sync_atlas.mjs");
+const CHECK_SCRIPT = path.join(ROOT, "scripts", "check_atlas.mjs");
 const INGEST_SCRIPT = path.join(ROOT, "scripts", "ingest_inbox.mjs");
 const CUTOUT_SCRIPT = path.join(ROOT, "scripts", "cutout_anime.py");
 const PYTHON_EXE = path.join(ROOT, ".venv-cutout", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
@@ -32,6 +35,7 @@ const READ_ONLY = process.env.ATLAS_PREVIEW_ONLY === "1";
 const MAX_JSON_BODY_BYTES = 48 * 1024 * 1024;
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const SAFE_PNG_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,115}\.png$/;
+const SAFE_BACKUP_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.json$/;
 const IMAGE_EXTS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
 
 const MIME_TYPES = {
@@ -876,6 +880,130 @@ function resolvePendingSerialized(payload) {
   });
 }
 
+function readOverridesSafe() {
+  const base = readJsonClean(OVERRIDES_JSON, null);
+  return {
+    schemaVersion: 1,
+    description: base?.description || "人工确认的分类、多维标签、角色形态树与画师资料覆盖账本。",
+    works: base?.works && typeof base.works === "object" ? base.works : {},
+    formTrees: base?.formTrees && typeof base.formTrees === "object" ? base.formTrees : {},
+    characters: base?.characters && typeof base.characters === "object" ? base.characters : {},
+    artists: base?.artists && typeof base.artists === "object" ? base.artists : {}
+  };
+}
+
+function writeJsonAtomic(filePath, obj) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tmp = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(obj, null, 2) + "\n", "utf8");
+  fs.renameSync(tmp, filePath);
+}
+
+function createAutoBackup(tag = "auto") {
+  fs.mkdirSync(BACKUPS_DIR, { recursive: true });
+  const now = new Date();
+  const ts = now.toISOString().replace(/[:.]/g, "-").replace("T", "_").slice(0, 19);
+  const safeTag = String(tag || "auto").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 32) || "auto";
+  const name = `snapshot-${ts}-${safeTag}.json`;
+  const targetAbs = path.join(BACKUPS_DIR, name);
+  const snapshot = {
+    schemaVersion: 1,
+    createdAt: now.toISOString(),
+    reason: tag,
+    charactersData: readJsonClean(DATA_JSON, {}),
+    taxonomyOverrides: readOverridesSafe()
+  };
+  writeJsonAtomic(targetAbs, snapshot);
+
+  // Keep the most recent 30 automatic snapshots (never deleting pre-upgrade baseline backups).
+  const autoFiles = fs.readdirSync(BACKUPS_DIR, { withFileTypes: true })
+    .filter(e => e.isFile() && /^snapshot-.*\.json$/.test(e.name))
+    .map(e => ({ name: e.name, mtime: fs.statSync(path.join(BACKUPS_DIR, e.name)).mtimeMs }))
+    .sort((a, b) => b.mtime - a.mtime);
+  for (const old of autoFiles.slice(30)) {
+    try { fs.unlinkSync(path.join(BACKUPS_DIR, old.name)); } catch {}
+  }
+  return { filename: name, createdAt: snapshot.createdAt, reason: tag };
+}
+
+function listBackups() {
+  if (!fs.existsSync(BACKUPS_DIR)) return [];
+  return fs.readdirSync(BACKUPS_DIR, { withFileTypes: true })
+    .filter(e => e.isFile() && SAFE_BACKUP_NAME_RE.test(e.name))
+    .map(e => {
+      const abs = path.join(BACKUPS_DIR, e.name);
+      const st = fs.statSync(abs);
+      let reason = "";
+      let kind = "legacy";
+      try {
+        const parsed = readJsonClean(abs, null);
+        if (parsed && parsed.charactersData) {
+          kind = "snapshot";
+          reason = parsed.reason || "";
+        } else if (parsed && Array.isArray(parsed.characters)) {
+          kind = "characters-only";
+          reason = "纯角色数据备份";
+        }
+      } catch {}
+      return {
+        filename: e.name,
+        bytes: st.size,
+        modifiedAt: st.mtime.toISOString(),
+        kind,
+        reason
+      };
+    })
+    .sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
+}
+
+function buildMissingDataStats(data) {
+  const chars = data?.characters || [];
+  const missingAppearance = [];
+  const missingPersonality = [];
+  const missingCutout = [];
+  const missingSourceWorks = [];
+  const needsReviewWorks = [];
+  const seenWork = new Set();
+
+  for (const c of chars) {
+    if (!c.appearance || !String(c.appearance).trim()) missingAppearance.push({ id: c.id, name: c.name });
+    if (!c.personality || !String(c.personality).trim()) missingPersonality.push({ id: c.id, name: c.name });
+    if (!(c.variants || []).some(v => v.cutoutFile)) missingCutout.push({ id: c.id, name: c.name, count: (c.variants || []).length });
+    for (const v of c.variants || []) {
+      const wid = v.workId || v.file;
+      if (seenWork.has(wid)) continue;
+      seenWork.add(wid);
+      if (!v.sourceUrl && !/(站长自制|本站)/.test(v.creator || "")) {
+        missingSourceWorks.push({ workId: wid, charId: c.id, charName: c.name, label: v.label, creator: v.creator || "" });
+      }
+      if (v.reviewStatus === "needs_review") {
+        needsReviewWorks.push({ workId: wid, charId: c.id, charName: c.name, label: v.label, artType: v.artType, reason: v.reviewReason || "" });
+      }
+    }
+  }
+  return {
+    totalCharacters: chars.length,
+    totalUniqueWorks: seenWork.size,
+    missingAppearance,
+    missingPersonality,
+    missingCutout,
+    missingSourceWorks,
+    needsReviewWorks
+  };
+}
+
+function buildAdminOverview() {
+  const data = readJsonClean(DATA_JSON, { characters: [], couples: [] });
+  const overrides = readOverridesSafe();
+  return {
+    data,
+    overrides,
+    backups: listBackups(),
+    missing: buildMissingDataStats(data),
+    duplicates: loadDuplicateItems()
+  };
+}
+
 async function handleApi(req, res, pathname) {
   const origin = req.headers.origin;
   if (origin && origin !== `http://${req.headers.host.toLowerCase()}`) {
@@ -1098,6 +1226,301 @@ async function handleApi(req, res, pathname) {
     return;
   }
 
+  // ---- Local-only Admin Workbench API (/api/admin/*) ----
+
+  if (pathname === "/api/admin/overview" && req.method === "GET") {
+    try {
+      sendJson(res, 200, { ok: true, ...buildAdminOverview() });
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/save-character" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const charId = String(body.id || "").trim();
+      if (!charId) return sendJson(res, 400, { ok: false, error: "缺少角色 ID" });
+
+      const result = await enqueueJob(async () => {
+        const data = readJsonClean(DATA_JSON, null);
+        const target = data?.characters?.find(c => c.id === charId);
+        if (!target) throw Object.assign(new Error(`未找到角色：${charId}`), { statusCode: 404 });
+
+        const backup = createAutoBackup(`char-${charId}`);
+        const overrides = readOverridesSafe();
+        const editableFields = [
+          "name", "model", "developer", "creator", "category", "lineage",
+          "archetype", "accent", "summary", "appearance", "personality",
+          "comparison", "attribution", "designSource"
+        ];
+        const charPatch = { ...(overrides.characters[charId] || {}) };
+        for (const f of editableFields) {
+          if (body[f] !== undefined) {
+            const val = String(body[f]).trim();
+            if (val || ["comparison", "designSource", "attribution"].includes(f)) {
+              if (val) {
+                target[f] = val;
+                charPatch[f] = val;
+              } else {
+                delete target[f];
+                delete charPatch[f];
+              }
+            }
+          }
+        }
+        if (Array.isArray(body.aliases)) {
+          const cleanAliases = body.aliases.map(s => String(s).trim()).filter(Boolean);
+          target.aliases = cleanAliases;
+          charPatch.aliases = cleanAliases;
+        }
+        overrides.characters[charId] = charPatch;
+
+        // Optional explicit default portrait reorder (only when user explicitly chooses a new default)
+        if (body.defaultWorkId) {
+          const idx = (target.variants || []).findIndex(v => (v.workId || v.file) === body.defaultWorkId);
+          if (idx > 0) {
+            const [chosen] = target.variants.splice(idx, 1);
+            delete chosen.group; // keep ahead of fanart ordering
+            target.variants.unshift(chosen);
+          }
+        }
+
+        // Optional manual formTree override (locked against automatic overwrites)
+        if (body.formTree !== undefined) {
+          if (body.formTree === null) {
+            delete overrides.formTrees[charId];
+            delete target.formTree;
+          } else if (typeof body.formTree === "object") {
+            const lockedTree = { ...body.formTree, source: "manual" };
+            overrides.formTrees[charId] = lockedTree;
+            target.formTree = lockedTree;
+          }
+        }
+
+        writeJsonAtomic(OVERRIDES_JSON, overrides);
+        writeJsonAtomic(DATA_JSON, data);
+        const sync = await runSyncSerialized(`api:admin:char:${charId}`);
+        return { backup, sync, overview: buildAdminOverview() };
+      });
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, err.statusCode || 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/save-work" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const workId = String(body.workId || "").trim();
+      if (!workId) return sendJson(res, 400, { ok: false, error: "缺少作品 workId" });
+
+      const result = await enqueueJob(async () => {
+        const backup = createAutoBackup(`work-${workId}`);
+        const overrides = readOverridesSafe();
+        const prev = overrides.works[workId] || {};
+        const next = { ...prev };
+        for (const f of ["label", "creator", "artType", "sourceUrl", "license", "publishedAt", "reviewStatus", "reviewReason"]) {
+          if (body[f] !== undefined) next[f] = String(body[f]).trim();
+        }
+        if (body.tags && typeof body.tags === "object") {
+          next.tags = body.tags;
+        }
+        next.reviewStatus = next.reviewStatus || "verified";
+        next.updatedAt = new Date().toISOString();
+        overrides.works[workId] = next;
+
+        writeJsonAtomic(OVERRIDES_JSON, overrides);
+        const sync = await runSyncSerialized(`api:admin:work:${workId}`);
+        return { backup, sync, overview: buildAdminOverview() };
+      });
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, err.statusCode || 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/batch-tags" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const workIds = Array.isArray(body.workIds) ? body.workIds.map(s => String(s).trim()).filter(Boolean) : [];
+      if (!workIds.length) return sendJson(res, 400, { ok: false, error: "请至少选择一件作品" });
+
+      const result = await enqueueJob(async () => {
+        const data = readJsonClean(DATA_JSON, { characters: [] });
+        const byWorkId = new Map();
+        for (const c of data.characters || []) {
+          for (const v of c.variants || []) {
+            if (v.workId && !byWorkId.has(v.workId)) byWorkId.set(v.workId, v);
+          }
+        }
+        const backup = createAutoBackup(`batch-${workIds.length}`);
+        const overrides = readOverridesSafe();
+        const dim = body.dimension ? String(body.dimension).trim() : "";
+        const mode = body.mode || "add"; // add | remove | set
+        const values = Array.isArray(body.values) ? body.values.map(s => String(s).trim()).filter(Boolean) : [];
+
+        for (const wid of workIds) {
+          const existingWork = byWorkId.get(wid);
+          const prev = overrides.works[wid] || {};
+          const mergedTags = { ...(existingWork?.tags || {}), ...(prev.tags || {}) };
+          if (dim && values.length) {
+            const cur = Array.isArray(mergedTags[dim]) ? [...mergedTags[dim]] : [];
+            if (mode === "add") mergedTags[dim] = [...new Set([...cur, ...values])];
+            else if (mode === "remove") mergedTags[dim] = cur.filter(x => !values.includes(x));
+            else if (mode === "set") mergedTags[dim] = [...new Set(values)];
+          }
+          const next = { ...prev, tags: mergedTags, updatedAt: new Date().toISOString() };
+          if (body.artType) next.artType = String(body.artType).trim();
+          if (body.reviewStatus) next.reviewStatus = String(body.reviewStatus).trim();
+          overrides.works[wid] = next;
+        }
+
+        writeJsonAtomic(OVERRIDES_JSON, overrides);
+        const sync = await runSyncSerialized(`api:admin:batch:${workIds.length}`);
+        return { updatedCount: workIds.length, backup, sync, overview: buildAdminOverview() };
+      });
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, err.statusCode || 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/save-artist" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const name = String(body.name || "").trim();
+      if (!name) return sendJson(res, 400, { ok: false, error: "缺少画师名称" });
+
+      const result = await enqueueJob(async () => {
+        const backup = createAutoBackup("artist");
+        const overrides = readOverridesSafe();
+        overrides.artists[name] = {
+          role: String(body.role || "").trim(),
+          bio: String(body.bio || "").trim(),
+          license: String(body.license || "").trim(),
+          links: Array.isArray(body.links)
+            ? body.links
+                .filter(l => l && /^https?:\/\//i.test(String(l.url || "").trim()))
+                .map(l => ({ label: String(l.label || "原始主页").trim(), url: String(l.url).trim() }))
+            : []
+        };
+        writeJsonAtomic(OVERRIDES_JSON, overrides);
+        const sync = await runSyncSerialized(`api:admin:artist:${name}`);
+        return { backup, sync, overview: buildAdminOverview() };
+      });
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, err.statusCode || 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/save-relation" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const coupleId = String(body.id || "").trim();
+      if (!coupleId) return sendJson(res, 400, { ok: false, error: "缺少关联组合 ID" });
+
+      const result = await enqueueJob(async () => {
+        const data = readJsonClean(DATA_JSON, null);
+        const target = data?.couples?.find(cp => cp.id === coupleId);
+        if (!target) throw Object.assign(new Error(`未找到组合：${coupleId}`), { statusCode: 404 });
+        const validIds = new Set((data.characters || []).map(c => c.id));
+        const members = Array.isArray(body.members)
+          ? [...new Set(body.members.map(s => String(s).trim()).filter(id => validIds.has(id)))]
+          : target.members;
+        if (!members.length) throw Object.assign(new Error("关联组合至少需包含一位有效角色"), { statusCode: 400 });
+
+        const backup = createAutoBackup(`relation-${coupleId}`);
+        target.members = members;
+        if (body.title !== undefined && String(body.title).trim()) target.title = String(body.title).trim();
+        if (body.subtitle !== undefined) target.subtitle = String(body.subtitle).trim();
+        if (body.tag !== undefined) target.tag = String(body.tag).trim();
+        if (body.creator !== undefined) target.creator = String(body.creator).trim();
+        if (body.description !== undefined) target.description = String(body.description).trim();
+        if (body.sourceUrl !== undefined) target.sourceUrl = String(body.sourceUrl).trim();
+
+        writeJsonAtomic(DATA_JSON, data);
+        const sync = await runSyncSerialized(`api:admin:relation:${coupleId}`);
+        return { backup, sync, overview: buildAdminOverview() };
+      });
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, err.statusCode || 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/backup" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const reason = String(body?.reason || "manual").trim() || "manual";
+      const result = await enqueueJob(async () => {
+        const backup = createAutoBackup(reason);
+        return { backup, backups: listBackups() };
+      });
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, err.statusCode || 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/restore" && req.method === "POST") {
+    try {
+      const body = await readJsonBody(req);
+      const filename = String(body?.filename || "").trim();
+      if (!SAFE_BACKUP_NAME_RE.test(filename)) {
+        return sendJson(res, 400, { ok: false, error: "非法备份文件名" });
+      }
+      const targetAbs = path.resolve(BACKUPS_DIR, filename);
+      if (path.dirname(targetAbs) !== BACKUPS_DIR || !fs.existsSync(targetAbs)) {
+        return sendJson(res, 404, { ok: false, error: "指定备份文件不存在" });
+      }
+
+      const result = await enqueueJob(async () => {
+        const snapshot = readJsonClean(targetAbs, null);
+        if (!snapshot) throw Object.assign(new Error("备份文件损坏或无法解析"), { statusCode: 400 });
+        const safetyBackup = createAutoBackup("pre-restore");
+        if (snapshot.charactersData && Array.isArray(snapshot.charactersData.characters)) {
+          writeJsonAtomic(DATA_JSON, snapshot.charactersData);
+          if (snapshot.taxonomyOverrides) writeJsonAtomic(OVERRIDES_JSON, snapshot.taxonomyOverrides);
+        } else if (Array.isArray(snapshot.characters)) {
+          writeJsonAtomic(DATA_JSON, snapshot);
+        } else {
+          throw Object.assign(new Error("备份文件缺少有效的角色数据"), { statusCode: 400 });
+        }
+        const sync = await runSyncSerialized(`api:admin:restore:${filename}`);
+        return { restoredFrom: filename, safetyBackup, sync, overview: buildAdminOverview() };
+      });
+      sendJson(res, 200, { ok: true, ...result });
+    } catch (err) {
+      sendJson(res, err.statusCode || 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
+  if (pathname === "/api/admin/integrity-check" && req.method === "POST") {
+    try {
+      const resRun = await spawnCapture(process.execPath, [CHECK_SCRIPT]);
+      sendJson(res, 200, {
+        ok: resRun.code === 0,
+        exitCode: resRun.code,
+        stdout: resRun.stdout.trim(),
+        stderr: resRun.stderr.trim(),
+        checkedAt: new Date().toISOString()
+      });
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: err.message });
+    }
+    return;
+  }
+
   sendJson(res, 404, { ok: false, error: "API endpoint not found" });
 }
 
@@ -1137,6 +1560,7 @@ function isPublicPath(relative, ext) {
   if (parts.some(part => !part || part.startsWith(".") || /[. ]$/.test(part))) return false;
   if (parts.length === 1 || parts[0] === "assets" || parts[0] === "assets_webp") return true;
   if (parts.length !== 2) return false;
+  if (parts[0] === "modules") return ext === ".js" || ext === ".css";
   if (parts[0] === "data") return ext === ".json" || parts[1] === "characters.js";
   return parts[0] === "inbox_duplicates" && IMAGE_EXTS.has(ext);
 }

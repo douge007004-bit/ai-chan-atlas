@@ -23,9 +23,17 @@
   <meta name="twitter:description" content="以 ZipZipPipe 原设为中心，分类索引 AI 娘角色设定、里程碑贺图、CP 群像、B 站精选视频、表情包、同人漫画与衍生立体作品。">
   <meta name="twitter:image" content="https://douge007004-bit.github.io/ai-chan-atlas/assets_webp/images/zip-group-national-day.webp">
   <title>AI 娘图谱 · ZipZipPipe 原设中心与作品索引</title>
-  <link rel="stylesheet" href="styles.css?v=f82fd0b4b8f00069">
-  <script defer src="data/characters.js?v=8f3fe701d9598d30"></script>
-  <script defer src="app.js?v=1393d0972726ea4a"></script>
+  <link rel="stylesheet" href="styles.css?v=7526f651dc421eab">
+  <script defer src="data/characters.js?v=456a29d9c35d6660"></script>
+  <script defer src="modules/taxonomy.js?v=57ffbff504522bd6"></script>
+  <script defer src="modules/artwork-gallery.js?v=2e028396a4fd558e"></script>
+  <script defer src="modules/lightbox-pro.js?v=5c255c57024f4c88"></script>
+  <script defer src="modules/compare.js?v=3814a9f2b00f70b5"></script>
+  <script defer src="modules/character-page.js?v=23bf3354cccd1feb"></script>
+  <script defer src="modules/artist-timeline.js?v=01998a6319ea2b8c"></script>
+  <script defer src="modules/relation-graph.js?v=f648f2fe58b836df"></script>
+  <script defer src="modules/home-curations.js?v=210936c1381da38f"></script>
+  <script defer src="app.js?v=72d92b4aab620ee0"></script>
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -62,11 +70,13 @@
         <div class="segmented" role="tablist" aria-label="浏览视图">
           <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-view="hub" aria-label="ZipZipPipe 原设中心">原设<span>中心</span></button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="gallery" aria-label="角色图鉴"><span>角色</span>图鉴</button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="artworks" aria-label="立绘画廊">立绘<span>画廊</span></button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="couples" aria-label="CP 与群像">CP<span> 群像</span></button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="videos" aria-label="AI 娘视频"><span>AI </span>视频</button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="memes" aria-label="表情包">表情<span>包</span></button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="comics" aria-label="同人漫画"><span>同人</span>漫画</button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="derivatives" aria-label="衍生与立体">衍生<span>立体</span></button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-view="artists" aria-label="画师与时间线">画师<span>时间线</span></button>
         </div>
         <div class="header-utilities">
           <a class="header-link header-link-local" id="cutoutCheckLink" href="cutout-check.html" hidden>去背质检</a>
@@ -103,6 +113,7 @@
       <div class="toolbar hub-toolbar" id="hubToolbar" aria-label="原设中心分类导航">
         <div class="segmented" role="tablist" aria-label="ZipZipPipe 素材分类" id="hubTabs">
           <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-hub="overview">全览导读</button>
+          <button type="button" class="segmented-item" role="tab" aria-selected="false" data-hub="curations">专题馆</button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-hub="characters">原设角色</button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-hub="groups">贺图与群像</button>
           <button type="button" class="segmented-item" role="tab" aria-selected="false" data-hub="videos">系列视频</button>
@@ -152,6 +163,11 @@
         <div class="art-groups" id="galleryArtGroups" role="group" aria-label="按作品大类筛选"></div>
         <select class="control-select" id="galleryArtType" aria-label="按作品细分类筛选"></select>
       </div>
+      <div class="tag-filters-shell" id="galleryTagFilters" hidden></div>
+
+      <div class="artworks-toolbar" id="artworksToolbar" aria-label="立绘画廊筛选与布局" hidden></div>
+
+      <div class="toolbar artists-toolbar" id="artistsToolbar" aria-label="画师名录与时间线切换" hidden></div>
 
       <div class="toolbar media-toolbar" id="mediaFilterBar" aria-label="分区分类筛选" hidden>
         <div class="media-primary-row">
@@ -191,6 +207,12 @@
 
     <section id="galleryView" class="gallery-view" aria-label="角色图鉴列表" hidden></section>
 
+    <section id="artworksView" class="artworks-view" aria-label="独立立绘画廊" hidden></section>
+
+    <section id="characterPageView" class="character-page-view" aria-label="角色独立详情页" hidden></section>
+
+    <section id="artistsView" class="artists-view" aria-label="画师主页与演变时间线" hidden></section>
+
     <section id="couplesView" class="grouped-view" aria-label="热门 CP 与群像" hidden></section>
 
     <section id="lineageView" class="lineage-view" aria-label="角色谱系地图" hidden></section>
@@ -226,6 +248,7 @@
             <span id="modalAccentDot" class="swatch-dot modal-swatch" aria-hidden="true"></span>
             <h2 id="modalTitle" class="modal-title"></h2>
             <button type="button" id="modalFavorite" class="favorite-btn" aria-pressed="false" aria-label="收藏角色"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <button type="button" class="modal-share-btn" id="openCharPageBtn" aria-label="在独立页面打开完整角色档案">完整详情页 ↗</button>
             <button type="button" class="modal-share-btn" id="shareCharBtn" aria-label="复制当前角色分享链接">复制分享链接</button>
           </div>
           <p id="modalAliases" class="modal-aliases"></p>
@@ -244,6 +267,7 @@
                 <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-bgmode="cutout">去背透明</button>
                 <button type="button" class="segmented-item" role="tab" aria-selected="false" data-bgmode="original">原图</button>
               </div>
+              <button type="button" class="zoom-trigger" id="modalCompareBtn" aria-pressed="false">加入对比</button>
               <button type="button" class="zoom-trigger" id="openLightbox">查看大图</button>
             </div>
           </div>
@@ -255,6 +279,8 @@
               <span id="variantExtraSources" hidden></span>
             </span>
           </div>
+          <div id="variantFormPath" class="variant-form-path" hidden></div>
+          <div id="variantTagsRow" class="variant-tags-row" hidden></div>
           <div id="variantFilters" class="art-filters">
             <div id="variantGroups" class="art-groups" role="group" aria-label="档案作品大类"></div>
             <select class="control-select" id="variantType" aria-label="档案作品细分类"></select>
@@ -282,6 +308,8 @@
             <h3>造型对照</h3>
             <p id="modalComparison"></p>
           </div>
+
+          <section class="dossier-section form-tree-section" id="modalFormTreeSection" hidden></section>
 
           <details class="dossier-section" id="modalCouplesSection" hidden>
             <summary>关联 CP / 组合</summary>
@@ -392,14 +420,24 @@
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品与出处" hidden>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清作品浏览器" hidden>
     <div class="lightbox-top-controls">
       <strong id="readerTitle"></strong>
-      <div class="segmented segmented-compact lightbox-bg-toggle" id="lightboxBgToggle" role="tablist" aria-label="预览背景" hidden>
-        <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-lbbg="float">透明悬浮</button>
+      <button type="button" class="lightbox-close" id="lightboxCutoutSwitch" aria-pressed="false" hidden>切至原图</button>
+      <div class="segmented segmented-compact lightbox-bg-toggle" id="lightboxBgToggle" role="tablist" aria-label="预览背景">
+        <button type="button" class="segmented-item is-active" role="tab" aria-selected="true" data-lbbg="float">透明</button>
         <button type="button" class="segmented-item" role="tab" aria-selected="false" data-lbbg="checker">棋盘格</button>
+        <button type="button" class="segmented-item" role="tab" aria-selected="false" data-lbbg="white">纯白</button>
+        <button type="button" class="segmented-item" role="tab" aria-selected="false" data-lbbg="black">纯黑</button>
+        <label class="lb-color-picker" title="自定义预览背景色">
+          <input type="color" id="lightboxCustomColor" value="#1e293b" aria-label="自定义预览背景色">
+        </label>
       </div>
-      <button type="button" class="lightbox-close" id="lightboxZoom" aria-pressed="false">放大细节</button>
+      <span class="lb-zoom-badge" id="lightboxZoomBadge" aria-live="off">100%</span>
+      <button type="button" class="lightbox-close" id="lightboxZoom" aria-pressed="false">放大 200%</button>
+      <button type="button" class="lightbox-close" id="lightboxActualSize" title="按 100% 原始像素查看 (快捷键 1)">1:1 原寸</button>
+      <button type="button" class="lightbox-close" id="lightboxFullscreen" aria-pressed="false" title="切换全屏 (快捷键 F)">全屏</button>
+      <button type="button" class="lightbox-close" id="lightboxCompareBtn" aria-pressed="false" hidden>加入对比</button>
       <a class="lightbox-close lightbox-download" id="lightboxDownload" download hidden><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>保存图片</a>
       <button type="button" class="lightbox-close" id="closeLightbox" aria-label="关闭预览" title="关闭预览 (Esc)">关闭</button>
     </div>
@@ -409,6 +447,7 @@
     </div>
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张" hidden>›</button>
     <div class="lightbox-footer" id="lightboxFooter">
+      <div class="lightbox-meta-bar" id="lightboxMetaBar" hidden></div>
       <p id="lightboxCaption" class="lightbox-caption" aria-live="polite" aria-atomic="true"></p>
       <div class="lightbox-comic-controls" id="lightboxComicControls" hidden>
         <select id="episodeSelect" aria-label="切换话数"></select>
@@ -419,6 +458,56 @@
         </label>
         <button type="button" class="lightbox-restart-btn" id="lightboxRestartBtn">重读</button>
       </div>
+      <div class="lightbox-thumb-rail" id="lightboxThumbRail" aria-label="缩略图快速导航" hidden></div>
+    </div>
+  </div>
+
+  <aside class="compare-dock" id="compareDock" aria-label="立绘对比栏" hidden>
+    <div class="compare-dock-inner container">
+      <div class="compare-dock-head">
+        <strong>立绘对比栏</strong>
+        <span class="compare-dock-count" id="compareDockCount">0 / 4</span>
+      </div>
+      <div class="compare-dock-items" id="compareDockItems"></div>
+      <div class="compare-dock-actions">
+        <button type="button" class="primary-action-btn compare-dock-open" id="compareDockOpen" disabled>开始并排对比</button>
+        <button type="button" class="text-action" id="compareDockClear">清空</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop compare-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle" hidden>
+    <div class="compare-panel" id="comparePanel">
+      <div class="compare-header">
+        <div class="compare-header-left">
+          <h2 id="compareModalTitle" class="modal-title">立绘并排对比台</h2>
+          <div class="compare-controls">
+            <button type="button" class="artworks-toggle-btn is-active" id="compareSyncToggle" aria-pressed="true">同步缩放：开</button>
+            <button type="button" class="artworks-toggle-btn is-active" id="compareBaselineToggle" aria-pressed="true">基准线</button>
+            <select id="compareAlignSelect" class="control-select" aria-label="对齐基准">
+              <option value="bottom">底部基准线对齐</option>
+              <option value="center">居中对齐</option>
+              <option value="top">顶部对齐</option>
+            </select>
+            <select id="compareBgSelect" class="control-select" aria-label="统一背景">
+              <option value="float">透明背景</option>
+              <option value="checker">棋盘格</option>
+              <option value="white">纯白背景</option>
+              <option value="black">纯黑背景</option>
+              <option value="slate">柔和暗灰</option>
+            </select>
+            <label class="compare-scale-control">
+              <span>缩放</span>
+              <input type="range" id="compareGlobalScale" min="40" max="300" step="5" value="100" aria-label="全局缩放比例">
+              <span id="compareGlobalScaleVal">100%</span>
+            </label>
+            <button type="button" class="artworks-toggle-btn" id="compareResetView">复位对齐</button>
+            <button type="button" class="artworks-toggle-btn" id="compareClearAll">一键清空</button>
+          </div>
+        </div>
+        <button type="button" class="icon-close" id="closeCompareModal" aria-label="关闭对比台">关闭</button>
+      </div>
+      <div class="compare-stage" id="compareStage"></div>
     </div>
   </div>
 

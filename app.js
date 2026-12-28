@@ -1,6 +1,7 @@
 (function () {
   const ZZP_RE = /zipzippipe/i;
   const FUZHU_RE = /甶丶/;
+  const TAX = window.AtlasTaxonomy || null;
 
   const state = {
     data: null,
@@ -15,8 +16,13 @@
     lineage: "all",
     galleryMode: "standard",
     galleryArt: "all",
+    tagFilters: TAX ? TAX.emptyTagFilters() : {},
+    tagFiltersOpen: false,
+    onlyNeedsReview: false,
     modalArt: "all",
     modalArtist: "all",
+    modalFormNode: null,
+    formTreeCollapsed: new Set(),
     query: "",
     favorites: new Set(),
     favoritesOnly: false,
@@ -49,8 +55,8 @@
   };
 
   const COMIC_PROGRESS_STORAGE_KEY = "ai_girls_atlas_comic_progress_v1";
-  const VALID_VIEWS = new Set(["hub", "gallery", "couples", "videos", "memes", "comics", "derivatives"]);
-  const HUB_SECTIONS = new Set(["overview", "characters", "groups", "videos", "extras"]);
+  const VALID_VIEWS = new Set(["hub", "gallery", "artworks", "couples", "videos", "memes", "comics", "derivatives", "artists", "character"]);
+  const HUB_SECTIONS = new Set(["overview", "curations", "characters", "groups", "videos", "extras"]);
   const FAVORITES_KEY = "ai_girls_atlas_favorites_v1";
   const DENSITY_KEY = "ai_girls_atlas_density";
   const MEME_LAYOUT_KEY = "ai_girls_atlas_meme_layout";
@@ -127,6 +133,12 @@
       lead: "按角色原设、领域与谱系找人，按作品类型挑图。打开档案可继续筛选绘制者。",
       searchPlaceholder: "搜索角色名、别称、模型、画师或谱系"
     },
+    artworks: {
+      title: "独立立绘画廊",
+      lead: "以单张作品为单位集中赏图，共用立绘自动去重，完整保留构图细节。",
+      summaryUnit: "张去重作品",
+      searchPlaceholder: "搜索作品标题、角色、画师或任意标签"
+    },
     couples: {
       title: "CP 与群像",
       lead: "按 ZipZipPipe 贺图原设、画师双人 CP、家族对照与多人联动群像分节整理。",
@@ -166,6 +178,17 @@
       searchPlaceholder: "搜索周边、手办、角色空间或写实定妆",
       emptyTitle: "未找到匹配的衍生或立体作品",
       emptyCopy: "可以切换衍生分类、筛选角色或清空关键词查看全部作品。"
+    },
+    artists: {
+      title: "画师主页与演变时间线",
+      lead: "严格区分原设画师与具体作品绘制者，并提供基于真实资料的角色设计演变时间线。",
+      summaryUnit: "位画师",
+      searchPlaceholder: "搜索画师昵称、原设角色或参与绘制的角色"
+    },
+    character: {
+      title: "角色档案详情",
+      lead: "",
+      searchPlaceholder: "搜索角色、画师、视频或作品"
     }
   };
 
@@ -218,6 +241,13 @@
     galleryArtFilters: document.getElementById("galleryArtFilters"),
     galleryArtGroups: document.getElementById("galleryArtGroups"),
     galleryArtType: document.getElementById("galleryArtType"),
+    galleryTagFilters: document.getElementById("galleryTagFilters"),
+    artworksToolbar: document.getElementById("artworksToolbar"),
+    artworksView: document.getElementById("artworksView"),
+    artistsToolbar: document.getElementById("artistsToolbar"),
+    artistsView: document.getElementById("artistsView"),
+    characterPageView: document.getElementById("characterPageView"),
+    masthead: document.querySelector(".masthead"),
     categorySelect: document.getElementById("categorySelect"),
     mediaFilterBar: document.getElementById("mediaFilterBar"),
     mediaCategoryTabs: document.getElementById("mediaCategoryTabs"),
@@ -253,6 +283,8 @@
     modalAccentDot: document.getElementById("modalAccentDot"),
     closeModal: document.getElementById("closeModal"),
     modalTitle: document.getElementById("modalTitle"),
+    openCharPageBtn: document.getElementById("openCharPageBtn"),
+    modalCompareBtn: document.getElementById("modalCompareBtn"),
     shareCharBtn: document.getElementById("shareCharBtn"),
     modalAliases: document.getElementById("modalAliases"),
     artworkFrame: document.getElementById("artworkFrame"),
@@ -261,6 +293,8 @@
     modalImage: document.getElementById("modalImage"),
     bgModeToggle: document.getElementById("bgModeToggle"),
     variantCaption: document.getElementById("variantCaption"),
+    variantFormPath: document.getElementById("variantFormPath"),
+    variantTagsRow: document.getElementById("variantTagsRow"),
     variantSourceLink: document.getElementById("variantSourceLink"),
     variantExtraSources: document.getElementById("variantExtraSources"),
     variantStrip: document.getElementById("variantStrip"),
@@ -270,6 +304,7 @@
     variantType: document.getElementById("variantType"),
     variantArtist: document.getElementById("variantArtist"),
     variantKind: document.getElementById("variantKind"),
+    modalFormTreeSection: document.getElementById("modalFormTreeSection"),
     modalSpecs: document.getElementById("modalSpecs"),
     modalAppearance: document.getElementById("modalAppearance"),
     modalPersonality: document.getElementById("modalPersonality"),
@@ -306,7 +341,15 @@
     videoModalSource: document.getElementById("videoModalSource"),
     openLightbox: document.getElementById("openLightbox"),
     lightbox: document.getElementById("lightbox"),
+    lightboxCutoutSwitch: document.getElementById("lightboxCutoutSwitch"),
     lightboxBgToggle: document.getElementById("lightboxBgToggle"),
+    lightboxCustomColor: document.getElementById("lightboxCustomColor"),
+    lightboxZoomBadge: document.getElementById("lightboxZoomBadge"),
+    lightboxActualSize: document.getElementById("lightboxActualSize"),
+    lightboxFullscreen: document.getElementById("lightboxFullscreen"),
+    lightboxCompareBtn: document.getElementById("lightboxCompareBtn"),
+    lightboxMetaBar: document.getElementById("lightboxMetaBar"),
+    lightboxThumbRail: document.getElementById("lightboxThumbRail"),
     lightboxMedia: document.getElementById("lightboxMedia"),
     lightboxPrev: document.getElementById("lightboxPrev"),
     lightboxNext: document.getElementById("lightboxNext"),
@@ -685,7 +728,11 @@
       if (v.file && seen.has(v.file)) return false;
       if (v.file) seen.add(v.file);
       return true;
-    }).map(v => ({ ...v, artType: artworkType(v), artist: illustrator(v.creator) }));
+    }).map(v => ({
+      ...v,
+      artType: (v.artType && artNames.has(v.artType)) ? v.artType : artworkType(v),
+      artist: illustrator(v.creator)
+    }));
     // Preserve legacy share links and default portraits.
     variants.sort((a, b) => Number(a.group === "fanart") - Number(b.group === "fanart"));
     const leadIndex = Math.max(0, variants.findIndex(v => isBundled(v.file)));
@@ -737,7 +784,15 @@
         c.comparison,
         c.personality,
         ...(c.aliases || []),
-        ...c.variants.flatMap(v => [v.label, v.creator, artNames.get(v.artType), ...(v.additionalSources || []).map(s => s.creator)])
+        ...(TAX ? TAX.collectTreeKeywords(c.formTree) : []),
+        ...c.variants.flatMap(v => [
+          v.workId,
+          v.label,
+          v.creator,
+          artNames.get(v.artType),
+          ...Object.values(v.tags || {}).flat(),
+          ...(v.additionalSources || []).map(s => s.creator)
+        ])
       ].map(normalizeTerm).join(" ");
     });
 
@@ -912,7 +967,7 @@
 
   function isViewAvailable(viewName) {
     if (!VALID_VIEWS.has(viewName)) return false;
-    if (viewName === "hub" || viewName === "gallery") return true;
+    if (["hub", "gallery", "artworks", "artists", "character"].includes(viewName)) return true;
     if (viewName === "derivatives") {
       return state.combinedDerivatives.length > 0;
     }
@@ -936,7 +991,9 @@
     for (const key of [
       "view", "tab", "hub", "origin", "char", "comic", "cp", "video", "page",
       "q", "category", "lineage", "mediaChar", "mediaStyle", "mediaOrigin",
-      "sort", "variant", "zoom", "bg", "media", "work", "saved", "art", "kind", "artist"
+      "sort", "variant", "zoom", "bg", "media", "work", "saved", "art", "kind", "artist",
+      "tags", "review", "form", "glayout", "cols", "pure", "gchar", "gartist", "cutout",
+      "sub", "tchar", "curation"
     ]) {
       url.searchParams.delete(key);
     }
@@ -948,6 +1005,9 @@
     }
     if (state.view === "hub" && state.hubSection !== "overview") {
       params.set("hub", state.hubSection);
+      if (state.hubSection === "curations" && homeCurations?.state.activeCurationId) {
+        params.set("curation", homeCurations.state.activeCurationId);
+      }
     }
     if (state.activeChar) {
       params.set("char", state.activeChar.id);
@@ -974,7 +1034,33 @@
       if (state.category !== "all") params.set("category", state.category);
       if (state.lineage !== "all") params.set("lineage", state.lineage);
       if (state.galleryArt !== "all") params.set("art", state.galleryArt);
+      if (TAX) {
+        const tagStr = TAX.serializeTagFilters(state.tagFilters);
+        if (tagStr) params.set("tags", tagStr);
+      }
+      if (state.onlyNeedsReview) params.set("review", "1");
       if (state.favoritesOnly) params.set("saved", "1");
+    }
+    if (state.view === "artworks" && artworkGallery) {
+      artworkGallery.writeUrlParams(params);
+    }
+    if (state.view === "character" && characterPage?.getActiveCharacter()) {
+      const ch = characterPage.getActiveCharacter();
+      params.set("tab", "character");
+      params.set("char", ch.id);
+      if (characterPage.state.variantIndex !== ch.leadIndex) {
+        params.set("variant", String(characterPage.state.variantIndex + 1));
+      }
+      if (characterPage.state.bgMode === "original") params.set("bg", "original");
+      if (characterPage.state.formNodeId) params.set("form", characterPage.state.formNodeId);
+    }
+    if (state.view === "artists" && artistTimeline) {
+      if (artistTimeline.state.subView === "timeline") {
+        params.set("sub", "timeline");
+        if (artistTimeline.state.timelineCharId) params.set("tchar", artistTimeline.state.timelineCharId);
+      } else if (artistTimeline.state.activeArtist) {
+        params.set("artist", artistTimeline.state.activeArtist);
+      }
     }
     if (["couples", "videos", "memes", "comics", "derivatives"].includes(state.view)) {
       if (state.mediaChar !== "all") params.set("mediaChar", state.mediaChar);
@@ -1023,6 +1109,9 @@
 
     const resolvedView = isViewAvailable(targetView) ? targetView : "hub";
     const viewChanged = state.view !== resolvedView;
+    if (viewChanged && state.view === "artworks" && artworkGallery) {
+      artworkGallery.saveScrollPosition();
+    }
     state.view = resolvedView;
 
     if (resolvedView === "hub" && opts.hubSection && HUB_SECTIONS.has(opts.hubSection)) {
@@ -1050,6 +1139,9 @@
     });
     render(false);
     syncUrlState();
+    if (viewChanged && resolvedView === "artworks" && artworkGallery && !state.suppressUrlSync) {
+      artworkGallery.restoreScrollPosition();
+    }
   }
 
   async function loadData() {
@@ -1108,9 +1200,16 @@
     select.onchange = () => onChange(select.value);
   }
 
+  function matchesGalleryTags(v) {
+    return !TAX || TAX.matchesTagFilters(v, state.tagFilters, state.onlyNeedsReview);
+  }
+
   function galleryVariants(c) {
-    if (state.view !== "gallery" || state.galleryArt === "all") return c.variants;
-    return c.variants.filter(v => matchesArt(v, state.galleryArt));
+    if (state.view !== "gallery") return c.variants;
+    const hasArt = state.galleryArt !== "all";
+    const hasTags = TAX && (TAX.countActiveTags(state.tagFilters) > 0 || state.onlyNeedsReview);
+    if (!hasArt && !hasTags) return c.variants;
+    return c.variants.filter(v => (!hasArt || matchesArt(v, state.galleryArt)) && matchesGalleryTags(v));
   }
 
   function getFilteredCharacters() {
@@ -1300,7 +1399,17 @@
       const total = state.data.characters.length;
       const shown = filteredCount === total ? total : `${filteredCount} / ${total}`;
       summaryText = `${shown} 组角色`;
-      active ||= state.origin !== "all" || state.category !== "all" || state.lineage !== "all" || state.galleryArt !== "all" || state.favoritesOnly;
+      const hasTags = TAX && (TAX.countActiveTags(state.tagFilters) > 0 || state.onlyNeedsReview);
+      active ||= state.origin !== "all" || state.category !== "all" || state.lineage !== "all" || state.galleryArt !== "all" || state.favoritesOnly || Boolean(hasTags);
+    } else if (view === "artworks") {
+      const total = artworkGallery ? artworkGallery.state.catalog.length : 0;
+      const shown = filteredCount === total ? total : `${filteredCount} / ${total}`;
+      summaryText = `${shown} 张立绘作品`;
+      active ||= Boolean(artworkGallery && artworkGallery.hasActiveFilters());
+    } else if (view === "artists") {
+      summaryText = `${filteredCount}`;
+    } else if (view === "character") {
+      summaryText = "";
     } else {
       const meta = VIEW_META[view];
       const total = getSectionSourceItems(view).length;
@@ -2339,10 +2448,21 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     };
 
+    if (state.hubSection === "curations" && homeCurations) {
+      homeCurations.renderCurationsHubTab(container);
+      return;
+    }
+
     if (state.hubSection === "overview") {
       // 0. Floating cutout cast showcase anchoring ZipZipPipe's universe.
       const showcase = createCastShowcase(zzpChars, zzpVideos, milestones, setHubTab);
       if (showcase) container.appendChild(showcase);
+
+      // 0b. Daily Rotating Mascot (DeepSeek / Gemini / ChatGPT) & Atlas Scale Stats + 8 Curated Pavilions.
+      if (homeCurations) {
+        container.appendChild(homeCurations.createMascotAndStatsRow());
+        container.appendChild(homeCurations.createCurationsSection(true));
+      }
 
       // 1. Core ZipZipPipe character cast.
       const leadOrder = ["deepseek", "gpt", "claude", "gemini", "kimi", "glm", "qwen", "grok", "minimax", "seed", "ernie", "llama"];
@@ -2365,6 +2485,11 @@
       zzpOrdered.slice(0, 12).forEach((c, i) => charGrid.appendChild(createCharacterCard(c, i)));
       charSec.appendChild(charGrid);
       container.appendChild(charSec);
+
+      // 1b. Featured works, random discovery, recently updated characters & latest additions.
+      if (homeCurations) {
+        container.appendChild(homeCurations.createDiscoveryBlocks());
+      }
 
       // 2. Video theater spotlight (highlights newly added video section).
       if (zzpVideos.length) {
@@ -2631,13 +2756,12 @@
     }
   }
 
-  function renderLineage(characters) {
+  function renderLegacyLineageList(container, characters) {
     const groups = new Map();
     characters.forEach((c) => {
       if (!groups.has(c.lineage)) groups.set(c.lineage, []);
       groups.get(c.lineage).push(c);
     });
-    const container = els.lineageView;
     container.replaceChildren();
 
     for (const [lineageName, items] of groups) {
@@ -2686,6 +2810,14 @@
       section.append(header, row);
       container.appendChild(section);
     }
+  }
+
+  function renderLineage(characters) {
+    if (relationGraph) {
+      relationGraph.renderInto(els.lineageView, characters, renderLegacyLineageList);
+      return;
+    }
+    renderLegacyLineageList(els.lineageView, characters);
   }
 
   // ---- Render: Grouped media sections ----
@@ -2786,8 +2918,12 @@
     const meta = VIEW_META[view];
     const isHub = view === "hub";
     const isGallery = view === "gallery";
-    const isMedia = !isHub && !isGallery;
+    const isArtworks = view === "artworks";
+    const isArtists = view === "artists";
+    const isCharPage = view === "character";
+    const isMedia = !isHub && !isGallery && !isArtworks && !isArtists && !isCharPage;
 
+    if (els.masthead) els.masthead.hidden = isCharPage;
     els.pageTitle.textContent = isGallery && state.galleryMode === "lineage" ? "角色谱系地图" : meta.title;
     els.pageLead.textContent = meta.lead;
     els.searchInput.placeholder = meta.searchPlaceholder;
@@ -2796,6 +2932,9 @@
     els.hubToolbar.hidden = !isHub;
     els.filterToolbar.hidden = !isGallery;
     els.galleryArtFilters.hidden = !isGallery;
+    if (els.galleryTagFilters) els.galleryTagFilters.hidden = !isGallery;
+    if (els.artworksToolbar) els.artworksToolbar.hidden = !isArtworks;
+    if (els.artistsToolbar) els.artistsToolbar.hidden = !isArtists;
     els.mediaFilterBar.hidden = !isMedia;
     if (els.randomCharBtn) els.randomCharBtn.hidden = !isGallery;
 
@@ -2821,10 +2960,10 @@
 
     // Hide all view sections first.
     for (const el of [
-      els.hubView, els.galleryView, els.lineageView, els.couplesView,
-      els.videosView, els.memesView, els.comicsView, els.derivativesView
+      els.hubView, els.galleryView, els.artworksView, els.characterPageView, els.artistsView,
+      els.lineageView, els.couplesView, els.videosView, els.memesView, els.comicsView, els.derivativesView
     ]) {
-      el.hidden = true;
+      if (el) el.hidden = true;
     }
 
     if (isHub) {
@@ -2832,15 +2971,63 @@
       return;
     }
 
+    if (isCharPage && characterPage) {
+      els.emptyState.hidden = true;
+      els.characterPageView.hidden = false;
+      characterPage.render();
+      return;
+    }
+
+    if (isArtists && artistTimeline) {
+      els.emptyState.hidden = true;
+      els.artistsView.hidden = false;
+      artistTimeline.render();
+      return;
+    }
+
+    if (isArtworks && artworkGallery) {
+      els.artworksView.hidden = false;
+      artworkGallery.render(updateUrl);
+      return;
+    }
+
     if (isGallery) {
       const candidates = getFilteredCharacters();
       const available = distinctArt(candidates);
-      renderArtFilters(els.galleryArtGroups, els.galleryArtType, available, state.galleryArt, key => {
+      const tagMatchedForArt = available.filter(matchesGalleryTags);
+      renderArtFilters(els.galleryArtGroups, els.galleryArtType, tagMatchedForArt, state.galleryArt, key => {
         state.galleryArt = key;
         render();
       });
+      if (TAX && els.galleryTagFilters) {
+        const artScoped = available.filter(v => matchesArt(v, state.galleryArt));
+        TAX.renderTagFilterPanel(els.galleryTagFilters, artScoped, state.tagFilters, {
+          onlyNeedsReview: state.onlyNeedsReview,
+          expanded: state.tagFiltersOpen,
+          onToggleExpand: (nextOpen) => {
+            state.tagFiltersOpen = nextOpen;
+            render(false);
+          },
+          onToggleTag: (dimKey, val) => {
+            const list = state.tagFilters[dimKey] || [];
+            state.tagFilters[dimKey] = list.includes(val)
+              ? list.filter(x => x !== val)
+              : [...list, val];
+            render();
+          },
+          onToggleReview: (nextVal) => {
+            state.onlyNeedsReview = nextVal;
+            render();
+          },
+          onClearAll: () => {
+            state.tagFilters = TAX.emptyTagFilters();
+            state.onlyNeedsReview = false;
+            render();
+          }
+        });
+      }
       const filtered = candidates.filter(c => galleryVariants(c).length);
-      const art = available.filter(v => matchesArt(v, state.galleryArt));
+      const art = available.filter(v => matchesArt(v, state.galleryArt) && matchesGalleryTags(v));
       const extraDetail = publicEdition
         ? ` · ${art.length} 条去重记录 · ${art.filter(v => isBundled(v.file)).length} 张附图`
         : ` · ${art.length} 张作品（去重） · ${art.filter(v => v.cutoutFile).length} 张去背`;
@@ -3126,6 +3313,9 @@
 
     const items = pages.map((page, idx) => ({
       src: page.file,
+      thumbFile: page.thumbFile,
+      width: page.width,
+      height: page.height,
       title: comic.title,
       episode: page.episode,
       creator: page.creator || comic.creator || "同人作者",
@@ -3145,6 +3335,7 @@
       const isCutout = isBundled(src) && src.includes("/cutouts/");
       return {
         src,
+        thumbFile: cp.thumbFiles?.[idx] || cp.thumbFile,
         creator: cp.creator,
         sourceUrl: cp.originalSources?.[idx] || cp.sourceUrl,
         alt: `${cp.title} · ${cp.subtitle}`,
@@ -3167,6 +3358,7 @@
       const label = labels[idx] && labels[idx] !== item.title ? ` · ${labels[idx]}` : "";
       return {
         src,
+        thumbFile: item.thumbFiles?.[idx] || item.thumbFile,
         creator: item.creator,
         sourceUrl: item.originalSources?.[idx] || item.sourceUrl,
         workId: item.id,
@@ -3195,6 +3387,7 @@
           const label = labels[subIdx] && labels[subIdx] !== item.title ? ` · ${labels[subIdx]}` : "";
           lbItems.push({
             src,
+            thumbFile: item.thumbFiles?.[subIdx] || item.thumbFile,
             creator: item.creator,
             sourceUrl: item.originalSources?.[subIdx] || item.originalSource || item.sourceUrl,
             workId: item.id,
@@ -3209,6 +3402,9 @@
         const primarySrc = (Array.isArray(item.images) && item.images[0]) || item.cutoutFile || item.file;
         lbItems.push({
           src: primarySrc,
+          thumbFile: item.thumbFile || item.thumbFiles?.[0],
+          width: item.width,
+          height: item.height,
           creator: item.creator,
           sourceUrl: item.originalSources?.[0] || item.originalSource || item.sourceUrl,
           workId: item.id,
@@ -3296,6 +3492,30 @@
     } else {
       els.variantSourceLink.removeAttribute("href");
       els.variantSourceLink.hidden = true;
+    }
+
+    if (TAX) {
+      TAX.renderVariantMeta(els.variantFormPath, els.variantTagsRow, v, c, {
+        onSelectFormNode: (nodeId) => {
+          filterModalArt("all", "all", null, nodeId);
+        },
+        onClickTag: (dimKey, val) => {
+          closeModal();
+          resetFilters();
+          state.tagFilters[dimKey] = [val];
+          state.tagFiltersOpen = true;
+          switchView("gallery");
+        }
+      });
+    }
+
+    if (els.modalCompareBtn && compareCtrl) {
+      const inCompare = compareCtrl.has(v.workId || v.file);
+      els.modalCompareBtn.dataset.compareWork = v.workId || v.file;
+      els.modalCompareBtn.dataset.compareLabel = "加入对比";
+      els.modalCompareBtn.setAttribute("aria-pressed", String(inCompare));
+      els.modalCompareBtn.classList.toggle("is-active", inCompare);
+      els.modalCompareBtn.textContent = inCompare ? "已在对比栏" : "加入对比";
     }
 
     const strip = els.variantStrip;
@@ -3547,13 +3767,14 @@
     showWorks("all");
   }
 
-  function openModal(character, variantIdx, bgMode = "cutout", kind = "all", artist = "all") {
+  function openModal(character, variantIdx, bgMode = "cutout", kind = "all", artist = "all", formNodeId = null) {
     const wasHidden = els.detailModal.hidden;
     if (wasHidden && document.activeElement && document.activeElement !== document.body) {
       state.modalTriggerEl = document.activeElement;
     }
     state.activeChar = character;
     state.bgMode = bgMode;
+    state.formTreeCollapsed.clear();
     syncFavoriteButton(els.modalFavorite, character);
     document.getElementById("modalSummary").textContent = character.summary;
 
@@ -3642,8 +3863,9 @@
 
     const initial = character.variants[variantIdx] || character.lead;
     const validKind = character.variants.some(v => matchesArt(v, kind)) ? kind : "all";
+    const validForm = formNodeId && TAX && TAX.findNodeById(character.formTree, formNodeId) ? formNodeId : null;
     els.variantFilters.hidden = character.variants.length < 2;
-    filterModalArt(validKind, artist, initial);
+    filterModalArt(validKind, artist, initial, validForm);
     finishOpenModal();
   }
 
@@ -3653,28 +3875,51 @@
     if (state.bgMode === "original") params.set("bg", "original");
     if (state.modalArt !== "all") params.set("kind", state.modalArt);
     if (state.modalArtist !== "all") params.set("artist", state.modalArtist);
+    if (state.modalFormNode) params.set("form", state.modalFormNode);
   }
 
-  function filterModalArt(key, artist, initial) {
+  function filterModalArt(key, artist, initial, formNodeId = state.modalFormNode) {
     const variants = state.activeChar.variants;
-    const subset = variants.filter(v => matchesArt(v, key));
+    const activeNode = formNodeId && TAX ? TAX.findNodeById(state.activeChar.formTree, formNodeId) : null;
+    state.modalFormNode = activeNode ? activeNode.id : null;
+    const formWorkIds = activeNode ? TAX.collectNodeWorkIds(activeNode) : null;
+    const formScoped = formWorkIds ? variants.filter(v => formWorkIds.has(v.workId)) : variants;
+
+    const subset = formScoped.filter(v => matchesArt(v, key));
     const artists = new Map();
     for (const v of subset) artists.set(v.artist, (artists.get(v.artist) || 0) + 1);
     state.modalArt = key;
     state.modalArtist = artists.has(artist) ? artist : "all";
-    const selected = initial || state.activeVariants[state.activeVariantIndex];
-    state.activeVariants = subset.filter(v => state.modalArtist === "all" || v.artist === state.modalArtist);
-    state.activeVariantIndex = Math.max(0, state.activeVariants.indexOf(selected));
+    const nextList = subset.filter(v => state.modalArtist === "all" || v.artist === state.modalArtist);
+    const preferred = initial
+      || (activeNode?.leadWorkId && !nextList.includes(state.activeVariants[state.activeVariantIndex])
+        ? nextList.find(v => v.workId === activeNode.leadWorkId)
+        : null)
+      || state.activeVariants[state.activeVariantIndex];
+    state.activeVariants = nextList.length ? nextList : formScoped;
+    state.activeVariantIndex = Math.max(0, state.activeVariants.indexOf(preferred));
 
-    renderArtFilters(els.variantGroups, els.variantType, variants, key, next => {
-      filterModalArt(next, state.modalArtist);
+    renderArtFilters(els.variantGroups, els.variantType, formScoped, key, next => {
+      filterModalArt(next, state.modalArtist, null, state.modalFormNode);
     });
     const select = els.variantArtist;
     select.replaceChildren(new Option("全部绘制者", "all"));
     for (const [name, count] of artists) select.add(new Option(`${name} · ${count}`, name));
     select.hidden = artists.size < 2;
     select.value = state.modalArtist;
-    select.onchange = () => filterModalArt(key, select.value);
+    select.onchange = () => filterModalArt(key, select.value, null, state.modalFormNode);
+
+    if (TAX && els.modalFormTreeSection) {
+      TAX.renderFormTree(els.modalFormTreeSection, state.activeChar, {
+        selectedNodeId: state.modalFormNode,
+        collapsedSet: state.formTreeCollapsed,
+        applyImageFallback,
+        onSelectNode: (nextNodeId) => {
+          filterModalArt("all", "all", null, nextNodeId);
+        }
+      });
+    }
+
     renderVariantStrip();
     renderModalVariant();
     if (!initial) syncUrlState(true);
@@ -3763,7 +4008,46 @@
     els.lightboxPageTotal.textContent = items.length;
   }
 
+  let artworkGallery = null;
+  let proLightbox = null;
+  let compareCtrl = null;
+  let characterPage = null;
+  let artistTimeline = null;
+  let relationGraph = null;
+  let homeCurations = null;
+
+  function openCharacterFullPage(character, opts = {}) {
+    if (!character || !characterPage) return;
+    if (!els.detailModal.hidden) {
+      els.detailModal.hidden = true;
+      state.activeChar = null;
+      syncDialogState();
+    }
+    characterPage.openCharacterPage(character, opts);
+    switchView("character");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function openArtistView(artistName) {
+    if (!artistTimeline) return;
+    if (!els.detailModal.hidden) closeModal();
+    if (!els.lightbox.hidden) closeLightbox();
+    artistTimeline.openArtistProfile(artistName);
+    switchView("artists");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function resolvePreferredHdSrc(rawSrc) {
+    if (!rawSrc) return "";
+    if (!isLocalAssetEnv()) {
+      const webp = toWebpAsset(rawSrc);
+      if (webp) return webp;
+    }
+    return rawSrc;
+  }
+
   function sizeReaderImage() {
+    if (proLightbox) return;
     const img = els.lightboxImage;
     const area = els.lightboxMedia;
     if (!area.classList.contains("is-zoomed") || !img.naturalWidth) {
@@ -3777,6 +4061,11 @@
   }
 
   function setReaderZoom(zoomed) {
+    if (proLightbox) {
+      if (zoomed) proLightbox.zoomTo(2);
+      else proLightbox.resetTransform();
+      return;
+    }
     els.lightboxMedia.classList.toggle("is-zoomed", zoomed);
     els.lightboxZoom.textContent = zoomed ? "适应屏幕" : "放大细节";
     els.lightboxZoom.setAttribute("aria-pressed", String(zoomed));
@@ -3798,14 +4087,9 @@
       if (event.key === "Enter") input.blur();
     });
     els.lightboxRestartBtn.addEventListener("click", () => jumpLightboxTo(0));
-    els.lightboxZoom.addEventListener("click", () => setReaderZoom(!els.lightboxMedia.classList.contains("is-zoomed")));
-    els.lightboxZoom.addEventListener("touchend", event => {
-      if (!event.cancelable || event.touches.length || event.changedTouches.length !== 1) return;
-      const { clientX, clientY } = event.changedTouches[0];
-      if (document.elementFromPoint(clientX, clientY) !== els.lightboxZoom) return;
-      event.preventDefault();
-      els.lightboxZoom.click();
-    }, { passive: false });
+    if (!proLightbox) {
+      els.lightboxZoom.addEventListener("click", () => setReaderZoom(!els.lightboxMedia.classList.contains("is-zoomed")));
+    }
     window.addEventListener("resize", () => {
       if (!els.lightbox.hidden) sizeReaderImage();
       updateBackToTopVisibility();
@@ -3888,14 +4172,30 @@
     if (item.variant) {
       applyImageFallback(els.lightboxImage, item.variant, Boolean(item.useCutout), false, (stage, src) => {
         if (isCutout && (stage === "file" || stage === "remoteUrl" || stage === "placeholder")) {
-          els.lightboxMedia.classList.remove("is-cutout", "is-checker");
-          els.lightboxBgToggle.hidden = true;
+          els.lightboxMedia.classList.remove("is-cutout");
         }
         updateDownloadLink(stage, src);
       });
     } else {
       const variant = state.cutoutMap.get(item.src) || { file: item.src };
       applyImageFallback(els.lightboxImage, variant, true, false, updateDownloadLink);
+    }
+
+    if (proLightbox) {
+      proLightbox.onItemRendered(items, state.lightboxIndex, item);
+    }
+
+    if (els.lightboxCompareBtn && compareCtrl) {
+      const canCompare = Boolean(item.variant && isBundled(item.variant.file));
+      els.lightboxCompareBtn.hidden = !canCompare;
+      if (canCompare) {
+        const wid = item.workId || item.variant.workId || item.variant.file;
+        const active = compareCtrl.has(wid);
+        els.lightboxCompareBtn.dataset.compareWork = wid;
+        els.lightboxCompareBtn.dataset.compareLabel = "加入对比";
+        els.lightboxCompareBtn.setAttribute("aria-pressed", String(active));
+        els.lightboxCompareBtn.textContent = active ? "已在对比栏" : "加入对比";
+      }
     }
   }
 
@@ -3931,7 +4231,15 @@
       const useCutout = Boolean(v.cutoutFile) && state.bgMode === "cutout";
       const suffix = total > 1 ? `（${idx + 1} / ${total}）` : "";
       return {
+        workId: v.workId,
         variant: v,
+        character: c,
+        artType: v.artType,
+        tags: v.tags,
+        width: v.width,
+        height: v.height,
+        creator: v.creator,
+        license: v.license || v.licenseNote || "",
         sourceUrl: v.originalSource || v.sourceUrl,
         useCutout,
         isCutout: useCutout,
@@ -3967,6 +4275,10 @@
   }
 
   function closeLightbox() {
+    if (document.fullscreenElement === els.lightbox) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    if (proLightbox) proLightbox.resetTransform();
     els.lightbox.hidden = true;
     syncDialogState();
     els.lightboxImage.removeAttribute("src");
@@ -3994,15 +4306,17 @@
   }
 
   function activeDialog() {
-    return [els.lightbox, els.videoModal, els.contributeModal, els.detailModal].find(dialog => dialog && !dialog.hidden);
+    const compareModal = document.getElementById("compareModal");
+    return [els.lightbox, compareModal, els.videoModal, els.contributeModal, els.detailModal].find(dialog => dialog && !dialog.hidden);
   }
 
   function syncDialogState() {
     const current = activeDialog();
+    const compareModal = document.getElementById("compareModal");
     document.body.style.overflow = current ? "hidden" : "";
     for (const element of [
       els.header, document.querySelector("main"), document.querySelector("footer"),
-      els.backToTop, els.detailModal, els.contributeModal, els.videoModal
+      els.backToTop, els.detailModal, els.contributeModal, els.videoModal, compareModal
     ]) {
       if (element) element.inert = Boolean(current && element !== current);
     }
@@ -4022,6 +4336,9 @@
 
   function resetFilters() {
     state.galleryArt = "all";
+    if (TAX) state.tagFilters = TAX.emptyTagFilters();
+    state.onlyNeedsReview = false;
+    if (artworkGallery) artworkGallery.resetFilters();
     state.query = "";
     state.origin = state.category = state.lineage = state.mediaChar = state.mediaStyle = state.mediaOrigin = "all";
     state.favoritesOnly = false;
@@ -4239,6 +4556,35 @@
       });
     }
 
+    els.openCharPageBtn?.addEventListener("click", () => {
+      if (!state.activeChar) return;
+      const v = state.activeVariants[state.activeVariantIndex];
+      const origIdx = Math.max(0, state.activeChar.variants.indexOf(v));
+      openCharacterFullPage(state.activeChar, {
+        variantIndex: origIdx,
+        bgMode: state.bgMode,
+        formNodeId: state.modalFormNode
+      });
+    });
+
+    els.modalCompareBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!state.activeChar || !compareCtrl) return;
+      const v = state.activeVariants[state.activeVariantIndex];
+      if (!v) return;
+      compareCtrl.toggle({ character: state.activeChar, variant: v, workId: v.workId });
+    });
+
+    els.lightboxCompareBtn?.addEventListener("click", () => {
+      const cur = state.lightboxItems[state.lightboxIndex];
+      if (!cur?.variant || !compareCtrl) return;
+      compareCtrl.toggle({
+        character: cur.character || state.activeChar || null,
+        variant: cur.variant,
+        workId: cur.workId || cur.variant.workId
+      });
+    });
+
     els.closeModal.addEventListener("click", closeModal);
     els.detailModal.addEventListener("click", (e) => {
       if (e.target === els.detailModal) closeModal();
@@ -4326,48 +4672,22 @@
         openModalLightbox();
       }
     });
-    els.lightboxBgToggle.querySelectorAll("[data-lbbg]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.lightboxBgMode = btn.dataset.lbbg;
-        renderLightboxItem();
-      });
-    });
     els.lightboxPrev.addEventListener("click", () => stepLightbox(-1));
     els.lightboxNext.addEventListener("click", () => stepLightbox(1));
     els.closeLightbox.addEventListener("click", closeLightbox);
-    els.lightbox.addEventListener("click", (e) => {
-      if (e.target === els.lightbox || (e.target === els.lightboxMedia && !els.lightboxMedia.classList.contains("is-zoomed"))) {
-        closeLightbox();
-      }
-    });
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchTracking = false;
-    els.lightboxMedia.addEventListener("touchstart", (e) => {
-      if (els.lightboxMedia.classList.contains("is-zoomed") || !e.touches || e.touches.length !== 1) {
-        touchTracking = false;
-        return;
-      }
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      touchTracking = true;
-    }, { passive: true });
-    els.lightboxMedia.addEventListener("touchcancel", () => { touchTracking = false; }, { passive: true });
-    els.lightboxMedia.addEventListener("touchend", (e) => {
-      if (!touchTracking || !e.changedTouches || e.changedTouches.length !== 1) {
-        touchTracking = false;
-        return;
-      }
-      touchTracking = false;
-      if (state.lightboxItems.length <= 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-        if (e.cancelable) e.preventDefault();
-        stepLightbox(dx < 0 ? 1 : -1);
-      }
-    }, { passive: false });
+    if (!proLightbox) {
+      els.lightboxBgToggle.querySelectorAll("[data-lbbg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lightboxBgMode = btn.dataset.lbbg;
+          renderLightboxItem();
+        });
+      });
+      els.lightbox.addEventListener("click", (e) => {
+        if (e.target === els.lightbox || (e.target === els.lightboxMedia && !els.lightboxMedia.classList.contains("is-zoomed"))) {
+          closeLightbox();
+        }
+      });
+    }
 
     window.addEventListener("keydown", (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented || !(e.target instanceof Element)) return;
@@ -4392,13 +4712,17 @@
       }
       if (e.key === "Escape") {
         if (!els.lightbox.hidden) closeLightbox();
+        else if (compareCtrl && compareCtrl.isOpen()) compareCtrl.closeModal();
         else if (els.videoModal && !els.videoModal.hidden) closeVideoModal();
         else if (els.contributeModal && !els.contributeModal.hidden) closeContributeModal();
         else if (!els.detailModal.hidden) closeModal();
       } else if ((e.key === "z" || e.key === "Z") && !els.lightbox.hidden && !els.lightboxZoom.hidden) {
         if (!e.target.matches("input, textarea, select")) {
           e.preventDefault();
-          setReaderZoom(!els.lightboxMedia.classList.contains("is-zoomed"));
+          const isZoomed = proLightbox
+            ? proLightbox.getScale() > 1.05
+            : els.lightboxMedia.classList.contains("is-zoomed");
+          setReaderZoom(!isZoomed);
         }
       } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
@@ -4466,6 +4790,11 @@
       state.query = params.get("q") || "";
       state.favoritesOnly = params.get("saved") === "1";
       state.galleryArt = artNames.has(params.get("art")) ? params.get("art") : "all";
+      if (TAX) {
+        state.tagFilters = TAX.parseTagFilters(params.get("tags") || "");
+        state.onlyNeedsReview = params.get("review") === "1";
+        if (TAX.countActiveTags(state.tagFilters) > 0) state.tagFiltersOpen = true;
+      }
       const origin = params.get("origin");
       state.origin = ["all", "zipzippipe", "fuzhu", "community"].includes(origin) ? origin : "all";
       const category = params.get("category");
@@ -4474,8 +4803,53 @@
       state.lineage = [...els.lineageSelect.options].some(o => o.value === lineage) ? lineage : "all";
       const hubSec = params.get("hub");
       state.hubSection = HUB_SECTIONS.has(hubSec) ? hubSec : "overview";
+      if (homeCurations) {
+        homeCurations.state.activeCurationId = state.hubSection === "curations" ? (params.get("curation") || null) : null;
+      }
 
-      switchView(rawTab, {
+      // Support direct stable workId links (#work=art-xxxxxxxxxx) without breaking media work links.
+      if (!character && params.has("work") && !params.has("media")) {
+        const wid = params.get("work");
+        for (const c of state.data.characters) {
+          const hitIdx = c.variants.findIndex(v => v.workId === wid);
+          if (hitIdx >= 0) {
+            character = c;
+            variantIndex = hitIdx;
+            break;
+          }
+        }
+      }
+
+      if (rawTab === "artworks" && artworkGallery) {
+        artworkGallery.readUrlParams(params);
+      }
+
+      if (rawTab === "artists" && artistTimeline) {
+        const sub = params.get("sub");
+        const targetArtist = params.get("artist");
+        if (sub === "timeline") {
+          artistTimeline.state.subView = "timeline";
+          artistTimeline.state.activeArtist = null;
+          if (params.get("tchar")) artistTimeline.state.timelineCharId = params.get("tchar");
+        } else if (targetArtist) {
+          artistTimeline.openArtistProfile(targetArtist);
+        } else {
+          artistTimeline.state.subView = "directory";
+          artistTimeline.state.activeArtist = null;
+        }
+      }
+
+      const effectiveTab = rawTab === "character" && !character ? "gallery" : rawTab;
+
+      if (effectiveTab === "character" && character && characterPage) {
+        characterPage.openCharacterPage(character, {
+          variantIndex: Number.isInteger(variantIndex) && variantIndex >= 0 ? variantIndex : character.leadIndex,
+          bgMode: params.get("bg") === "original" ? "original" : "cutout",
+          formNodeId: params.get("form") || null
+        });
+      }
+
+      switchView(effectiveTab, {
         cpId: cp?.id,
         hubSection: state.hubSection,
         mediaChar: params.get("mediaChar") || "all",
@@ -4484,8 +4858,8 @@
         mediaSort: params.get("sort") === "views" ? "views" : "latest"
       });
 
-      if (character) openModal(character, variantIndex, params.get("bg") === "original" ? "original" : "cutout",
-        params.get("kind") || "all", params.get("artist") || "all");
+      if (character && effectiveTab !== "character") openModal(character, variantIndex, params.get("bg") === "original" ? "original" : "cutout",
+        params.get("kind") || "all", params.get("artist") || "all", params.get("form") || null);
       if (video) {
         const videoList = getFilteredSectionItems("videos");
         const vIdx = videoList.indexOf(video);
@@ -4589,9 +4963,9 @@
   }
 
   async function init() {
-    // An older, cached HTML shell may still reference unversioned app.js.
+    // An older, cached HTML shell may still reference unversioned app.js or miss new module hooks.
     // Refresh the document once, keeping the user's route and avoiding loops.
-    if (!els.galleryArtFilters && /^https?:$/.test(location.protocol)) {
+    if ((!els.galleryArtFilters || !els.galleryTagFilters || !els.artworksView || !els.characterPageView || !els.artistsView || !window.AtlasTaxonomy || !window.AtlasArtworkGallery || !window.AtlasLightboxPro || !window.AtlasCompare || !window.AtlasCharacterPage || !window.AtlasArtists || !window.AtlasRelationGraph || !window.AtlasHomeCurations) && /^https?:$/.test(location.protocol)) {
       const url = new URL(location.href);
       if (!url.searchParams.has("refresh")) {
         url.searchParams.set("refresh", Date.now());
@@ -4616,6 +4990,297 @@
       state.zzpMilestones = collectZzpMilestones(state.data.characters);
       state.combinedDerivatives = buildCombinedDerivatives(state.data);
       buildSearchIndexes(state.data);
+
+      if (window.AtlasLightboxPro) {
+        proLightbox = window.AtlasLightboxPro.createProLightbox({
+          lightbox: els.lightbox,
+          mediaEl: els.lightboxMedia,
+          imgEl: els.lightboxImage,
+          zoomBtn: els.lightboxZoom,
+          actualSizeBtn: els.lightboxActualSize,
+          fullscreenBtn: els.lightboxFullscreen,
+          cutoutSwitchBtn: els.lightboxCutoutSwitch,
+          bgToggleEl: els.lightboxBgToggle,
+          customColorInput: els.lightboxCustomColor,
+          zoomBadgeEl: els.lightboxZoomBadge,
+          thumbRailEl: els.lightboxThumbRail,
+          metaBarEl: els.lightboxMetaBar,
+          artNames,
+          applyImageFallback,
+          encodeRelativeAsset,
+          resolvePreferredHdSrc,
+          onStep: (delta) => stepLightbox(delta),
+          onJump: (idx) => jumpLightboxTo(idx),
+          onClose: () => closeLightbox(),
+          onSourceModeChange: () => {
+            const cur = state.lightboxItems[state.lightboxIndex];
+            if (!cur?.variant?.cutoutFile) return;
+            cur.useCutout = !cur.useCutout;
+            cur.isCutout = cur.useCutout;
+            renderLightboxItem();
+          }
+        });
+      }
+
+      if (window.AtlasCompare) {
+        compareCtrl = window.AtlasCompare.createCompareController({
+          artNames,
+          illustrator,
+          applyImageFallback,
+          showToast,
+          syncDialogState
+        });
+        window.AtlasCompare.createAddButton = compareCtrl.createAddButton;
+      }
+
+      if (window.AtlasArtists) {
+        artistTimeline = window.AtlasArtists.createArtistTimelineController({
+          viewEl: els.artistsView,
+          toolbarEl: els.artistsToolbar,
+          normalizeTerm,
+          searchWords,
+          applyImageFallback,
+          copyTextToClipboard,
+          showToast,
+          syncUrlState,
+          getCharacters: () => state.data.characters,
+          getVideos: () => state.data.videos || [],
+          updateSummary: (count, extra) => updateSummary(count, extra),
+          onStateChange: () => {
+            render();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          },
+          openCharacterPage: (ch) => openCharacterFullPage(ch),
+          openCharacterVariant: (ch, vIdx) => openCharacterFullPage(ch, { variantIndex: vIdx }),
+          openVideo: (vid) => openVideoModal([vid], 0),
+          openArtistWork: (w) => {
+            if (w.kind === "artworks" && w.character) {
+              openCharacterFullPage(w.character, { variantIndex: w.variantIndex });
+            } else if (w.kind === "videos" && w.item) {
+              openVideoModal([w.item], 0);
+            } else if (w.kind === "comics" && w.item) {
+              openComicLightbox(w.item);
+            } else if (w.kind === "couples" && w.item) {
+              openCoupleLightbox(w.item, 0);
+            } else if (w.item) {
+              openMediaLightbox([w.item], 0, w.sourceSection || "memes");
+            }
+          }
+        });
+        artistTimeline.refresh(state.data);
+        window.AtlasArtists.renderCharacterTimeline = artistTimeline.renderCharacterTimeline;
+      }
+
+      if (window.AtlasCharacterPage) {
+        characterPage = window.AtlasCharacterPage.createCharacterPageController({
+          viewEl: els.characterPageView,
+          artNames,
+          illustrator,
+          icon,
+          applyImageFallback,
+          syncFavoriteButton,
+          toggleFavorite,
+          copyTextToClipboard,
+          showToast,
+          syncUrlState,
+          onBack: () => switchView("gallery"),
+          openArtist: (artistName) => openArtistView(artistName),
+          openArtworkTag: (dimKey, val) => {
+            resetFilters();
+            if (artworkGallery && TAX) {
+              artworkGallery.state.tagFilters[dimKey] = [val];
+              artworkGallery.state.tagFiltersOpen = true;
+            }
+            switchView("artworks");
+          },
+          findVideoByUrl: (url) => {
+            const m = /BV[0-9A-Za-z]+/.exec(url || "");
+            return m ? (state.data.videos || []).find(v => v.bvid === m[0]) : null;
+          },
+          openVideo: (vid) => openVideoModal([vid], 0),
+          openVariantsLightbox: (c, list, idx, bgMode) => {
+            const total = list.length;
+            const lbItems = list.map((v, i) => {
+              const useCutout = Boolean(v.cutoutFile) && bgMode === "cutout";
+              return {
+                workId: v.workId,
+                variant: v,
+                character: c,
+                artType: v.artType,
+                tags: v.tags,
+                width: v.width,
+                height: v.height,
+                creator: v.creator,
+                license: v.license || v.licenseNote || "",
+                sourceUrl: v.originalSource || v.sourceUrl,
+                useCutout,
+                isCutout: useCutout,
+                alt: `${c.name} ${v.label}`,
+                caption: `${c.name} · ${v.label} · ${v.creator}（${i + 1} / ${total}）`
+              };
+            });
+            openLightboxWithItems(lbItems, idx, "charpage");
+          },
+          renderRelatedBundle: (container, character) => {
+            // Render peers, CPs, videos, and comics featuring this character.
+            const company = d => d === "Google DeepMind" ? "Google" : d;
+            const peers = state.data.characters
+              .filter(c => c.id !== character.id && ((character.lineage && c.lineage === character.lineage) || (character.developer && company(c.developer) === company(character.developer))))
+              .slice(0, 12);
+            if (peers.length) {
+              const h3 = document.createElement("h3");
+              h3.textContent = `同系 / 同厂关联角色（${peers.length}）`;
+              const row = document.createElement("div");
+              row.className = "peer-chips";
+              for (const peer of peers) {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "peer-chip";
+                if (peer.lead) {
+                  const av = document.createElement("img");
+                  av.className = peer.lead.cutoutFile ? "peer-chip-avatar is-cutout" : "peer-chip-avatar";
+                  av.alt = peer.name;
+                  av.loading = "lazy";
+                  applyImageFallback(av, peer.lead, true, true);
+                  chip.appendChild(av);
+                }
+                const span = document.createElement("span");
+                span.textContent = peer.name;
+                chip.appendChild(span);
+                chip.addEventListener("click", () => openCharacterFullPage(peer));
+                row.appendChild(chip);
+              }
+              container.append(h3, row);
+            }
+
+            const relatedGroups = [
+              ["couples", "关联 CP 与群像", state.data.couples || []],
+              ["videos", "出镜 B 站视频", state.data.videos || []],
+              ["comics", "关联同人漫画", state.data.comics || []]
+            ];
+            for (const [key, label, source] of relatedGroups) {
+              const matched = source.filter(it => getMediaCharacterIds(it).includes(character.id));
+              if (!matched.length) continue;
+              const h3 = document.createElement("h3");
+              h3.textContent = `${label}（${matched.length}）`;
+              const grid = document.createElement("div");
+              grid.className = "related-media-grid";
+              for (let i = 0; i < matched.length; i++) {
+                const item = matched[i];
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "related-media-card";
+                const thumb = document.createElement("div");
+                thumb.className = "related-media-thumb";
+                const img = document.createElement("img");
+                img.alt = item.title;
+                img.loading = "lazy";
+                const coverObj = key === "comics"
+                  ? { file: item.cover || item.pages?.[0]?.file, thumbFile: item.coverThumb || item.pages?.[0]?.thumbFile }
+                  : key === "couples"
+                    ? { file: item.images?.[0], thumbFile: item.thumbFiles?.[0] || item.thumbFile }
+                    : item;
+                applyImageFallback(img, coverObj, false, true);
+                thumb.appendChild(img);
+                const info = document.createElement("div");
+                info.className = "related-media-info";
+                const t = document.createElement("span");
+                t.className = "related-media-title";
+                t.textContent = item.title;
+                const s = document.createElement("span");
+                s.className = "related-media-sub";
+                s.textContent = item.creator || item.subtitle || item.styleType || "";
+                info.append(t, s);
+                card.append(thumb, info);
+                card.addEventListener("click", () => {
+                  if (key === "videos") openVideoModal(matched, i);
+                  else if (key === "comics") openComicLightbox(item);
+                  else openCoupleLightbox(item, 0);
+                });
+                grid.appendChild(card);
+              }
+              container.append(h3, grid);
+            }
+          }
+        });
+      }
+
+      if (window.AtlasArtworkGallery) {
+        artworkGallery = window.AtlasArtworkGallery.createController({
+          viewEl: els.artworksView,
+          toolbarEl: els.artworksToolbar,
+          emptyState: els.emptyState,
+          artNames,
+          illustrator,
+          isBundled,
+          normalizeTerm,
+          matchesArt,
+          searchWords,
+          applyImageFallback,
+          renderArtFilters,
+          syncUrlState,
+          copyTextToClipboard,
+          showToast,
+          icon,
+          openLightboxWithItems,
+          getChar: (id) => state.charMap.get(id),
+          openCharacter: (character, variantIdx) => openModal(character, variantIdx),
+          isActiveView: () => state.view === "artworks",
+          updateSummary: (count, extra) => updateSummary(count, extra)
+        });
+        artworkGallery.refreshCatalog(state.data.characters);
+      }
+
+      if (window.AtlasRelationGraph) {
+        relationGraph = window.AtlasRelationGraph.createRelationGraphController({
+          normalizeTerm,
+          applyImageFallback,
+          showToast,
+          openCharacterPage: (ch) => openCharacterFullPage(ch),
+          openEdgeWork: (w) => {
+            if (w.kind === "couple" && w.item) openCoupleLightbox(w.item, 0);
+            else if (w.kind === "video" && w.item) openVideoModal([w.item], 0);
+            else if (w.kind === "comic" && w.item) openComicLightbox(w.item);
+            else if (w.kind === "variant" && w.variant) {
+              openLightboxWithItems([{
+                workId: w.id,
+                variant: w.variant,
+                src: w.file,
+                thumbFile: w.thumbFile,
+                creator: w.creator,
+                sourceUrl: w.variant.originalSource || w.variant.sourceUrl || "",
+                useCutout: Boolean(w.variant.cutoutFile),
+                isCutout: Boolean(w.variant.cutoutFile),
+                alt: w.title,
+                caption: `${w.title}${w.creator ? " · " + w.creator : ""}`
+              }], 0, "graph");
+            }
+          }
+        });
+        relationGraph.refresh(state.data);
+      }
+
+      if (window.AtlasHomeCurations) {
+        homeCurations = window.AtlasHomeCurations.createHomeCurationsController({
+          getData: () => state.data,
+          getChar: (id) => state.charMap.get(id),
+          getZzpMilestones: () => state.zzpMilestones,
+          getCatalog: () => artworkGallery ? artworkGallery.state.catalog : [],
+          applyImageFallback,
+          switchView: (v) => switchView(v),
+          openCharacterPage: (ch) => openCharacterFullPage(ch),
+          openRelationGraph: () => switchView("lineage"),
+          openVideo: (list, idx) => openVideoModal(list, idx),
+          openCatalogLightbox: (list, idx) => artworkGallery && artworkGallery.openItemInLightbox(list, idx),
+          openCurationsTab: (curationId) => {
+            homeCurations.state.activeCurationId = curationId || null;
+            state.hubSection = "curations";
+            switchView("hub", { hubSection: "curations" });
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        });
+      }
+
       restorePreferences();
       updateOriginTabCounts();
       renderContributionGaps(state.data.characters);

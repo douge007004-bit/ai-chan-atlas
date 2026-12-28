@@ -43,6 +43,7 @@ function imagePair(source, thumb, where, folder) {
 function collectAssets(data) {
   if (!Array.isArray(data.characters) || !data.characters.length) throw new Error("缺少角色列表");
   const characterIds = new Set(data.characters.map(c => c.id));
+  const fileWorkIdMap = new Map();
   for (const key of ["characters", "couples", "memes", "derivatives", "realistic3d", "comics", "videos"]) {
     const list = data[key] ?? [];
     if (!Array.isArray(list)) throw new Error(`${key} 应为列表`);
@@ -54,12 +55,33 @@ function collectAssets(data) {
       if (key === "characters") {
         if (!item.variants?.length) errors.push(`${where} 缺少立绘`);
         const variantFiles = new Set();
+        const variantWorkIds = new Set();
         for (const [n, variant] of (item.variants ?? []).entries()) {
           const label = `${where}.variants[${n}]`;
           if (variantFiles.has(variant.file)) errors.push(`${label} 重复引用同一角色的图片：${variant.file}`);
           variantFiles.add(variant.file);
+          if (variant.workId) {
+            variantWorkIds.add(variant.workId);
+            const prev = fileWorkIdMap.get(variant.file);
+            if (prev && prev !== variant.workId) {
+              errors.push(`${label} 同一图片 workId 不一致：${variant.file} (${prev} vs ${variant.workId})`);
+            }
+            fileWorkIdMap.set(variant.file, variant.workId);
+          }
           if (variant.cutoutFile) register(variant.file, label, "images");
           imagePair(variant.cutoutFile || variant.file, variant.thumbFile, label, variant.cutoutFile ? "cutouts" : "images");
+        }
+        if (item.formTree) {
+          const checkNode = (node) => {
+            if (!node || typeof node !== "object") return;
+            for (const wid of node.workIds ?? []) {
+              if (variantWorkIds.size && !variantWorkIds.has(wid)) {
+                errors.push(`${where}.formTree(${node.id}) 引用了不属于该角色的 workId：${wid}`);
+              }
+            }
+            for (const child of node.children ?? []) checkNode(child);
+          };
+          checkNode(item.formTree);
         }
         continue;
       }
@@ -116,7 +138,9 @@ async function main() {
     };
     for (const [page, files] of Object.entries(pages)) {
       const html = await readFile(path.join(root, page), "utf8");
-      for (const file of files) {
+      const discoveredModules = [...html.matchAll(/(?:src|href)="(modules\/[a-z0-9._-]+\.(?:js|css))(?:\?v=[\w-]+)?"/g)]
+        .map(m => m[1]);
+      for (const file of new Set([...files, ...discoveredModules])) {
         const hash = createHash("sha256").update(await readFile(path.join(root, file))).digest("hex");
         if (!html.includes(`"${file}?v=${hash.slice(0, 16)}"`)) errors.push(`${page} 引用的 ${file} 版本不一致`);
       }
