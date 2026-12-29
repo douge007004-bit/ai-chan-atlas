@@ -183,6 +183,21 @@
       }
       topBar.append(titleGroup, topActions);
       root.appendChild(topBar);
+      const jump = document.createElement("nav");
+      jump.className = "atlas-section-nav";
+      jump.setAttribute("aria-label", "角色档案目录");
+      root.appendChild(jump);
+      function addSection(label, section) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = label;
+        section.tabIndex = -1;
+        btn.addEventListener("click", () => {
+          section.focus({ preventScroll: true });
+          section.scrollIntoView({ block: "start", behavior: "instant" });
+        });
+        jump.appendChild(btn);
+      }
 
       // 2. Two-column main hero: Left HD transparent stage, Right dossier specs
       const mainGrid = document.createElement("div");
@@ -334,6 +349,12 @@
         const isFiltered = scopedVariants.length !== c.variants.length;
         capLeft.textContent = `${deps.artNames.get(currentVariant.artType) || ""} · ${currentVariant.label}（${scopedIdx + 1} / ${scopedVariants.length}${isFiltered ? " · 当前筛选" : ""}）`;
         captionRow.appendChild(capLeft);
+        if (currentVariant.publishedAt) {
+          const date = document.createElement("time");
+          date.dateTime = currentVariant.publishedAt;
+          date.textContent = "原帖发布 " + currentVariant.publishedAt;
+          captionRow.appendChild(date);
+        }
         if (currentVariant.artist) {
           const artistBtn = document.createElement("button");
           artistBtn.type = "button";
@@ -378,6 +399,16 @@
       // Right dossier column
       const infoCol = document.createElement("div");
       infoCol.className = "char-page-info-col";
+      addSection("角色百科", infoCol);
+      const intro = document.createElement("div");
+      intro.className = "dossier-heading";
+      const title = document.createElement("h2");
+      title.textContent = "角色百科";
+      const count = document.createElement("span");
+      const creators = new Set(c.variants.map(v => v.artist).filter(Boolean));
+      count.textContent = c.variants.length + " 张作品 · " + creators.size + " 组绘制署名";
+      intro.append(title, count);
+      infoCol.appendChild(intro);
 
       const summaryP = document.createElement("p");
       summaryP.className = "char-page-summary";
@@ -415,10 +446,31 @@
       }
       infoCol.appendChild(specs);
 
+      const notes = c.variants.filter(v => v.designNote && /^https?:\/\//i.test(v.sourceUrl));
+      if (notes.length) {
+        const box = document.createElement("section");
+        box.className = "dossier-primary";
+        const h = document.createElement("h3");
+        h.textContent = "画师说明 · 原帖摘编";
+        box.appendChild(h);
+        for (const v of notes) {
+          const note = document.createElement("p");
+          note.textContent = v.designNote;
+          const link = document.createElement("a");
+          link.href = v.sourceUrl;
+          link.rel = "noopener noreferrer";
+          link.target = "_blank";
+          link.textContent = v.label + " ↗";
+          note.append(" ", link);
+          box.appendChild(note);
+        }
+        infoCol.appendChild(box);
+      }
+
       for (const [heading, text] of [
-        ["外貌与造型", c.appearance],
-        ["性格与角色梗", c.personality],
-        ["造型对照", c.comparison],
+        ["外貌与造型 · 本站整理", c.appearance],
+        ["性格与角色梗 · 社区解读", c.personality],
+        ["版本差异 · 本站整理", c.comparison],
         ["出处与授权说明", c.attribution || "署名与原帖链接沿用各作品记录。"]
       ]) {
         if (!text) continue;
@@ -499,6 +551,7 @@
           }
         });
         lowerGrid.appendChild(treeSec);
+        addSection("形态树", treeSec);
       }
 
       // Character's categorized artwork gallery (All / Outfits / Turnarounds / Design / Ensembles)
@@ -605,6 +658,7 @@
         gallerySec.appendChild(grid);
       }
       lowerGrid.appendChild(gallerySec);
+      addSection("立绘画廊", gallerySec);
       root.appendChild(lowerGrid);
 
       // 4. Character design evolution timeline (if AtlasArtists timeline helper is available)
@@ -612,14 +666,20 @@
         const timelineSec = document.createElement("section");
         timelineSec.className = "char-page-block";
         window.AtlasArtists.renderCharacterTimeline(timelineSec, c);
-        if (timelineSec.childElementCount) root.appendChild(timelineSec);
+        if (timelineSec.childElementCount) {
+          root.appendChild(timelineSec);
+          addSection("设计演变", timelineSec);
+        }
       }
 
       // 5. Related characters, CPs, videos, comics
       const relatedWrap = document.createElement("section");
       relatedWrap.className = "char-page-block char-page-related-block";
       deps.renderRelatedBundle(relatedWrap, c);
-      if (relatedWrap.childElementCount) root.appendChild(relatedWrap);
+      if (relatedWrap.childElementCount) {
+        root.appendChild(relatedWrap);
+        addSection("关联作品", relatedWrap);
+      }
     }
 
     return {

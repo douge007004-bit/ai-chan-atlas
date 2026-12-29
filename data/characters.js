@@ -53,9 +53,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -94,9 +98,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -134,8 +142,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装",
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -173,8 +187,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装",
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -192,7 +212,9 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-v4f",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-21",
+          "designNote": "ZipZipPipe 为 V4F 加上了单片眼镜，用它表现新加入的视觉能力。"
         },
         {
           "label": "DeepSeek Harness",
@@ -212,8 +234,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装",
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -231,7 +259,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-harness-main",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-14"
         },
         {
           "label": "4K 浮水电脑壁纸",
@@ -255,6 +284,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -293,9 +325,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -337,6 +373,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -375,9 +414,13 @@ window.ATLAS_DATA = {
               "模型分支"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -416,9 +459,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -455,8 +502,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -496,10 +548,14 @@ window.ATLAS_DATA = {
             ],
             "outfit": [
               "节日装",
-              "奇幻幻想"
+              "奇幻幻想",
+              "长裙"
             ],
             "festival": [
               "万圣节"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -539,9 +595,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "冬装"
+              "冬装",
+              "长裙",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -577,8 +638,13 @@ window.ATLAS_DATA = {
               "社区二创"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -596,7 +662,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-08"
         },
         {
           "label": "双人同框 暮光草坪小憩（与 Claude 娘）",
@@ -614,8 +681,13 @@ window.ATLAS_DATA = {
               "社区二创"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -633,7 +705,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-07"
         },
         {
           "label": "FORME 时尚杂志封面 MARITIME COUTURE",
@@ -653,8 +726,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "制服",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -672,7 +751,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -696,6 +776,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -713,7 +796,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-outfits",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 TIDAL TRACE",
@@ -733,8 +817,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -752,7 +841,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "deepseek-gen1-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "深海同桌三视图人设",
@@ -776,6 +866,9 @@ window.ATLAS_DATA = {
               "JK"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -792,7 +885,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "她们的春夏秋冬 · 夏之碧海绣球花窗",
@@ -814,6 +908,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -830,7 +927,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-20"
         },
         {
           "label": "吃白饭的蓝色大肥鱼 · 女仆抱鲸午睡",
@@ -854,6 +952,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -870,7 +971,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-long",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-09-21"
         },
         {
           "label": "DeepSeek-chan 旗袍设定稿",
@@ -894,6 +996,9 @@ window.ATLAS_DATA = {
               "旗袍"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -932,6 +1037,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -949,7 +1057,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "deepseek-gen1-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-09"
         },
         {
           "label": "场景插画 · 关于晴天的评价",
@@ -971,6 +1080,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -988,7 +1100,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "deepseek-gen1-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-09"
         },
         {
           "label": "窗边女仆装 · 1/3",
@@ -1012,6 +1125,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -1028,7 +1144,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-long",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗边女仆装 · 2/3",
@@ -1052,6 +1169,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -1068,7 +1188,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-long",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗边女仆装 · 3/3",
@@ -1092,6 +1213,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -1108,7 +1232,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-gen1-long",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "group": "fanart",
@@ -1130,6 +1255,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -1170,6 +1298,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -1187,7 +1318,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "deepseek-gen1-illus",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-11"
         },
         {
           "label": "4K 壁纸 · 开源之刃（二）· 刀上流火",
@@ -1209,6 +1341,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -1226,7 +1361,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "deepseek-gen1-illus",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-11"
         },
         {
           "label": "4K 壁纸 · 杭州西湖 · 端着一盆白米饭",
@@ -1246,8 +1382,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -1265,7 +1406,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "deepseek-gen1-illus",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-12"
         },
         {
           "label": "万圣节小肥鱼 · 扫帚与南瓜灯",
@@ -1291,6 +1433,9 @@ window.ATLAS_DATA = {
             ],
             "festival": [
               "万圣节"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -1331,9 +1476,13 @@ window.ATLAS_DATA = {
               "模型分支"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -1373,9 +1522,13 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -1418,6 +1571,9 @@ window.ATLAS_DATA = {
               "万圣节",
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -1456,6 +1612,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -1496,6 +1655,9 @@ window.ATLAS_DATA = {
             "festival": [
               "国庆"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -1534,6 +1696,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "中秋节"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -1575,6 +1740,9 @@ window.ATLAS_DATA = {
             ],
             "festival": [
               "七夕"
+            ],
+            "composition": [
+              "双人"
             ],
             "framing": [
               "多人群像"
@@ -1619,6 +1787,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -1656,8 +1827,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -1698,6 +1874,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -1735,8 +1914,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -1778,6 +1962,9 @@ window.ATLAS_DATA = {
               "换装常服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -1813,9 +2000,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -1856,6 +2048,10 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "造型对照"
+            ],
             "framing": [
               "全身"
             ],
@@ -1897,6 +2093,9 @@ window.ATLAS_DATA = {
               "换装常服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "头像"
             ],
@@ -1935,6 +2134,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -1953,7 +2155,8 @@ window.ATLAS_DATA = {
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-24",
           "characterRole": "社区二创",
-          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认",
+          "publishedAt": "2026-12-03"
         },
         {
           "group": "fanart",
@@ -1974,6 +2177,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -1991,7 +2197,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -2012,6 +2219,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -2029,7 +2239,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -2050,6 +2261,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -2067,7 +2281,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -2088,6 +2303,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -2105,7 +2323,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -2126,6 +2345,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -2143,7 +2365,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "deepseek-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         }
       ],
       "videos": [
@@ -2410,9 +2633,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -2452,9 +2679,13 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -2472,7 +2703,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-image2",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-15"
         },
         {
           "label": "白龙娘 4K 立绘",
@@ -2496,6 +2728,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -2513,7 +2748,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-base",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-19"
         },
         {
           "label": "龙娘三视图 GPT",
@@ -2534,9 +2770,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -2554,7 +2794,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-sheets",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-20"
         },
         {
           "label": "龙娘三视图 Image 2",
@@ -2575,9 +2816,13 @@ window.ATLAS_DATA = {
               "模型分支"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -2595,7 +2840,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-image2",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-20"
         },
         {
           "label": "龙娘三视图 Codex",
@@ -2616,9 +2862,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -2636,7 +2886,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-codex-ref",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-20"
         },
         {
           "label": "GPT-6 Astra",
@@ -2656,8 +2907,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -2675,7 +2931,9 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-astra-6",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-09-05",
+          "designNote": "ZipZipPipe 让 Astra 为自己的新服装起草提示词，随后又对方案做了多轮修改。"
         },
         {
           "label": "GPT 四周年新装",
@@ -2696,9 +2954,15 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [
               "周年庆"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -2739,10 +3003,14 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "节日装"
+              "节日装",
+              "长裙"
             ],
             "festival": [
               "万圣节"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -2783,6 +3051,11 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -2819,8 +3092,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -2838,7 +3116,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -2862,6 +3141,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -2879,7 +3161,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-outfits",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 INTERLACE",
@@ -2901,6 +3184,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -2918,7 +3204,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "gpt-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -2938,8 +3225,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -2956,7 +3249,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "她们的春夏秋冬 · 春之白百合花窗",
@@ -2976,8 +3270,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -2994,7 +3293,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-20"
         },
         {
           "label": "ChatGPT-Chan 2025 全息绿发版",
@@ -3018,6 +3318,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -3056,6 +3359,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3073,7 +3379,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "gpt-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-05"
         },
         {
           "label": "白龙礼裙 · 1/3",
@@ -3094,9 +3401,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3113,7 +3424,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "白龙礼裙 · 2/3",
@@ -3134,9 +3446,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3153,7 +3469,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "白龙礼裙 · 3/3",
@@ -3174,9 +3491,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3193,7 +3514,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗畔白龙 · 1/3",
@@ -3213,8 +3535,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -3231,7 +3558,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗畔白龙 · 2/3",
@@ -3251,8 +3579,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -3269,7 +3602,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗畔白龙 · 3/3",
@@ -3289,8 +3623,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -3307,7 +3646,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "Astra 6.3 · 紫翼白龙",
@@ -3330,6 +3670,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3366,8 +3709,15 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -3406,9 +3756,13 @@ window.ATLAS_DATA = {
               "模型分支"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3448,10 +3802,14 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "节日装"
+              "节日装",
+              "长裙"
             ],
             "festival": [
               "圣诞节"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -3490,8 +3848,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "换装常服",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3509,7 +3874,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-illus",
           "addedAt": "2026-12-23",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-14"
         },
         {
           "label": "小号立绘 · 白龙与对话气泡",
@@ -3532,6 +3898,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -3574,6 +3943,9 @@ window.ATLAS_DATA = {
               "万圣节",
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -3614,6 +3986,9 @@ window.ATLAS_DATA = {
             ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -3658,6 +4033,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -3698,6 +4076,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -3740,6 +4121,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -3776,9 +4160,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -3817,8 +4206,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -3835,7 +4230,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-codex-ref",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "group": "fanart",
@@ -3856,6 +4252,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -3874,7 +4273,8 @@ window.ATLAS_DATA = {
           "formNodeId": "gpt-groups",
           "addedAt": "2026-12-24",
           "characterRole": "社区二创",
-          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认",
+          "publishedAt": "2026-12-03"
         },
         {
           "group": "fanart",
@@ -3895,6 +4295,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -3912,7 +4315,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -3933,6 +4337,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -3950,7 +4357,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -3971,6 +4379,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -3988,7 +4399,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -4009,6 +4421,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -4026,7 +4441,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -4047,6 +4463,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -4064,7 +4483,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gpt-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         }
       ],
       "videos": [
@@ -4292,8 +4712,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4331,8 +4756,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "换装常服",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -4372,9 +4803,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4415,10 +4850,14 @@ window.ATLAS_DATA = {
             ],
             "outfit": [
               "旗袍",
-              "节日装"
+              "节日装",
+              "长裙"
             ],
             "festival": [
               "万圣节"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -4461,6 +4900,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4478,7 +4920,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-07"
         },
         {
           "label": "秋雨透明伞学院场景插画（稗田Akyuu）",
@@ -4499,9 +4942,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "JK"
+              "JK",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4519,7 +4967,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-07"
         },
         {
           "label": "街角繁花与白鸽场景插画（稗田Akyuu）",
@@ -4539,8 +4988,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4558,7 +5013,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-07"
         },
         {
           "label": "双人同框 暮光草坪小憩（与 DeepSeek 娘）",
@@ -4576,8 +5032,13 @@ window.ATLAS_DATA = {
               "社区二创"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -4595,7 +5056,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-07"
         },
         {
           "label": "多人同框群像 Claude 五档家族并排对比",
@@ -4615,6 +5077,11 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -4651,8 +5118,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4670,7 +5142,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -4694,6 +5167,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4711,7 +5187,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 RADIAL THREAD",
@@ -4733,6 +5210,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -4750,7 +5230,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "claude-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "我流AI娘三视图人设 ①",
@@ -4770,8 +5251,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -4788,7 +5275,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "我流AI娘三视图人设 ②",
@@ -4808,8 +5296,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -4826,7 +5320,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "她们的春夏秋冬 · 秋之红枫金菊花窗",
@@ -4848,6 +5343,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4864,7 +5362,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-20"
         },
         {
           "label": "杂志海报 · 1/2",
@@ -4888,6 +5387,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4904,7 +5406,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "claude-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "杂志海报 · 2/2",
@@ -4928,6 +5431,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "全身"
             ],
@@ -4944,7 +5450,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "claude-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "服装设定集 · 1/6",
@@ -4964,8 +5471,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -4982,7 +5494,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-30"
         },
         {
           "label": "服装设定集 · 2/6",
@@ -5002,8 +5515,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -5020,7 +5538,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-30"
         },
         {
           "label": "服装设定集 · 3/6",
@@ -5042,6 +5561,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -5058,7 +5580,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-30"
         },
         {
           "label": "服装设定集 · 4/6",
@@ -5078,8 +5601,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -5096,7 +5624,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-30"
         },
         {
           "label": "服装设定集 · 5/6",
@@ -5116,8 +5645,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -5134,7 +5668,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-30"
         },
         {
           "label": "服装设定集 · 6/6",
@@ -5156,6 +5691,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -5172,7 +5710,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-30"
         },
         {
           "label": "小号立绘 · 橙发与花纹书封",
@@ -5193,8 +5732,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -5237,6 +5781,9 @@ window.ATLAS_DATA = {
               "万圣节",
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5277,6 +5824,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -5321,6 +5871,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5356,9 +5909,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -5401,6 +5959,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5439,8 +6000,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -5478,8 +6044,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -5514,8 +6085,13 @@ window.ATLAS_DATA = {
               "社区二创"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5533,7 +6109,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-08"
         },
         {
           "group": "fanart",
@@ -5554,6 +6131,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5571,7 +6151,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -5592,6 +6173,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5609,7 +6193,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -5630,6 +6215,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5647,7 +6235,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -5668,6 +6257,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5685,7 +6277,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -5706,6 +6299,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -5723,7 +6319,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "label": "圣诞 Claude · 封号礼盒与糖果手杖",
@@ -5745,10 +6342,15 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "节日装"
+              "节日装",
+              "长裙",
+              "礼服"
             ],
             "festival": [
               "圣诞节"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -5935,8 +6537,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -5974,8 +6581,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6013,8 +6625,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6032,7 +6650,9 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-4-carbon",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-11-11",
+          "designNote": "ZipZipPipe 从石墨、钻石和碳六十取材，用带彩色反光的黑色表现 Carbon。"
         },
         {
           "label": "Gemini 4 Hydrogen 氢",
@@ -6052,8 +6672,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "换装常服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6093,6 +6719,10 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人",
+              "家族群像"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -6110,7 +6740,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-family-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-11-22"
         },
         {
           "label": "CH4 甲烷双人壁纸",
@@ -6132,6 +6763,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -6169,6 +6803,11 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -6205,8 +6844,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6224,7 +6868,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -6248,6 +6893,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6265,7 +6913,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 PARALLAX",
@@ -6287,6 +6936,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -6304,7 +6956,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "gemini-gen1-outfit",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "双棱镜转译者 Galgame 立绘（JAdpp）",
@@ -6327,6 +6980,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6365,6 +7021,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -6381,7 +7040,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-ref",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "Gemini Pro ver1.00 星空长袍立绘",
@@ -6402,8 +7062,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "长袍"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6420,7 +7086,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-pro",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-10-01"
         },
         {
           "label": "Gemini Pro ver1.00 坐姿差分",
@@ -6441,8 +7108,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "长袍"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6459,7 +7132,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-pro",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-10-01"
         },
         {
           "label": "Gemini Pro ver1.00 书房壁炉插画",
@@ -6479,8 +7153,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "长袍"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6498,7 +7177,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "gemini-pro",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-10-01"
         },
         {
           "label": "炫彩猫猫 · 1/3",
@@ -6518,8 +7198,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6537,7 +7222,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "炫彩猫猫 · 2/3",
@@ -6557,8 +7243,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -6576,7 +7267,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "炫彩猫猫 · 3/3",
@@ -6596,8 +7288,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6615,7 +7312,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "星光猫耳 · 1/3",
@@ -6635,8 +7333,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6653,7 +7356,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "星光猫耳 · 2/3",
@@ -6673,8 +7377,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -6692,7 +7401,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "星光猫耳 · 3/3",
@@ -6712,8 +7422,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "头像"
             ],
@@ -6730,7 +7445,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗边光影 · 1/3",
@@ -6752,6 +7468,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -6768,7 +7487,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗边光影 · 2/3",
@@ -6790,6 +7510,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -6806,7 +7529,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "窗边光影 · 3/3",
@@ -6828,6 +7552,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -6844,7 +7571,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "彩虹窗景 · 1/3",
@@ -6866,6 +7594,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6882,7 +7613,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "彩虹窗景 · 2/3",
@@ -6904,6 +7636,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6920,7 +7655,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "彩虹窗景 · 3/3",
@@ -6942,6 +7678,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -6958,7 +7697,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-gen1-outfit",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "Gluon · 三色胶子",
@@ -6979,8 +7719,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7018,8 +7763,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7057,8 +7808,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7100,6 +7856,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7136,6 +7895,11 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7174,10 +7938,14 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "节日装"
+              "节日装",
+              "短裙"
             ],
             "festival": [
               "圣诞节"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -7217,8 +7985,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7258,6 +8031,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7296,6 +8072,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7314,7 +8093,8 @@ window.ATLAS_DATA = {
           "formNodeId": "gemini-family-groups",
           "addedAt": "2026-12-24",
           "characterRole": "社区二创",
-          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认",
+          "publishedAt": "2026-12-03"
         },
         {
           "group": "fanart",
@@ -7335,6 +8115,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7352,7 +8135,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-family-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -7373,6 +8157,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7390,7 +8177,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-family-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -7411,6 +8199,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7428,7 +8219,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-family-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -7449,6 +8241,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7466,7 +8261,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-family-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -7487,6 +8283,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -7504,7 +8303,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "gemini-family-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "label": "Gemini 初设 · 夜深人静",
@@ -7526,8 +8326,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7776,8 +8581,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7835,8 +8645,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7876,6 +8692,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -7913,8 +8732,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -7960,6 +8785,9 @@ window.ATLAS_DATA = {
             "festival": [
               "万圣节"
             ],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -7997,6 +8825,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -8014,7 +8845,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "kimi-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-08"
         },
         {
           "label": "FORME 时尚杂志封面 MIDNIGHT SATIN",
@@ -8034,8 +8866,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8053,7 +8890,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "kimi-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -8077,6 +8915,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8094,7 +8935,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "kimi-outfits",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 AFTERTONE",
@@ -8116,6 +8958,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -8133,7 +8978,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "kimi-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "月读卷轴导航者 Galgame 立绘（JAdpp）",
@@ -8154,8 +9000,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8194,6 +9045,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -8210,7 +9064,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "kimi-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "我流AI娘三视图人设 ②",
@@ -8232,6 +9087,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -8248,7 +9106,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "kimi-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "月夜礼裙 · 1/3",
@@ -8272,6 +9131,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -8288,7 +9150,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "kimi-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "月夜礼裙 · 2/3",
@@ -8309,9 +9172,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8328,7 +9195,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "kimi-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "月夜礼裙 · 3/3",
@@ -8352,6 +9220,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8368,7 +9239,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "kimi-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "K3.1 Flash · 银色短笛",
@@ -8389,8 +9261,14 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8432,6 +9310,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8470,6 +9351,11 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "双人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -8506,8 +9392,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8545,8 +9437,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8589,6 +9486,9 @@ window.ATLAS_DATA = {
               "万圣节",
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -8628,6 +9528,9 @@ window.ATLAS_DATA = {
             "festival": [
               "国庆"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -8666,6 +9569,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "中秋节"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -8865,8 +9771,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8904,8 +9816,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8944,9 +9861,13 @@ window.ATLAS_DATA = {
               "模型分支"
             ],
             "outfit": [
-              "科幻机能"
+              "科幻机能",
+              "换装常服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -8986,6 +9907,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -9023,8 +9947,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -9070,6 +10000,9 @@ window.ATLAS_DATA = {
             "festival": [
               "万圣节"
             ],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9109,6 +10042,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "分镜漫画"
+            ],
             "framing": [
               "全身"
             ],
@@ -9146,6 +10082,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -9163,7 +10102,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "glm-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-08"
         },
         {
           "label": "FORME 时尚杂志封面 MONOCHROME TAILORING",
@@ -9183,8 +10123,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9202,7 +10147,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "glm-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -9226,6 +10172,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9243,7 +10192,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "glm-outfits",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 HUSH SIGNAL",
@@ -9265,6 +10215,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -9282,7 +10235,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "glm-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "黑白礼裙 · 1/3",
@@ -9306,6 +10260,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9322,7 +10279,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "glm-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "黑白礼裙 · 2/3",
@@ -9346,6 +10304,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "头像"
             ],
@@ -9362,7 +10323,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "glm-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "黑白礼裙 · 3/3",
@@ -9383,9 +10345,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9402,7 +10368,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "glm-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "午后窗边 · 1/3",
@@ -9422,8 +10389,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -9440,7 +10412,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "glm-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "午后窗边 · 2/3",
@@ -9460,8 +10433,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -9478,7 +10456,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "glm-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "午后窗边 · 3/3",
@@ -9498,8 +10477,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -9516,7 +10500,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "glm-outfits",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "GLM 5.4 · 托星狐娘",
@@ -9537,8 +10522,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9576,8 +10566,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9615,8 +10610,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9655,6 +10655,11 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -9692,8 +10697,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9732,8 +10742,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -9776,6 +10792,9 @@ window.ATLAS_DATA = {
               "万圣节",
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -9815,6 +10834,9 @@ window.ATLAS_DATA = {
             "festival": [
               "国庆"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -9853,6 +10875,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "中秋节"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -9895,6 +10920,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -9934,6 +10962,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -9972,8 +11003,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -10009,9 +11045,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -10051,6 +11092,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -10069,7 +11113,8 @@ window.ATLAS_DATA = {
           "formNodeId": "glm-groups",
           "addedAt": "2026-12-24",
           "characterRole": "社区二创",
-          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认",
+          "publishedAt": "2026-12-03"
         }
       ],
       "videos": [
@@ -10260,8 +11305,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "古风"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -10299,8 +11350,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "古风"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -10338,8 +11394,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "古风"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -10377,6 +11439,11 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -10413,8 +11480,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "古风"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -10432,7 +11504,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "qwen-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -10456,6 +11529,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -10473,7 +11549,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "qwen-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 WARP & WEFT",
@@ -10493,8 +11570,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "古风"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -10512,7 +11594,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "qwen-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -10532,8 +11615,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "古风"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -10550,7 +11638,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "qwen-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "她们的春夏秋冬 · 冬之紫晶飞雪花窗",
@@ -10572,6 +11661,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -10588,7 +11680,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "qwen-illus",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-20"
         },
         {
           "label": "Qwen4-35B-A3B · 海派小书童",
@@ -10609,8 +11702,15 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服",
+              "水手服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -10649,6 +11749,11 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -10686,8 +11791,14 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "古风"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -10723,9 +11834,15 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "古风"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -10767,6 +11884,9 @@ window.ATLAS_DATA = {
             "festival": [
               "国庆"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -10806,6 +11926,9 @@ window.ATLAS_DATA = {
             "festival": [
               "中秋节"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -10841,9 +11964,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -10880,9 +12008,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -10922,6 +12055,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -10940,7 +12076,8 @@ window.ATLAS_DATA = {
           "formNodeId": "qwen-groups",
           "addedAt": "2026-12-24",
           "characterRole": "社区二创",
-          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认"
+          "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认",
+          "publishedAt": "2026-12-03"
         }
       ],
       "videos": [
@@ -11064,8 +12201,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11082,7 +12224,9 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-30",
+          "designNote": "甶丶把米字形融入 MiMo 的眼睛，向小米姬致意。"
         },
         {
           "label": "标准三视图",
@@ -11102,8 +12246,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -11120,7 +12269,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-30"
         }
       ],
       "videos": [],
@@ -11162,8 +12312,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "换装常服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11200,8 +12355,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "换装常服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -11238,8 +12398,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "换装常服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "头像"
             ],
@@ -11276,6 +12441,11 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -11317,6 +12487,9 @@ window.ATLAS_DATA = {
               "冬装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11428,6 +12601,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11445,7 +12621,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "seed-base",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-15"
         },
         {
           "label": "幕后演员桌面壁纸",
@@ -11467,6 +12644,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11507,6 +12687,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11546,6 +12729,9 @@ window.ATLAS_DATA = {
             "festival": [
               "国庆"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -11581,9 +12767,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -11685,8 +12876,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11724,8 +12921,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11763,8 +12965,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11782,7 +12989,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "grok-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-03"
         },
         {
           "label": "AI娘·Crystal 晶钻礼服插画",
@@ -11806,6 +13014,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11823,7 +13034,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "grok-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-26"
         },
         {
           "label": "纸上诸形横幅海报 OFF AXIS",
@@ -11845,6 +13057,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -11862,7 +13077,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "verified",
           "formNodeId": "grok-illus",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-21"
         },
         {
           "label": "我流AI娘三视图人设",
@@ -11882,8 +13098,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -11900,7 +13121,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-sheets",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "哥特礼服 · 1/5",
@@ -11924,6 +13146,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11941,7 +13166,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "grok-outfit-goth",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "哥特礼服 · 2/5",
@@ -11965,6 +13191,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -11982,7 +13211,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "grok-outfit-goth",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "哥特礼服 · 3/5",
@@ -12003,9 +13233,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "礼服"
+              "礼服",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12022,7 +13256,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-outfit-goth",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "哥特礼服 · 4/5",
@@ -12046,6 +13281,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -12062,7 +13300,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "grok-outfit-goth",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "哥特礼服 · 5/5",
@@ -12086,6 +13325,9 @@ window.ATLAS_DATA = {
               "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12102,7 +13344,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-outfit-goth",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "JK服Grok娘 · 1/4",
@@ -12123,9 +13366,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "JK"
+              "JK",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12142,7 +13390,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-outfit-jk",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "JK服Grok娘 · 2/4",
@@ -12163,9 +13412,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "JK"
+              "JK",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12182,7 +13436,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-outfit-jk",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "JK服Grok娘 · 3/4",
@@ -12203,9 +13458,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "JK"
+              "JK",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12222,7 +13482,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-outfit-jk",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "JK服Grok娘 · 4/4",
@@ -12243,9 +13504,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "JK"
+              "JK",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12262,7 +13528,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-outfit-jk",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "女仆装Grok娘 · 1/3",
@@ -12286,6 +13553,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12303,7 +13573,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "grok-outfit-maid",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "女仆装Grok娘 · 2/3",
@@ -12327,6 +13598,9 @@ window.ATLAS_DATA = {
               "女仆装"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12343,7 +13617,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "formNodeId": "grok-outfit-maid",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "女仆装Grok娘 · 3/3",
@@ -12364,9 +13639,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12383,7 +13662,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-outfit-maid",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-01"
         },
         {
           "label": "小号立绘 · 双马尾与巨斧",
@@ -12404,8 +13684,14 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12441,9 +13727,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -12483,6 +13774,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -12500,7 +13794,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "grok-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -12521,6 +13816,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -12538,7 +13836,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "grok-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -12559,6 +13858,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -12576,7 +13878,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "grok-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -12597,6 +13900,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -12614,7 +13920,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "grok-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         },
         {
           "group": "fanart",
@@ -12635,6 +13942,9 @@ window.ATLAS_DATA = {
             "form": [],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -12652,7 +13962,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "grok-groups",
           "addedAt": "2026-12-18",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-13"
         }
       ],
       "videos": [
@@ -12808,8 +14119,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12848,9 +14165,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "换装常服"
+              "换装常服",
+              "长裙",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -12891,6 +14213,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -12929,8 +14254,14 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13030,8 +14361,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13071,6 +14407,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -13088,7 +14427,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "mistral-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-16"
         },
         {
           "label": "Mistral 5 Flash · 法棍刺剑",
@@ -13109,8 +14449,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13148,8 +14493,13 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13188,6 +14538,11 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "双人",
+              "家族群像",
+              "造型对照"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -13225,8 +14580,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13338,8 +14698,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长袍"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13357,7 +14722,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "perplexity-base",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-15"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -13379,6 +14745,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -13396,7 +14765,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "perplexity-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-16"
         },
         {
           "label": "小号立绘 · 星杖与提灯",
@@ -13417,8 +14787,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "长袍"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13517,8 +14892,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13556,6 +14936,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "国庆"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -13618,6 +15001,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13635,7 +15021,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "ernie-base",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-15"
         },
         {
           "label": "旧核桌面壁纸",
@@ -13657,6 +15044,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13698,6 +15088,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -13736,8 +15129,13 @@ window.ATLAS_DATA = {
             "form": [
               "特殊形态"
             ],
-            "outfit": [],
+            "outfit": [
+              "换装常服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13776,6 +15174,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "国庆"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -13879,9 +15280,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "JK"
+              "JK",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -13940,8 +15346,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14001,6 +15413,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14059,9 +15474,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "冬装"
+              "冬装",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14124,6 +15543,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14182,8 +15604,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "换装常服",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14221,8 +15650,15 @@ window.ATLAS_DATA = {
             "form": [
               "模型分支"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "换装常服",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14265,6 +15701,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14306,6 +15745,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14346,6 +15788,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -14384,6 +15829,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -14401,7 +15849,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "minimax-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-09-04"
         },
         {
           "label": "7000 粉贺图 小模型群像",
@@ -14423,6 +15872,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -14440,7 +15892,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "minimax-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-16"
         },
         {
           "label": "粉色换装 · 1/3",
@@ -14461,9 +15914,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "换装常服"
+              "换装常服",
+              "短裙",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14480,7 +15938,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "minimax-pink",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "粉色换装 · 2/3",
@@ -14501,9 +15960,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "换装常服"
+              "换装常服",
+              "短裙",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14520,7 +15984,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "minimax-pink",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "label": "粉色换装 · 3/3",
@@ -14541,9 +16006,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "换装常服"
+              "换装常服",
+              "短裙",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14560,7 +16030,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "minimax-pink",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-29"
         },
         {
           "group": "fanart",
@@ -14582,6 +16053,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -14622,9 +16096,14 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "换装常服"
+              "换装常服",
+              "短裙",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14663,6 +16142,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "国庆"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -14824,9 +16306,13 @@ window.ATLAS_DATA = {
             ],
             "outfit": [
               "冬装",
-              "换装常服"
+              "换装常服",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14866,9 +16352,13 @@ window.ATLAS_DATA = {
             ],
             "outfit": [
               "冬装",
-              "换装常服"
+              "换装常服",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -14886,7 +16376,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "muse-designs",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-10"
         },
         {
           "label": "Q 版三视图与表情包设定页（Tim 二创）",
@@ -14906,8 +16397,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -14925,7 +16421,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "muse-designs",
           "addedAt": "2026-12-10",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-12-10"
         },
         {
           "label": "Meta Muse 奇幻 Wonder Full 单人立绘（甶丶）",
@@ -14950,6 +16447,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -14988,9 +16488,13 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "科幻机能"
+              "科幻机能",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15108,6 +16612,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15125,7 +16632,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "rwkv-base",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-09"
         },
         {
           "label": "海礁晚霞壁纸立绘",
@@ -15147,6 +16655,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15186,6 +16697,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -15203,7 +16717,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "rwkv-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-08-16"
         }
       ],
       "videos": [],
@@ -15275,8 +16790,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15314,6 +16834,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -15374,8 +16897,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "长袍"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15434,8 +16963,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15474,6 +17008,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -15490,7 +17027,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-09-04"
         }
       ],
       "videos": [],
@@ -15533,8 +17071,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15551,7 +17094,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -15573,6 +17117,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -15589,7 +17136,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-09-04"
         }
       ],
       "videos": [],
@@ -15632,8 +17180,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15650,7 +17204,9 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-09-03",
+          "designNote": "ZipZipPipe 在这张 NovelAI 立绘的原帖中提到，这是自己第一次尝试透明背景。"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -15672,6 +17228,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -15688,7 +17247,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-09-04"
         }
       ],
       "videos": [],
@@ -15736,6 +17296,9 @@ window.ATLAS_DATA = {
               "换装常服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15777,6 +17340,9 @@ window.ATLAS_DATA = {
               "换装常服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15816,6 +17382,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -15865,6 +17434,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15913,6 +17485,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -15957,8 +17532,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16003,8 +17583,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16052,6 +17637,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -16097,6 +17685,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -16142,6 +17733,10 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人",
+              "造型对照"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -16282,8 +17877,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙",
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16300,7 +17901,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "2万粉贺图 生成式大模型群像",
@@ -16322,6 +17924,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -16338,7 +17943,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-09-04"
         }
       ],
       "videos": [],
@@ -16383,9 +17989,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "科幻机能"
+              "科幻机能",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16453,6 +18063,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16470,7 +18083,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "comfyui-base",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "35000 粉贺图 · 薇拉背上的半骨龙娘、ComfyUI、ChatGPT 与 OpenCode",
@@ -16493,6 +18107,9 @@ window.ATLAS_DATA = {
             ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -16534,6 +18151,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -16625,8 +18245,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16664,8 +18289,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16703,8 +18333,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16743,6 +18378,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -16836,9 +18474,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "科幻机能"
+              "科幻机能",
+              "长袍"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -16877,6 +18519,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -16918,6 +18563,9 @@ window.ATLAS_DATA = {
             ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -17009,8 +18657,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17027,7 +18680,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "25000 粉贺图 · Zcode、LobeHub、Pi、Claude Code 与 SillyTavern",
@@ -17050,6 +18704,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -17117,8 +18774,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17136,7 +18798,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "antigravity-base",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "5.5万粉贺图 哈基米们",
@@ -17158,6 +18821,10 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人",
+              "家族群像"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -17175,7 +18842,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "antigravity-groups",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-11-22"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -17196,6 +18864,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -17286,9 +18957,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长袍",
+              "礼服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17327,9 +19003,13 @@ window.ATLAS_DATA = {
             ],
             "outfit": [
               "科幻机能",
-              "换装常服"
+              "换装常服",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17367,6 +19047,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -17466,6 +19149,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17482,7 +19168,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "2000 粉贺图 编程工具群像",
@@ -17503,6 +19190,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -17565,9 +19255,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17604,8 +19298,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服"
+            ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -17622,7 +19322,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "codex-designs",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         },
         {
           "label": "4000 粉贺图 · GPT、Image 2、Codex 与 ComfyUI",
@@ -17645,6 +19346,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -17684,9 +19388,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -17704,7 +19412,8 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "codex-designs",
           "addedAt": "2026-12-10",
-          "characterRole": "原设跨角色同框"
+          "characterRole": "原设跨角色同框",
+          "publishedAt": "2026-08-20"
         },
         {
           "label": "Codex · 冰蓝小白龙与终端便笺 · 单人立绘",
@@ -17725,8 +19434,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17826,8 +19540,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17885,8 +19604,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "制服",
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17926,6 +19651,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -17964,6 +19692,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18055,8 +19786,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18115,8 +19851,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长袍"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18156,6 +19897,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18218,8 +19962,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18258,6 +20007,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18318,8 +20070,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18361,6 +20118,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18398,6 +20158,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18499,6 +20262,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18558,9 +20324,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长裙",
+              "古风"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18577,7 +20348,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -18598,6 +20370,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18661,6 +20436,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18677,7 +20455,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -18698,6 +20477,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18758,8 +20540,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套",
+              "工装"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18776,7 +20564,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-23",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         },
         {
           "label": "5000 粉贺图 · Linux、NVIDIA、Cloudflare、AWS 与 Windows",
@@ -18797,6 +20586,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18858,9 +20650,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "水手服"
+              "水手服",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18919,8 +20716,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服",
+              "水手服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -18958,6 +20762,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -18998,6 +20805,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -19088,8 +20898,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套",
+              "工装"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19146,9 +20962,14 @@ window.ATLAS_DATA = {
               "原作者"
             ],
             "form": [],
-            "outfit": [],
+            "outfit": [
+              "女仆装"
+            ],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "单人"
             ],
             "framing": [
               "全身"
@@ -19191,6 +21012,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19232,6 +21056,9 @@ window.ATLAS_DATA = {
             "festival": [
               "里程碑贺图"
             ],
+            "composition": [
+              "多人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -19268,9 +21095,13 @@ window.ATLAS_DATA = {
             ],
             "form": [],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "双人"
+            ],
             "framing": [
               "多人群像"
             ],
@@ -19309,9 +21140,13 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19350,9 +21185,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "女仆装"
+              "女仆装",
+              "长裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "半身"
             ],
@@ -19456,9 +21295,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "科幻机能"
+              "科幻机能",
+              "外套"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19475,7 +21318,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-11-23"
         }
       ],
       "videos": []
@@ -19518,8 +21362,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19536,7 +21385,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-12-02"
         }
       ],
       "videos": []
@@ -19578,8 +21428,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19596,7 +21451,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-11-22"
         }
       ],
       "videos": []
@@ -19643,6 +21499,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19659,7 +21518,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-12-03"
         }
       ],
       "videos": []
@@ -19702,6 +21562,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19718,7 +21581,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-23"
         }
       ],
       "videos": []
@@ -19765,6 +21629,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19782,7 +21649,8 @@ window.ATLAS_DATA = {
           "classificationSource": "manual",
           "reviewStatus": "verified",
           "addedAt": "2026-12-10",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "publishedAt": "2026-10-11"
         }
       ],
       "videos": []
@@ -19827,6 +21695,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -19866,6 +21737,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -19904,6 +21778,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -19920,7 +21797,8 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "seedance-designs",
-          "characterRole": "社区二创"
+          "characterRole": "社区二创",
+          "publishedAt": "2026-11-12"
         }
       ],
       "videos": [],
@@ -19995,6 +21873,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20032,6 +21913,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -20091,8 +21975,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套",
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20128,8 +22018,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套",
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -20191,6 +22087,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20250,9 +22149,14 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "短裙",
+              "制服"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20300,6 +22204,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20348,6 +22255,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20394,6 +22304,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20438,8 +22351,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20487,6 +22405,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -20534,6 +22455,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -20579,6 +22503,10 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人",
+              "造型对照"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -20698,8 +22626,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "制服",
+              "水手服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20737,6 +22672,9 @@ window.ATLAS_DATA = {
             "outfit": [],
             "festival": [
               "里程碑贺图"
+            ],
+            "composition": [
+              "多人"
             ],
             "framing": [
               "多人群像"
@@ -20776,8 +22714,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "外套",
+              "工装",
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20865,8 +22810,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "礼服"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20925,8 +22875,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -20965,8 +22920,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "长裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -21004,8 +22964,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "外套",
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21053,6 +23020,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21101,6 +23071,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21147,6 +23120,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21191,8 +23167,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21240,6 +23221,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -21287,6 +23271,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -21332,6 +23319,10 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人",
+              "造型对照"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -21455,8 +23446,15 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "外套",
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21493,9 +23491,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "科幻机能"
+              "科幻机能",
+              "短裙"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -21565,6 +23567,9 @@ window.ATLAS_DATA = {
               "奇幻幻想"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21613,6 +23618,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21657,8 +23665,13 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21703,8 +23716,14 @@ window.ATLAS_DATA = {
             "form": [
               "初代"
             ],
-            "outfit": [],
+            "outfit": [
+              "短裙",
+              "科幻机能"
+            ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -21750,6 +23769,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -21795,6 +23817,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -21840,6 +23865,10 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人",
+              "造型对照"
+            ],
             "framing": [
               "设定资料"
             ],
@@ -21967,9 +23996,13 @@ window.ATLAS_DATA = {
               "特殊形态"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长袍"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -22018,6 +24051,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -22064,6 +24100,9 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -22112,6 +24151,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "全身"
             ],
@@ -22156,9 +24198,13 @@ window.ATLAS_DATA = {
               "初代"
             ],
             "outfit": [
-              "奇幻幻想"
+              "奇幻幻想",
+              "长袍"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -22206,6 +24252,9 @@ window.ATLAS_DATA = {
               "科幻机能"
             ],
             "festival": [],
+            "composition": [
+              "单人"
+            ],
             "framing": [
               "三视图"
             ],
@@ -22251,6 +24300,10 @@ window.ATLAS_DATA = {
             ],
             "outfit": [],
             "festival": [],
+            "composition": [
+              "单人",
+              "造型对照"
+            ],
             "framing": [
               "设定资料"
             ],

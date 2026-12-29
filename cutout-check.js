@@ -80,7 +80,10 @@ function indexVariants(data) {
   }
 }
 
+const webpBundle = Boolean(document.querySelector('meta[name="atlas-assets"][content="webp"]'));
+
 function isLocalAssetEnv() {
+  if (webpBundle) return false;
   const proto = window.location.protocol;
   const host = (window.location.hostname || "").toLowerCase();
   return (
@@ -1439,6 +1442,7 @@ clearDupBtn.addEventListener("click", async () => {
 
 const adminWorkbench = window.AtlasAdminWorkbench
   ? window.AtlasAdminWorkbench.createAdminWorkbench({
+      applyImageFallback,
       isOnline: () => serverOnline,
       isReadOnly: () => serverReadOnly,
       showToast,
@@ -1459,6 +1463,7 @@ async function startWorkbench() {
 }
 startWorkbench();
 const isLocalHostEnv =
+  !webpBundle &&
   window.location.protocol !== "file:" &&
   (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");
 if (isLocalHostEnv) {

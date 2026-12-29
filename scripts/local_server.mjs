@@ -1,4 +1,5 @@
 import http from "node:http";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -234,34 +235,37 @@ function enqueueJob(fn) {
 }
 
 function runSyncSerialized(triggerReason) {
-  return enqueueJob(async () => {
-    console.log(`[${stamp()}] Running sync_atlas.mjs (${triggerReason})...`);
-    try {
-      const { code, stdout, stderr } = await spawnCapture(process.execPath, [SYNC_SCRIPT]);
-      lastSyncAt = new Date().toISOString();
-      if (code === 0) {
-        lastSyncStatus = "ok";
-        lastSyncError = null;
-        lastSyncResult = parseSyncStdout(stdout);
-        if (stdout.trim()) console.log(stdout.trim());
-        return {
-          syncedAt: lastSyncAt,
-          manualFiles: listManualPngs(),
-          ...lastSyncResult
-        };
-      }
-      const msg = (stderr || stdout || `sync_atlas.mjs exited with code ${code}`).trim();
-      lastSyncStatus = "error";
-      lastSyncError = msg;
-      console.error(`[${stamp()}] sync_atlas.mjs failed: ${msg}`);
-      throw new Error(msg);
-    } catch (err) {
-      lastSyncAt = new Date().toISOString();
-      lastSyncStatus = "error";
-      lastSyncError = err.message;
-      throw err;
+  return enqueueJob(() => runSync(triggerReason));
+}
+
+// Admin jobs already hold the queue. Enqueuing another job inside one would deadlock it.
+async function runSync(triggerReason) {
+  console.log(`[${stamp()}] Running sync_atlas.mjs (${triggerReason})...`);
+  try {
+    const { code, stdout, stderr } = await spawnCapture(process.execPath, [SYNC_SCRIPT]);
+    lastSyncAt = new Date().toISOString();
+    if (code === 0) {
+      lastSyncStatus = "ok";
+      lastSyncError = null;
+      lastSyncResult = parseSyncStdout(stdout);
+      if (stdout.trim()) console.log(stdout.trim());
+      return {
+        syncedAt: lastSyncAt,
+        manualFiles: listManualPngs(),
+        ...lastSyncResult
+      };
     }
-  });
+    const msg = (stderr || stdout || `sync_atlas.mjs exited with code ${code}`).trim();
+    lastSyncStatus = "error";
+    lastSyncError = msg;
+    console.error(`[${stamp()}] sync_atlas.mjs failed: ${msg}`);
+    throw new Error(msg);
+  } catch (err) {
+    lastSyncAt = new Date().toISOString();
+    lastSyncStatus = "error";
+    lastSyncError = err.message;
+    throw err;
+  }
 }
 
 async function runIngest(triggerReason) {
@@ -902,7 +906,7 @@ function writeJsonAtomic(filePath, obj) {
 function createAutoBackup(tag = "auto") {
   fs.mkdirSync(BACKUPS_DIR, { recursive: true });
   const now = new Date();
-  const ts = now.toISOString().replace(/[:.]/g, "-").replace("T", "_").slice(0, 19);
+  const ts = now.toISOString().replace(/[:.]/g, "-").replace("T", "_").slice(0, 23);
   const safeTag = String(tag || "auto").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 32) || "auto";
   const name = `snapshot-${ts}-${safeTag}.json`;
   const targetAbs = path.join(BACKUPS_DIR, name);
@@ -954,6 +958,100 @@ function listBackups() {
       };
     })
     .sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
+}
+
+function invalidEdit(message, statusCode = 400) {
+  throw Object.assign(new Error(message), { statusCode });
+}
+
+const TAG_KEYS = ["source", "form", "outfit", "festival", "composition", "framing", "background", "style", "usage"];
+const ART_TYPES = "base early model alternate outfit festive chibi turnaround reference costume scene wallpaper poster closeup duo family group tribute".split(" ");
+
+function validateWorkFields(body) {
+  if (body.artType && !ART_TYPES.includes(body.artType)) invalidEdit("不支持的作品分类");
+  if (body.reviewStatus && !["needs_review", "verified", "inferred"].includes(body.reviewStatus)) invalidEdit("不支持的核实状态");
+  if (body.creator !== undefined && (typeof body.creator !== "string" || !body.creator.trim() || body.creator.length > 300)) invalidEdit("请填写有效署名");
+  if (body.sourceUrl && !/^https?:\/\/[^\s]+$/i.test(body.sourceUrl)) invalidEdit("出处需填写 http 或 https 链接");
+  if (body.publishedAt) {
+    const day = body.publishedAt;
+    const parsed = new Date(day + "T00:00:00Z");
+    if (!/^\d{4}-\d\d-\d\d$/.test(day) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== day) {
+      invalidEdit("请填写有效发布日期，未知请留空");
+    }
+  }
+}
+
+function validateTagValues(key, values) {
+  if (!TAG_KEYS.includes(key) || !Array.isArray(values) ||
+      values.some(v => typeof v !== "string" || !v.trim() || v.length > 40 || /[|:,，]/.test(v))) {
+    invalidEdit("请检查标签维度和标签内容");
+  }
+  const tags = [...new Set(values.map(v => v.trim()))];
+  if (key === "composition" && tags.filter(t => ["单人", "双人", "多人"].includes(t)).length > 1) {
+    invalidEdit("人数标签只能选一种，请用覆盖模式修改构图");
+  }
+  return tags;
+}
+
+function buildBatchEdit(data, overrides, body) {
+  validateWorkFields(body);
+  const ids = new Set(Array.isArray(body.workIds) ? body.workIds : []);
+  if (!Array.isArray(body.workIds) || !ids.size) invalidEdit("请至少选择一件作品");
+  const byId = new Map();
+  for (const c of data.characters) for (const v of c.variants || []) {
+    if (v.workId && !byId.has(v.workId)) byId.set(v.workId, v);
+  }
+  const dim = body.dimension;
+  const mode = body.mode || "add";
+  if (!["add", "remove", "set"].includes(mode)) invalidEdit("不支持的标签操作");
+  const values = dim ? validateTagValues(dim, body.values) : [];
+  if (dim && !values.length) invalidEdit("请填写标签值");
+  if (!dim && body.values?.length) invalidEdit("请选择标签维度");
+  const changes = [];
+  const patches = new Map();
+  for (const wid of ids) {
+    const v = byId.get(wid);
+    if (!v) invalidEdit("作品列表已变更，请刷新工作台", 409);
+    const prev = overrides.works[wid] || {};
+    const next = { ...prev, reviewStatus: prev.reviewStatus || v.reviewStatus || "inferred" };
+    const fields = {};
+    for (const key of ["creator", "artType", "reviewStatus"]) {
+      const requested = body[key]?.trim();
+      if (requested && requested !== v[key]) {
+        fields[key] = [v[key] || "", requested];
+        next[key] = requested;
+      }
+    }
+    if (dim) {
+      const before = v.tags?.[dim] || [];
+      const after = validateTagValues(dim, mode === "add" ? [...before, ...values]
+        : mode === "remove" ? before.filter(t => !values.includes(t)) : values);
+      if (JSON.stringify(before) !== JSON.stringify(after)) {
+        fields[dim] = [before.join("、"), after.join("、")];
+        next.tags = { ...prev.tags, [dim]: after };
+      }
+    }
+    if (Object.keys(fields).length) {
+      changes.push({ workId: wid, label: v.label, fields });
+      patches.set(wid, next);
+    }
+  }
+  const revision = createHash("sha256").update(JSON.stringify([changes, [...patches]])).digest("hex");
+  return { changes, patches, revision };
+}
+
+async function saveWorkOverrides(overrides, reason) {
+  const backup = createAutoBackup(reason);
+  const before = fs.existsSync(OVERRIDES_JSON) ? fs.readFileSync(OVERRIDES_JSON) : null;
+  writeJsonAtomic(OVERRIDES_JSON, overrides);
+  try {
+    const sync = await runSync("api:admin:" + reason);
+    return { backup, sync };
+  } catch (error) {
+    if (before) fs.writeFileSync(OVERRIDES_JSON, before);
+    else fs.unlinkSync(OVERRIDES_JSON);
+    throw error;
+  }
 }
 
 function buildMissingDataStats(data) {
@@ -1308,7 +1406,7 @@ async function handleApi(req, res, pathname) {
 
         writeJsonAtomic(OVERRIDES_JSON, overrides);
         writeJsonAtomic(DATA_JSON, data);
-        const sync = await runSyncSerialized(`api:admin:char:${charId}`);
+        const sync = await runSync(`api:admin:char:${charId}`);
         return { backup, sync, overview: buildAdminOverview() };
       });
       sendJson(res, 200, { ok: true, ...result });
@@ -1325,22 +1423,28 @@ async function handleApi(req, res, pathname) {
       if (!workId) return sendJson(res, 400, { ok: false, error: "缺少作品 workId" });
 
       const result = await enqueueJob(async () => {
-        const backup = createAutoBackup(`work-${workId}`);
+        const data = readJsonClean(DATA_JSON);
+        const work = data.characters.flatMap(c => c.variants || []).find(v => v.workId === workId);
+        if (!work) invalidEdit("作品已变更，请刷新工作台", 409);
+        validateWorkFields(body);
         const overrides = readOverridesSafe();
         const prev = overrides.works[workId] || {};
         const next = { ...prev };
-        for (const f of ["label", "creator", "artType", "sourceUrl", "license", "publishedAt", "reviewStatus", "reviewReason"]) {
+        for (const f of ["label", "creator", "artType", "sourceUrl", "license", "publishedAt", "designNote", "reviewStatus", "reviewReason"]) {
           if (body[f] !== undefined) next[f] = String(body[f]).trim();
         }
-        if (body.tags && typeof body.tags === "object") {
-          next.tags = body.tags;
+        if ((next.designNote ?? work.designNote) && !(next.sourceUrl ?? work.sourceUrl)) {
+          invalidEdit("画师说明需要原帖链接");
         }
-        next.reviewStatus = next.reviewStatus || "verified";
+        if (body.tags && typeof body.tags === "object") {
+          next.tags = { ...prev.tags };
+          for (const [key, values] of Object.entries(body.tags)) next.tags[key] = validateTagValues(key, values);
+        }
+        next.reviewStatus = next.reviewStatus || work.reviewStatus || "inferred";
         next.updatedAt = new Date().toISOString();
         overrides.works[workId] = next;
 
-        writeJsonAtomic(OVERRIDES_JSON, overrides);
-        const sync = await runSyncSerialized(`api:admin:work:${workId}`);
+        const { backup, sync } = await saveWorkOverrides(overrides, "work-" + workId);
         return { backup, sync, overview: buildAdminOverview() };
       });
       sendJson(res, 200, { ok: true, ...result });
@@ -1350,45 +1454,19 @@ async function handleApi(req, res, pathname) {
     return;
   }
 
-  if (pathname === "/api/admin/batch-tags" && req.method === "POST") {
+  if (["/api/admin/preview-batch", "/api/admin/batch-tags"].includes(pathname) && req.method === "POST") {
     try {
       const body = await readJsonBody(req);
-      const workIds = Array.isArray(body.workIds) ? body.workIds.map(s => String(s).trim()).filter(Boolean) : [];
-      if (!workIds.length) return sendJson(res, 400, { ok: false, error: "请至少选择一件作品" });
-
       const result = await enqueueJob(async () => {
-        const data = readJsonClean(DATA_JSON, { characters: [] });
-        const byWorkId = new Map();
-        for (const c of data.characters || []) {
-          for (const v of c.variants || []) {
-            if (v.workId && !byWorkId.has(v.workId)) byWorkId.set(v.workId, v);
-          }
-        }
-        const backup = createAutoBackup(`batch-${workIds.length}`);
         const overrides = readOverridesSafe();
-        const dim = body.dimension ? String(body.dimension).trim() : "";
-        const mode = body.mode || "add"; // add | remove | set
-        const values = Array.isArray(body.values) ? body.values.map(s => String(s).trim()).filter(Boolean) : [];
-
-        for (const wid of workIds) {
-          const existingWork = byWorkId.get(wid);
-          const prev = overrides.works[wid] || {};
-          const mergedTags = { ...(existingWork?.tags || {}), ...(prev.tags || {}) };
-          if (dim && values.length) {
-            const cur = Array.isArray(mergedTags[dim]) ? [...mergedTags[dim]] : [];
-            if (mode === "add") mergedTags[dim] = [...new Set([...cur, ...values])];
-            else if (mode === "remove") mergedTags[dim] = cur.filter(x => !values.includes(x));
-            else if (mode === "set") mergedTags[dim] = [...new Set(values)];
-          }
-          const next = { ...prev, tags: mergedTags, updatedAt: new Date().toISOString() };
-          if (body.artType) next.artType = String(body.artType).trim();
-          if (body.reviewStatus) next.reviewStatus = String(body.reviewStatus).trim();
-          overrides.works[wid] = next;
-        }
-
-        writeJsonAtomic(OVERRIDES_JSON, overrides);
-        const sync = await runSyncSerialized(`api:admin:batch:${workIds.length}`);
-        return { updatedCount: workIds.length, backup, sync, overview: buildAdminOverview() };
+        const { changes, patches, revision } = buildBatchEdit(readJsonClean(DATA_JSON), overrides, body);
+        if (pathname.endsWith("/preview-batch")) return { changes, revision };
+        if (body.revision !== revision) invalidEdit("预览已失效，请刷新并重新核对差异", 409);
+        if (!changes.length) invalidEdit("未检测到改动");
+        const updatedAt = new Date().toISOString();
+        for (const [wid, patch] of patches) overrides.works[wid] = { ...patch, updatedAt };
+        const saved = await saveWorkOverrides(overrides, "batch-" + patches.size);
+        return { updatedCount: patches.size, ...saved, overview: buildAdminOverview() };
       });
       sendJson(res, 200, { ok: true, ...result });
     } catch (err) {
@@ -1417,7 +1495,7 @@ async function handleApi(req, res, pathname) {
             : []
         };
         writeJsonAtomic(OVERRIDES_JSON, overrides);
-        const sync = await runSyncSerialized(`api:admin:artist:${name}`);
+        const sync = await runSync(`api:admin:artist:${name}`);
         return { backup, sync, overview: buildAdminOverview() };
       });
       sendJson(res, 200, { ok: true, ...result });
@@ -1453,7 +1531,7 @@ async function handleApi(req, res, pathname) {
         if (body.sourceUrl !== undefined) target.sourceUrl = String(body.sourceUrl).trim();
 
         writeJsonAtomic(DATA_JSON, data);
-        const sync = await runSyncSerialized(`api:admin:relation:${coupleId}`);
+        const sync = await runSync(`api:admin:relation:${coupleId}`);
         return { backup, sync, overview: buildAdminOverview() };
       });
       sendJson(res, 200, { ok: true, ...result });
@@ -1502,7 +1580,7 @@ async function handleApi(req, res, pathname) {
         } else {
           throw Object.assign(new Error("备份文件缺少有效的角色数据"), { statusCode: 400 });
         }
-        const sync = await runSyncSerialized(`api:admin:restore:${filename}`);
+        const sync = await runSync(`api:admin:restore:${filename}`);
         return { restoredFrom: filename, safetyBackup, sync, overview: buildAdminOverview() };
       });
       sendJson(res, 200, { ok: true, ...result });

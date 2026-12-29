@@ -38,7 +38,8 @@
     const aState = {
       overview: null,
       loading: false,
-      activeTab: "character", // character | work | batch | artists | missing | backups | integrity
+      activeTab: "missing",
+      batchQueue: "all",
       selectedCharId: "deepseek",
       selectedWorkId: "",
       workFilterChar: "all",
@@ -55,6 +56,13 @@
       return Boolean(deps.isOnline() && !deps.isReadOnly());
     }
 
+    function alignPanel(el) {
+      const bar = document.querySelector(".bar");
+      const offset = bar && getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0;
+      el.style.scrollMarginTop = (offset + 10) + "px";
+      el.scrollIntoView({ block: "start" });
+    }
+
     async function apiJson(url, method = "GET", payload = undefined) {
       const opts = { method, cache: "no-store" };
       if (payload !== undefined) {
@@ -69,6 +77,7 @@
 
     async function loadOverview(silent = false) {
       if (!deps.isOnline()) return;
+      aState.pendingDiff = null;
       aState.loading = true;
       if (!silent) render();
       try {
@@ -105,7 +114,10 @@
 
     function openDiffPreview(title, lines, onConfirm) {
       aState.pendingDiff = { title, lines, onConfirm };
-      render();
+      // Keep the draft and selection intact when the user cancels a preview.
+      for (const el of bodyEl.children) el.hidden = true;
+      renderDiffBanner(bodyEl);
+      alignPanel(bodyEl.lastElementChild);
     }
 
     function renderDiffBanner(parent) {
@@ -143,6 +155,7 @@
       confirmBtn.disabled = !canWrite();
       confirmBtn.addEventListener("click", async () => {
         const fn = aState.pendingDiff.onConfirm;
+        cancelBtn.disabled = true;
         confirmBtn.disabled = true;
         confirmBtn.textContent = "保存并同步中...";
         try {
@@ -150,6 +163,7 @@
           aState.pendingDiff = null;
           render();
         } catch (err) {
+          cancelBtn.disabled = false;
           deps.showToast(`保存失败：${err.message}`, "error");
           confirmBtn.disabled = false;
           confirmBtn.textContent = "确认保存并同步";
@@ -161,7 +175,8 @@
       cancelBtn.textContent = "取消";
       cancelBtn.addEventListener("click", () => {
         aState.pendingDiff = null;
-        render();
+        box.remove();
+        for (const el of bodyEl.children) el.hidden = false;
       });
       acts.append(confirmBtn, cancelBtn);
       box.append(h, list, note, acts);
@@ -391,6 +406,7 @@
         aState.workQuery = qInp.value;
         if (qTimer) clearTimeout(qTimer);
         qTimer = setTimeout(() => {
+          if (!qInp.isConnected || aState.pendingDiff) return;
           render();
           const re = bodyEl.querySelector(".admin-input");
           if (re) {
@@ -414,7 +430,7 @@
 
       const workSel = document.createElement("select");
       workSel.className = "admin-select is-full";
-      for (const w of filtered.slice(0, 200)) {
+      for (const w of filtered) {
         const flag = w.reviewStatus === "needs_review" ? "[待核实] " : w.classificationSource === "manual" ? "[人工] " : "";
         workSel.add(new Option(`${flag}${w.primaryChar.name} · ${w.label} (${ART_TYPE_LABELS.get(w.artType) || w.artType}) [${w.workId}]`, w.workId));
       }
@@ -445,12 +461,20 @@
       preview.className = "admin-work-preview";
       const img = document.createElement("img");
       img.alt = activeWork.label;
-      img.referrerPolicy = "no-referrer";
-      img.src = encodeURI(activeWork.thumbFile || activeWork.cutoutFile || activeWork.file);
+      deps.applyImageFallback(img, activeWork, true);
       const meta = document.createElement("div");
       meta.className = "admin-hint";
       meta.textContent = `ID：${activeWork.workId} · 分辨率：${activeWork.width || "?"}×${activeWork.height || "?"} · 当前优先级：${activeWork.classificationSource || "inferred"}${activeWork.reviewReason ? " · 提示：" + activeWork.reviewReason : ""}`;
       preview.append(img, meta);
+      if (/^https?:\/\//i.test(activeWork.sourceUrl || "")) {
+        const source = ui("a", "text-link-btn", "核对原帖 ↗");
+        source.href = activeWork.sourceUrl;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        preview.append(source);
+      }
+      preview.append(ui("p", "admin-hint", "关联角色 " + activeWork.chars.map(c => c.name).join("、") +
+        "。构图人数按画面判断。本站收录日 " + (activeWork.addedAt || "未知") + "，请单独核对发布日期。"));
 
       const form = document.createElement("div");
       form.className = "admin-form-grid";
@@ -468,13 +492,18 @@
       const licInp = document.createElement("input");
       licInp.value = activeWork.license || activeWork.licenseNote || "";
       const dateInp = document.createElement("input");
-      dateInp.placeholder = "YYYY-MM-DD（未知请留空，勿编造）";
+      dateInp.type = "date";
       dateInp.value = activeWork.publishedAt || "";
       const revStatusSel = document.createElement("select");
       revStatusSel.className = "admin-select";
       revStatusSel.add(new Option("人工已核实确认 (verified)", "verified"));
       revStatusSel.add(new Option("标记为待核实 (needs_review)", "needs_review"));
-      revStatusSel.value = activeWork.reviewStatus === "needs_review" ? "needs_review" : "verified";
+      if (activeWork.reviewStatus === "inferred") revStatusSel.add(new Option("保留自动推断", "inferred"));
+      revStatusSel.value = activeWork.reviewStatus || "verified";
+      const reasonInp = ui("input");
+      reasonInp.value = activeWork.reviewReason || "";
+      const noteInp = ui("textarea");
+      noteInp.value = activeWork.designNote || "";
 
       for (const [lblText, el] of [
         ["作品标题", labelInp],
@@ -483,7 +512,9 @@
         ["原帖出处 sourceUrl", srcInp],
         ["素材许可 / 授权说明", licInp],
         ["已知发布日期（未知留空）", dateInp],
-        ["核实状态", revStatusSel]
+        ["画师说明摘要（需有原帖依据）", noteInp],
+        ["核实状态", revStatusSel],
+        ["待核实原因", reasonInp]
       ]) {
         const l = document.createElement("label");
         l.className = "admin-field";
@@ -493,7 +524,7 @@
         form.appendChild(l);
       }
 
-      // 8-dim tag checkboxes
+      // Tag checkboxes share the public gallery vocabulary.
       const tagEdits = {};
       const dims = TAX?.TAG_DIMENSIONS || [];
       const tagGrid = document.createElement("div");
@@ -528,34 +559,38 @@
       const saveBtn = document.createElement("button");
       saveBtn.type = "button";
       saveBtn.className = "action-btn admin-primary-btn";
-      saveBtn.textContent = "预览差异并人工确认保存";
+      saveBtn.textContent = "预览作品差异";
       saveBtn.disabled = !canWrite();
       saveBtn.addEventListener("click", () => {
-        const nextTags = {};
-        for (const dim of dims) nextTags[dim.key] = [...(tagEdits[dim.key] || [])];
         const lines = [];
-        if (labelInp.value.trim() !== (activeWork.label || "")) lines.push({ field: "作品标题", before: activeWork.label, after: labelInp.value.trim() });
-        if (creatorInp.value.trim() !== (activeWork.creator || "")) lines.push({ field: "绘制者", before: activeWork.creator, after: creatorInp.value.trim() });
-        if (typeSel.value !== activeWork.artType) lines.push({ field: "主分类", before: ART_TYPE_LABELS.get(activeWork.artType), after: ART_TYPE_LABELS.get(typeSel.value) });
-        if (srcInp.value.trim() !== (activeWork.sourceUrl || "")) lines.push({ field: "出处链接", before: activeWork.sourceUrl, after: srcInp.value.trim() });
-        if (licInp.value.trim() !== (activeWork.license || "")) lines.push({ field: "许可说明", before: activeWork.license, after: licInp.value.trim() });
-        if (dateInp.value.trim() !== (activeWork.publishedAt || "")) lines.push({ field: "发布日期", before: activeWork.publishedAt, after: dateInp.value.trim() });
-        lines.push({ field: "分类优先级与核实", before: `${activeWork.classificationSource}/${activeWork.reviewStatus}`, after: `manual/${revStatusSel.value}` });
-        const payload = {
-          workId: activeWork.workId,
-          label: labelInp.value.trim(),
-          creator: creatorInp.value.trim(),
-          artType: typeSel.value,
-          sourceUrl: srcInp.value.trim(),
-          license: licInp.value.trim(),
-          publishedAt: dateInp.value.trim(),
-          reviewStatus: revStatusSel.value,
-          tags: nextTags
-        };
+        const payload = { workId: activeWork.workId };
+        for (const [key, label, el] of [
+          ["label", "作品标题", labelInp], ["creator", "绘制者", creatorInp], ["artType", "主分类", typeSel],
+          ["sourceUrl", "出处链接", srcInp], ["license", "许可说明", licInp], ["publishedAt", "发布日期", dateInp],
+          ["designNote", "画师说明摘要", noteInp],
+          ["reviewStatus", "核实状态", revStatusSel], ["reviewReason", "待核实原因", reasonInp]
+        ]) {
+          if (key === "reviewReason" && revStatusSel.value !== "needs_review") continue;
+          const before = activeWork[key] || (key === "license" ? activeWork.licenseNote : "") || "";
+          const after = el.value.trim();
+          if (before === after) continue;
+          if (!after && ["label", "creator"].includes(key)) return deps.showToast(label + "不能为空", "error");
+          payload[key] = after;
+          lines.push({ field: label, before, after });
+        }
+        for (const dim of dims) {
+          const before = activeWork.tags?.[dim.key] || [];
+          const after = [...tagEdits[dim.key]];
+          if (before.length === after.length && before.every(tag => after.includes(tag))) continue;
+          payload.tags ||= {};
+          payload.tags[dim.key] = after;
+          lines.push({ field: dim.label, before: before.join("、"), after: after.join("、") });
+        }
+        if (!lines.length) return deps.showToast("没有需要保存的更改", "error");
         openDiffPreview(`作品「${activeWork.label}」`, lines, async () => {
           const res = await apiJson("/api/admin/save-work", "POST", payload);
           aState.overview = res.overview;
-          deps.showToast(`作品已人工确认并锁定（备份：${res.backup.filename}）`, "success");
+          deps.showToast(`作品已保存（备份：${res.backup.filename}）`, "success");
         });
       });
 
@@ -566,109 +601,177 @@
     }
 
     // ---- Tab 3: Batch Tag & Classification Manager ----
-    function renderBatchTab(parent) {
-      const works = collectUniqueWorks();
-      const dims = TAX?.TAG_DIMENSIONS || [];
+    const reviewLabel = { verified: "人工确认", inferred: "自动推断", needs_review: "待核实" };
+    const workQueues = [
+      ["all", "全部作品", () => true],
+      ["needs_review", "待核实", w => w.reviewStatus === "needs_review"],
+      ["inferred", "自动推断", w => w.reviewStatus === "inferred"],
+      ["verified", "人工确认", w => w.reviewStatus === "verified"],
+      ["date", "缺发布日期", w => !w.publishedAt],
+      ["source", "外部出处待补", w => !w.sourceUrl && !/(站长自制|本站)/.test(w.creator)],
+      ["original", "本站自制无外链", w => !w.sourceUrl && /(站长自制|本站)/.test(w.creator)],
+      ["outfit", "未标服装", w => !w.tags?.outfit?.length],
+      ["composition", "未标构图", w => !w.tags?.composition?.length]
+    ];
 
-      const topBar = document.createElement("div");
-      topBar.className = "admin-toolbar-row";
-      const selectReviewBtn = document.createElement("button");
-      selectReviewBtn.type = "button";
-      selectReviewBtn.className = "action-btn";
-      selectReviewBtn.textContent = "勾选全部待核实作品";
-      selectReviewBtn.addEventListener("click", () => {
-        aState.batchSelected.clear();
-        works.filter(w => w.reviewStatus === "needs_review").forEach(w => aState.batchSelected.add(w.workId));
-        render();
-      });
-      const clearSelBtn = document.createElement("button");
-      clearSelBtn.type = "button";
-      clearSelBtn.className = "action-btn";
-      clearSelBtn.textContent = `清空勾选（当前 ${aState.batchSelected.size} 件）`;
-      clearSelBtn.addEventListener("click", () => { aState.batchSelected.clear(); render(); });
-      topBar.append(selectReviewBtn, clearSelBtn);
-
-      const actionBar = document.createElement("div");
-      actionBar.className = "admin-toolbar-row";
-      const dimSel = document.createElement("select");
-      dimSel.className = "admin-select";
-      dimSel.add(new Option("（不改标签维度）", ""));
-      for (const d of dims) dimSel.add(new Option(d.label, d.key));
-      const modeSel = document.createElement("select");
-      modeSel.className = "admin-select";
-      modeSel.add(new Option("追加标签", "add"));
-      modeSel.add(new Option("移除标签", "remove"));
-      modeSel.add(new Option("覆盖该维度", "set"));
-      const valInp = document.createElement("input");
-      valInp.className = "admin-input";
-      valInp.placeholder = "标签值（逗号分隔，如 女仆装, 透明）";
-      const artSel = document.createElement("select");
-      artSel.className = "admin-select";
-      artSel.add(new Option("（不改主分类）", ""));
-      for (const [k, name] of ART_TYPE_OPTIONS) artSel.add(new Option(name, k));
-      const revSel = document.createElement("select");
-      revSel.className = "admin-select";
-      revSel.add(new Option("批量标记人工已确认", "verified"));
-      revSel.add(new Option("保持原核实状态", ""));
-
-      const applyBtn = document.createElement("button");
-      applyBtn.type = "button";
-      applyBtn.className = "action-btn admin-primary-btn";
-      applyBtn.textContent = "预览批量差异";
-      applyBtn.disabled = !canWrite() || aState.batchSelected.size === 0;
-      applyBtn.addEventListener("click", () => {
-        const ids = [...aState.batchSelected];
-        const values = valInp.value.split(/[,，]+/).map(s => s.trim()).filter(Boolean);
-        const lines = [
-          { field: "受影响作品数", before: "0", after: `${ids.length} 件` }
-        ];
-        if (dimSel.value && values.length) lines.push({ field: `批量标签 (${dimSel.value})`, before: modeSel.value, after: values.join(", ") });
-        if (artSel.value) lines.push({ field: "批量主分类", before: "各异", after: ART_TYPE_LABELS.get(artSel.value) });
-        if (revSel.value) lines.push({ field: "核实状态", before: "原状态", after: revSel.value });
-        openDiffPreview(`批量操作 ${ids.length} 件作品`, lines, async () => {
-          const res = await apiJson("/api/admin/batch-tags", "POST", {
-            workIds: ids,
-            dimension: dimSel.value,
-            mode: modeSel.value,
-            values,
-            artType: artSel.value,
-            reviewStatus: revSel.value
-          });
-          aState.overview = res.overview;
-          aState.batchSelected.clear();
-          deps.showToast(`已批量更新 ${res.updatedCount} 件作品并同步`, "success");
-        });
-      });
-      actionBar.append(dimSel, modeSel, valInp, artSel, revSel, applyBtn);
-
-      const listEl = document.createElement("div");
-      listEl.className = "admin-batch-list";
-      for (const w of works.slice(0, 120)) {
-        const row = document.createElement("label");
-        row.className = "admin-batch-row";
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = aState.batchSelected.has(w.workId);
-        cb.addEventListener("change", () => {
-          if (cb.checked) aState.batchSelected.add(w.workId);
-          else aState.batchSelected.delete(w.workId);
-          applyBtn.disabled = !canWrite() || aState.batchSelected.size === 0;
-          clearSelBtn.textContent = `清空勾选（当前 ${aState.batchSelected.size} 件）`;
-        });
-        const img = document.createElement("img");
-        img.referrerPolicy = "no-referrer";
-        img.src = encodeURI(w.thumbFile || w.file);
-        img.alt = "";
-        img.loading = "lazy";
-        const span = document.createElement("span");
-        span.textContent = `${w.primaryChar.name} · ${w.label} (${ART_TYPE_LABELS.get(w.artType) || w.artType})${w.reviewStatus === "needs_review" ? " · [待核实]" : ""}`;
-        row.append(cb, img, span);
-        listEl.appendChild(row);
-      }
-      parent.append(topBar, actionBar, listEl);
+    function ui(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      if (tag === "button") el.type = "button";
+      return el;
     }
 
-    // ---- Tab 4: Artist Profiles & Character Relations ----
+    function selectControl(label, entries) {
+      const el = ui("select", "admin-select");
+      el.setAttribute("aria-label", label);
+      for (const [key, name] of entries) el.add(new Option(name, key));
+      return el;
+    }
+
+    function editWork(workId) {
+      Object.assign(aState, { selectedWorkId: workId, workFilterChar: "all",
+        workFilterReview: "all", workQuery: "", activeTab: "work", pendingDiff: null });
+      render();
+      alignPanel(tabsEl);
+    }
+
+    function renderBatchTab(parent) {
+      const works = collectUniqueWorks();
+      const dims = TAX.TAG_DIMENSIONS;
+      const filters = ui("div", "admin-toolbar-row");
+      const queue = selectControl("数据质量筛选", workQueues);
+      queue.value = aState.batchQueue;
+      const who = selectControl("筛选角色", [["", "全部角色"], ...aState.overview.data.characters.map(c => [c.id, c.name])]);
+      const query = ui("input", "admin-input");
+      query.type = "search";
+      query.placeholder = "搜索标题、署名、标签或作品 ID";
+      query.setAttribute("aria-label", query.placeholder);
+      const total = ui("strong", "admin-count");
+      total.setAttribute("aria-live", "polite");
+      const select = ui("button", "action-btn", "全选筛选结果");
+      const clear = ui("button", "action-btn", "清空勾选");
+      filters.append(queue, who, query, total, select, clear);
+
+      const list = ui("div", "admin-batch-list");
+      const bar = ui("div", "admin-toolbar-row");
+      const dim = selectControl("标签维度", [["", "不改标签"], ...dims.map(d => [d.key, d.label])]);
+      const mode = selectControl("标签操作", [["add", "追加标签"], ["remove", "移除标签"], ["set", "覆盖该维度"]]);
+      const tags = ui("input", "admin-input");
+      tags.placeholder = "标签值，可用逗号分隔";
+      tags.setAttribute("aria-label", "标签值");
+      const suggestions = ui("datalist");
+      suggestions.id = "batch-tag-options";
+      tags.setAttribute("list", suggestions.id);
+      function updateDimension() {
+        mode.disabled = tags.disabled = !dim.value;
+        tags.value = "";
+        suggestions.replaceChildren();
+        for (const opt of dims.find(d => d.key === dim.value)?.order || []) suggestions.append(new Option(opt, opt));
+      }
+      dim.onchange = updateDimension;
+      updateDimension();
+      const type = selectControl("作品分类", [["", "不改主分类"], ...ART_TYPE_OPTIONS]);
+      const status = selectControl("核实状态", [["", "保持核实状态"], ["verified", "人工确认"], ["needs_review", "标为待核实"]]);
+      const credit = ui("input", "admin-input");
+      credit.placeholder = "完整绘制署名，留空不改";
+      credit.setAttribute("aria-label", "批量修改绘制署名");
+      const preview = ui("button", "action-btn admin-primary-btn", "预览逐件差异");
+      const hint = ui("p", "admin-hint", "切换筛选会清空勾选。只对所选作品生效，共用图片同步更新。改标签不会自动确认整件作品。");
+      bar.append(dim, mode, tags, suggestions, type, status, credit, preview);
+
+      let visible = [];
+      const selected = aState.batchSelected;
+      selected.clear();
+      function updateCount() {
+        total.textContent = "已选 " + selected.size + " / " + visible.length + " 张";
+        preview.disabled = !canWrite() || selected.size === 0;
+        clear.disabled = selected.size === 0;
+        select.disabled = !visible.length;
+      }
+      function refreshList() {
+        list.replaceChildren();
+        list.scrollTop = 0;
+        selected.clear();
+        aState.batchQueue = queue.value;
+        const match = workQueues.find(row => row[0] === queue.value)[2];
+        const terms = query.value.trim().toLowerCase().split(/\s+/);
+        visible = works.filter(w => {
+          if (!match(w) || (who.value && !w.chars.some(c => c.id === who.value))) return false;
+          const index = [w.label, w.creator, w.workId, ...w.chars.flatMap(c => [c.name, ...(c.aliases || [])]),
+            ...Object.values(w.tags || {}).flat()].join(" ").toLowerCase();
+          return terms.every(term => index.includes(term));
+        });
+        updateCount();
+        if (!visible.length) list.append(ui("p", "admin-hint", "没有符合条件的作品。"));
+        for (const w of visible) {
+          const row = ui("div", "admin-batch-row");
+          const lab = ui("label", "batch-choice");
+          const box = ui("input");
+          box.type = "checkbox";
+          box.value = w.workId;
+          box.onchange = () => {
+            if (box.checked) selected.add(w.workId);
+            else selected.delete(w.workId);
+            updateCount();
+          };
+          const img = ui("img");
+          img.alt = "";
+          img.loading = "lazy";
+          deps.applyImageFallback(img, w, true);
+          const title = ui("span", "batch-name", w.label);
+          title.append(ui("small", "", [w.creator, reviewLabel[w.reviewStatus], w.publishedAt].filter(Boolean).join(" · ")));
+          lab.append(box, img, title);
+          const edit = ui("button", "text-link-btn", "编辑");
+          edit.setAttribute("aria-label", "编辑 " + w.label);
+          edit.onclick = () => editWork(w.workId);
+          row.append(lab, edit);
+          list.append(row);
+        }
+      }
+      queue.onchange = who.onchange = query.oninput = refreshList;
+      for (const btn of [select, clear]) btn.onclick = () => {
+        selected.clear();
+        for (const box of list.querySelectorAll("input")) {
+          box.checked = btn === select;
+          if (box.checked) selected.add(box.value);
+        }
+        updateCount();
+      };
+      preview.onclick = async () => {
+        const body = { workIds: [...selected], dimension: dim.value, mode: mode.value,
+          values: tags.value.split(/[,，]+/).map(s => s.trim()).filter(Boolean),
+          artType: type.value, reviewStatus: status.value };
+        if (credit.value.trim()) body.creator = credit.value.trim();
+        const fields = { creator: "绘制署名", artType: "分类", reviewStatus: "核实状态",
+          ...Object.fromEntries(dims.map(d => [d.key, d.label])) };
+        const format = (key, value) => key === "reviewStatus" ? reviewLabel[value] :
+          key === "artType" ? ART_TYPE_LABELS.get(value) : value;
+        preview.disabled = true;
+        try {
+          const result = await apiJson("/api/admin/preview-batch", "POST", body);
+          if (!preview.isConnected) return;
+          if (!result.changes.length) return deps.showToast("没有需要保存的更改", "error");
+          const lines = result.changes.flatMap(w => Object.entries(w.fields).map(([key, pair]) => ({
+            field: w.label + " · " + w.workId + " · " + fields[key],
+            before: format(key, pair[0]), after: format(key, pair[1])
+          })));
+          openDiffPreview("实际修改 " + result.changes.length + " / " + body.workIds.length + " 张", lines, async () => {
+            const res = await apiJson("/api/admin/batch-tags", "POST", { ...body, revision: result.revision });
+            aState.overview = res.overview;
+            selected.clear();
+            deps.showToast("已更新 " + res.updatedCount + " 张作品，同步前备份为 " + res.backup.filename, "success");
+          });
+        } catch (err) {
+          deps.showToast("预览失败：" + err.message, "error");
+        } finally {
+          updateCount();
+        }
+      };
+      parent.append(filters, list, bar, hint);
+      refreshList();
+    }
+
     function renderArtistsAndRelationsTab(parent) {
       const overrides = aState.overview?.overrides || {};
       const data = aState.overview?.data || {};
@@ -812,49 +915,35 @@
       const dups = aState.overview?.duplicates || [];
       if (!m) return;
 
-      const kpis = document.createElement("div");
-      kpis.className = "admin-kpi-grid";
-      for (const [label, num] of [
-        ["待核实分类作品", m.needsReviewWorks.length],
-        ["缺原帖出处作品", m.missingSourceWorks.length],
-        ["无透明去背角色", m.missingCutout.length],
-        ["缺外貌描写角色", m.missingAppearance.length],
-        ["缺性格设定角色", m.missingPersonality.length],
-        ["重复隔离区待处理", dups.length]
-      ]) {
-        const card = document.createElement("div");
-        card.className = "admin-kpi";
-        const v = document.createElement("strong");
-        v.textContent = String(num);
-        const l = document.createElement("span");
-        l.textContent = label;
-        card.append(v, l);
-        kpis.appendChild(card);
-      }
-      parent.appendChild(kpis);
-
-      const listBox = document.createElement("div");
-      listBox.className = "admin-subcard";
-      const h4 = document.createElement("h4");
-      h4.textContent = `待核实分类作品（${m.needsReviewWorks.length}）· 点击直接进入精修`;
-      const ul = document.createElement("ul");
-      ul.className = "admin-missing-list";
-      for (const item of m.needsReviewWorks.slice(0, 30)) {
-        const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "text-link-btn";
-        btn.textContent = `${item.charName} · ${item.label}（${item.reason}）`;
-        btn.addEventListener("click", () => {
-          aState.selectedWorkId = item.workId;
-          aState.workFilterReview = "needs_review";
-          aState.activeTab = "work";
+      const works = collectUniqueWorks();
+      const kpis = ui("div", "admin-kpi-grid");
+      const intro = ui("div", "admin-toolbar-row");
+      intro.append(ui("strong", "", "立绘数据质量"),
+        ui("span", "admin-hint", "按作品去重 · 点选一项打开对应清单，可逐件核对或批量编辑"));
+      for (const [key, label, matches] of workQueues) {
+        const count = works.filter(matches).length;
+        const button = ui("button", "admin-kpi");
+        button.append(ui("strong", "", String(count)), ui("span", "", label));
+        button.disabled = !count;
+        button.dataset.queue = key;
+        button.onclick = () => {
+          aState.activeTab = "batch";
+          aState.batchQueue = key;
           render();
-        });
-        li.appendChild(btn);
-        ul.appendChild(li);
+        };
+        kpis.append(button);
       }
-      listBox.append(h4, ul);
+      const note = ui("p", "admin-hint", "未标服装含头像和群像，按实际画面补充。本站自制作品无需外链。");
+      parent.append(intro, kpis, note);
+      const listBox = ui("div", "admin-subcard");
+      listBox.append(ui("h4", "", "待核实作品 · " + m.needsReviewWorks.length));
+      for (const item of m.needsReviewWorks) {
+        const btn = ui("button", "text-link-btn", item.label + " · " + item.reason);
+        btn.onclick = () => editWork(item.workId);
+        listBox.append(btn);
+      }
+      listBox.append(ui("p", "admin-hint", "角色资料 · 无透明立绘 " + m.missingCutout.length +
+        " 组 · 缺外貌说明 " + m.missingAppearance.length + " 组 · 缺性格说明 " + m.missingPersonality.length + " 组"));
 
       const dupBox = document.createElement("div");
       dupBox.className = "admin-subcard";
@@ -982,11 +1071,11 @@
       if (panelEl.hidden) return;
       tabsEl.replaceChildren();
       const tabDefs = [
+        ["missing", "数据质量"],
         ["character", "角色 · 默认图 · 形态树"],
         ["work", "作品分类 · 标签 · 出处"],
-        ["batch", "批量标签修正"],
+        ["batch", "批量编辑"],
         ["artists", "画师与角色关联"],
-        ["missing", "缺失统计与重复图"],
         ["backups", "自动备份与恢复"],
         ["integrity", "数据完整性检查"]
       ];
@@ -1019,7 +1108,7 @@
         return;
       }
 
-      renderDiffBanner(bodyEl);
+      if (aState.pendingDiff) return renderDiffBanner(bodyEl);
 
       if (aState.activeTab === "character") renderCharacterTab(bodyEl);
       else if (aState.activeTab === "work") renderWorkTab(bodyEl);
@@ -1035,7 +1124,7 @@
       toggleBtn.classList.toggle("is-active", opening);
       toggleBtn.setAttribute("aria-expanded", String(opening));
       if (opening) {
-        panelEl.scrollIntoView({ block: "start" });
+        alignPanel(panelEl);
         loadOverview();
       }
     }
@@ -1044,8 +1133,12 @@
     closeBtn?.addEventListener("click", () => toggle(false));
     refreshBtn?.addEventListener("click", () => loadOverview());
 
+    let lastAvailability = "";
     return {
       updateAvailability() {
+        const mode = !deps.isOnline() ? "offline" : canWrite() ? "write" : "read";
+        if (mode === lastAvailability) return;
+        lastAvailability = mode;
         toggleBtn.disabled = !deps.isOnline() && panelEl.hidden;
         if (!panelEl.hidden) render();
       },

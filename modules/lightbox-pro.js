@@ -222,15 +222,17 @@
       const w = imgEl.naturalWidth || item.width || item.variant?.width || 0;
       const h = imgEl.naturalHeight || item.height || item.variant?.height || 0;
       if (w > 0 && h > 0) chips.push(`${w} × ${h} px`);
+      const posted = item.publishedAt || item.variant?.publishedAt;
+      if (posted) chips.push("发布 " + posted);
       if (item.artType && deps.artNames?.has(item.artType)) chips.push(deps.artNames.get(item.artType));
       const tags = item.tags || item.variant?.tags;
       if (tags) {
-        for (const dim of ["source", "form", "outfit", "festival", "background"]) {
+        for (const dim of ["source", "form", "composition", "outfit", "festival", "background"]) {
           for (const val of tags[dim] || []) chips.push(val);
         }
       }
       if (item.license || item.variant?.licenseNote) {
-        chips.push(`许可：${item.license || item.variant.licenseNote}`);
+        chips.unshift(`许可：${item.license || item.variant.licenseNote}`);
       }
       for (const text of [...new Set(chips)].slice(0, 8)) {
         const span = document.createElement("span");

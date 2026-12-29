@@ -5336,6 +5336,9 @@ body.has-compare-dock .site-footer {
 }
 
 .char-variant-thumb {
+  width: 100%;
+  flex: none;
+  contain: size;
   aspect-ratio: 4 / 5;
   display: flex;
   align-items: center;
@@ -6977,4 +6980,67 @@ html[data-theme="dark"] .graph-src-pill.is-coappear {
     margin-top: 16px;
     gap: 14px;
   }
+}
+
+/* Character dossiers and source dates */
+.atlas-filter-hint, .dossier-heading span, .timeline-source {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.artworks-advanced-drawer .tag-active-pills { display: none; }
+.atlas-section-nav, .timeline-switches, .dossier-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.atlas-section-nav {
+  border-bottom: 1px solid var(--line);
+  gap: 4px 18px;
+}
+.atlas-section-nav button {
+  padding: 6px 0 10px;
+  background: none;
+  color: var(--ink-secondary);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: var(--text-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+.atlas-section-nav button:hover, .atlas-section-nav button:focus-visible {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.dossier-heading { justify-content: space-between; }
+.dossier-heading h2 { margin: 0; font-size: 1.25rem; }
+.dossier-primary {
+  border-inline-start: 3px solid var(--accent);
+  padding: 11px 14px;
+  border-radius: 0 10px 10px 0;
+  background: var(--accent-soft);
+  line-height: 1.7;
+}
+.dossier-primary h3, .dossier-primary p { font-size: var(--text-body); margin: 0; }
+.dossier-primary h3, .dossier-primary a, .timeline-source { color: var(--accent); }
+.dossier-primary a { font-size: var(--text-sm); }
+.dossier-primary p { margin-top: 4px; }
+.char-page-block, .timeline-stage, .evolution-timeline, .char-page-stage-col, .char-page-info-col { min-width: 0; }
+.timeline-entry {
+  flex: 0 0 184px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.timeline-entry .timeline-card { width: 100%; flex: 1 0 auto; }
+.timeline-source { align-self: flex-start; padding-left: 4px; }
+.timeline-source:hover { text-decoration: underline; }
+.timeline-switches .control-select { min-width: 0; width: auto; }
+@media (max-width: 600px) {
+  .atlas-section-nav { gap: 0 12px; }
+  .atlas-section-nav button { font-size: 0.8125rem; }
+  .timeline-entry { flex-basis: 146px; }
+  .timeline-switches .segmented-item { padding-inline: 10px; }
 }

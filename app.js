@@ -198,14 +198,18 @@
   let videoShareTimer = null;
   let contributeCopyTimer = null;
 
+  const webpBundle = Boolean(document.querySelector('meta[name="atlas-assets"][content="webp"]'));
+
   function isLocalDevHost() {
     return (
+      !webpBundle &&
       window.location.protocol !== "file:" &&
       (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
     );
   }
 
   function isLocalAssetEnv() {
+    if (webpBundle) return false;
     const proto = window.location.protocol;
     const host = (window.location.hostname || "").toLowerCase();
     return (
@@ -796,6 +800,8 @@
         ...c.variants.flatMap(v => [
           v.workId,
           v.label,
+          v.designNote,
+          v.publishedAt,
           v.creator,
           artNames.get(v.artType),
           ...Object.values(v.tags || {}).flat(),
@@ -5101,7 +5107,7 @@
             window.scrollTo({ top: 0, behavior: "instant" });
           },
           openCharacterPage: (ch) => openCharacterFullPage(ch),
-          openCharacterVariant: (ch, vIdx) => openCharacterFullPage(ch, { variantIndex: vIdx }),
+          openCharacterVariant: (ch, vIdx) => openCharacterFullPage(ch, { variantIndex: vIdx, galleryFilter: "all", artistFilter: "all" }),
           openVideo: (vid) => openVideoModal([vid], 0),
           openArtistWork: (w) => {
             if (w.kind === "artworks" && w.character) {

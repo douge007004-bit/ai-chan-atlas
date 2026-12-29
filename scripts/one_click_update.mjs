@@ -403,6 +403,8 @@ function scanPendingChanges() {
 // Cache each published asset by its final bytes (including sanitized data).
 // Keep stable file names so older bookmarks and file:// previews still work.
 function versionAssets(html) {
+  // Localhost and file previews of this bundle also contain only WebP assets.
+  html = html.replace("<head>", '<head>\n  <meta name="atlas-assets" content="webp">');
   return html.replace(/(src|href)="(app\.js|styles\.css|data\/characters\.js|modules\/[a-z0-9._-]+\.(?:js|css)|cutout-check\.(?:css|js))(?:\?v=[\w-]+)?"/g,
     (_, attr, file) => {
       const hash = createHash("sha256").update(fs.readFileSync(path.join(repo, file))).digest("hex");

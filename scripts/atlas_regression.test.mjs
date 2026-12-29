@@ -241,7 +241,9 @@ test("Repo data/characters.json audit: dynamic unique workId integrity, zero sha
       const entries = byWork.get(wid);
       assert.ok(entries && entries.length > 0, `Override workId ${wid} must exist in characters.json`);
       for (const { v } of entries) {
-        if (patch.reviewStatus === "needs_review") {
+        if (patch.reviewStatus === "inferred") {
+          assert.equal(v.reviewStatus, "inferred");
+        } else if (patch.reviewStatus === "needs_review") {
           assert.equal(v.reviewStatus, "needs_review", `Work ${wid} should keep needs_review status`);
         } else {
           assert.equal(v.classificationSource, "manual", `Work ${wid} manual classification must not be overwritten`);
@@ -474,4 +476,33 @@ test("Test runner fails explicitly when any declared test file is missing (simul
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("composition is independent of character links and combines with existing shareable filters", () => {
+  const tax = loadBrowserModule("modules/taxonomy.js").AtlasTaxonomy;
+  const f = tax.parseTagFilters("composition:双人|outfit:礼服,长裙");
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, "data/characters.json"), "utf8"));
+  const poster = data.characters.find(c => c.id === "claude").variants.find(v => v.workId === "art-a47ecdeb7a");
+  assert.equal(tax.matchesTagFilters(poster, f), true);
+  assert.equal(tax.matchesTagFilters(poster, tax.parseTagFilters("composition:单人")), false);
+  assert.equal(tax.matchesTagFilters(poster, tax.parseTagFilters(tax.serializeTagFilters(f))), true);
+});
+
+test("publication timeline combines art and videos, preserves indices and isolates undated works", () => {
+  const api = loadBrowserModule("modules/artist-timeline.js").AtlasArtists;
+  const ch = { id: "c", variants: [
+    { label: "未知", addedAt: "2025-01-01", artType: "base" },
+    { label: "秋", publishedAt: "2026-09-02", artType: "early" },
+    { label: "夏", publishedAt: "2026-08-02", artType: "model" }
+  ] };
+  const stages = api.buildCharacterTimelineGroups(ch, [
+    { characters: ["c"], publishedAt: "2026-08-01", title: "片头" },
+    { characters: ["other"], publishedAt: "2026-07-01", title: "其他" }
+  ]);
+  const groups = api.groupByPublication(stages);
+  assert.deepEqual(Array.from(groups, g => g.key), ["2026-08", "2026-09", "undated"]);
+  assert.equal(groups[0].items[0].kind, "video");
+  assert.equal(groups[0].items[1].variantIndex, 2);
+  assert.match(groups[2].items[0].dateText, /收录 2025-01-01/);
+  assert.equal(ch.variants[0].label, "未知");
 });

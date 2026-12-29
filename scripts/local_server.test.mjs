@@ -158,3 +158,60 @@ test("modules path exposure and admin API localhost/read-only enforcement", asyn
   const blockedHost = await request("/api/admin/overview", { Host: "evil.example" });
   assert.equal(blockedHost.status, 403);
 });
+
+test("admin preview, sync, stale edits and restore use a single queue slot", { timeout: 12000 }, async t => {
+  const { request, write, root } = await fixture(t, false);
+  const post = async (name, payload) => {
+    const response = await request("/api/admin/" + name, { "Content-Type": "application/json" }, "POST", payload);
+    return { status: response.status, ...JSON.parse(response.body) };
+  };
+  const a = { workId: "art-a", file: "assets/images/sample.png", label: "A", creator: "旧署名", reviewStatus: "inferred", tags: { outfit: ["短裙"], composition: ["单人"] } };
+  const b = { ...a, file: "assets/images/second.png", label: "B", workId: "art-b", reviewStatus: "needs_review", reviewReason: "来源待考" };
+  await write("data/characters.json", JSON.stringify({ characters: [{ id: "one", variants: [a, b] }, { id: "two", variants: [a] }] }));
+  await write("data/taxonomy_overrides.json", JSON.stringify({ works: { "art-b": { reviewStatus: "needs_review", reviewReason: "来源待考", tags: { style: ["Q版"] } } } }));
+  // Exercise the actual sync and image pipeline with synthetic assets in the isolated server.
+  const sharp = (await import("sharp")).default;
+  for (const v of [a, b]) await write(v.file, await sharp({
+    create: { width: 32, height: 48, channels: 3, background: "#506080" }
+  }).png().toBuffer());
+  for (const name of ["ingest_inbox.mjs", "taxonomy_engine.mjs", "sync_atlas.mjs"]) {
+    const code = await fs.readFile(new URL("./" + name, import.meta.url), "utf8");
+    await write("scripts/" + name, code.replace('"sharp"', JSON.stringify(import.meta.resolve("sharp"))));
+  }
+  const edit = { workIds: ["art-a", "art-b", "art-a"], dimension: "outfit", mode: "add", values: ["制服"], creator: "新署名" };
+  const preview = await post("preview-batch", edit);
+  assert.equal(preview.status, 200);
+  assert.equal(preview.changes.length, 2);
+  assert.deepEqual(preview.changes[0].fields, { creator: ["旧署名", "新署名"], outfit: ["短裙", "短裙、制服"] });
+  assert.equal((await fs.readdir(path.join(root, "data"))).includes("backups"), false);
+  assert.equal((await post("batch-tags", { ...edit, creator: "changed", revision: preview.revision })).status, 409);
+  assert.equal((await post("preview-batch", { ...edit, dimension: "composition", values: ["双人"] })).status, 400);
+  assert.equal((await post("preview-batch", { ...edit, workIds: ["bad"] })).status, 409);
+  const done = await post("batch-tags", { ...edit, revision: preview.revision });
+  assert.equal(done.status, 200);
+  assert.equal(done.updatedCount, 2);
+  const shared = done.overview.data.characters.map(c => c.variants[0]);
+  for (const v of shared) {
+    assert.equal(v.reviewStatus, "inferred");
+    assert.equal(v.creator, "新署名");
+    assert.deepEqual(v.tags.outfit, ["短裙", "制服"]);
+    assert.deepEqual(v.tags.composition, ["单人"]);
+  }
+  const patches = done.overview.overrides.works;
+  assert.equal(patches["art-a"].reviewStatus, "inferred");
+  assert.deepEqual(patches["art-a"].tags, { outfit: ["短裙", "制服"] });
+  assert.equal(patches["art-b"].reviewStatus, "needs_review");
+  assert.equal(patches["art-b"].reviewReason, "来源待考");
+  assert.deepEqual(patches["art-b"].tags.style, ["Q版"]);
+  assert.equal((await post("save-work", { workId: "art-a", publishedAt: "2026-02-30" })).status, 400);
+  const single = await post("save-work", { workId: "art-a", publishedAt: "2026-02-28" });
+  assert.equal(single.status, 200);
+  assert.equal(single.overview.data.characters[1].variants[0].publishedAt, "2026-02-28");
+  assert.equal(single.overview.overrides.works["art-a"].reviewStatus, "inferred");
+  const restored = await post("restore", { filename: done.backup.filename });
+  assert.equal(restored.status, 200);
+  assert.equal(restored.overview.data.characters[1].variants[0].creator, "旧署名");
+  assert.equal(restored.overview.data.characters[0].variants[0].publishedAt, undefined);
+  assert.equal(restored.overview.overrides.works["art-a"], undefined);
+  assert.equal(restored.overview.overrides.works["art-b"].reviewReason, "来源待考");
+});

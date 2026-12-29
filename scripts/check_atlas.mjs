@@ -138,6 +138,9 @@ async function main() {
     };
     for (const [page, files] of Object.entries(pages)) {
       const html = await readFile(path.join(root, page), "utf8");
+      if (!html.includes('<meta name="atlas-assets" content="webp">')) {
+        errors.push(`${page} 缺少 WebP 发布标识，本机预览会误请求原图`);
+      }
       const discoveredModules = [...html.matchAll(/(?:src|href)="(modules\/[a-z0-9._-]+\.(?:js|css))(?:\?v=[\w-]+)?"/g)]
         .map(m => m[1]);
       for (const file of new Set([...files, ...discoveredModules])) {

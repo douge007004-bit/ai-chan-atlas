@@ -221,11 +221,11 @@
   function buildCharacterTimelineGroups(character, allVideos) {
     const variants = character.variants || [];
     const groups = [
-      { key: "early", title: "首次公开与早期设定", items: [] },
-      { key: "base", title: "标准原设与三视图定稿", items: [] },
+      { key: "early", title: "早期设定", items: [] },
+      { key: "base", title: "基础立绘与设定资料", items: [] },
       { key: "model", title: "模型更新与新形态分支", items: [] },
       { key: "outfit", title: "换装与节日特别造型", items: [] },
-      { key: "milestone", title: "纪念作品、群像与代表视频", items: [] }
+      { key: "milestone", title: "插画、群像与相关视频", items: [] }
     ];
     const byKey = new Map(groups.map(g => [g.key, g]));
 
@@ -238,6 +238,7 @@
         title: v.label,
         creator: v.creator || v.artist || "",
         dateText: v.publishedAt ? `发布 ${v.publishedAt}` : (v.addedAt ? `日期待考 · 收录 ${v.addedAt}` : "日期待考"),
+        publishedAt: v.publishedAt || "",
         hasDate: Boolean(v.publishedAt),
         sourceUrl: v.originalSource || v.sourceUrl || ""
       };
@@ -259,6 +260,7 @@
         title: `视频 · ${vid.title}`,
         creator: vid.creator || "",
         dateText: vid.publishedAt ? `发布 ${vid.publishedAt}` : "日期待考",
+        publishedAt: vid.publishedAt || "",
         hasDate: Boolean(vid.publishedAt),
         sourceUrl: vid.sourceUrl || ""
       });
@@ -276,12 +278,32 @@
     return groups.filter(g => g.items.length > 0);
   }
 
+  // Preserve the index into the original variants array. Never sort by the ingestion date.
+  function groupByPublication(stages) {
+    const months = new Map();
+    const undated = [];
+    for (const entry of stages.flatMap(s => s.items).sort((a, b) =>
+      (a.publishedAt || "9999").localeCompare(b.publishedAt || "9999"))) {
+      if (!entry.publishedAt) {
+        undated.push(entry);
+        continue;
+      }
+      const month = entry.publishedAt.slice(0, 7);
+      if (!months.has(month)) months.set(month, []);
+      months.get(month).push(entry);
+    }
+    const rows = [...months].map(([key, items]) => ({ key, title: key.replace("-", " 年 ") + " 月", items }));
+    if (undated.length) rows.push({ key: "undated", title: "发布日期待考", items: undated });
+    return rows;
+  }
+
   function createArtistTimelineController(deps) {
     const aState = {
       directory: { map: new Map(), list: [] },
       activeArtist: null,
       workKindFilter: "all", // all | artworks | couples | memes | comics | derivatives | videos
       subView: "directory", // directory | profile | timeline
+      timelineMode: "date",
       timelineCharId: "gemini"
     };
 
@@ -298,17 +320,62 @@
       const head = document.createElement("div");
       head.className = "char-page-block-head";
       const h2 = document.createElement("h2");
-      h2.textContent = `${character.name} · 设计演变时间线`;
+      h2.textContent = container.closest?.("#artistsView") ? character.name + " · 设计演变" : "设计演变时间线";
       const note = document.createElement("span");
       note.className = "timeline-honesty-note";
-      note.textContent = "区分作品实际发布日期与本站收录日期；暂无可靠发布记录的作品诚实标为「日期待考」。";
-      head.append(h2, note);
-      container.appendChild(head);
-
+      const variants = character.variants || [];
+      const datedCount = variants.filter(v => v.publishedAt).length;
+      const items = groups.flatMap(group => group.items);
+      const hasDates = items.some(item => item.hasDate);
+      note.textContent = "立绘有发布日期 " + datedCount + " / " + variants.length +
+        " 张 · 按所列原帖日期展示，收录日仅供参考。";
+      const controls = document.createElement("div");
+      controls.className = "timeline-switches";
+      const modeBar = document.createElement("div");
+      modeBar.className = "segmented segmented-compact";
+      const category = document.createElement("select");
+      category.className = "control-select";
+      category.setAttribute("aria-label", "时间线作品类型");
+      for (const [kind, label] of [["all", "全部作品"], ["variant", "仅立绘"], ["video", "仅视频"]]) {
+        const n = items.filter(item => kind === "all" || item.kind === kind).length;
+        if (n) category.add(new Option(label + " " + n, kind));
+      }
+      if (datedCount && category.options.length > 2) category.value = "variant";
+      controls.append(modeBar);
+      if (category.options.length > 2) controls.append(category);
+      head.append(h2, controls);
+      container.append(head, note);
       const track = document.createElement("ol");
       track.className = "evolution-timeline";
+      const buttonMap = new Map();
+      for (const [key, text] of [["date", "按发布月份"], ["stage", "按设计主题"]]) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = text;
+        btn.className = "segmented-item";
+        btn.disabled = key === "date" && !hasDates;
+        btn.addEventListener("click", () => {
+          aState.timelineMode = key;
+          renderTrack();
+        });
+        buttonMap.set(key, btn);
+        modeBar.appendChild(btn);
+      }
+      category.addEventListener("change", renderTrack);
+      function renderTrack() {
+        track.replaceChildren();
+        const mode = hasDates ? aState.timelineMode : "stage";
+        for (const [key, btn] of buttonMap) {
+          btn.classList.toggle("is-active", key === mode);
+          btn.setAttribute("aria-pressed", String(key === mode));
+        }
+        const filtered = groups.map(group => ({
+          ...group, items: group.items.filter(item => category.value === "all" || item.kind === category.value)
+        })).filter(group => group.items.length);
+        for (const stage of mode === "date" ? groupByPublication(filtered) : filtered) renderStage(stage);
+      }
 
-      for (const stage of groups) {
+      function renderStage(stage) {
         const li = document.createElement("li");
         li.className = "timeline-stage";
 
@@ -324,7 +391,9 @@
         const row = document.createElement("div");
         row.className = "timeline-items-row";
 
-        for (const entry of stage.items.slice(0, 12)) {
+        for (const entry of stage.items) {
+          const wrapper = document.createElement("div");
+          wrapper.className = "timeline-entry";
           const card = document.createElement("button");
           card.type = "button";
           card.className = "timeline-card";
@@ -358,20 +427,25 @@
           body.append(dateEl, tEl, cEl);
 
           card.append(thumb, body);
-          row.appendChild(card);
-        }
-
-        if (stage.items.length > 12) {
-          const more = document.createElement("span");
-          more.className = "timeline-more-note";
-          more.textContent = `该阶段另有 ${stage.items.length - 12} 件作品，可在上方画廊浏览`;
-          row.appendChild(more);
+          wrapper.appendChild(card);
+          if (/^https?:\/\//i.test(entry.sourceUrl)) {
+            const link = document.createElement("a");
+            link.className = "timeline-source";
+            link.href = entry.sourceUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "原帖 ↗";
+            link.setAttribute("aria-label", entry.title + " 原帖");
+            wrapper.appendChild(link);
+          }
+          row.appendChild(wrapper);
         }
 
         li.append(stageHead, row);
         track.appendChild(li);
       }
 
+      renderTrack();
       container.appendChild(track);
     }
 
@@ -701,8 +775,8 @@
       const target = deps.getCharacters().find(c => c.id === aState.timelineCharId) || chars[0];
       const box = document.createElement("div");
       box.className = "char-page-block";
-      if (target) renderCharacterTimeline(box, target);
       container.appendChild(box);
+      if (target) renderCharacterTimeline(box, target);
     }
 
     function openArtistProfile(name) {
@@ -781,6 +855,8 @@
 
   window.AtlasArtists = {
     createArtistTimelineController,
+    groupByPublication,
+    buildCharacterTimelineGroups,
     normalizeArtistName,
     renderCharacterTimeline: null // bound on runtime instance
   };

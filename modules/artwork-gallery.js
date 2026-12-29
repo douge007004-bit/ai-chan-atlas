@@ -82,6 +82,8 @@
         entry.workId,
         entry.label,
         entry.title,
+        entry.variant.designNote,
+        entry.variant.publishedAt,
         entry.creator,
         entry.artist,
         helpers.artNames.get(entry.artType) || "",

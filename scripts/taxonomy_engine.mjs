@@ -33,6 +33,7 @@ export const TAG_DIMENSIONS = [
   "form",
   "outfit",
   "festival",
+  "composition",
   "framing",
   "background",
   "style",
@@ -310,6 +311,9 @@ function inferFormTag(artType, label = "", file = "") {
 
 function inferOutfitTags(label = "", file = "") {
   const tags = [];
+  for (const term of ["长裙", "短裙", "长袍", "制服", "古风", "工装", "外套", "泳装", "机甲"]) {
+    if (label.includes(term)) tags.push(term);
+  }
   if (/女仆|侍女/.test(label)) tags.push("女仆装");
   if (/礼服|礼裙|婚纱|晶钻礼服|哥特礼服|交响礼服|星象礼裙/.test(label)) tags.push("礼服");
   if (/JK|学院|校园|同桌/.test(label)) tags.push("JK");
@@ -325,6 +329,7 @@ function inferOutfitTags(label = "", file = "") {
 
 function inferFestivalTags(label = "", file = "") {
   const tags = [];
+  if (/春节|新春|农历新年/.test(label)) tags.push("春节");
   if (/圣诞|christmas/i.test(label) || /christmas/i.test(file)) tags.push("圣诞节");
   if (/万圣节|halloween|南瓜|木乃伊|僵尸|女巫/i.test(label) || /halloween/i.test(file)) tags.push("万圣节");
   if (/七夕|qixi/i.test(label) || /qixi/i.test(file)) tags.push("七夕");
@@ -939,11 +944,16 @@ export async function applyTaxonomy(data, options = {}) {
         variant.addedAt = matchedAddedAt;
       }
 
+      // An artwork's depicted headcount is independent of how many dossiers reference it.
+      // Keep the visual annotations in characters.json, including intentionally empty fields.
+      if (manual?.creator) variant.creator = manual.creator;
+      if (manual?.label) variant.label = manual.label;
       const inferredArtType = inferArtType(variant, sharedCount);
       const inferredTags = {
         source: inferWorkCreationSource(variant, featuredChars),
         form: inferFormTag(inferredArtType, variant.label, variant.file),
-        outfit: inferOutfitTags(variant.label, variant.file),
+        outfit: variant.tags?.outfit ?? inferOutfitTags(variant.label, variant.file),
+        composition: variant.tags?.composition ?? (/双人/.test(variant.label) ? ["双人"] : /单人/.test(variant.label) ? ["单人"] : []),
         festival: inferFestivalTags(variant.label, variant.file),
         framing: inferFramingTag(inferredArtType, variant.label, rawSignals || signals, sharedCount, Boolean(variant.cutoutFile)),
         background: inferBackgroundTag(inferredArtType, variant.label, rawSignals || signals, Boolean(variant.cutoutFile)),
@@ -971,19 +981,19 @@ export async function applyTaxonomy(data, options = {}) {
           }
         }
         variant.tags = mergedTags;
-        if (manual.label) variant.label = manual.label;
-        if (manual.creator) variant.creator = manual.creator;
         if (manual.sourceUrl !== undefined) variant.sourceUrl = manual.sourceUrl;
         if (manual.license !== undefined) variant.license = manual.license;
         if (manual.publishedAt !== undefined) variant.publishedAt = manual.publishedAt;
-        variant.classificationSource = manual.reviewStatus === "needs_review" ? "needs_review" : "manual";
+        if (manual.designNote !== undefined) variant.designNote = manual.designNote;
         variant.reviewStatus = manual.reviewStatus || "verified";
+        variant.classificationSource = variant.reviewStatus === "verified" ? "manual" : variant.reviewStatus;
         if (variant.reviewStatus === "needs_review") {
-          variant.reviewReason = manual.reviewReason || "待人工复核";
+          variant.reviewReason = manual.reviewReason || variant.reviewReason || "待人工复核";
           stats.needsReviewCount++;
         } else {
           delete variant.reviewReason;
-          stats.manualCount++;
+          if (variant.reviewStatus === "inferred") stats.inferredCount++;
+          else stats.manualCount++;
         }
       } else if (explicitLocked) {
         variant.artType = ART_TYPE_TO_GROUP[variant.artType] ? variant.artType : inferredArtType;

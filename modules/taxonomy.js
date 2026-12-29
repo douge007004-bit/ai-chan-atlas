@@ -15,27 +15,32 @@
     {
       key: "outfit",
       label: "服装类型",
-      order: ["女仆装", "礼服", "JK", "冬装", "旗袍", "水手服", "节日装", "科幻机能", "奇幻幻想", "换装常服"]
+      order: ["女仆装", "礼服", "长裙", "短裙", "长袍", "制服", "JK", "冬装", "旗袍", "古风", "水手服", "节日装", "科幻机能", "奇幻幻想", "换装常服", "工装", "外套", "泳装", "机甲"]
     },
     {
       key: "festival",
       label: "节日主题",
-      order: ["圣诞节", "万圣节", "七夕", "中秋节", "国庆", "周年庆", "里程碑贺图"]
+      order: ["圣诞节", "万圣节", "春节", "七夕", "中秋节", "国庆", "周年庆", "里程碑贺图"]
+    },
+    {
+      key: "composition",
+      label: "人物构图",
+      order: ["单人", "双人", "多人", "家族群像", "造型对照", "分镜漫画"]
     },
     {
       key: "framing",
       label: "画面范围",
-      order: ["全身", "半身", "头像", "三视图", "设定资料", "多人群像"]
+      order: ["全身", "七分身", "半身", "胸像", "头像", "三视图", "设定资料", "多人群像"]
     },
     {
       key: "background",
       label: "背景类型",
-      order: ["透明", "纯色", "场景"]
+      order: ["透明", "白底", "纯色", "场景", "实景合成"]
     },
     {
       key: "style",
       label: "画风类型",
-      order: ["正比", "Q版", "3D", "写实", "像素风"]
+      order: ["正比", "Q版", "3D", "写实", "像素风", "厚涂"]
     },
     {
       key: "usage",
@@ -259,6 +264,10 @@
     const facets = collectTagFacets(works, activeTags, onlyNeedsReview);
     const panel = document.createElement("div");
     panel.className = "tag-filter-panel";
+    const hint = document.createElement("p");
+    hint.className = "atlas-filter-hint";
+    hint.textContent = "同行任选，跨行同时满足。人物构图按画面统计，同一角色的三视图按单人计。";
+    panel.appendChild(hint);
 
     for (const dim of TAG_DIMENSIONS) {
       const items = facets.get(dim.key) || [];
