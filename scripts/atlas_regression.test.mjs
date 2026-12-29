@@ -506,3 +506,66 @@ test("publication timeline combines art and videos, preserves indices and isolat
   assert.match(groups[2].items[0].dateText, /收录 2025-01-01/);
   assert.equal(ch.variants[0].label, "未知");
 });
+
+test("Artwork recommendations use shared characters, precise posts and themes, not generic source pages", () => {
+  const { relatedWorks } = loadBrowserModule("modules/artwork-library.js").AtlasArtworkLibrary;
+  const make = (workId, id, opts = {}) => ({
+    workId, characters: [{ id, name: id }], characterIds: [id],
+    sourceUrl: "https://github.com/example/collection", isBundled: true,
+    variant: {}, tags: {}, ...opts
+  });
+  const work = make("original", "a", { artist: "画师甲", tags: { festival: ["圣诞节"] },
+    variant: { formNodeId: "a-blue" }, characterIds: ["a", "b"] });
+  const items = [work, make("unrelated", "c"), make("hidden", "b", { isBundled: false }),
+    make("other", "b"), make("outfit", "a", { variant: { formNodeId: "a-blue" }, artist: "画师乙" }),
+    make("theme", "d", { tags: { festival: ["圣诞节"] } }), make("artist", "e", { artist: "画师甲" })];
+  const matches = relatedWorks(work, items);
+  assert.deepEqual(Array.from(matches, m => m.other.workId), ["outfit", "theme", "other", "artist"]);
+  assert.equal(matches[1].theme, "圣诞节");
+  const sourceUrl = "https://www.pixiv.net/artworks/1234";
+  assert.equal(relatedWorks({ ...work, sourceUrl }, [make("post", "c", { sourceUrl })])[0].series, true);
+});
+
+test("Library history keeps only the latest 60 distinct works without mutating the previous list", () => {
+  const { remember } = loadBrowserModule("modules/artwork-library.js").AtlasArtworkLibrary;
+  const list = Array.from({ length: 60 }, (_, i) => "id-" + i);
+  const recent = remember(remember(list, "id-45"), "latest");
+  assert.equal(recent.length, 60);
+  assert.equal(new Set(recent).size, 60);
+  assert.equal(recent[0], "latest");
+  assert.equal(recent[1], "id-45");
+  assert.equal(recent.includes("id-59"), false);
+  assert.equal(list[0], "id-0");
+});
+
+test("Library imports merge folders, validate IDs and fail without partially changing existing favorites", () => {
+  const { mergeBackup } = loadBrowserModule("modules/artwork-library.js").AtlasArtworkLibrary;
+  const existing = new Map([["角色", ["a"]]]);
+  const data = {
+    format: "ai-girls-atlas-favorites", version: 1, works: ["b", "b", "missing"],
+    characters: ["gpt", {}, "missing"], folders: [
+      { name: " 角色 ", works: ["a", "c", "missing"] }, { name: "其他", works: ["c", "c"] }
+    ]
+  };
+  const merge = obj => mergeBackup(obj, new Set(["a", "b", "c"]), new Set(["gpt"]), existing);
+  const result = merge(data);
+  assert.deepEqual([...result.saved].sort(), ["a", "b", "c"]);
+  assert.deepEqual([...result.characters], ["gpt"]);
+  assert.deepEqual([...result.folders.get("角色")], ["a", "c"]);
+  assert.deepEqual([...result.folders.get("其他")], ["c"]);
+  assert.throws(() => merge({ ...data, version: 2 }));
+  assert.throws(() => merge({ ...data, folders: [...data.folders, { name: " ", works: [] }] }));
+  assert.throws(() => merge({ ...data, folders: [...data.folders, { name: "无效", works: "a" }] }));
+  assert.equal(existing.size, 1);
+  assert.deepEqual(existing.get("角色"), ["a"]);
+});
+
+test("Figure alignment measures visible alpha instead of canvas height or faint transparent margins", () => {
+  const { visibleBounds } = loadBrowserModule("modules/compare.js").AtlasCompare;
+  const pixels = new Uint8ClampedArray(4 * 8 * 4);
+  assert.equal(visibleBounds(pixels, 4, 8), null);
+  pixels[3] = 1;
+  pixels[4 * (4 * 2 + 1) + 3] = 255;
+  pixels[4 * (4 * 5 + 2) + 3] = 255;
+  assert.deepEqual({ ...visibleBounds(pixels, 4, 8) }, { x: 0.5, y: 0.25, w: 0.5, h: 0.5 });
+});

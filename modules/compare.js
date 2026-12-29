@@ -5,6 +5,24 @@
   const MIN_SCALE = 0.4;
   const MAX_SCALE = 4;
 
+  // Measure the existing transparent artwork, including accessories. Never alter
+  // or re-encode the image. Return fractional bounds so they survive resizing.
+  function visibleBounds(pixels, width, height) {
+    let left = width, top = height, right = -1, bottom = -1;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (pixels[4 * (y * width + x) + 3] < 32) continue;
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+      }
+    }
+    if (right < left) return null;
+    return { x: (right + left + 1) / (2 * width), y: top / height,
+      w: (right - left + 1) / width, h: (bottom - top + 1) / height };
+  }
+
   function createCompareController(deps) {
     const TAX = window.AtlasTaxonomy;
     const dockEl = document.getElementById("compareDock");
@@ -16,6 +34,7 @@
     const modalEl = document.getElementById("compareModal");
     const closeBtn = document.getElementById("closeCompareModal");
     const syncToggleBtn = document.getElementById("compareSyncToggle");
+    const equalBtn = document.getElementById("compareEqualHeight");
     const baselineToggleBtn = document.getElementById("compareBaselineToggle");
     const alignSelect = document.getElementById("compareAlignSelect");
     const bgSelect = document.getElementById("compareBgSelect");
@@ -28,6 +47,7 @@
     const cState = {
       items: [], // { workId, label, character, variant, artist, artType, formPath, width, height, scale, tx, ty, useCutout }
       syncTransform: true,
+      equalHeight: false,
       showBaseline: true,
       align: "bottom", // bottom | center | top
       bg: "float", // float | checker | white | black | slate
@@ -159,6 +179,57 @@
       if (modalEl && !modalEl.hidden) closeModal();
     }
 
+    const boundsCache = new Map();
+    function getBounds(img) {
+      if (img.dataset.fallbackStage !== "cutout" || !img.naturalHeight) return null;
+      if (boundsCache.has(img.currentSrc)) return boundsCache.get(img.currentSrc);
+      const canvas = document.createElement("canvas");
+      const ratio = Math.min(1, 512 / Math.max(img.naturalWidth, img.naturalHeight));
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const bounds = visibleBounds(data, canvas.width, canvas.height);
+      boundsCache.set(img.currentSrc, bounds);
+      return bounds;
+    }
+
+    function fitFigures() {
+      if (!cState.equalHeight || modalEl.hidden) return;
+      const images = [...stageEl.querySelectorAll(".compare-slot-img")];
+      if (images.some(img => !img.complete) || images.length < 2) return;
+      let bounds;
+      try { bounds = images.map(getBounds); } catch { bounds = []; }
+      if (bounds.length !== images.length || bounds.some(b => !b)) {
+        cState.equalHeight = false;
+        renderStage();
+        deps.showToast("无法读取透明轮廓，已恢复普通对比");
+        return;
+      }
+      const target = Math.min(...images.map((img, i) => {
+        const view = img.parentElement;
+        const b = bounds[i];
+        return Math.min(view.clientHeight - 48, (view.clientWidth - 24) * b.h * img.naturalHeight / (b.w * img.naturalWidth));
+      }));
+      if (target <= 0) return;
+      images.forEach((img, i) => {
+        const b = bounds[i];
+        const anchor = cState.align === "bottom" ? 1 : cState.align === "top" ? 0 : 0.5;
+        const x = b.x * 100;
+        const y = (b.y + b.h * anchor) * 100;
+        Object.assign(img.style, {
+          position: "absolute", left: "50%",
+          top: anchor === 1 ? "calc(100% - 24px)" : anchor === 0 ? "24px" : "50%",
+          maxWidth: "none", maxHeight: "none",
+          height: target / b.h + "px", width: "auto",
+          translate: `-${x}% -${y}%`, transformOrigin: `${x}% ${y}%`
+        });
+      });
+    }
+
+    const resize = typeof ResizeObserver === "function" ? new ResizeObserver(fitFigures) : null;
+
     function resetTransforms() {
       cState.globalScale = 1;
       for (const it of cState.items) {
@@ -201,7 +272,16 @@
 
     function renderStage() {
       if (!stageEl) return;
+      resize?.disconnect();
       stageEl.replaceChildren();
+      const canFit = cState.items.every(it => it.useCutout);
+      if (!canFit) cState.equalHeight = false;
+      if (equalBtn) {
+        equalBtn.disabled = !canFit;
+        equalBtn.title = canFit ? "按去背图的可见轮廓等高对齐，含头饰与配件" : "请为所有对比作品切换到透明去背图";
+        equalBtn.setAttribute("aria-pressed", String(cState.equalHeight));
+        equalBtn.classList.toggle("is-active", cState.equalHeight);
+      }
       stageEl.dataset.cols = String(cState.items.length);
       stageEl.dataset.bg = cState.bg;
       stageEl.dataset.align = cState.align;
@@ -302,6 +382,10 @@
         img.className = "compare-slot-img" + (item.useCutout ? " is-cutout" : "");
         img.alt = item.label;
         img.draggable = false;
+        if (cState.equalHeight) {
+          img.addEventListener("load", () => { if (img.isConnected) fitFigures(); }, { once: true });
+          resize?.observe(viewport);
+        }
         deps.applyImageFallback(img, item.variant, item.useCutout, false);
         img.style.transform = `translate3d(${item.tx.toFixed(1)}px, ${item.ty.toFixed(1)}px, 0) scale(${item.scale.toFixed(3)})`;
         viewport.appendChild(img);
@@ -371,6 +455,7 @@
     function closeModal() {
       if (!modalEl || modalEl.hidden) return;
       modalEl.hidden = true;
+      resize?.disconnect();
       deps.syncDialogState();
       const t = cState.triggerEl;
       cState.triggerEl = null;
@@ -406,6 +491,14 @@
     closeBtn?.addEventListener("click", closeModal);
     modalEl?.addEventListener("click", (e) => {
       if (e.target === modalEl) closeModal();
+    });
+    equalBtn?.addEventListener("click", () => {
+      cState.equalHeight = !cState.equalHeight;
+      if (cState.equalHeight) {
+        cState.syncTransform = true;
+        resetTransforms();
+      }
+      renderStage();
     });
     syncToggleBtn?.addEventListener("click", () => {
       cState.syncTransform = !cState.syncTransform;
@@ -447,6 +540,7 @@
   }
 
   window.AtlasCompare = {
+    visibleBounds,
     createCompareController,
     createAddButton: null // bound on runtime instance
   };

@@ -4035,6 +4035,7 @@
   }
 
   let artworkGallery = null;
+  let artworkLibrary = null;
   let proLightbox = null;
   let compareCtrl = null;
   let characterPage = null;
@@ -4207,6 +4208,7 @@
       applyImageFallback(els.lightboxImage, variant, true, false, updateDownloadLink);
     }
 
+    artworkLibrary?.onItem(item);
     if (proLightbox) {
       proLightbox.onItemRendered(items, state.lightboxIndex, item);
     }
@@ -4307,6 +4309,7 @@
     if (document.fullscreenElement === els.lightbox) {
       document.exitFullscreen?.().catch(() => {});
     }
+    artworkLibrary?.cleanup();
     if (proLightbox) proLightbox.cleanup();
     els.lightbox.hidden = true;
     syncDialogState();
@@ -4726,6 +4729,7 @@
     }
 
     window.addEventListener("keydown", (e) => {
+      if (document.getElementById("workLibrary")?.open) return;
       if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented || !(e.target instanceof Element)) return;
       const dialog = activeDialog();
       if (e.key === "Tab" && dialog) return handleDialogTab(e, dialog);
@@ -5021,7 +5025,7 @@
   async function init() {
     // An older, cached HTML shell may still reference unversioned app.js or miss new module hooks.
     // Refresh the document once, keeping the user's route and avoiding loops.
-    if ((!els.galleryArtFilters || !els.galleryTagFilters || !els.artworksView || !els.characterPageView || !els.artistsView || !window.AtlasShared || !window.AtlasTaxonomy || !window.AtlasArtworkGallery || !window.AtlasLightboxPro || !window.AtlasCompare || !window.AtlasCharacterPage || !window.AtlasArtists || !window.AtlasRelationGraph || !window.AtlasHomeCurations) && /^https?:$/.test(location.protocol)) {
+    if ((!els.galleryArtFilters || !els.galleryTagFilters || !els.artworksView || !els.characterPageView || !els.artistsView || !window.AtlasShared || !window.AtlasTaxonomy || !window.AtlasArtworkGallery || !window.AtlasArtworkLibrary || !document.getElementById("workLibrary") || !window.AtlasLightboxPro || !window.AtlasCompare || !window.AtlasCharacterPage || !window.AtlasArtists || !window.AtlasRelationGraph || !window.AtlasHomeCurations) && /^https?:$/.test(location.protocol)) {
       const url = new URL(location.href);
       if (!url.searchParams.has("refresh")) {
         url.searchParams.set("refresh", Date.now());
@@ -5065,6 +5069,7 @@
           applyImageFallback,
           encodeRelativeAsset,
           resolvePreferredHdSrc,
+          showToast,
           onStep: (delta) => stepLightbox(delta),
           onJump: (idx) => jumpLightboxTo(idx),
           onClose: () => closeLightbox(),
@@ -5279,6 +5284,8 @@
           showToast,
           icon,
           openLightboxWithItems,
+          openLibrary: window.AtlasArtworkLibrary ? () => artworkLibrary?.showLibrary() : null,
+          onUnsave: id => artworkLibrary?.removeFromFolders(id),
           getChar: (id) => state.charMap.get(id),
           openCharacter: (character, variantIdx) => {
             if (artworkGallery) artworkGallery.saveScrollPosition();
@@ -5341,6 +5348,18 @@
       }
 
       restorePreferences();
+      if (window.AtlasArtworkLibrary && artworkGallery && document.getElementById("workLibrary")) {
+        artworkLibrary = window.AtlasArtworkLibrary.createLibrary({
+          gallery: artworkGallery,
+          applyImageFallback,
+          favorites: state.favorites,
+          characters: state.charMap,
+          toggleFavorite,
+          pause: () => proLightbox?.pauseSlides(),
+          getReader: () => ({ items: state.lightboxItems, index: state.lightboxIndex, source: state.lightboxSource }),
+          openReader: openLightboxWithItems
+        });
+      }
       updateOriginTabCounts();
       renderContributionGaps(state.data.characters);
       updateAvailableViewTabs();

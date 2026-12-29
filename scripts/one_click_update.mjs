@@ -32,6 +32,7 @@ const PUBLIC_MODULES = [
   "modules/shared-utils.js",
   "modules/taxonomy.js",
   "modules/artwork-gallery.js",
+  "modules/artwork-library.js",
   "modules/lightbox-pro.js",
   "modules/compare.js",
   "modules/character-page.js",

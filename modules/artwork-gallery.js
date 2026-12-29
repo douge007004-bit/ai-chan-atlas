@@ -20,8 +20,9 @@
   function persistSavedWorks(set) {
     try {
       localStorage.setItem(SAVED_WORKS_KEY, JSON.stringify([...set]));
+      return true;
     } catch {
-      /* ignore storage errors */
+      return false;
     }
   }
 
@@ -222,14 +223,17 @@
       gState.catalog = buildCatalog(characters, deps);
     }
 
-    function toggleSaveWork(workId) {
-      if (!workId) return false;
-      const saved = gState.savedWorks.has(workId);
-      if (saved) gState.savedWorks.delete(workId);
-      else gState.savedWorks.add(workId);
-      persistSavedWorks(gState.savedWorks);
-      document.querySelectorAll(`[data-save-work="${workId}"]`).forEach(btn => {
-        const now = gState.savedWorks.has(workId);
+    function reloadSavedWorks() {
+      const latest = loadSavedWorks();
+      gState.savedWorks.clear();
+      latest.forEach(id => gState.savedWorks.add(id));
+      syncSavedWorks(false);
+    }
+
+    function syncSavedWorks(write = true) {
+      const persisted = !write || persistSavedWorks(gState.savedWorks);
+      document.querySelectorAll("[data-save-work]").forEach(btn => {
+        const now = gState.savedWorks.has(btn.dataset.saveWork);
         btn.setAttribute("aria-pressed", String(now));
         btn.title = now ? "取消收藏此画作" : "收藏此画作";
       });
@@ -237,6 +241,18 @@
         btn.textContent = `单图收藏 ${gState.savedWorks.size}`;
       });
       if (gState.savedOnly && deps.isActiveView()) render();
+      if (!persisted) deps.showToast("浏览器存储不可用，收藏仅在本页有效");
+      return persisted;
+    }
+
+    function toggleSaveWork(workId) {
+      if (!workId) return false;
+      const saved = gState.savedWorks.has(workId);
+      if (saved) {
+        gState.savedWorks.delete(workId);
+        deps.onUnsave?.(workId);
+      } else gState.savedWorks.add(workId);
+      syncSavedWorks();
       return !saved;
     }
 
@@ -345,7 +361,7 @@
     }
 
     function openItemInLightbox(items, idx) {
-      captureScrollSnapshot();
+      if (deps.isActiveView()) captureScrollSnapshot();
       const lbItems = items.map((entry, i) => {
         const charNames = entry.characters.map(c => c.name).join(" / ");
         const useCutout = Boolean(entry.cutoutFile);
@@ -759,6 +775,16 @@
         deps.showToast(copied ? "已复制当前画廊筛选分享链接" : "复制失败，请复制浏览器地址栏链接");
       });
 
+      if (deps.openLibrary) {
+        const libraryBtn = document.createElement("button");
+        libraryBtn.type = "button";
+        libraryBtn.className = "artworks-toggle-btn";
+        libraryBtn.textContent = "我的图库";
+        libraryBtn.title = "管理收藏夹、最近浏览与收藏备份";
+        libraryBtn.setAttribute("aria-haspopup", "dialog");
+        libraryBtn.addEventListener("click", deps.openLibrary);
+        viewBtns.appendChild(libraryBtn);
+      }
       viewBtns.append(savedBtn, randomBtn, pureBtn, shareBtn);
       tier2.append(layoutSeg, colsWrap, viewBtns);
       toolbarEl.appendChild(tier2);
@@ -1040,6 +1066,9 @@
       openRandomWork,
       openItemInLightbox,
       toggleSaveWork,
+      syncSavedWorks,
+      savedKey: SAVED_WORKS_KEY,
+      reloadSavedWorks,
       saveScrollPosition() {
         captureScrollSnapshot();
       },

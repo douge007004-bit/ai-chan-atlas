@@ -24,6 +24,7 @@
 !/modules/admin-workbench.js
 !/modules/artist-timeline.js
 !/modules/artwork-gallery.js
+!/modules/artwork-library.js
 !/modules/character-page.js
 !/modules/compare.js
 !/modules/home-curations.js

@@ -62,6 +62,114 @@
       if (/^#[0-9a-f]{6}$/i.test(savedColor || "")) pState.customColor = savedColor;
     } catch {}
 
+    const splitBtn = document.getElementById("lbSplit");
+    const splitLayer = document.getElementById("lbSplitLayer");
+    const original = splitLayer?.querySelector("img");
+    const divider = document.getElementById("lbDivider");
+    const range = divider?.querySelector("input");
+    const play = document.getElementById("lbPlay");
+    const focus = document.getElementById("lbFocus");
+    const exitFocus = document.getElementById("lbExitFocus");
+    let slideTimer = 0;
+    let restoreOriginal = false;
+
+    function pauseSlides() {
+      clearTimeout(slideTimer);
+      slideTimer = 0;
+      if (!play) return;
+      play.setAttribute("aria-pressed", "false");
+      play.textContent = "幻灯片";
+    }
+
+    function scheduleSlide() {
+      clearTimeout(slideTimer);
+      if (document.hidden || lightbox.hidden || pState.items.length < 2) return pauseSlides();
+      slideTimer = setTimeout(() => {
+        if (!imgEl.complete) return scheduleSlide();
+        onStep(1);
+      }, 5000);
+      play.setAttribute("aria-pressed", "true");
+      play.textContent = "暂停播放";
+    }
+
+    function endSplit(restore = false) {
+      if (!splitLayer || splitLayer.hidden) return;
+      splitLayer.hidden = divider.hidden = true;
+      splitBtn.setAttribute("aria-pressed", "false");
+      splitBtn.textContent = "滑动对照";
+      mediaEl.classList.remove("is-split");
+      original.onerror = original.onload = null;
+      original.removeAttribute("src");
+      const revert = restore && restoreOriginal;
+      restoreOriginal = false;
+      if (revert) onSourceModeChange();
+    }
+
+    function syncSplit() {
+      mediaEl.style.setProperty("--split", range.value + "%");
+      range.setAttribute("aria-valuetext", "原图 " + range.value + "%");
+    }
+
+    function toggleSplit() {
+      if (!splitLayer.hidden) return endSplit(true);
+      const item = pState.items[pState.currentIndex];
+      if (!item?.variant?.cutoutFile) return;
+      pauseSlides();
+      const wasOriginal = !item.useCutout;
+      if (wasOriginal) onSourceModeChange();
+      restoreOriginal = wasOriginal;
+      range.value = "50";
+      syncSplit();
+      mediaEl.classList.add("is-split");
+      splitLayer.hidden = divider.hidden = false;
+      splitBtn.setAttribute("aria-pressed", "true");
+      splitBtn.textContent = "结束对照";
+      original.style.transform = imgEl.style.transform;
+      applyImageFallback(original, item.variant, false, false);
+      range.focus({ preventScroll: true });
+    }
+
+    function checkSplit() {
+      if (!splitLayer || splitLayer.hidden) return;
+      if (imgEl.dataset.fallbackStage !== "cutout" || original.dataset.fallbackStage !== "file") {
+        endSplit(true);
+        deps.showToast("此作品暂时无法对照原图与去背图");
+      }
+    }
+
+    function setFocusMode(enabled) {
+      if (!exitFocus) return;
+      if (enabled) endSplit(true);
+      lightbox.classList.toggle("is-focused", enabled);
+      exitFocus.hidden = !enabled;
+      (enabled ? exitFocus : focus).focus({ preventScroll: true });
+    }
+
+    play?.addEventListener("click", () => {
+      if (slideTimer) return pauseSlides();
+      endSplit(true);
+      scheduleSlide();
+    });
+    focus?.addEventListener("click", () => setFocusMode(true));
+    exitFocus?.addEventListener("click", () => setFocusMode(false));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pauseSlides(); });
+    splitBtn?.addEventListener("click", toggleSplit);
+    range?.addEventListener("input", syncSplit);
+    for (const type of ["mousedown", "dblclick", "touchstart", "touchmove", "touchend"]) {
+      range?.addEventListener(type, e => e.stopPropagation());
+    }
+    original?.addEventListener("load", checkSplit);
+    imgEl.addEventListener("load", checkSplit);
+    lightbox.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (lightbox.classList.contains("is-focused")) setFocusMode(false);
+      else if (splitLayer && !splitLayer.hidden) {
+        endSplit(true);
+        splitBtn.focus({ preventScroll: true });
+      } else return;
+      e.preventDefault();
+    });
+
     function clampScale(val) {
       return Math.min(MAX_SCALE, Math.max(MIN_SCALE, val));
     }
@@ -71,6 +179,7 @@
       imgEl.style.transform = isZoomed
         ? `translate3d(${pState.tx.toFixed(1)}px, ${pState.ty.toFixed(1)}px, 0) scale(${pState.scale.toFixed(3)})`
         : "";
+      if (splitLayer && !splitLayer.hidden) original.style.transform = imgEl.style.transform;
       mediaEl.classList.toggle("is-transformed", isZoomed);
       mediaEl.classList.toggle("is-panning", pState.dragging);
       if (zoomBadgeEl) {
@@ -90,6 +199,7 @@
     }
 
     function zoomTo(targetScale, originX, originY) {
+      pauseSlides();
       const next = clampScale(targetScale);
       if (Math.abs(next - 1) < 0.03) {
         resetTransform();
@@ -108,8 +218,9 @@
     }
 
     function zoomToActualPixels() {
+      pauseSlides();
       if (!imgEl.naturalWidth || !imgEl.clientWidth) return;
-      const actualScale = imgEl.naturalWidth / imgEl.clientWidth;
+      const actualScale = Math.max(imgEl.naturalWidth / imgEl.clientWidth, imgEl.naturalHeight / imgEl.clientHeight);
       if (actualScale <= 1.02) {
         resetTransform();
       } else {
@@ -178,10 +289,11 @@
       if (!Array.isArray(items) || items.length <= 1) {
         thumbRailEl.hidden = true;
         thumbRailEl.replaceChildren();
+        delete thumbRailEl.dataset.railSig;
         return;
       }
       thumbRailEl.hidden = false;
-      const sig = `${items.length}:${items[0]?.workId || items[0]?.src || ""}:${items.at(-1)?.workId || items.at(-1)?.src || ""}`;
+      const sig = items.map(entry => entry.workId || entry.variant?.file || entry.src).join("|");
       if (thumbRailEl.dataset.railSig !== sig) {
         thumbRailEl.dataset.railSig = sig;
         thumbRailEl.replaceChildren();
@@ -219,9 +331,18 @@
       if (!metaBarEl) return;
       metaBarEl.replaceChildren();
       const chips = [];
-      const w = imgEl.naturalWidth || item.width || item.variant?.width || 0;
-      const h = imgEl.naturalHeight || item.height || item.variant?.height || 0;
+      const loaded = imgEl.complete && imgEl.naturalWidth > 0 && imgEl.dataset.fallbackStage !== "placeholder";
+      const w = loaded ? imgEl.naturalWidth : item.width || item.variant?.width || 0;
+      const h = loaded ? imgEl.naturalHeight : item.height || item.variant?.height || 0;
       if (w > 0 && h > 0) chips.push(`${w} × ${h} px`);
+      if (loaded) {
+        const url = imgEl.currentSrc;
+        const format = url.match(/\.(webp|png|jpe?g|gif|avif)(?:[?#]|$)/i)?.[1];
+        const bytes = performance.getEntriesByName(url, "resource").at(-1)?.decodedBodySize;
+        const size = !bytes ? "" : bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" :
+          Math.max(1, Math.round(bytes / 1024)) + " KB";
+        if (format) chips.push([format.toUpperCase(), size].filter(Boolean).join(" · "));
+      }
       const posted = item.publishedAt || item.variant?.publishedAt;
       if (posted) chips.push("发布 " + posted);
       if (item.artType && deps.artNames?.has(item.artType)) chips.push(deps.artNames.get(item.artType));
@@ -244,8 +365,13 @@
     }
 
     function onItemRendered(items, currentIndex, item) {
+      endSplit();
+      if (items !== pState.items) pauseSlides();
       pState.items = items;
       pState.currentIndex = currentIndex;
+      if (play) play.hidden = items.length < 2;
+      if (splitBtn) splitBtn.hidden = !item.variant?.cutoutFile;
+      if (slideTimer) scheduleSlide();
       resetTransform();
 
       if (cutoutSwitchBtn) {
@@ -395,7 +521,7 @@
 
     // Keyboard shortcuts when lightbox is open (+, -, 0, 1, f).
     window.addEventListener("keydown", (e) => {
-      if (lightbox.hidden || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+      if (lightbox.hidden || document.getElementById("workLibrary")?.open || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
       if (e.target instanceof Element && e.target.matches("input, textarea, select")) return;
       if (e.key === "+" || e.key === "=") {
         e.preventDefault();
@@ -417,12 +543,20 @@
 
     // Click backdrop closes only when unzoomed and not dragging.
     lightbox.addEventListener("click", (e) => {
+      if (lightbox.classList.contains("is-focused") && (e.target === imgEl || e.target === mediaEl)) {
+        setFocusMode(false);
+        return;
+      }
       if (e.target === lightbox || (e.target === mediaEl && pState.scale <= 1.02)) {
         onClose();
       }
     });
 
     function cleanup() {
+      pauseSlides();
+      endSplit();
+      lightbox.classList.remove("is-focused");
+      if (exitFocus) exitFocus.hidden = true;
       resetTransform();
       pState.items = [];
       pState.currentIndex = 0;
@@ -430,6 +564,7 @@
       pState.touchSwipeActive = false;
       if (thumbRailEl) {
         thumbRailEl.replaceChildren();
+        delete thumbRailEl.dataset.railSig;
         thumbRailEl.hidden = true;
       }
       if (metaBarEl) metaBarEl.replaceChildren();
@@ -440,6 +575,7 @@
 
     return {
       onItemRendered,
+      pauseSlides,
       resetTransform,
       cleanup,
       zoomTo,

@@ -24,18 +24,19 @@
   <meta name="twitter:description" content="以 ZipZipPipe 原设为中心，分类索引 AI 娘角色设定、里程碑贺图、CP 群像、B 站精选视频、表情包、同人漫画与衍生立体作品。">
   <meta name="twitter:image" content="https://douge007004-bit.github.io/ai-chan-atlas/assets_webp/images/zip-group-national-day.webp">
   <title>AI 娘图谱 · ZipZipPipe 原设中心与作品索引</title>
-  <link rel="stylesheet" href="styles.css?v=5c8c78f4eff53c9d">
+  <link rel="stylesheet" href="styles.css?v=7aedf1c5707f0de0">
   <script defer src="data/characters.js?v=4d9116599eb5747b"></script>
   <script defer src="modules/shared-utils.js?v=46ad232ea7a767a1"></script>
   <script defer src="modules/taxonomy.js?v=a1414fc3215544c5"></script>
-  <script defer src="modules/artwork-gallery.js?v=205351db1046f6c9"></script>
-  <script defer src="modules/lightbox-pro.js?v=73e46c66da96e4af"></script>
-  <script defer src="modules/compare.js?v=3814a9f2b00f70b5"></script>
+  <script defer src="modules/artwork-gallery.js?v=6d600a55509f403d"></script>
+  <script defer src="modules/artwork-library.js?v=06295a82f0e0d820"></script>
+  <script defer src="modules/lightbox-pro.js?v=5ff0986db80cd81a"></script>
+  <script defer src="modules/compare.js?v=f8e1aaec5e3a7595"></script>
   <script defer src="modules/character-page.js?v=7340359cc0d4ea7c"></script>
   <script defer src="modules/artist-timeline.js?v=71ae97fea7dcf1f7"></script>
   <script defer src="modules/relation-graph.js?v=9bbce405cee85348"></script>
   <script defer src="modules/home-curations.js?v=f81e374c66582d37"></script>
-  <script defer src="app.js?v=f4dda40e160408ae"></script>
+  <script defer src="app.js?v=95c6beda5c4bdd53"></script>
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -422,8 +423,18 @@
     </div>
   </div>
 
+  <dialog id="workLibrary" class="work-library" aria-labelledby="libraryTitle">
+    <header>
+      <h2 id="libraryTitle">我的图库</h2>
+      <button type="button" id="libraryClose" aria-label="关闭图库" autofocus>关闭</button>
+    </header>
+    <div id="libraryContent"></div>
+    <p id="libraryStatus" role="status"></p>
+  </dialog>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清作品浏览器" hidden>
     <div class="lightbox-top-controls">
+      <div class="lb-utilities">
       <strong id="readerTitle"></strong>
       <button type="button" class="lightbox-close" id="lightboxCutoutSwitch" aria-pressed="false" hidden>切至原图</button>
       <div class="segmented segmented-compact lightbox-bg-toggle" id="lightboxBgToggle" role="tablist" aria-label="预览背景">
@@ -441,14 +452,31 @@
       <button type="button" class="lightbox-close" id="lightboxFullscreen" aria-pressed="false" title="切换全屏 (快捷键 F)">全屏</button>
       <button type="button" class="lightbox-close" id="lightboxCompareBtn" aria-pressed="false" hidden>加入对比</button>
       <a class="lightbox-close lightbox-download" id="lightboxDownload" download hidden><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>保存图片</a>
+      </div>
       <button type="button" class="lightbox-close" id="closeLightbox" aria-label="关闭预览" title="关闭预览 (Esc)">关闭</button>
     </div>
+    <button type="button" class="lightbox-close" id="lbExitFocus" hidden>退出纯净模式</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张" hidden>‹</button>
     <div class="lightbox-media" id="lightboxMedia">
       <img id="lightboxImage" alt="" referrerpolicy="no-referrer" draggable="false">
+      <div class="lb-split-layer" id="lbSplitLayer" hidden>
+        <img alt="" draggable="false" referrerpolicy="no-referrer">
+      </div>
+      <div class="lb-divider" id="lbDivider" hidden>
+        <span>原图</span><span>去背</span>
+        <input type="range" min="0" max="100" value="50" aria-label="原图显示比例">
+      </div>
     </div>
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张" hidden>›</button>
     <div class="lightbox-footer" id="lightboxFooter">
+      <div class="lb-work-tools" id="lbWorkTools" hidden>
+        <button type="button" id="lbReturn" hidden>返回上组</button>
+        <button type="button" id="lbRelated">相关作品</button>
+        <button type="button" id="lbCollect">收藏到…</button>
+        <button type="button" id="lbSplit" aria-pressed="false" hidden>滑动对照</button>
+        <button type="button" id="lbPlay" aria-pressed="false">幻灯片</button>
+        <button type="button" id="lbFocus" title="隐藏工具栏，按 Esc 或轻点图片退出">纯净看图</button>
+      </div>
       <div class="lightbox-meta-bar" id="lightboxMetaBar" hidden></div>
       <p id="lightboxCaption" class="lightbox-caption" aria-live="polite" aria-atomic="true"></p>
       <div class="lightbox-comic-controls" id="lightboxComicControls" hidden>
@@ -485,6 +513,7 @@
           <h2 id="compareModalTitle" class="modal-title">立绘并排对比台</h2>
           <div class="compare-controls">
             <button type="button" class="artworks-toggle-btn is-active" id="compareSyncToggle" aria-pressed="true">同步缩放：开</button>
+            <button type="button" class="artworks-toggle-btn" id="compareEqualHeight" aria-pressed="false" title="按去背图的可见轮廓等高对齐，含头饰与配件">人物等高</button>
             <button type="button" class="artworks-toggle-btn is-active" id="compareBaselineToggle" aria-pressed="true">基准线</button>
             <select id="compareAlignSelect" class="control-select" aria-label="对齐基准">
               <option value="bottom">底部基准线对齐</option>
