@@ -9,7 +9,7 @@
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-29"
   },
   "characters": [
     {
@@ -21352,7 +21352,9 @@
           "characterRole": "社区二创"
         }
       ],
-      "videos": [],
+      "videos": [
+        "https://www.bilibili.com/video/BV1fU2FzYEqu/"
+      ],
       "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A7%92%E8%89%B2/kling/%E8%AE%BE%E5%AE%9A.md",
       "comparison": "ZipZipPipe 主设定以黑绿挑染长发、白百合薄纱头饰、胶片长裙与嵌有绿色时钟表盘的机械巨剪营造出清冷文静与强力打斗的反差感，并附带 T 姿、三视图、六种表情与巨剪细节完整设定汇总；翠色胶片自制版突出双丸子头与飘散的青绿胶片带；点灵画仙与全息导演两套立绘、Q 版及三视图则将水墨灵鸟画笔与现代光影摄影机做了古今双线对照。",
       "formTree": {
@@ -29548,6 +29550,28 @@
     }
   ],
   "videos": [
+    {
+      "id": "video-bili-BV1fU2FzYEqu",
+      "title": "可灵神力",
+      "styleType": "ZipZipPipe 番外与剧场",
+      "creator": "ZipZipPipe",
+      "bvid": "BV1fU2FzYEqu",
+      "platform": "bilibili",
+      "duration": "00:40",
+      "publishedAt": "2026-12-28",
+      "views": 7028,
+      "characters": [
+        "kling"
+      ],
+      "file": "assets/images/videos/bili-BV1fU2FzYEqu.jpg",
+      "caption": "ZipZipPipe 使用可灵 4.5 参考生图制作的可灵娘动作短片：可灵娘挥舞黑绿机械巨剪上演高速打斗，简介调侃“可灵娘 饰 可灵娘”。",
+      "sourceLabel": "前往 B 站观看",
+      "sourceUrl": "https://www.bilibili.com/video/BV1fU2FzYEqu/",
+      "thumbFile": "assets/thumbs/bili-BV1fU2FzYEqu.webp",
+      "workId": "art-f95bc1170d",
+      "width": 2560,
+      "height": 1439
+    },
     {
       "id": "video-bili-BV1ayCjzbEuz",
       "title": "大肥鱼的呼噜声太大，吵到Claude娘和ChatGPT娘睡不着",
