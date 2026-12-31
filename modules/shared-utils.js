@@ -149,6 +149,21 @@
     return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\s_\-·]+/g, "");
   }
 
+  // Keep the catalog's order within each tier, including ties for joint works.
+  function searchIndex(items, words, names) {
+    if (!words.length) return { items, rank: 0 };
+    const exact = [], direct = [], related = [];
+    const query = words.join("");
+    for (const item of items) {
+      if (!words.every(word => item._searchIndex.includes(word))) continue;
+      const fields = names(item).map(normalizeTerm);
+      if (fields.includes(query)) exact.push(item);
+      else if (fields.some(field => words.every(word => field.includes(word)))) direct.push(item);
+      else related.push(item);
+    }
+    return { items: [...exact, ...direct, ...related], rank: exact.length ? 2 : direct.length ? 1 : 0 };
+  }
+
   function resolveArtistAlias(rawName = "") {
     let s = String(rawName || "").trim();
     if (!s) return "绘制者待补";
@@ -275,6 +290,7 @@
   window.AtlasShared = {
     ARTIST_REGISTRY,
     normalizeTerm,
+    searchIndex,
     resolveArtistAlias,
     parseCreditContributors,
     primaryIllustrator,

@@ -484,6 +484,7 @@
   }
 
   async function copyTextToClipboard(text) {
+    if (text === location.href && location.protocol === "file:") text = "index.html" + location.hash;
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       try {
         await navigator.clipboard.writeText(text);
@@ -800,6 +801,7 @@
         ...c.variants.flatMap(v => [
           v.workId,
           v.label,
+          v.title,
           v.designNote,
           v.publishedAt,
           v.creator,
@@ -943,11 +945,18 @@
       if (savedMemeLayout === "wall" || savedMemeLayout === "cards") {
         setMemeLayout(savedMemeLayout);
       }
-      const ids = JSON.parse(localStorage.getItem(FAVORITES_KEY));
-      if (Array.isArray(ids)) state.favorites = new Set(ids.filter(id => state.charMap.has(id)));
+      readCharacterFavorites();
     } catch {
       /* Browsing still works without storage. */
     }
+  }
+
+  function readCharacterFavorites() {
+    const ids = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+    if (!Array.isArray(ids)) return;
+    // The backup dialog keeps a reference to this set.
+    state.favorites.clear();
+    for (const id of ids) if (state.charMap.has(id)) state.favorites.add(id);
   }
 
   function syncFavoriteButton(button, character) {
@@ -966,7 +975,7 @@
     } catch {
       showToast("浏览器存储不可用，收藏仅在本页有效");
     }
-    if (state.activeChar) syncFavoriteButton(els.modalFavorite, character);
+    if (state.activeChar === character) syncFavoriteButton(els.modalFavorite, character);
     document.querySelectorAll(`[data-favorite-char="${character.id}"]`).forEach(btn => syncFavoriteButton(btn, character));
     if (state.view === "gallery" && state.favoritesOnly) {
       render(false);
@@ -1008,14 +1017,15 @@
       "sort", "variant", "zoom", "bg", "media", "work", "saved", "wsaved", "art", "wart",
       "kind", "artist", "tags", "wtags", "review", "wreview", "form", "glayout", "cols",
       "pure", "gchar", "gartist", "cutout", "shuffle", "sub", "tchar", "curation",
-      "cfilter", "cartist"
+      "cfilter", "cartist", "preview", "previewBg"
     ]) {
       url.searchParams.delete(key);
     }
     const params = new URLSearchParams();
     if (state.view === "gallery" && state.galleryMode === "lineage") {
       params.set("tab", "lineage");
-    } else if (state.view !== "hub") {
+    } else if (state.view !== "hub" || (state.query.trim() &&
+        (state.activeChar || state.activeVideoId || state.lightboxComicId || state.lightboxSource === "couple"))) {
       params.set("tab", state.view);
     }
     if (state.view === "hub" && state.hubSection !== "overview") {
@@ -1031,6 +1041,14 @@
     if (state.activeVideoId) params.set("video", state.activeVideoId);
     if (state.lightboxComicId) params.set("comic", state.lightboxComicId);
     if (state.lightboxSource === "modal") params.set("zoom", "1");
+    if (state.lightboxSource === "artworks" && (state.view === "artworks" || (state.view === "hub" && state.query.trim()))) {
+      const current = state.lightboxItems[state.lightboxIndex];
+      if (current?.workId) {
+        // A related artwork may sit above a character's own work and background.
+        params.set("preview", current.workId);
+        if (current.variant?.cutoutFile && !current.useCutout) params.set("previewBg", "original");
+      }
+    }
     if (state.lightboxSource === "couple") params.set("cp", state.activeCoupleId);
     if (state.lightboxComicId || state.lightboxSource === "couple") params.set("page", state.lightboxIndex + 1);
     if (["memes", "derivatives", "realistic3d"].includes(state.lightboxSource)) {
@@ -1097,7 +1115,9 @@
     if (location.href !== url.href) {
       try {
         if (!replace) history.replaceState({ ...history.state, scroll: window.scrollY }, "", location.href);
-        history[replace ? "replaceState" : "pushState"]({ scroll: window.scrollY }, "", url);
+        const entry = { scroll: window.scrollY };
+        if (params.has("preview")) entry.readerFrom = replace ? history.state?.readerFrom : location.href;
+        history[replace ? "replaceState" : "pushState"](entry, "", url);
       } catch {
         // Some local file viewers disallow history changes.
       }
@@ -1137,7 +1157,7 @@
     if (viewChanged && state.view === "artworks" && artworkGallery) {
       artworkGallery.saveScrollPosition();
     }
-    if (viewChanged && resolvedView === "artworks" && artworkGallery) {
+    if (viewChanged && resolvedView === "artworks" && artworkGallery && !opts.fromSearch) {
       artworkGallery.prepareScrollRestore();
     }
     state.view = resolvedView;
@@ -1241,21 +1261,19 @@
     return c.variants.filter(v => (!hasArt || matchesArt(v, state.galleryArt)) && matchesGalleryTags(v));
   }
 
+  function searchCharacters(words) {
+    return window.AtlasShared.searchIndex(state.data.characters, words,
+      c => [c.id, c.name, c.model, ...(c.aliases || [])]);
+  }
+
   function getFilteredCharacters() {
-    const q = searchWords();
-    const results = state.data.characters.filter((c) => {
+    return searchCharacters(searchWords()).items.filter((c) => {
       if (state.favoritesOnly && !state.favorites.has(c.id)) return false;
       if (state.origin !== "all" && c.originGroup !== state.origin) return false;
       if (state.category !== "all" && c.category !== state.category) return false;
       if (state.lineage !== "all" && c.lineage !== state.lineage) return false;
-      return matchesSearch(c, q);
+      return true;
     });
-    if (q.length) {
-      const direct = new Set(results.filter(c => [c.id, c.name, ...(c.aliases || [])].some(name =>
-        q.every(word => normalizeTerm(name).includes(word)))));
-      results.sort((a, b) => Number(direct.has(b)) - Number(direct.has(a)));
-    }
-    return results;
   }
 
   function getSectionSourceItems(viewKey) {
@@ -1271,24 +1289,24 @@
     return list.sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
   }
 
+  function searchMedia(viewKey, words, sort = "views") {
+    let list = getSectionSourceItems(viewKey);
+    if (viewKey === "videos") list = sortVideos(list, sort);
+    if (viewKey === "memes") {
+      list = [...list].sort((a, b) => Number(isZzpWork(b)) - Number(isZzpWork(a)));
+    }
+    return window.AtlasShared.searchIndex(list, words, item => [item.title, item.bvid, item.id]);
+  }
+
   function getFilteredSectionItems(viewKey) {
-    const source = getSectionSourceItems(viewKey);
-    const q = searchWords();
-    let list = source.filter((item) => {
+    return searchMedia(viewKey, searchWords(), state.mediaSort).items.filter((item) => {
       const charIds = getMediaCharacterIds(item);
       if (state.mediaChar !== "all" && !charIds.includes(state.mediaChar)) return false;
       if (state.mediaStyle !== "all" && getItemCategory(viewKey, item) !== state.mediaStyle) return false;
       if (state.mediaOrigin === "zipzippipe" && !isZzpWork(item)) return false;
       if (state.mediaOrigin === "community" && isZzpWork(item)) return false;
-      return !q.length || matchesSearch(item, q);
+      return true;
     });
-    if (viewKey === "videos") {
-      list = sortVideos(list, state.mediaSort);
-    } else if (viewKey === "memes") {
-      // Keep ZipZipPipe originals surfaced cleanly ahead of community memes.
-      list = [...list].sort((a, b) => Number(isZzpWork(b)) - Number(isZzpWork(a)));
-    }
-    return list;
   }
 
   function updateOriginTabCounts() {
@@ -1416,7 +1434,7 @@
 
     if (view === "hub") {
       if (state.query.trim()) {
-        summaryText = `全站命中 ${filteredCount} 项`;
+        summaryText = filteredCount ? `${filteredCount} 个分区有结果` : "没有匹配结果";
       } else {
         const zzpChars = state.data.characters.filter(c => c.originGroup === "zipzippipe").length;
         const zzpVideos = (state.data.videos || []).filter(isZzpWork).length;
@@ -2335,102 +2353,109 @@
 
   // ---- Render: ZipZipPipe Hub (centerpiece view) ----
 
+  function openSearchSection(key) {
+    // A jump from global search carries the query, never an old section filter.
+    if (key === "gallery") resetCharacterFilters();
+    if (key === "artworks") artworkGallery.resetFilters();
+    if (key === "artists") artistTimeline.selectDirectory();
+    switchView(key, { mediaSort: key === "videos" ? "views" : undefined, fromSearch: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function globalSearchGroups(words) {
+    const media = key => searchMedia(key, words);
+    return [
+      { key: "gallery", label: "角色", title: "角色档案", unit: "组", limit: 4,
+        grid: "gallery-grid", card: createCharacterCard, ...searchCharacters(words) },
+      { key: "artworks", label: "立绘", title: "立绘作品", unit: "张", limit: 4,
+        grid: "gallery-grid search-artworks", card: artworkGallery.createPreviewCard, ...artworkGallery.searchCatalog(words) },
+      { key: "artists", label: "画师", title: "画师与创作者", unit: "位", limit: 3,
+        ...artistTimeline.searchDirectory(words) },
+      { key: "videos", label: "视频", title: "AI 娘视频", unit: "部", limit: 6,
+        grid: "media-grid videos-grid", card: (v, i, list) => createVideoCard(v, list), ...media("videos") },
+      { key: "couples", label: "CP 群像", title: "CP 与群像", unit: "组", limit: 4,
+        grid: "couples-grid", card: createCoupleCard, ...media("couples") },
+      { key: "comics", label: "漫画", title: "同人漫画", unit: "部", limit: 4,
+        grid: "comics-grid", card: createComicCard, ...media("comics") },
+      { key: "memes", label: "表情包", title: "表情包与梗图", unit: "组", limit: 10,
+        grid: "memes-grid", card: (m, i, list) => createMemeCard(m, list), ...media("memes") },
+      { key: "derivatives", label: "衍生", title: "衍生周边与真人立体", unit: "件", limit: 6,
+        grid: "derivatives-grid", card: (d, i, list) => createDerivativeCard(d, list), ...media("derivatives") }
+    ].filter(group => group.items.length).sort((a, b) => b.rank - a.rank);
+  }
+
+  function updateSearchNavigation() {
+    if (state.view !== "hub" || !state.query.trim()) return;
+    const nav = els.hubView.querySelector(".search-jumps");
+    if (!nav) return;
+    const top = nav.getBoundingClientRect().bottom + 48;
+    let current = 0;
+    els.hubView.querySelectorAll("[data-search-group] > .atlas-section-head h2").forEach((heading, index) => {
+      if (heading.getBoundingClientRect().top <= top) current = index;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      current = nav.children.length - 1;
+    }
+    const button = nav.children[current];
+    if (button.hasAttribute("aria-current")) return;
+    nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    button.setAttribute("aria-current", "location");
+    if (button.offsetLeft < nav.scrollLeft || button.offsetLeft + button.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+      nav.scrollLeft = button.offsetLeft - 12;
+    }
+  }
+
   function renderGlobalSearchResults() {
-    const q = searchWords();
+    const groups = globalSearchGroups(searchWords());
     const container = els.hubView;
     container.replaceChildren();
-
-    const matchedChars = state.data.characters.filter(c => matchesSearch(c, q));
-    const matchedVideos = sortVideos((state.data.videos || []).filter(v => matchesSearch(v, q)), "views");
-    const matchedCouples = (state.data.couples || []).filter(cp => matchesSearch(cp, q));
-    const matchedMemes = (state.data.memes || []).filter(m => matchesSearch(m, q));
-    const matchedComics = (state.data.comics || []).filter(c => matchesSearch(c, q));
-    const matchedDerivs = state.combinedDerivatives.filter(d => matchesSearch(d, q));
-
-    const total =
-      matchedChars.length + matchedVideos.length + matchedCouples.length +
-      matchedMemes.length + matchedComics.length + matchedDerivs.length;
-
-    updateSummary(total, total ? " · 按分区聚合展示" : "");
-    els.emptyState.hidden = total > 0;
-    container.hidden = total === 0;
-    if (!total) {
+    container.classList.toggle("search-pair", groups.length === 2 &&
+      groups.every(g => g.items.length === 1 && ["artworks", "gallery", "derivatives"].includes(g.key)));
+    updateSummary(groups.length);
+    els.emptyState.hidden = groups.length > 0;
+    container.hidden = !groups.length;
+    if (!groups.length) {
       els.emptyState.querySelector("h2").textContent = "全站未找到匹配内容";
       els.emptyState.querySelector("p").textContent = "请尝试更换角色名、画师或作品关键词，或清除搜索查看原设中心。";
       return;
     }
 
-    if (matchedChars.length) {
-      const sec = createSectionShell("角色档案", `${matchedChars.length} 组`, "", matchedChars.length > 8 ? {
-        label: "在角色图鉴查看全部",
-        onClick: () => switchView("gallery")
+    const jumps = document.createElement("nav");
+    jumps.className = "search-jumps";
+    jumps.setAttribute("aria-label", "跳转到搜索结果分区");
+    if (groups.length > 1) container.append(jumps);
+    for (const { key, label, title, unit, items, limit, grid, card } of groups) {
+      const section = createSectionShell(title, `${items.length} ${unit}`, "", items.length > limit ? {
+        label: "查看全部" + label,
+        onClick: () => openSearchSection(key)
       } : null);
-      const grid = document.createElement("div");
-      grid.className = "gallery-grid";
-      matchedChars.slice(0, 8).forEach((c, i) => grid.appendChild(createCharacterCard(c, i)));
-      sec.appendChild(grid);
-      container.appendChild(sec);
-    }
+      section.dataset.searchGroup = key;
+      const heading = section.querySelector("h2");
+      heading.tabIndex = -1;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      const count = document.createElement("span");
+      count.textContent = items.length;
+      button.append(count);
+      button.addEventListener("click", () => {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start" });
+      });
+      jumps.append(button);
 
-    if (matchedVideos.length) {
-      const sec = createSectionShell("AI 娘视频", `${matchedVideos.length} 部`, "", matchedVideos.length > 6 ? {
-        label: "在视频剧场查看全部",
-        onClick: () => switchView("videos")
-      } : null);
-      const grid = document.createElement("div");
-      grid.className = "media-grid videos-grid";
-      matchedVideos.slice(0, 6).forEach(v => grid.appendChild(createVideoCard(v, matchedVideos)));
-      sec.appendChild(grid);
-      container.appendChild(sec);
+      const preview = items.slice(0, limit);
+      if (key === "artists") {
+        artistTimeline.renderArtistCards(section, preview, openArtistView);
+      } else {
+        const row = document.createElement("div");
+        row.className = grid;
+        preview.forEach((item, i) => row.append(card(item, i, items)));
+        section.append(row);
+      }
+      container.append(section);
     }
-
-    if (matchedCouples.length) {
-      const sec = createSectionShell("CP 与群像", `${matchedCouples.length} 组`, "", matchedCouples.length > 4 ? {
-        label: "在 CP 群像查看全部",
-        onClick: () => switchView("couples")
-      } : null);
-      const grid = document.createElement("div");
-      grid.className = "couples-grid";
-      matchedCouples.slice(0, 4).forEach(cp => grid.appendChild(createCoupleCard(cp)));
-      sec.appendChild(grid);
-      container.appendChild(sec);
-    }
-
-    if (matchedComics.length) {
-      const sec = createSectionShell("同人漫画", `${matchedComics.length} 部`, "", matchedComics.length > 4 ? {
-        label: "在同人漫画查看全部",
-        onClick: () => switchView("comics")
-      } : null);
-      const grid = document.createElement("div");
-      grid.className = "comics-grid";
-      matchedComics.slice(0, 4).forEach(c => grid.appendChild(createComicCard(c)));
-      sec.appendChild(grid);
-      container.appendChild(sec);
-    }
-
-    if (matchedMemes.length) {
-      const sec = createSectionShell("表情包与梗图", `${matchedMemes.length} 组`, "", matchedMemes.length > 10 ? {
-        label: "在表情包查看全部",
-        onClick: () => switchView("memes")
-      } : null);
-      const grid = document.createElement("div");
-      grid.className = "memes-grid";
-      matchedMemes.slice(0, 10).forEach(m => grid.appendChild(createMemeCard(m, matchedMemes)));
-      sec.appendChild(grid);
-      container.appendChild(sec);
-    }
-
-    if (matchedDerivs.length) {
-      const sec = createSectionShell("衍生周边与真人立体", `${matchedDerivs.length} 件`, "", matchedDerivs.length > 6 ? {
-        label: "在衍生立体查看全部",
-        onClick: () => switchView("derivatives")
-      } : null);
-      const grid = document.createElement("div");
-      grid.className = "derivatives-grid";
-      matchedDerivs.slice(0, 6).forEach(d => grid.appendChild(createDerivativeCard(d, matchedDerivs)));
-      sec.appendChild(grid);
-      container.appendChild(sec);
-    }
+    updateSearchNavigation();
   }
 
   function renderHub() {
@@ -2440,6 +2465,7 @@
     }
 
     const container = els.hubView;
+    container.classList.remove("search-pair");
     container.replaceChildren();
     container.hidden = false;
     els.emptyState.hidden = true;
@@ -2937,13 +2963,18 @@
     const isCharPage = view === "character";
     const isMedia = !isHub && !isGallery && !isArtworks && !isArtists && !isCharPage;
 
+    const searchingHub = isHub && Boolean(state.query.trim());
     if (els.masthead) els.masthead.hidden = isCharPage;
-    els.pageTitle.textContent = isGallery && state.galleryMode === "lineage" ? "角色谱系地图" : meta.title;
-    els.pageLead.textContent = meta.lead;
+    els.pageTitle.textContent = searchingHub ? "全站搜索" :
+      isGallery && state.galleryMode === "lineage" ? "角色谱系地图" : meta.title;
+    els.pageLead.textContent = searchingHub ? "" : meta.lead;
+    els.pageLead.hidden = searchingHub;
+    els.hubView.setAttribute("aria-label", searchingHub ? "全站搜索结果" : VIEW_META.hub.title);
+    els.masthead.classList.toggle("is-searching", searchingHub);
     els.searchInput.placeholder = meta.searchPlaceholder;
     if (els.searchInput.value !== state.query) els.searchInput.value = state.query;
 
-    els.hubToolbar.hidden = !isHub;
+    els.hubToolbar.hidden = !isHub || searchingHub;
     els.filterToolbar.hidden = !isGallery;
     els.galleryArtFilters.hidden = !isGallery;
     if (els.galleryTagFilters) els.galleryTagFilters.hidden = !isGallery;
@@ -4059,7 +4090,7 @@
     if (!artistTimeline) return;
     if (!els.detailModal.hidden) closeModal();
     if (!els.lightbox.hidden) closeLightbox();
-    artistTimeline.openArtistProfile(artistName);
+    artistTimeline.openArtistProfile(artistName, false);
     switchView("artists");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -4248,7 +4279,7 @@
         els.closeLightbox.focus({ preventScroll: true });
       }
     });
-    syncUrlState();
+    syncUrlState(!wasHidden && source === "artworks");
   }
 
   function openModalLightbox() {
@@ -4306,6 +4337,7 @@
   }
 
   function closeLightbox() {
+    const wasArtwork = state.lightboxSource === "artworks";
     if (document.fullscreenElement === els.lightbox) {
       document.exitFullscreen?.().catch(() => {});
     }
@@ -4318,7 +4350,13 @@
     state.lightboxSource = null;
     state.lightboxComicId = null;
     if (els.lightboxComicControls) els.lightboxComicControls.hidden = true;
-    syncUrlState();
+    if (wasArtwork && !state.suppressUrlSync && history.state?.readerFrom) {
+      // The list is still mounted. Pop only an entry we created ourselves.
+      lastRoute = history.state.readerFrom;
+      history.back();
+    } else {
+      syncUrlState(wasArtwork);
+    }
     const trigger = state.lightboxTriggerEl;
     state.lightboxTriggerEl = null;
     if (state.suppressUrlSync) return;
@@ -4366,15 +4404,17 @@
     }
   }
 
+  function resetCharacterFilters() {
+    state.galleryArt = "all";
+    if (TAX) state.tagFilters = TAX.emptyTagFilters();
+    state.onlyNeedsReview = false;
+    state.origin = state.category = state.lineage = "all";
+    state.favoritesOnly = false;
+  }
+
   function resetFilters(allTabs = false) {
     state.query = "";
-    if (allTabs || state.view === "gallery") {
-      state.galleryArt = "all";
-      if (TAX) state.tagFilters = TAX.emptyTagFilters();
-      state.onlyNeedsReview = false;
-      state.origin = state.category = state.lineage = "all";
-      state.favoritesOnly = false;
-    }
+    if (allTabs || state.view === "gallery") resetCharacterFilters();
     if ((allTabs || state.view === "artworks") && artworkGallery) {
       artworkGallery.resetFilters();
     }
@@ -4385,9 +4425,27 @@
   }
 
   function bindEvents() {
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        els.hubView.style.setProperty("--atlas-header-height", els.header.offsetHeight + "px");
+        updateSearchNavigation();
+      }).observe(els.header);
+    }
+    window.addEventListener("storage", event => {
+      if (event.key !== FAVORITES_KEY && event.key !== null) return;
+      try { readCharacterFavorites(); } catch { return; }
+      if (state.activeChar) syncFavoriteButton(els.modalFavorite, state.activeChar);
+      document.querySelectorAll("[data-favorite-char]").forEach(btn => {
+        const c = state.charMap.get(btn.dataset.favoriteChar);
+        if (c) syncFavoriteButton(btn, c);
+      });
+      if (state.view === "gallery" && state.favoritesOnly) render(false);
+    });
+
     window.addEventListener("scroll", () => {
       els.header.classList.toggle("is-scrolled", window.scrollY > 8);
       updateBackToTopVisibility();
+      updateSearchNavigation();
     }, { passive: true });
 
     if (els.backToTop) {
@@ -4479,6 +4537,7 @@
     function handleSearchInput(event) {
       if (event.isComposing || els.searchInput.value === state.query) return;
       state.query = els.searchInput.value;
+      if (state.view === "artists") artistTimeline.selectDirectory();
       refreshSearch();
     }
     els.searchInput.addEventListener("input", handleSearchInput);
@@ -4888,10 +4947,9 @@
           artistTimeline.state.activeArtist = null;
           if (params.get("tchar")) artistTimeline.state.timelineCharId = params.get("tchar");
         } else if (targetArtist) {
-          artistTimeline.openArtistProfile(targetArtist);
+          artistTimeline.openArtistProfile(targetArtist, false);
         } else {
-          artistTimeline.state.subView = "directory";
-          artistTimeline.state.activeArtist = null;
+          artistTimeline.selectDirectory();
         }
       }
 
@@ -4910,7 +4968,7 @@
         cpId: cp?.id,
         hubSection: state.hubSection,
         mediaChar: params.get("mediaChar") || "all",
-        mediaStyle: params.get("mediaStyle") || undefined,
+        mediaStyle: params.get("mediaStyle") || (effectiveTab === "realistic3d" ? "真人写实定妆" : "all"),
         mediaOrigin: params.get("mediaOrigin") || "all",
         mediaSort: params.get("sort") === "views" ? "views" : "latest"
       });
@@ -4927,6 +4985,16 @@
         openCoupleLightbox(cp, pageIndex);
       } else if (character && params.has("zoom")) {
         openModalLightbox();
+      } else if (params.has("preview") && (effectiveTab === "artworks" || effectiveTab === "hub")) {
+        const workId = params.get("preview");
+        const list = effectiveTab === "artworks" ? artworkGallery.state.filtered
+          : artworkGallery.searchCatalog(searchWords()).items;
+        const index = list.findIndex(item => item.workId === workId);
+        // A library or related-work link can point outside the current search.
+        const items = index >= 0 ? list : artworkGallery.state.catalog.filter(item => item.workId === workId);
+        if (items.length) artworkGallery.openItemInLightbox(items, Math.max(index, 0), {
+          restoring: true, original: params.get("previewBg") === "original"
+        });
       } else if (params.has("work") && params.has("media")) {
         const section = params.get("media");
         if (["memes", "derivatives", "realistic3d"].includes(section)) {
@@ -5025,7 +5093,7 @@
   async function init() {
     // An older, cached HTML shell may still reference unversioned app.js or miss new module hooks.
     // Refresh the document once, keeping the user's route and avoiding loops.
-    if ((!els.galleryArtFilters || !els.galleryTagFilters || !els.artworksView || !els.characterPageView || !els.artistsView || !window.AtlasShared || !window.AtlasTaxonomy || !window.AtlasArtworkGallery || !window.AtlasArtworkLibrary || !document.getElementById("workLibrary") || !window.AtlasLightboxPro || !window.AtlasCompare || !window.AtlasCharacterPage || !window.AtlasArtists || !window.AtlasRelationGraph || !window.AtlasHomeCurations) && /^https?:$/.test(location.protocol)) {
+    if ((!els.galleryArtFilters || !els.galleryTagFilters || !els.artworksView || !els.characterPageView || !els.artistsView || !window.AtlasShared?.searchIndex || !window.AtlasTaxonomy || !window.AtlasArtworkGallery || !window.AtlasArtworkLibrary || !document.getElementById("workLibrary") || !window.AtlasLightboxPro || !window.AtlasCompare || !window.AtlasCharacterPage || !window.AtlasArtists || !window.AtlasRelationGraph || !window.AtlasHomeCurations) && /^https?:$/.test(location.protocol)) {
       const url = new URL(location.href);
       if (!url.searchParams.has("refresh")) {
         url.searchParams.set("refresh", Date.now());
@@ -5048,8 +5116,9 @@
         c.variants.filter(v => v.cutoutFile).map(v => [v.cutoutFile, v])
       ));
       state.zzpMilestones = collectZzpMilestones(state.data.characters);
-      state.combinedDerivatives = buildCombinedDerivatives(state.data);
       buildSearchIndexes(state.data);
+      // The merged view copies each record, including its search index.
+      state.combinedDerivatives = buildCombinedDerivatives(state.data);
 
       if (window.AtlasLightboxPro) {
         proLightbox = window.AtlasLightboxPro.createProLightbox({
@@ -5079,6 +5148,7 @@
             cur.useCutout = !cur.useCutout;
             cur.isCutout = cur.useCutout;
             renderLightboxItem();
+            if (state.lightboxSource === "artworks") syncUrlState(true);
           }
         });
       }
@@ -5285,6 +5355,7 @@
           icon,
           openLightboxWithItems,
           openLibrary: window.AtlasArtworkLibrary ? () => artworkLibrary?.showLibrary() : null,
+          confirmUnsave: id => artworkLibrary?.confirmUnsave(id),
           onUnsave: id => artworkLibrary?.removeFromFolders(id),
           getChar: (id) => state.charMap.get(id),
           openCharacter: (character, variantIdx) => {

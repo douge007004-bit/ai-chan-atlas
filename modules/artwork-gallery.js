@@ -57,12 +57,14 @@
             primaryChar: c,
             primaryVariantIndex: i,
             variant: v,
+            variants: [v],
             characters: [c],
             characterIds: [c.id],
             isBundled: helpers.isBundled(v.file)
           });
         } else {
           const entry = byKey.get(key);
+          entry.variants.push(v);
           if (!entry.characterIds.includes(c.id)) {
             entry.characters.push(c);
             entry.characterIds.push(c.id);
@@ -78,18 +80,20 @@
     const list = [...byKey.values()];
     for (const entry of list) {
       const charTerms = entry.characters.flatMap(c => [c.id, c.name, c.model, c.lineage, ...(c.aliases || [])]);
-      const tagTerms = Object.values(entry.tags || {}).flat();
+      const artist = window.AtlasShared?.getArtistMeta(entry.artist);
       entry._searchIndex = [
         entry.workId,
-        entry.label,
-        entry.title,
-        entry.variant.designNote,
-        entry.variant.publishedAt,
-        entry.creator,
         entry.artist,
+        artist?.id,
+        ...(artist?.aliases || []),
+        entry.creator,
         helpers.artNames.get(entry.artType) || "",
         ...charTerms,
-        ...tagTerms
+        ...entry.variants.flatMap(v => [
+          v.label, v.title, v.designNote, v.publishedAt, v.creator,
+          ...Object.values(v.tags || {}).flat(),
+          ...(v.additionalSources || []).map(s => s.creator)
+        ])
       ].map(helpers.normalizeTerm).join(" ");
     }
     return list;
@@ -249,6 +253,7 @@
       if (!workId) return false;
       const saved = gState.savedWorks.has(workId);
       if (saved) {
+        if (deps.confirmUnsave?.(workId) === false) return null;
         gState.savedWorks.delete(workId);
         deps.onUnsave?.(workId);
       } else gState.savedWorks.add(workId);
@@ -277,13 +282,17 @@
       return arr;
     }
 
+    function searchCatalog(words) {
+      return window.AtlasShared.searchIndex(gState.catalog, words,
+        entry => [entry.workId, ...entry.variants.flatMap(v => [v.label, v.title])]);
+    }
+
     function computeFiltered(queryWords) {
-      const base = gState.catalog.filter(entry => {
+      const base = searchCatalog(queryWords).items.filter(entry => {
         if (gState.savedOnly && !gState.savedWorks.has(entry.workId)) return false;
         if (gState.onlyCutout && !entry.cutoutFile) return false;
         if (gState.charId !== "all" && !entry.characterIds.includes(gState.charId)) return false;
         if (gState.artist !== "all" && entry.artist !== gState.artist) return false;
-        if (queryWords.length && !queryWords.every(w => entry._searchIndex.includes(w))) return false;
         return true;
       });
       const artMatched = base.filter(entry => deps.matchesArt(entry, gState.artKey));
@@ -360,11 +369,11 @@
       }
     }
 
-    function openItemInLightbox(items, idx) {
-      if (deps.isActiveView()) captureScrollSnapshot();
+    function openItemInLightbox(items, idx, opts = {}) {
+      if (!opts.restoring && deps.isActiveView()) captureScrollSnapshot();
       const lbItems = items.map((entry, i) => {
         const charNames = entry.characters.map(c => c.name).join(" / ");
-        const useCutout = Boolean(entry.cutoutFile);
+        const useCutout = Boolean(entry.cutoutFile) && !(i === idx && opts.original);
         return {
           workId: entry.workId,
           variant: entry.variant,
@@ -395,15 +404,16 @@
       openItemInLightbox(pool, idx);
     }
 
-    function createArtworkCard(entry, index, list) {
+    function createArtworkCard(entry, index, list, preview = false) {
+      const pure = !preview && gState.pureMode;
       const card = document.createElement("article");
-      card.className = "artwork-card" + (gState.pureMode ? " is-pure" : "");
+      card.className = "artwork-card" + (pure ? " is-pure" : "");
       card.dataset.workId = entry.workId;
 
       const stage = document.createElement("div");
       const isCutout = Boolean(entry.cutoutFile);
       stage.className = "artwork-card-stage" + (isCutout ? " is-cutout" : "");
-      if (gState.layout === "masonry") {
+      if (!preview && gState.layout === "masonry") {
         if (entry.width > 0 && entry.height > 0) {
           stage.style.aspectRatio = `${entry.width} / ${entry.height}`;
         } else {
@@ -450,6 +460,7 @@
       saveBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const now = toggleSaveWork(entry.workId);
+        if (now === null) return;
         deps.showToast(now ? `已收藏《${entry.label}》` : `已取消收藏《${entry.label}》`);
       });
       overlayActions.appendChild(saveBtn);
@@ -461,7 +472,7 @@
 
       card.appendChild(stage);
 
-      if (!gState.pureMode) {
+      if (!pure) {
         const body = document.createElement("div");
         body.className = "artwork-card-body";
 
@@ -1058,6 +1069,8 @@
     return {
       state: gState,
       refreshCatalog,
+      searchCatalog,
+      createPreviewCard: (entry, index, list) => createArtworkCard(entry, index, list, true),
       render,
       resetFilters,
       hasActiveFilters,

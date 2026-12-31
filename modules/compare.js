@@ -248,6 +248,7 @@
       slots.forEach((slotEl, idx) => {
         const it = cState.items[idx];
         if (!it) return;
+        slotEl.classList.toggle("is-zoomed", it.scale > 1);
         const img = slotEl.querySelector(".compare-slot-img");
         const scaleEl = slotEl.querySelector(".compare-slot-scale");
         if (img) {
@@ -272,6 +273,7 @@
 
     function renderStage() {
       if (!stageEl) return;
+      const scrollTop = stageEl.scrollTop;
       resize?.disconnect();
       stageEl.replaceChildren();
       const canFit = cState.items.every(it => it.useCutout);
@@ -340,7 +342,6 @@
 
         const scaleBadge = document.createElement("span");
         scaleBadge.className = "compare-slot-scale";
-        scaleBadge.textContent = `${Math.round(item.scale * 100)}%`;
         actions.appendChild(scaleBadge);
 
         if (idx > 0) {
@@ -387,11 +388,11 @@
           resize?.observe(viewport);
         }
         deps.applyImageFallback(img, item.variant, item.useCutout, false);
-        img.style.transform = `translate3d(${item.tx.toFixed(1)}px, ${item.ty.toFixed(1)}px, 0) scale(${item.scale.toFixed(3)})`;
         viewport.appendChild(img);
 
-        // Wheel zoom (synced or independent).
+        // Stacked slots need the wheel to reach the other artworks.
         viewport.addEventListener("wheel", (e) => {
+          if (stageEl.scrollHeight > stageEl.clientHeight && !e.ctrlKey) return;
           e.preventDefault();
           const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
           applyZoomToTarget(idx, item.scale * factor);
@@ -403,6 +404,7 @@
         let baseCoords = [];
         viewport.addEventListener("pointerdown", (e) => {
           if (e.button !== 0) return;
+          if (e.pointerType === "touch" && getComputedStyle(viewport).touchAction === "pan-y") return;
           dragActive = true;
           sx = e.clientX;
           sy = e.clientY;
@@ -436,6 +438,8 @@
         slot.append(head, viewport);
         stageEl.appendChild(slot);
       });
+      updateAllSlotTransforms();
+      stageEl.scrollTop = scrollTop;
     }
 
     function openModal() {

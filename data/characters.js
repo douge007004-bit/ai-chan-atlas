@@ -9,7 +9,7 @@ window.ATLAS_DATA = {
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-31"
   },
   "characters": [
     {
@@ -6700,6 +6700,49 @@ window.ATLAS_DATA = {
           "characterRole": "原设作者作品"
         },
         {
+          "label": "星辉猫娘 · 角色设定汇总与三视图",
+          "title": "Gemini娘设定图",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/gemini-zip-sheet.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1287615381349859344",
+          "group": "fanart",
+          "addedAt": "2026-12-31",
+          "publishedAt": "2026-12-30",
+          "designNote": "ZipZipPipe 11 合 1 超高清完整设定表（8192×4608），含标准立绘 T-POSE、正面勾线、正侧背三视图、六种表情差分、四芒星发饰与厚底鞋细节及 16 色 sRGB/HEX 标准色卡。",
+          "thumbFile": "assets/thumbs/gemini-zip-sheet.webp",
+          "workId": "art-2d914c8995",
+          "width": 8192,
+          "height": 4608,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-ref"
+        },
+        {
           "label": "5.5万粉贺图 哈基米们",
           "creator": "ZipZipPipe",
           "file": "assets/images/gemini-family.png",
@@ -8395,9 +8438,10 @@ window.ATLAS_DATA = {
                 "id": "gemini-gen1-ref",
                 "name": "三视图设定",
                 "kind": "form",
-                "leadWorkId": "art-c66f246d6d",
-                "sourceUrl": "https://www.pixiv.net/artworks/151979482",
+                "leadWorkId": "art-2d914c8995",
+                "sourceUrl": "https://www.bilibili.com/opus/1287615381349859344",
                 "workIds": [
+                  "art-2d914c8995",
                   "art-c66f246d6d"
                 ]
               },
@@ -14959,7 +15003,9 @@ window.ATLAS_DATA = {
           "characterRole": "原设作者作品"
         }
       ],
-      "videos": [],
+      "videos": [
+        "https://www.bilibili.com/video/BV1Jw2Cz9EvG/"
+      ],
       "comparison": "单人立绘完整展示红围巾、算盘与致敬企鹅轮廓的圆润黑白长袍，国庆八人合影中则可直观看到她与新中式折扇千问娘并排时的国风配色呼应。"
     },
     {
@@ -31603,6 +31649,28 @@ window.ATLAS_DATA = {
     }
   ],
   "videos": [
+    {
+      "id": "video-bili-BV1Jw2Cz9EvG",
+      "title": "第366次日出 [跨年特别篇]",
+      "styleType": "ZipZipPipe 番外与剧场",
+      "creator": "ZipZipPipe",
+      "bvid": "BV1Jw2Cz9EvG",
+      "platform": "bilibili",
+      "duration": "03:44",
+      "publishedAt": "2026-12-31",
+      "views": 2864,
+      "characters": [
+        "hunyuan"
+      ],
+      "file": "assets/images/videos/bili-BV1Jw2Cz9EvG.jpg",
+      "caption": "ZipZipPipe 跨年特别篇剧情推理短片，以混元娘为主角，寄语「希望在新的一年里，你能走入那些，提示词中书写的风景。2027年快乐！」。",
+      "sourceLabel": "前往 B 站观看",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Jw2Cz9EvG/",
+      "thumbFile": "assets/thumbs/bili-BV1Jw2Cz9EvG.webp",
+      "workId": "art-282fdad179",
+      "width": 2560,
+      "height": 1439
+    },
     {
       "id": "video-bili-BV1fU2FzYEqu",
       "title": "可灵神力",

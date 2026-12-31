@@ -17,6 +17,9 @@ function loadBrowserModule(relPath, sandboxWindow = {}) {
   const ctx = {
     window: sandboxWindow,
     document: sandboxWindow.document || {},
+    localStorage: sandboxWindow.localStorage,
+    sessionStorage: sandboxWindow.sessionStorage,
+    confirm: sandboxWindow.confirm,
     CSS: { escape: (s) => String(s) },
     Option: function Option(text, value) { return { text, value }; },
     URLSearchParams,
@@ -505,6 +508,88 @@ test("publication timeline combines art and videos, preserves indices and isolat
   assert.equal(groups[0].items[1].variantIndex, 2);
   assert.match(groups[2].items[0].dateText, /收录 2025-01-01/);
   assert.equal(ch.variants[0].label, "未知");
+});
+
+test("Search prioritizes exact names, then title matches, preserving order within a tier", () => {
+  const { searchIndex, normalizeTerm } = loadBrowserModule("modules/shared-utils.js").AtlasShared;
+  const items = ["角色提及", "Gemini 4", "另一则提及", "Gemini"].map(name => ({
+    name, _searchIndex: [name, "Gemini", "初代"].map(normalizeTerm).join(" ")
+  }));
+  const fields = item => [item.name];
+  const result = searchIndex(items, [normalizeTerm("Ｇｅｍｉｎｉ")], fields);
+  assert.equal(result.rank, 2);
+  assert.deepEqual(Array.from(result.items, x => x.name), ["Gemini", "Gemini 4", "角色提及", "另一则提及"]);
+  assert.equal(searchIndex(items, ["gemini", "另"], fields).items[0], items[2]);
+  assert.equal(searchIndex(items, ["不存在"], fields).items.length, 0);
+  assert.equal(searchIndex(items, [], fields).items, items);
+  assert.equal(items[0].name, "角色提及");
+});
+
+test("Artwork and artist search share aliases and retain distinct titles of a multi-character work", () => {
+  const win = loadBrowserModule("modules/shared-utils.js", { addEventListener() {} });
+  loadBrowserModule("modules/artist-timeline.js", win);
+  loadBrowserModule("modules/artwork-gallery.js", win);
+  const shared = { workId: "art-1", file: "test.png", creator: "@甶丶", cutoutFile: "alpha.png" };
+  const characters = ["Gemini", "DeepSeek"].map((name, i) => ({
+    id: name.toLowerCase(), name, creator: "ZipZipPipe",
+    variants: [{ ...shared, label: i ? "星夜合照" : "午夜同框" }]
+  }));
+  const deps = { normalizeTerm: win.AtlasShared.normalizeTerm };
+  const artists = win.AtlasArtists.createArtistTimelineController(deps);
+  artists.refresh({ characters });
+  let opened;
+  const gallery = win.AtlasArtworkGallery.createController({
+    ...deps, illustrator: win.AtlasShared.primaryIllustrator, isBundled: () => true, artNames: new Map(),
+    isActiveView: () => false, openLightboxWithItems: (items, i) => { opened = items[i]; }
+  });
+  gallery.refreshCatalog(characters);
+  gallery.state.savedOnly = true;
+  for (const term of ["fuzhu", "甶丶", "@甶丶"]) {
+    assert.equal(artists.searchDirectory([term]).items[0].name, "甶丶");
+    assert.equal(gallery.searchCatalog([term]).items.length, 1);
+  }
+  const group = gallery.searchCatalog(["星夜", "gemini"]);
+  assert.equal(group.items.length, 1);
+  assert.equal(group.items[0].characters.length, 2);
+  assert.equal(gallery.searchCatalog(["午夜同框"]).rank, 2);
+  gallery.openItemInLightbox(group.items, 0, { restoring: true, original: true });
+  assert.equal(opened.useCutout, false);
+  assert.equal(opened.workId, "art-1");
+  gallery.openItemInLightbox(group.items, 0);
+  assert.equal(opened.useCutout, true);
+});
+
+test("Declining to unsave a work in multiple folders leaves both stores unchanged", () => {
+  const works = "ai_girls_atlas_saved_works_v1", libraryKey = "ai_girls_atlas_library_v1";
+  const data = new Map([
+    [works, JSON.stringify(["a", "b"])],
+    [libraryKey, JSON.stringify({ folders: [{ name: "初设", works: ["a", "b"] }, { name: "蓝色", works: ["a"] }] })]
+  ]);
+  let allowed = false, prompts = 0, writes = 0;
+  const win = {
+    document: { getElementById: () => ({ addEventListener() {} }), querySelectorAll: () => [] },
+    addEventListener() {},
+    localStorage: { getItem: k => data.get(k), setItem(k, v) { writes++; data.set(k, v); } },
+    confirm() { prompts++; return allowed; }
+  };
+  loadBrowserModule("modules/artwork-gallery.js", win);
+  loadBrowserModule("modules/artwork-library.js", win);
+  const gallery = win.AtlasArtworkGallery.createController({
+    confirmUnsave: id => library.confirmUnsave(id),
+    onUnsave: id => library.removeFromFolders(id)
+  });
+  gallery.state.catalog = ["a", "b", "c"].map(workId => ({ workId }));
+  const library = win.AtlasArtworkLibrary.createLibrary({ gallery });
+  assert.equal(gallery.toggleSaveWork("a"), null);
+  assert.equal(writes, 0);
+  assert.equal(gallery.state.savedWorks.has("a"), true);
+  allowed = true;
+  assert.equal(gallery.toggleSaveWork("a"), false);
+  assert.deepEqual(JSON.parse(data.get(works)), ["b"]);
+  assert.deepEqual(JSON.parse(data.get(libraryKey)).folders.map(f => f.works), [["b"], []]);
+  assert.equal(gallery.toggleSaveWork("c"), true);
+  assert.equal(gallery.toggleSaveWork("c"), false);
+  assert.equal(prompts, 2);
 });
 
 test("Artwork recommendations use shared characters, precise posts and themes, not generic source pages", () => {

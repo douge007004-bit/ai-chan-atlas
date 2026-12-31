@@ -159,6 +159,11 @@
       }
     }
 
+    function confirmUnsave(id) {
+      const inFolders = [...folders.values()].some(ids => ids.includes(id));
+      return !inFolders || confirm("取消收藏会同时从所有收藏夹移除这张作品，继续吗？");
+    }
+
     function removeFromFolders(id) {
       for (const [name, ids] of folders) {
         if (ids.includes(id)) folders.set(name, ids.filter(key => key !== id));
@@ -266,9 +271,7 @@
       info.append(thumb(current), element("strong", "", current.label));
       const list = element("div", "library-body library-folders");
       const save = button(saved.has(id) ? "✓ 已收藏 · 取消收藏" : "加入全部收藏", () => {
-        if (saved.has(id) && [...folders.values()].some(ids => ids.includes(id)) &&
-            !confirm("取消收藏会同时从所有收藏夹移除这张作品，继续吗？")) return;
-        gallery.toggleSaveWork(id);
+        if (gallery.toggleSaveWork(id) === null) return;
         refreshCollect();
         showCollect();
       }, saved.has(id));
@@ -418,7 +421,7 @@
       const context = stack.pop();
       if (context) deps.openReader(context.items, context.index, context.source);
     });
-    return { showLibrary, onItem, removeFromFolders, cleanup };
+    return { showLibrary, onItem, confirmUnsave, removeFromFolders, cleanup };
   }
 
   window.AtlasArtworkLibrary = { createLibrary, relatedWorks, remember, mergeBackup };

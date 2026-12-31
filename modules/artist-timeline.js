@@ -309,6 +309,21 @@
 
     function refresh(data) {
       aState.directory = buildArtistDirectory(data);
+      for (const p of aState.directory.list) {
+        p._searchIndex = [
+          p.name, p.id, ...p.aliases, p.role, p.bio,
+          ...[...p.originalCharList, ...p.relatedCharList].flatMap(c => [c.name, c.id, ...(c.aliases || [])])
+        ].map(deps.normalizeTerm).join(" ");
+      }
+    }
+
+    function searchDirectory(words) {
+      return SHARED.searchIndex(aState.directory.list, words, p => [p.name, p.id, ...p.aliases]);
+    }
+
+    function selectDirectory() {
+      aState.subView = "directory";
+      aState.activeArtist = null;
     }
 
     function renderCharacterTimeline(container, character) {
@@ -449,17 +464,7 @@
       container.appendChild(track);
     }
 
-    function renderArtistDirectoryView(container, queryWords) {
-      const list = aState.directory.list.filter(p => {
-        if (!queryWords.length) return true;
-        const idx = deps.normalizeTerm([
-          p.name, p.role, p.bio,
-          ...p.originalCharList.map(c => c.name),
-          ...p.relatedCharList.map(c => c.name)
-        ].join(" "));
-        return queryWords.every(w => idx.includes(w));
-      });
-
+    function renderArtistCards(container, list, openProfile = openArtistProfile) {
       const grid = document.createElement("div");
       grid.className = "artists-directory-grid";
 
@@ -473,7 +478,7 @@
         nameBtn.type = "button";
         nameBtn.className = "artist-dir-name";
         nameBtn.textContent = p.name;
-        nameBtn.addEventListener("click", () => openArtistProfile(p.name));
+        nameBtn.addEventListener("click", () => openProfile(p.name));
         const roleEl = document.createElement("span");
         roleEl.className = "artist-dir-role";
         roleEl.textContent = p.role;
@@ -508,7 +513,7 @@
         openBtn.type = "button";
         openBtn.className = "text-action";
         openBtn.textContent = "进入画师主页 ›";
-        openBtn.addEventListener("click", () => openArtistProfile(p.name));
+        openBtn.addEventListener("click", () => openProfile(p.name));
         foot.appendChild(openBtn);
         if (p.latestPublishedAt) {
           const dt = document.createElement("span");
@@ -522,7 +527,6 @@
       }
 
       container.appendChild(grid);
-      return list.length;
     }
 
     function renderArtistProfileView(container, profile) {
@@ -779,7 +783,7 @@
       if (target) renderCharacterTimeline(box, target);
     }
 
-    function openArtistProfile(name) {
+    function openArtistProfile(name, notify = true) {
       const resolved = SHARED?.resolveArtistNameByParam
         ? SHARED.resolveArtistNameByParam(name, aState.directory.map)
         : normalizeArtistName(name);
@@ -791,7 +795,7 @@
         aState.activeArtist = null;
         aState.subView = "directory";
       }
-      deps.onStateChange();
+      if (notify) deps.onStateChange();
     }
 
     function render() {
@@ -839,14 +843,23 @@
         return;
       }
 
-      const count = renderArtistDirectoryView(container, deps.searchWords());
-      deps.updateSummary(count, ` 位收录画师与创作者`);
+      const { items } = searchDirectory(deps.searchWords());
+      if (items.length) renderArtistCards(container, items);
+      else {
+        const empty = document.createElement("p");
+        empty.textContent = "没有找到相关画师。试试画师的别名或角色名。";
+        container.appendChild(empty);
+      }
+      deps.updateSummary(items.length, " 位收录画师与创作者");
     }
 
     return {
       state: aState,
       refresh,
       render,
+      searchDirectory,
+      selectDirectory,
+      renderArtistCards,
       openArtistProfile,
       renderCharacterTimeline,
       normalizeArtistName
