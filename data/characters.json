@@ -9,7 +9,7 @@
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2026-12-31"
+    "updatedAt": "2027-01-01"
   },
   "characters": [
     {
@@ -4485,6 +4485,49 @@
           "addedAt": "2026-12-18",
           "characterRole": "社区二创",
           "publishedAt": "2026-12-13"
+        },
+        {
+          "label": "70000 粉贺图 · 2026→7 跨年剪彩（Q版五人）",
+          "title": "2026→7",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-70000.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1288036648872837205",
+          "group": "fanart",
+          "addedAt": "2027-01-01",
+          "publishedAt": "2027-01-01",
+          "designNote": "ZipZipPipe 2027 跨年暨 7 万粉里程碑贺图：从左到右为 Claude、Gemini、可灵（C 位持机械巨剪剪断 2026→2027 彩带）、ChatGPT 与 Grok，动态预告后续重心转向国模。",
+          "thumbFile": "assets/thumbs/zip-group-70000.webp",
+          "workId": "art-5f8064415b",
+          "width": 1254,
+          "height": 1254,
+          "characterRole": "原设作者作品",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
         }
       ],
       "videos": [
@@ -4665,7 +4708,8 @@
               "art-d0d14b93f6",
               "art-8dc84cca5f",
               "art-45b564cae8",
-              "art-25009e9c78"
+              "art-25009e9c78",
+              "art-5f8064415b"
             ]
           }
         ]
@@ -6370,6 +6414,49 @@
           "formNodeId": "claude-festive",
           "addedAt": "2026-12-24",
           "characterRole": "原设作者作品"
+        },
+        {
+          "label": "70000 粉贺图 · 2026→7 跨年剪彩（Q版五人）",
+          "title": "2026→7",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-70000.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1288036648872837205",
+          "group": "fanart",
+          "addedAt": "2027-01-01",
+          "publishedAt": "2027-01-01",
+          "designNote": "ZipZipPipe 2027 跨年暨 7 万粉里程碑贺图：从左到右为 Claude、Gemini、可灵（C 位持机械巨剪剪断 2026→2027 彩带）、ChatGPT 与 Grok，动态预告后续重心转向国模。",
+          "thumbFile": "assets/thumbs/zip-group-70000.webp",
+          "workId": "art-5f8064415b",
+          "width": 1254,
+          "height": 1254,
+          "characterRole": "原设作者作品",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         }
       ],
       "videos": [
@@ -6490,7 +6577,8 @@
               "art-d0d14b93f6",
               "art-8dc84cca5f",
               "art-45b564cae8",
-              "art-25009e9c78"
+              "art-25009e9c78",
+              "art-5f8064415b"
             ]
           }
         ]
@@ -8394,6 +8482,49 @@
           "formNodeId": "gemini-gen1-early",
           "addedAt": "2026-12-26",
           "characterRole": "原设作者作品"
+        },
+        {
+          "label": "70000 粉贺图 · 2026→7 跨年剪彩（Q版五人）",
+          "title": "2026→7",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-70000.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1288036648872837205",
+          "group": "fanart",
+          "addedAt": "2027-01-01",
+          "publishedAt": "2027-01-01",
+          "designNote": "ZipZipPipe 2027 跨年暨 7 万粉里程碑贺图：从左到右为 Claude、Gemini、可灵（C 位持机械巨剪剪断 2026→2027 彩带）、ChatGPT 与 Grok，动态预告后续重心转向国模。",
+          "thumbFile": "assets/thumbs/zip-group-70000.webp",
+          "workId": "art-5f8064415b",
+          "width": 1254,
+          "height": 1254,
+          "characterRole": "原设作者作品",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         }
       ],
       "videos": [
@@ -8581,7 +8712,8 @@
               "art-d0d14b93f6",
               "art-8dc84cca5f",
               "art-45b564cae8",
-              "art-25009e9c78"
+              "art-25009e9c78",
+              "art-5f8064415b"
             ]
           }
         ]
@@ -14008,6 +14140,49 @@
           "addedAt": "2026-12-18",
           "characterRole": "社区二创",
           "publishedAt": "2026-12-13"
+        },
+        {
+          "label": "70000 粉贺图 · 2026→7 跨年剪彩（Q版五人）",
+          "title": "2026→7",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-70000.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1288036648872837205",
+          "group": "fanart",
+          "addedAt": "2027-01-01",
+          "publishedAt": "2027-01-01",
+          "designNote": "ZipZipPipe 2027 跨年暨 7 万粉里程碑贺图：从左到右为 Claude、Gemini、可灵（C 位持机械巨剪剪断 2026→2027 彩带）、ChatGPT 与 Grok，动态预告后续重心转向国模。",
+          "thumbFile": "assets/thumbs/zip-group-70000.webp",
+          "workId": "art-5f8064415b",
+          "width": 1254,
+          "height": 1254,
+          "characterRole": "原设作者作品",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-groups"
         }
       ],
       "videos": [
@@ -14120,7 +14295,8 @@
               "art-d0d14b93f6",
               "art-8dc84cca5f",
               "art-45b564cae8",
-              "art-25009e9c78"
+              "art-25009e9c78",
+              "art-5f8064415b"
             ]
           }
         ]
@@ -23387,6 +23563,49 @@
           "formNodeId": "kling-designs",
           "addedAt": "2026-12-18",
           "characterRole": "社区二创"
+        },
+        {
+          "label": "70000 粉贺图 · 2026→7 跨年剪彩（Q版五人）",
+          "title": "2026→7",
+          "creator": "ZipZipPipe",
+          "file": "assets/images/zip-group-70000.png",
+          "sourceUrl": "https://www.bilibili.com/opus/1288036648872837205",
+          "group": "fanart",
+          "addedAt": "2027-01-01",
+          "publishedAt": "2027-01-01",
+          "designNote": "ZipZipPipe 2027 跨年暨 7 万粉里程碑贺图：从左到右为 Claude、Gemini、可灵（C 位持机械巨剪剪断 2026→2027 彩带）、ChatGPT 与 Grok，动态预告后续重心转向国模。",
+          "thumbFile": "assets/thumbs/zip-group-70000.webp",
+          "workId": "art-5f8064415b",
+          "width": 1254,
+          "height": 1254,
+          "characterRole": "原设作者作品",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [
+              "里程碑贺图"
+            ],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kling-groups"
         }
       ],
       "videos": [
@@ -23451,6 +23670,16 @@
             "workIds": [
               "art-a056f2d3be",
               "art-85b1aff402"
+            ]
+          },
+          {
+            "id": "kling-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-5f8064415b",
+            "sourceUrl": "https://www.bilibili.com/opus/1288036648872837205",
+            "workIds": [
+              "art-5f8064415b"
             ]
           }
         ]
