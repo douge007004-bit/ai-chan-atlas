@@ -9,7 +9,7 @@ window.ATLAS_DATA = {
       "signature": "龙娘伟大，伟大龙娘",
       "licenseNote": "各来源素材分别遵循原作者授权或版权声明：DeepSeek 鲸鱼娘基于上善无形原创形象二创（CC BY-NC-SA 4.0），画师 甶丶 的小米 MiMo 娘采用 CC BY-NC，豆包官方头像归字节跳动所有（全身与三视图为社区对照生成参考），ZipZipPipe 其余角色依作者公开分享与再创作声明收录整理。"
     },
-    "updatedAt": "2027-01-01"
+    "updatedAt": "2027-01-02"
   },
   "characters": [
     {
@@ -2367,6 +2367,218 @@ window.ATLAS_DATA = {
           "addedAt": "2026-12-18",
           "characterRole": "社区二创",
           "publishedAt": "2026-12-13"
+        },
+        {
+          "label": "DeepSeek V4.1-Flash · 双马尾极速女仆",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/deepseek-fuzhu-v41-flash.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/deepseek",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/deepseek-fuzhu-v41-flash.png",
+          "thumbFile": "assets/thumbs/deepseek-fuzhu-v41-flash.webp",
+          "workId": "art-4e5527c619",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-illus"
+        },
+        {
+          "label": "DeepSeek V4 Pro · 深海高定六分仪大女仆长",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/deepseek-fuzhu-v4-pro.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/deepseek",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/deepseek-fuzhu-v4-pro.png",
+          "thumbFile": "assets/thumbs/deepseek-fuzhu-v4-pro.webp",
+          "workId": "art-02109a9262",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-illus"
+        },
+        {
+          "label": "家族群像 · DeepSeek 双档鲸鱼女仆 1:1 对比",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/deepseek-fuzhu-family-2.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/deepseek",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/deepseek-fuzhu-family-2.webp",
+          "workId": "art-fad2b67a74",
+          "width": 3000,
+          "height": 2160,
+          "characterRole": "社区衍生绘制",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [
+              "女仆装"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-illus"
+        },
+        {
+          "label": "圣诞壁炉举杯 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/deepseek-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/deepseek-ineed-christmas.webp",
+          "workId": "art-d6e4a6a2c8",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-gen1-illus"
+        },
+        {
+          "label": "2027 雪夜灯笼街贺图",
+          "title": "202🫲6🫱7",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/deepseek-ineed-2027.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/154012307",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/deepseek-ineed-2027.webp",
+          "workId": "art-fa4de3e591",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "deepseek-groups"
         }
       ],
       "videos": [
@@ -2459,7 +2671,7 @@ window.ATLAS_DATA = {
                 "id": "deepseek-gen1-illus",
                 "name": "壁纸海报与场景插画",
                 "kind": "outfit",
-                "leadWorkId": "art-d8f34af184",
+                "leadWorkId": "art-4e5527c619",
                 "sourceUrl": "https://www.bilibili.com/opus/1238515173432492049",
                 "workIds": [
                   "art-d8f34af184",
@@ -2471,7 +2683,11 @@ window.ATLAS_DATA = {
                   "art-b536eca8c1",
                   "art-7e1f026b05",
                   "art-a1547788dc",
-                  "art-9910a8a41d"
+                  "art-9910a8a41d",
+                  "art-4e5527c619",
+                  "art-02109a9262",
+                  "art-fad2b67a74",
+                  "art-d6e4a6a2c8"
                 ]
               }
             ]
@@ -2586,7 +2802,8 @@ window.ATLAS_DATA = {
               "art-d0d14b93f6",
               "art-8dc84cca5f",
               "art-45b564cae8",
-              "art-25009e9c78"
+              "art-25009e9c78",
+              "art-fa4de3e591"
             ]
           }
         ]
@@ -4528,6 +4745,500 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gpt-groups"
+        },
+        {
+          "label": "GPT-6.1 Terra · Skydive 桌面速降态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-61-skydive.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-61-skydive.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-61-skydive.webp",
+          "workId": "art-9dfd90e2f3",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
+        },
+        {
+          "label": "GPT-6 Sol · 初代晨曦温婉态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-6-sol.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-6-sol.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-6-sol.webp",
+          "workId": "art-abbc3d7558",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
+        },
+        {
+          "label": "GPT-6.1 Sol · 极速干练怀表态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-61-sol.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-61-sol.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-61-sol.webp",
+          "workId": "art-4877ce56f6",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
+        },
+        {
+          "label": "GPT-6 Astra · 初代学术女皇态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-6-astra.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-6-astra.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-6-astra.webp",
+          "workId": "art-71ff27bada",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-astra-6"
+        },
+        {
+          "label": "GPT-6.2 Astra · 冷脸精英态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-62-astra.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-62-astra.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-62-astra.webp",
+          "workId": "art-ffa812be09",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "model",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "模型分支"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
+        },
+        {
+          "label": "GPT-Ada · 分析机星盘伯爵夫人",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-ada.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-ada.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-ada.webp",
+          "workId": "art-7b14e36bb5",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
+        },
+        {
+          "label": "GPT-6 Rosalind · 生命科学 DNA 晶杖态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-6-rosalind.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-6-rosalind.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-6-rosalind.webp",
+          "workId": "art-23d3dcfab9",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
+        },
+        {
+          "label": "GPT-6.2 Cyber · 破晓红队网安特化态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-62-cyber.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/gpt-fuzhu-62-cyber.png",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-62-cyber.webp",
+          "workId": "art-7d8c2a2751",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-illus"
+        },
+        {
+          "label": "家族群像 · GPT-6 全系列十二位满编全家福",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gpt-fuzhu-family-12.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/gpt-fuzhu-family-12.webp",
+          "workId": "art-8c86a1ff63",
+          "width": 6840,
+          "height": 3520,
+          "characterRole": "社区衍生绘制",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
+        },
+        {
+          "label": "圣诞壁炉红酒 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/gpt-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/gpt-ineed-christmas.webp",
+          "workId": "art-11a9aa326f",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-festive"
+        },
+        {
+          "label": "2027 云台灯笼跨年贺图",
+          "title": "202🫲6🫱7",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/gpt-ineed-2027.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/154012307",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/gpt-ineed-2027.webp",
+          "workId": "art-2bce52600b",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-groups"
+        },
+        {
+          "label": "白龙娘 · 横版完整设定板（22 项三视图/表情/服装/道具）",
+          "creator": "ZipZipPipe / lmy414",
+          "file": "assets/images/gpt-lmy414-sheet.jpg",
+          "sourceUrl": "https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/02_GPT%E5%A8%98_%E7%99%BD%E9%BE%99%E5%A8%98",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/gpt-lmy414-sheet.webp",
+          "workId": "art-a5414bfa3f",
+          "width": 4000,
+          "height": 2266,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gpt-sheets"
         }
       ],
       "videos": [
@@ -4570,7 +5281,8 @@ window.ATLAS_DATA = {
                 "sourceUrl": "https://www.bilibili.com/opus/1238613841710940181",
                 "workIds": [
                   "art-e6e6b4ac57",
-                  "art-73655ba270"
+                  "art-73655ba270",
+                  "art-a5414bfa3f"
                 ]
               },
               {
@@ -4582,7 +5294,8 @@ window.ATLAS_DATA = {
                 "workIds": [
                   "art-05fc294ec9",
                   "art-f1ae1d36d9",
-                  "art-f9223dc4f1"
+                  "art-f9223dc4f1",
+                  "art-11a9aa326f"
                 ]
               },
               {
@@ -4606,14 +5319,21 @@ window.ATLAS_DATA = {
                 "id": "gpt-illus",
                 "name": "杂志海报与场景插画",
                 "kind": "outfit",
-                "leadWorkId": "art-fbbd01c5c1",
+                "leadWorkId": "art-9dfd90e2f3",
                 "sourceUrl": "https://www.pixiv.net/artworks/152793221",
                 "workIds": [
                   "art-fbbd01c5c1",
                   "art-79956be8a8",
                   "art-5ef0ec18de",
                   "art-0c0b79d1db",
-                  "art-5c1269308c"
+                  "art-5c1269308c",
+                  "art-9dfd90e2f3",
+                  "art-abbc3d7558",
+                  "art-4877ce56f6",
+                  "art-ffa812be09",
+                  "art-7b14e36bb5",
+                  "art-23d3dcfab9",
+                  "art-7d8c2a2751"
                 ]
               }
             ]
@@ -4639,10 +5359,11 @@ window.ATLAS_DATA = {
                 "id": "gpt-astra-6",
                 "name": "GPT-6 Astra",
                 "kind": "form",
-                "leadWorkId": "art-1932fe4bf2",
+                "leadWorkId": "art-71ff27bada",
                 "sourceUrl": "https://www.bilibili.com/opus/1244428286878023718",
                 "workIds": [
-                  "art-1932fe4bf2"
+                  "art-1932fe4bf2",
+                  "art-71ff27bada"
                 ]
               },
               {
@@ -4709,7 +5430,9 @@ window.ATLAS_DATA = {
               "art-8dc84cca5f",
               "art-45b564cae8",
               "art-25009e9c78",
-              "art-5f8064415b"
+              "art-5f8064415b",
+              "art-8c86a1ff63",
+              "art-2bce52600b"
             ]
           }
         ]
@@ -6457,6 +7180,171 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "claude-groups"
+        },
+        {
+          "label": "Claude Opus 5.5 · 人机协作执棒典籍态",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/claude-fuzhu-opus55.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/claude",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/claude-fuzhu-opus55.png",
+          "thumbFile": "assets/thumbs/claude-fuzhu-opus55.webp",
+          "workId": "art-5e42fbbab0",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-illus"
+        },
+        {
+          "label": "家族群像 · Claude 六档并排对比（含 Opus 5.5 / 5.6）",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/claude-fuzhu-family-6.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/claude",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/claude-fuzhu-family-6.webp",
+          "workId": "art-3105ddfdf9",
+          "width": 4800,
+          "height": 1680,
+          "characterRole": "社区衍生绘制",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
+        },
+        {
+          "label": "圣诞壁炉翻书 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/claude-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/claude-ineed-christmas.webp",
+          "workId": "art-2aa2a1f209",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-festive"
+        },
+        {
+          "label": "2027 跨年壁炉举杯贺图",
+          "title": "202🫲6🫱7",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/claude-ineed-2027.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/154012307",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/claude-ineed-2027.webp",
+          "workId": "art-aba00ab925",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "claude-groups"
         }
       ],
       "videos": [
@@ -6497,7 +7385,8 @@ window.ATLAS_DATA = {
                 "workIds": [
                   "art-d0ceb8cbef",
                   "art-08ae190246",
-                  "art-b60e846007"
+                  "art-b60e846007",
+                  "art-2aa2a1f209"
                 ]
               },
               {
@@ -6521,7 +7410,7 @@ window.ATLAS_DATA = {
                 "id": "claude-illus",
                 "name": "场景插画与杂志海报",
                 "kind": "outfit",
-                "leadWorkId": "art-2b8939e97d",
+                "leadWorkId": "art-5e42fbbab0",
                 "sourceUrl": "https://www.bilibili.com/opus/1239937623660691478",
                 "workIds": [
                   "art-2b8939e97d",
@@ -6533,7 +7422,8 @@ window.ATLAS_DATA = {
                   "art-007356fb9c",
                   "art-3f58be7f5b",
                   "art-a47ecdeb7a",
-                  "art-4cbe6d074a"
+                  "art-4cbe6d074a",
+                  "art-5e42fbbab0"
                 ]
               }
             ]
@@ -6578,7 +7468,9 @@ window.ATLAS_DATA = {
               "art-8dc84cca5f",
               "art-45b564cae8",
               "art-25009e9c78",
-              "art-5f8064415b"
+              "art-5f8064415b",
+              "art-3105ddfdf9",
+              "art-aba00ab925"
             ]
           }
         ]
@@ -8525,6 +9417,168 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "gemini-family-groups"
+        },
+        {
+          "label": "家族群像 · Google 猫娘大家族 16 位两行全家福",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gemini-fuzhu-google-16.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/gemini-fuzhu-google-16.webp",
+          "workId": "art-e4c7b81e05",
+          "width": 6866,
+          "height": 3325,
+          "characterRole": "社区衍生绘制",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
+        },
+        {
+          "label": "家族群像 · Gemini 历代 GA 六档全家福对比",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/gemini-fuzhu-ga-6.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/gemini-fuzhu-ga-6.webp",
+          "workId": "art-9db0441293",
+          "width": 5100,
+          "height": 1640,
+          "characterRole": "社区衍生绘制",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
+        },
+        {
+          "label": "圣诞壁炉读书 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/gemini-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/gemini-ineed-christmas.webp",
+          "workId": "art-455d4d3487",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-gen1-outfit"
+        },
+        {
+          "label": "2027 元旦蛋糕烟花贺图",
+          "title": "202🫲6🫱7",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/gemini-ineed-2027.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/154012307",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/gemini-ineed-2027.webp",
+          "workId": "art-b2f89bbe5b",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "tribute",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "gemini-family-groups"
         }
       ],
       "videos": [
@@ -8598,7 +9652,8 @@ window.ATLAS_DATA = {
                   "art-f9a82be099",
                   "art-458564accb",
                   "art-7edf878502",
-                  "art-46df93f517"
+                  "art-46df93f517",
+                  "art-455d4d3487"
                 ]
               }
             ]
@@ -8713,7 +9768,10 @@ window.ATLAS_DATA = {
               "art-8dc84cca5f",
               "art-45b564cae8",
               "art-25009e9c78",
-              "art-5f8064415b"
+              "art-5f8064415b",
+              "art-e4c7b81e05",
+              "art-9db0441293",
+              "art-b2f89bbe5b"
             ]
           }
         ]
@@ -9767,9 +10825,138 @@ window.ATLAS_DATA = {
           "formNodeId": "kimi-groups",
           "addedAt": "2026-12-23",
           "characterRole": "原设作者作品"
+        },
+        {
+          "label": "Kimi K2.8 · 降 B 调单簧管中档",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/kimi-fuzhu-k28.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/kimi-fuzhu-k28.png",
+          "thumbFile": "assets/thumbs/kimi-fuzhu-k28.webp",
+          "workId": "art-7c152b4a18",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-illus"
+        },
+        {
+          "label": "Kimi K3.2 Flash · 香槟金银短笛升级版",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/kimi-fuzhu-k32-flash.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/kimi",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/kimi-fuzhu-k32-flash.png",
+          "thumbFile": "assets/thumbs/kimi-fuzhu-k32-flash.webp",
+          "workId": "art-6142360c6b",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-illus"
+        },
+        {
+          "label": "圣诞壁炉长笛 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/kimi-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/kimi-ineed-christmas.webp",
+          "workId": "art-7e75e97dad",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "kimi-illus"
         }
       ],
       "videos": [
+        "https://www.bilibili.com/video/BV1ywmgzBEbN/",
         "https://www.bilibili.com/video/BV1tE9XBbErS/"
       ],
       "comparison": "早期立绘强调月牙三棱镜与五线谱裙摆，月下吹笛壁纸强化了清冷夜景氛围；K3.1 家族分支按模型定位拆分为手持银色短笛的轻快 Flash 版与身着交响礼服、持低音单簧管的 Pro 版。",
@@ -9836,12 +11023,15 @@ window.ATLAS_DATA = {
                 "id": "kimi-illus",
                 "name": "壁纸与海报插画",
                 "kind": "outfit",
-                "leadWorkId": "art-8fb479a43b",
+                "leadWorkId": "art-7c152b4a18",
                 "sourceUrl": "https://www.bilibili.com/opus/1238972892433088535",
                 "workIds": [
                   "art-8fb479a43b",
                   "art-d2ff9385e2",
-                  "art-e4ae9d9237"
+                  "art-e4ae9d9237",
+                  "art-7c152b4a18",
+                  "art-6142360c6b",
+                  "art-7e75e97dad"
                 ]
               }
             ]
@@ -11291,6 +12481,52 @@ window.ATLAS_DATA = {
           "characterRole": "社区二创",
           "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认",
           "publishedAt": "2026-12-03"
+        },
+        {
+          "label": "圣诞壁炉小憩 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/glm-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/glm-ineed-christmas.webp",
+          "workId": "art-96baaf5aec",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "glm-illus"
         }
       ],
       "videos": [
@@ -11367,7 +12603,8 @@ window.ATLAS_DATA = {
                   "art-6909c4cabd",
                   "art-183396d267",
                   "art-4d0029f604",
-                  "art-4757eab440"
+                  "art-4757eab440",
+                  "art-96baaf5aec"
                 ]
               }
             ]
@@ -12254,6 +13491,52 @@ window.ATLAS_DATA = {
           "characterRole": "社区二创",
           "reviewReason": "Pixiv 原帖标题为《无题》，“星夜茶会”为编辑补题；五人群像角色关联依据外观推断，尚未获原作者文字确认",
           "publishedAt": "2026-12-03"
+        },
+        {
+          "label": "圣诞壁炉奶茶 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/qwen-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/qwen-ineed-christmas.webp",
+          "workId": "art-3912c8b85e",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "qwen-illus"
         }
       ],
       "videos": [
@@ -12305,7 +13588,8 @@ window.ATLAS_DATA = {
                   "art-91f1095fcf",
                   "art-9a10b5c7c4",
                   "art-cd131dca60",
-                  "art-b7e9f1b1d8"
+                  "art-b7e9f1b1d8",
+                  "art-3912c8b85e"
                 ]
               }
             ]
@@ -12402,7 +13686,8 @@ window.ATLAS_DATA = {
           "addedAt": "2026-12-10",
           "characterRole": "原设作者作品",
           "publishedAt": "2026-08-30",
-          "designNote": "甶丶把米字形融入 MiMo 的眼睛，向小米姬致意。"
+          "designNote": "甶丶把米字形融入 MiMo 的眼睛，向小米姬致意。",
+          "formNodeId": "mimo-base"
         },
         {
           "label": "标准三视图",
@@ -12446,11 +13731,141 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "addedAt": "2026-12-10",
           "characterRole": "原设作者作品",
-          "publishedAt": "2026-08-30"
+          "publishedAt": "2026-08-30",
+          "formNodeId": "mimo-designs"
+        },
+        {
+          "label": "2026 圣诞限定 · 拆封惊喜礼盒",
+          "creator": "甶丶",
+          "file": "assets/images/mimo-fuzhu-xmas-gift.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/mimo-fuzhu-xmas-gift.png",
+          "thumbFile": "assets/thumbs/mimo-fuzhu-xmas-gift.webp",
+          "workId": "art-762ea074c5",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mimo-outfits"
+        },
+        {
+          "label": "2026 圣诞限定 · 暖炉热可可夜",
+          "creator": "甶丶",
+          "file": "assets/images/mimo-fuzhu-xmas-cocoa.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/mimo-fuzhu-xmas-cocoa.png",
+          "thumbFile": "assets/thumbs/mimo-fuzhu-xmas-cocoa.webp",
+          "workId": "art-cdc4c40637",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "mimo-outfits"
         }
       ],
       "videos": [],
-      "comparison": "单人立绘聚焦正面抱兔玩偶的娇小动态，标准三视图则完整展开了兔耳兜帽背面结构、橙黑机能短外套剪裁以及左右黑白不对称过膝袜上的品牌标识细节。"
+      "comparison": "单人立绘聚焦正面抱兔玩偶的娇小动态，标准三视图则完整展开了兔耳兜帽背面结构、橙黑机能短外套剪裁以及左右黑白不对称过膝袜上的品牌标识细节。",
+      "formTree": {
+        "id": "mimo-root",
+        "name": "小米 MiMo 娘",
+        "kind": "family",
+        "leadWorkId": "art-7b4b98a6cd",
+        "children": [
+          {
+            "id": "mimo-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-7b4b98a6cd",
+            "sourceUrl": "https://www.bilibili.com/opus/1242097128919007239",
+            "workIds": [
+              "art-7b4b98a6cd"
+            ]
+          },
+          {
+            "id": "mimo-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-762ea074c5",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+            "workIds": [
+              "art-762ea074c5",
+              "art-cdc4c40637"
+            ]
+          },
+          {
+            "id": "mimo-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-fcfae8ba33",
+            "sourceUrl": "https://www.bilibili.com/opus/1242097128919007239",
+            "workIds": [
+              "art-fcfae8ba33"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "doubao",
@@ -12970,6 +14385,427 @@ window.ATLAS_DATA = {
           "formNodeId": "seed-groups",
           "addedAt": "2026-12-23",
           "characterRole": "原设作者作品"
+        },
+        {
+          "label": "雷法仙师 · 雷霆豆包法相（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "cutoutFile": "assets/cutouts/seed-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/seed-fuzhu-fantasy.webp",
+          "workId": "art-86a150b085",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-fantasy"
+        },
+        {
+          "label": "算法操盘手 · 赛博豆包法相（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "cutoutFile": "assets/cutouts/seed-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/seed-fuzhu-scifi.webp",
+          "workId": "art-4ad50b48ef",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-scifi"
+        },
+        {
+          "label": "Q 版 · 雷法仙师（甶丶）",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "cutoutFile": "assets/cutouts/seed-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/seed-fuzhu-chibi-a.webp",
+          "workId": "art-30745ad410",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-base"
+        },
+        {
+          "label": "Q 版 · 算法操盘手（甶丶）",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "cutoutFile": "assets/cutouts/seed-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/seed-fuzhu-chibi-b.webp",
+          "workId": "art-e58d3fab1a",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-base"
+        },
+        {
+          "label": "雷法仙师 · 三视图（不含法相）",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "thumbFile": "assets/thumbs/seed-fuzhu-sheet-a.webp",
+          "workId": "art-2a17425e43",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "社区二创",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-designs"
+        },
+        {
+          "label": "算法操盘手 · 三视图（不含法相）",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "thumbFile": "assets/thumbs/seed-fuzhu-sheet-b.webp",
+          "workId": "art-2adc87cf45",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "社区二创",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-designs"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "thumbFile": "assets/thumbs/seed-fuzhu-sheet-design.webp",
+          "workId": "art-594f4d8471",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "社区二创",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-designs"
+        },
+        {
+          "label": "双线三档成长对照 · 1:1 比例尺",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-growth.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153789316"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-27",
+          "thumbFile": "assets/thumbs/seed-fuzhu-growth.webp",
+          "workId": "art-f53d863b6e",
+          "width": 4320,
+          "height": 3860,
+          "characterRole": "社区二创",
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "seed-base"
+        },
+        {
+          "label": "ByteDance Seed 同宗三姐妹 1:1 全家福",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-three-sisters.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/seed-fuzhu-three-sisters.webp",
+          "workId": "art-bdaa962458",
+          "width": 3840,
+          "height": 2240,
+          "characterRole": "社区二创",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seed-groups"
         }
       ],
       "videos": [],
@@ -12988,7 +14824,37 @@ window.ATLAS_DATA = {
             "sourceUrl": "https://www.bilibili.com/opus/1236803362705375305",
             "workIds": [
               "art-7fdb3c973e",
-              "art-010c56a7ae"
+              "art-010c56a7ae",
+              "art-30745ad410",
+              "art-e58d3fab1a",
+              "art-f53d863b6e"
+            ]
+          },
+          {
+            "id": "seed-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "seed-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-86a150b085",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+                "workIds": [
+                  "art-86a150b085"
+                ]
+              },
+              {
+                "id": "seed-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-4ad50b48ef",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+                "workIds": [
+                  "art-4ad50b48ef"
+                ]
+              }
             ]
           },
           {
@@ -13002,6 +14868,18 @@ window.ATLAS_DATA = {
             ]
           },
           {
+            "id": "seed-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-2a17425e43",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+            "workIds": [
+              "art-2a17425e43",
+              "art-2adc87cf45",
+              "art-594f4d8471"
+            ]
+          },
+          {
             "id": "seed-groups",
             "name": "贺图与群像",
             "kind": "ensemble",
@@ -13009,7 +14887,8 @@ window.ATLAS_DATA = {
             "sourceUrl": "https://t.bilibili.com/1254013618738954275",
             "workIds": [
               "art-3840b4fc5c",
-              "art-17409fd9c9"
+              "art-17409fd9c9",
+              "art-bdaa962458"
             ]
           }
         ]
@@ -14183,6 +16062,172 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "formNodeId": "grok-groups"
+        },
+        {
+          "label": "Grok 5 · 黑洞四刃长戟循环骑士",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/grok-fuzhu-5.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/grok",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/grok-fuzhu-5.png",
+          "thumbFile": "assets/thumbs/grok-fuzhu-5.webp",
+          "workId": "art-2de5df4803",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-illus"
+        },
+        {
+          "label": "Grok-3.6T · 巨像日蚀战镰女皇",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/grok-fuzhu-36t.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/grok",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/grok-fuzhu-36t.png",
+          "thumbFile": "assets/thumbs/grok-fuzhu-36t.webp",
+          "workId": "art-a1fc226525",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区衍生绘制",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-illus"
+        },
+        {
+          "label": "家族群像 · Grok 5 与 Grok-3.6T 双档 1:1 对比",
+          "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+          "file": "assets/images/grok-fuzhu-family-2.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/grok",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/grok-fuzhu-family-2.webp",
+          "workId": "art-d3273e2a6a",
+          "width": 2750,
+          "height": 2050,
+          "characterRole": "社区衍生绘制",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-illus"
+        },
+        {
+          "label": "圣诞壁炉香槟 · Merry Christmas",
+          "title": "Merry Christmas",
+          "creator": "InEEdMorETokEn",
+          "file": "assets/images/grok-ineed-christmas.png",
+          "sourceUrl": "https://www.pixiv.net/artworks/153694536",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-25",
+          "thumbFile": "assets/thumbs/grok-ineed-christmas.webp",
+          "workId": "art-b36e0c5818",
+          "width": 1536,
+          "height": 2016,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "grok-illus"
         }
       ],
       "videos": [
@@ -14226,13 +16271,17 @@ window.ATLAS_DATA = {
                 "id": "grok-illus",
                 "name": "壁纸与杂志海报",
                 "kind": "outfit",
-                "leadWorkId": "art-1226ef3a63",
+                "leadWorkId": "art-2de5df4803",
                 "sourceUrl": "https://www.bilibili.com/opus/1242345863367360520",
                 "workIds": [
                   "art-1226ef3a63",
                   "art-64bd061574",
                   "art-4f62fe9ffd",
-                  "art-e72caf01b0"
+                  "art-e72caf01b0",
+                  "art-2de5df4803",
+                  "art-a1fc226525",
+                  "art-d3273e2a6a",
+                  "art-b36e0c5818"
                 ]
               }
             ]
@@ -14500,6 +16549,46 @@ window.ATLAS_DATA = {
           "formNodeId": "llama-outfits",
           "addedAt": "2026-12-23",
           "characterRole": "原设作者作品"
+        },
+        {
+          "label": "羊驼娘 · 横版完整设定板（22 项三视图/表情/服装/道具）",
+          "creator": "ZipZipPipe / lmy414",
+          "file": "assets/images/llama-lmy414-sheet.jpg",
+          "sourceUrl": "https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/20_Llama%E5%A8%98_%E7%BE%8A%E9%A9%BC%E5%A8%98",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/llama-lmy414-sheet.webp",
+          "workId": "art-fee04b8234",
+          "width": 4000,
+          "height": 2510,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "llama-designs"
         }
       ],
       "videos": [],
@@ -14529,6 +16618,16 @@ window.ATLAS_DATA = {
             "workIds": [
               "art-dd7f904f94",
               "art-bd5430776e"
+            ]
+          },
+          {
+            "id": "llama-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-fee04b8234",
+            "sourceUrl": "https://github.com/lmy414/ai-chan-sheets/tree/main/%E8%AE%BE%E5%AE%9A%E5%9B%BE/20_Llama%E5%A8%98_%E7%BE%8A%E9%A9%BC%E5%A8%98",
+            "workIds": [
+              "art-fee04b8234"
             ]
           },
           {
@@ -15525,10 +17624,462 @@ window.ATLAS_DATA = {
           },
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
-          "characterRole": "原设作者作品"
+          "characterRole": "原设作者作品",
+          "formNodeId": "spark-base"
+        },
+        {
+          "label": "飞星燎原大司官 · 朱雀火雀玄幻（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/spark-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/spark-fuzhu-fantasy.webp",
+          "workId": "art-8e602abb3b",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "spark-fantasy"
+        },
+        {
+          "label": "声纹全息折扇 · 声学科技科幻（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/spark-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/spark-fuzhu-scifi.webp",
+          "workId": "art-6517b8a53f",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "spark-scifi"
+        },
+        {
+          "label": "Q 版 · 火雀玄幻（甶丶）",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/spark-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/spark-fuzhu-chibi-a.webp",
+          "workId": "art-58b1dcd27c",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "spark-fantasy"
+        },
+        {
+          "label": "Q 版 · 声学科幻（甶丶）",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/spark-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/spark-fuzhu-chibi-b.webp",
+          "workId": "art-0efbaca0e5",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "spark-scifi"
+        },
+        {
+          "label": "朱雀火雀玄幻 · 三视图（甶丶）",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/spark-fuzhu-sheet-a.webp",
+          "workId": "art-fe038ac8d2",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "社区二创",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "spark-fantasy"
+        },
+        {
+          "label": "声学科技科幻 · 三视图（甶丶）",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/spark-fuzhu-sheet-b.webp",
+          "workId": "art-2123cbccfb",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "社区二创",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "spark-scifi"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/spark-fuzhu-sheet-design.webp",
+          "workId": "art-24ddea5e6f",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "社区二创",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "spark-designs"
+        },
+        {
+          "label": "双线三档成长对照 · 1:1 比例尺",
+          "creator": "甶丶",
+          "file": "assets/images/spark-fuzhu-growth.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154008369"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/spark-fuzhu-growth.webp",
+          "workId": "art-e43404b5e3",
+          "width": 3960,
+          "height": 3420,
+          "characterRole": "社区二创",
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "spark-base"
         }
       ],
-      "videos": []
+      "videos": [],
+      "formTree": {
+        "id": "spark-root",
+        "name": "讯飞星火娘",
+        "kind": "family",
+        "leadWorkId": "art-ccd03fb33f",
+        "children": [
+          {
+            "id": "spark-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-ccd03fb33f",
+            "sourceUrl": "https://github.com/lshhhhhhh/ai-school-op/blob/main/cast/README.md",
+            "workIds": [
+              "art-ccd03fb33f",
+              "art-e43404b5e3"
+            ]
+          },
+          {
+            "id": "spark-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "spark-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-8e602abb3b",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+                "workIds": [
+                  "art-8e602abb3b",
+                  "art-58b1dcd27c",
+                  "art-fe038ac8d2"
+                ]
+              },
+              {
+                "id": "spark-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-6517b8a53f",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+                "workIds": [
+                  "art-6517b8a53f",
+                  "art-0efbaca0e5",
+                  "art-2123cbccfb"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "spark-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-24ddea5e6f",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+            "workIds": [
+              "art-24ddea5e6f"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "moss",
@@ -15784,6 +18335,50 @@ window.ATLAS_DATA = {
           "classificationSource": "inferred",
           "reviewStatus": "inferred",
           "characterRole": "原设作者作品"
+        },
+        {
+          "label": "蚂蚁百灵 × 灵光 · 光影姐妹 1:1 全家福",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-ling-sisters-family.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/lingguang-ling-sisters-family.webp",
+          "workId": "art-9b10b5a34e",
+          "width": 4050,
+          "height": 1960,
+          "characterRole": "原设作者作品",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -16734,6 +19329,51 @@ window.ATLAS_DATA = {
           "reviewStatus": "inferred",
           "formNodeId": "muse-scifi",
           "characterRole": "社区二创"
+        },
+        {
+          "label": "2026 圣诞限定 · 圣夜礼单大审官",
+          "creator": "甶丶",
+          "file": "assets/images/muse-fuzhu-xmas-2026.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/muse-fuzhu-xmas-2026.png",
+          "thumbFile": "assets/thumbs/muse-fuzhu-xmas-2026.webp",
+          "workId": "art-3f1889c114",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "muse-outfits"
         }
       ],
       "videos": [],
@@ -16779,6 +19419,16 @@ window.ATLAS_DATA = {
                   "art-8fc2de827b"
                 ]
               }
+            ]
+          },
+          {
+            "id": "muse-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-3f1889c114",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+            "workIds": [
+              "art-3f1889c114"
             ]
           },
           {
@@ -21742,6 +24392,50 @@ window.ATLAS_DATA = {
           "addedAt": "2026-12-10",
           "characterRole": "原设作者作品",
           "publishedAt": "2026-12-03"
+        },
+        {
+          "label": "2026 圣诞限定 · 极地特快检票长",
+          "creator": "甶丶",
+          "file": "assets/images/ergo-fuzhu-xmas-2026.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/ergo-fuzhu-xmas-2026.png",
+          "thumbFile": "assets/thumbs/ergo-fuzhu-xmas-2026.webp",
+          "workId": "art-5435d9d548",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
         }
       ],
       "videos": []
@@ -22021,6 +24715,85 @@ window.ATLAS_DATA = {
           "formNodeId": "seedance-designs",
           "characterRole": "社区二创",
           "publishedAt": "2026-11-12"
+        },
+        {
+          "label": "Seedance 2.5 · 胶片舞带与场记小豆包（甶丶）",
+          "creator": "甶丶",
+          "file": "assets/images/seedance-fuzhu-portrait.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/seedance-fuzhu-portrait.png",
+          "thumbFile": "assets/thumbs/seedance-fuzhu-portrait.webp",
+          "workId": "art-b5514cbebf",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "社区二创",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "社区二创"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seedance-base"
+        },
+        {
+          "label": "ByteDance Seed 同宗三姐妹 1:1 全家福",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-three-sisters.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/seed-fuzhu-three-sisters.webp",
+          "workId": "art-bdaa962458",
+          "width": 3840,
+          "height": 2240,
+          "characterRole": "社区二创",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "seedance-groups"
         }
       ],
       "videos": [],
@@ -22035,10 +24808,11 @@ window.ATLAS_DATA = {
             "id": "seedance-base",
             "name": "标准立绘与插画",
             "kind": "branch",
-            "leadWorkId": "art-e7fce7a900",
+            "leadWorkId": "art-b5514cbebf",
             "sourceUrl": "https://github.com/larcgpt/ai-model-musume/tree/main/Seedance",
             "workIds": [
-              "art-e7fce7a900"
+              "art-e7fce7a900",
+              "art-b5514cbebf"
             ]
           },
           {
@@ -22050,6 +24824,16 @@ window.ATLAS_DATA = {
             "workIds": [
               "art-050ed629e8",
               "art-1d4c5f2f23"
+            ]
+          },
+          {
+            "id": "seedance-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-bdaa962458",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+            "workIds": [
+              "art-bdaa962458"
             ]
           }
         ]
@@ -24651,6 +27435,2977 @@ window.ATLAS_DATA = {
           }
         ]
       }
+    },
+    {
+      "id": "flux",
+      "name": "FLUX 娘",
+      "aliases": [
+        "Flux 娘",
+        "Black Forest Labs",
+        "黑森林红鹿"
+      ],
+      "model": "FLUX.1 / FLUX.2 / FLUX 3",
+      "developer": "Black Forest Labs",
+      "creator": "甶丶",
+      "category": "multimodal",
+      "lineage": "多模态创作",
+      "archetype": "德式光学暗箱与精密电影摄影鹿角少女",
+      "accent": "#4E745E",
+      "summary": "源自德国黑森林实验室 Black Forest Labs 的视觉与流匹配模型家族拟人，以欧洲红鹿分叉鹿角呼应算力与档位成长，在复古蛇腹暗箱与现代精密电影机之间自由切换。",
+      "appearance": "深黑森林墨松绿黑长发挑染暖象牙金，佩戴 BFL 几何三角圆胸针，拥有随档位分叉递增的象牙色红鹿角、鹿耳与暖琥珀三角高光瞳；奇幻线配乌木黄铜蛇腹座机，科幻线换装德系电影摄影套装。",
+      "personality": "对焦冷静精准、讲究画面质感与光学细节，拍完定格照总会顺手检查暗部层次与构图黄金分割。",
+      "attribution": "非官方拟人作品，角色设计：@甶丶。原图与透明立绘均按 CC BY-NC-SA 4.0 共享。",
+      "variants": [
+        {
+          "label": "黑森林红鹿 · 光学暗箱绘师（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153478170"
+            }
+          ],
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-20",
+          "cutoutFile": "assets/cutouts/flux-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/flux-fuzhu-fantasy.webp",
+          "workId": "art-c288a64bbe",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-fantasy"
+        },
+        {
+          "label": "德国精密电影摄影师 · 科幻（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153478170"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-20",
+          "cutoutFile": "assets/cutouts/flux-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/flux-fuzhu-scifi.webp",
+          "workId": "art-db04575145",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-scifi"
+        },
+        {
+          "label": "Q 版 · 黑森林光学绘师",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153478170"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-20",
+          "cutoutFile": "assets/cutouts/flux-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/flux-fuzhu-chibi-a.webp",
+          "workId": "art-55374665ed",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-base"
+        },
+        {
+          "label": "Q 版 · 电影摄影工程师",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153478170"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-20",
+          "cutoutFile": "assets/cutouts/flux-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/flux-fuzhu-chibi-b.webp",
+          "workId": "art-779fea4f6f",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-base"
+        },
+        {
+          "label": "黑森林暗箱绘师 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153478170"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-20",
+          "thumbFile": "assets/thumbs/flux-fuzhu-sheet-a.webp",
+          "workId": "art-4ea56af072",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-designs"
+        },
+        {
+          "label": "精密电影摄影师 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153478170"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-20",
+          "thumbFile": "assets/thumbs/flux-fuzhu-sheet-b.webp",
+          "workId": "art-4323572550",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-designs"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153478170"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-20",
+          "thumbFile": "assets/thumbs/flux-fuzhu-sheet-design.webp",
+          "workId": "art-6606c40940",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "原设作者作品",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-designs"
+        },
+        {
+          "label": "2026 圣诞限定 · 雪夜流影快门",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-xmas-shutter.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/flux-fuzhu-xmas-shutter.png",
+          "thumbFile": "assets/thumbs/flux-fuzhu-xmas-shutter.webp",
+          "workId": "art-abfa4edc99",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-outfits"
+        },
+        {
+          "label": "2026 圣诞限定 · 圣夜冠冕雪橇",
+          "creator": "甶丶",
+          "file": "assets/images/flux-fuzhu-xmas-sleigh.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/flux-fuzhu-xmas-sleigh.png",
+          "thumbFile": "assets/thumbs/flux-fuzhu-xmas-sleigh.webp",
+          "workId": "art-cfab984337",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "festive",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "节日装"
+            ],
+            "festival": [
+              "圣诞节"
+            ],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "flux-outfits"
+        }
+      ],
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "奇幻线以德式复古光学暗箱与三脚架蛇腹座机致敬经典摄影术，科幻线则演进为模块化电影摄影机与剪裁利落的工程套装，双线共享黑森林墨松色盘与十二尖冠冕红鹿大角。",
+      "formTree": {
+        "id": "flux-root",
+        "name": "FLUX 娘",
+        "kind": "family",
+        "leadWorkId": "art-c288a64bbe",
+        "children": [
+          {
+            "id": "flux-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-55374665ed",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+            "workIds": [
+              "art-55374665ed",
+              "art-779fea4f6f"
+            ]
+          },
+          {
+            "id": "flux-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "flux-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-c288a64bbe",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+                "workIds": [
+                  "art-c288a64bbe"
+                ]
+              },
+              {
+                "id": "flux-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-db04575145",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+                "workIds": [
+                  "art-db04575145"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "flux-outfits",
+            "name": "换装与衍生形态",
+            "kind": "outfit",
+            "leadWorkId": "art-abfa4edc99",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E9%99%90%E5%AE%9A%E7%9A%AE%E8%82%A4%E5%8C%BA/%E5%9C%A3%E8%AF%9E%E8%8A%82_2026",
+            "workIds": [
+              "art-abfa4edc99",
+              "art-cfab984337"
+            ]
+          },
+          {
+            "id": "flux-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-4ea56af072",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+            "workIds": [
+              "art-4ea56af072",
+              "art-4323572550",
+              "art-6606c40940"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sensenova",
+      "name": "日日新娘",
+      "aliases": [
+        "商汤日日新娘",
+        "SenseNova 娘",
+        "商汤小浣熊"
+      ],
+      "model": "商汤日日新 SenseNova",
+      "developer": "商汤科技 SenseTime",
+      "creator": "甶丶",
+      "category": "core-llm",
+      "lineage": "国产大模型",
+      "archetype": "手持盘铭与空间光学视窗的银发浣熊少女",
+      "accent": "#5B2AD8",
+      "summary": "以商汤小浣熊净涤焕新的习性与《大学》“苟日新，日日新，又日新”的盘铭典故合为母题，展现宋明仪礼与空间光学科幻双世界线。",
+      "appearance": "银灰白发带科技紫与薄荷青细挑染，毛茸茸深藏青浣熊耳与蓬松环纹大尾，左鬓别着几何小浣熊发夹，腰际垂挂商汤红金开口无穷玉佩；玄幻线捧古铜盘铭圆盘，科幻线手持悬浮空间光学视窗板。",
+      "personality": "讲究秩序与反复打磨，习惯把杂乱数据擦拭归类得一尘不染，每天都在偷偷刷新自己的能力上限。",
+      "attribution": "非官方拟人作品，角色设计：@甶丶。原图与透明立绘均按 CC BY-NC-SA 4.0 共享。",
+      "variants": [
+        {
+          "label": "汤之盘铭 · 宋明玄幻浣熊（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "cutoutFile": "assets/cutouts/sensenova-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-fantasy.webp",
+          "workId": "art-9d5a39e913",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "sensenova-fantasy"
+        },
+        {
+          "label": "空间光学视窗 · 现代科幻（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "cutoutFile": "assets/cutouts/sensenova-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-scifi.webp",
+          "workId": "art-c2cdb77fa8",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "sensenova-scifi"
+        },
+        {
+          "label": "Q 版 · 盘铭仪礼",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "cutoutFile": "assets/cutouts/sensenova-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-chibi-a.webp",
+          "workId": "art-e16e2b5582",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "sensenova-base"
+        },
+        {
+          "label": "Q 版 · 空间视觉",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "cutoutFile": "assets/cutouts/sensenova-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-chibi-b.webp",
+          "workId": "art-c8499cbd16",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "sensenova-base"
+        },
+        {
+          "label": "宋明玄幻浣熊 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-sheet-a.webp",
+          "workId": "art-10f19ce571",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "sensenova-fantasy"
+        },
+        {
+          "label": "现代科幻视窗 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-sheet-b.webp",
+          "workId": "art-e761bff153",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "sensenova-scifi"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-sheet-design.webp",
+          "workId": "art-5260570591",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "原设作者作品",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "sensenova-designs"
+        },
+        {
+          "label": "双线三档成长对照 · 1:1 比例尺",
+          "creator": "甶丶",
+          "file": "assets/images/sensenova-fuzhu-growth.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153873434"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-29",
+          "thumbFile": "assets/thumbs/sensenova-fuzhu-growth.webp",
+          "workId": "art-72460aba99",
+          "width": 3960,
+          "height": 3420,
+          "characterRole": "原设作者作品",
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "sensenova-base"
+        }
+      ],
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "玄幻线以正统宋明交领右衽配古铜云纹圆盘与黑玉刻度尺，科幻线将日日新错位叠方与 45 度紫青斜纹光栅织入机能短外套与悬浮光学屏，双线共享银发浣熊耳尾与商汤红金腰佩。",
+      "formTree": {
+        "id": "sensenova-root",
+        "name": "日日新娘",
+        "kind": "family",
+        "leadWorkId": "art-9d5a39e913",
+        "children": [
+          {
+            "id": "sensenova-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-e16e2b5582",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+            "workIds": [
+              "art-e16e2b5582",
+              "art-c8499cbd16",
+              "art-72460aba99"
+            ]
+          },
+          {
+            "id": "sensenova-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "sensenova-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-9d5a39e913",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+                "workIds": [
+                  "art-9d5a39e913",
+                  "art-10f19ce571"
+                ]
+              },
+              {
+                "id": "sensenova-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-c2cdb77fa8",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+                "workIds": [
+                  "art-c2cdb77fa8",
+                  "art-e761bff153"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sensenova-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-5260570591",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+            "workIds": [
+              "art-5260570591"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lingguang",
+      "name": "灵光娘",
+      "aliases": [
+        "LingGuang 娘",
+        "蚂蚁灵光",
+        "影门怪盗"
+      ],
+      "model": "灵光 LingGuang",
+      "developer": "蚂蚁集团",
+      "creator": "甶丶",
+      "category": "core-llm",
+      "lineage": "国产大模型",
+      "archetype": "由百灵之影折射独立而生的棱镜怪盗大管家",
+      "accent": "#3B4CE2",
+      "summary": "蚂蚁集团全模态个人 AI 助理灵光的拟人角色，在世界观中是蚂蚁百灵脚边那团直球黑影推开影门、折射棱镜彩光后独立营业的妹妹。",
+      "appearance": "墨黑齐肩卷翘短发内层泛钴蓝紫微光，拥有与姐姐同宗的对称折角蚂蚁双触角、暖香槟金与蓝紫棱镜宝石眸及俏皮小虎牙，腰链悬挂刻有 APASS 字样的冷银密码锁；奇幻线扛三折棱镜长钥匙杖，科幻线换穿珍珠白燕尾大衣并展开机械辅臂。",
+      "personality": "相比守礼温润的姐姐更加直球坦率、带点搞事魂，能 30 秒搓出闪应用，也替你紧盯账单与自动续费。",
+      "attribution": "非官方拟人作品，角色设计：@甶丶。原图与透明立绘均按 CC BY-NC-SA 4.0 共享。",
+      "variants": [
+        {
+          "label": "影门怪盗魔术师 · 奇幻",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/lingguang-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-fantasy.webp",
+          "workId": "art-44ab7f446c",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-fantasy"
+        },
+        {
+          "label": "棱镜辅臂大管家 · 科幻",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/lingguang-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-scifi.webp",
+          "workId": "art-07bfd11618",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-scifi"
+        },
+        {
+          "label": "Q 版 · 影门怪盗",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/lingguang-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-chibi-a.webp",
+          "workId": "art-2f1245630b",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-base"
+        },
+        {
+          "label": "Q 版 · 棱镜管家",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/lingguang-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-chibi-b.webp",
+          "workId": "art-e27e70968e",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-base"
+        },
+        {
+          "label": "影门怪盗 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-sheet-a.webp",
+          "workId": "art-ac5335828a",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-designs"
+        },
+        {
+          "label": "棱镜管家 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-sheet-b.webp",
+          "workId": "art-bd2fcf2036",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-designs"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-sheet-design.webp",
+          "workId": "art-00babf636a",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "原设作者作品",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-designs"
+        },
+        {
+          "label": "双线 1:1 等头高对照",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-fuzhu-dual-compare.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/lingguang-fuzhu-dual-compare.webp",
+          "workId": "art-32efe02d42",
+          "width": 2680,
+          "height": 1891,
+          "characterRole": "原设作者作品",
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "lingguang-base"
+        },
+        {
+          "label": "蚂蚁百灵 × 灵光 · 光影姐妹 1:1 全家福",
+          "creator": "甶丶",
+          "file": "assets/images/lingguang-ling-sisters-family.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153927621"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/lingguang-ling-sisters-family.webp",
+          "workId": "art-9b10b5a34e",
+          "width": 4050,
+          "height": 1960,
+          "characterRole": "原设作者作品",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "场景"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "lingguang-groups"
+        }
+      ],
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "奇幻影门怪盗与科幻棱镜大管家共享三折棱镜光翼钥匙杖与 APASS 密码锁，科幻线以珍珠白大衣与机械辅臂呼应并反转姐姐百灵的黑金四臂造型。",
+      "formTree": {
+        "id": "lingguang-root",
+        "name": "灵光娘",
+        "kind": "family",
+        "leadWorkId": "art-44ab7f446c",
+        "children": [
+          {
+            "id": "lingguang-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-2f1245630b",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+            "workIds": [
+              "art-2f1245630b",
+              "art-e27e70968e",
+              "art-32efe02d42"
+            ]
+          },
+          {
+            "id": "lingguang-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "lingguang-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-44ab7f446c",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+                "workIds": [
+                  "art-44ab7f446c"
+                ]
+              },
+              {
+                "id": "lingguang-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-07bfd11618",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+                "workIds": [
+                  "art-07bfd11618"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lingguang-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-ac5335828a",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+            "workIds": [
+              "art-ac5335828a",
+              "art-bd2fcf2036",
+              "art-00babf636a"
+            ]
+          },
+          {
+            "id": "lingguang-groups",
+            "name": "贺图与群像",
+            "kind": "ensemble",
+            "leadWorkId": "art-9b10b5a34e",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+            "workIds": [
+              "art-9b10b5a34e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "magi",
+      "name": "MAGI 娘",
+      "aliases": [
+        "Magi 娘",
+        "Sand.ai",
+        "沙漠耳廓狐"
+      ],
+      "model": "MAGI-1 / MAGI-2 / MAGI-2.5",
+      "developer": "Sand.ai 极佳视界",
+      "creator": "甶丶",
+      "category": "multimodal",
+      "lineage": "多模态创作",
+      "archetype": "怀抱流砂沙漏与三斜柱纹饰的沙漠耳廓狐",
+      "accent": "#A1442C",
+      "summary": "Sand.ai 视频与音频同构生成大模型 MAGI 家族的非官方拟人，以“一沙一世界”的沙漠耳廓狐与流砂沙漏诠释逐块自回归的影像魔法。",
+      "appearance": "暖象牙香槟沙白长卷发渐深至曜黑，配外展硕大的耳廓狐双耳与缀有微光星砂的大狐尾，琥珀赤陶狐眸中心嵌着鎏金沙漏高光；左肩佩戴 MAGI 三斜柱章，左耳缀一枚 VidMuse 朱橙星芒耳坠，礼服内衬统一为赤陶砂红丝缎。",
+      "personality": "狡黠机敏、节奏感极强，开源与闭源双轨游刃有余，总能从一粒星砂里倒映出完整的声画分镜。",
+      "attribution": "非官方拟人作品，角色设计：@甶丶。原图与透明立绘均按 CC BY-NC-SA 4.0 共享。",
+      "variants": [
+        {
+          "label": "流砂魔导 · 沙漠耳廓狐（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/magi-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/magi-fuzhu-fantasy.webp",
+          "workId": "art-c2e9031f12",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "magi-fantasy"
+        },
+        {
+          "label": "音画映像导演 · 科幻（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/magi-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/magi-fuzhu-scifi.webp",
+          "workId": "art-e2148d23a2",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "magi-scifi"
+        },
+        {
+          "label": "Q 版 · 流砂魔导",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/magi-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/magi-fuzhu-chibi-a.webp",
+          "workId": "art-a7c57b4578",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "magi-base"
+        },
+        {
+          "label": "Q 版 · 映像导演",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "cutoutFile": "assets/cutouts/magi-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/magi-fuzhu-chibi-b.webp",
+          "workId": "art-85758f1ed1",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "magi-base"
+        },
+        {
+          "label": "流砂魔导 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/magi-fuzhu-sheet-a.webp",
+          "workId": "art-2e1e449df0",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "magi-designs"
+        },
+        {
+          "label": "映像导演 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/magi-fuzhu-sheet-b.webp",
+          "workId": "art-18c4a19908",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "magi-designs"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/magi-fuzhu-sheet-design.webp",
+          "workId": "art-4032ff55ca",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "原设作者作品",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "magi-designs"
+        },
+        {
+          "label": "双线三档成长对照 · 1:1 比例尺",
+          "creator": "甶丶",
+          "file": "assets/images/magi-fuzhu-growth.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/153928969"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2026-12-30",
+          "thumbFile": "assets/thumbs/magi-fuzhu-growth.webp",
+          "workId": "art-13df5be2ca",
+          "width": 3960,
+          "height": 3420,
+          "characterRole": "原设作者作品",
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "magi-base"
+        }
+      ],
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "奇幻线以流砂星环沙漏与赤陶内衬长礼裙演绎一沙一世界，科幻线转为曜黑砂金导演风衣与音画监视终端，双线共享沙漠耳廓狐轮廓、沙漏 S 徽记与右斜切几何裙摆。",
+      "formTree": {
+        "id": "magi-root",
+        "name": "MAGI 娘",
+        "kind": "family",
+        "leadWorkId": "art-c2e9031f12",
+        "children": [
+          {
+            "id": "magi-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-a7c57b4578",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+            "workIds": [
+              "art-a7c57b4578",
+              "art-85758f1ed1",
+              "art-13df5be2ca"
+            ]
+          },
+          {
+            "id": "magi-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "magi-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-c2e9031f12",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+                "workIds": [
+                  "art-c2e9031f12"
+                ]
+              },
+              {
+                "id": "magi-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-e2148d23a2",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+                "workIds": [
+                  "art-e2148d23a2"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "magi-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-2e1e449df0",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+            "workIds": [
+              "art-2e1e449df0",
+              "art-18c4a19908",
+              "art-4032ff55ca"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "xingchen",
+      "name": "星辰娘",
+      "aliases": [
+        "中国电信星辰娘",
+        "TeleAI 娘",
+        "XingChen 娘"
+      ],
+      "model": "星辰大模型 TeleAI / Xing4.1",
+      "developer": "中国电信人工智能研究院",
+      "creator": "甶丶",
+      "category": "core-llm",
+      "lineage": "国产大模型",
+      "archetype": "执掌盖天星图伞与射电抛物伞的通信观星少女",
+      "accent": "#1121B8",
+      "summary": "中国电信星辰大模型家族的拟人化形象，融合古代盖天说司天监观星仪礼与现代天通卫星直连、万号方言总机和光纤算力网。",
+      "appearance": "深皇家群青蓝长发配脸侧天翼冰青内染，左眼下点缀一枚迷你青色四芒星，佩戴星辰四色星胸针与 TeleAI 双椭圆腰扣，腰侧挂四色光纤跳线盒或算筹丝绳；手执深蓝瓷白双面大伞，内壁绘星象罗盘或射电网格。",
+      "personality": "沉稳可靠、听得懂大江南北数十种方言，无论在深山还是星海都能稳稳接通信号与算力。",
+      "attribution": "非官方拟人作品，角色设计：@甶丶。原图与透明立绘均按 CC BY-NC-SA 4.0 共享。",
+      "variants": [
+        {
+          "label": "司天监观星仙官 · 宋明玄幻（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/xingchen-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-fantasy.webp",
+          "workId": "art-9d29d6919d",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "xingchen-fantasy"
+        },
+        {
+          "label": "天通卫星测控总机 · 航天科幻（大档）",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/xingchen-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-scifi.webp",
+          "workId": "art-d032d37f26",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "xingchen-scifi"
+        },
+        {
+          "label": "Q 版 · 司天监观星",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/xingchen-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-chibi-a.webp",
+          "workId": "art-0744a035a8",
+          "width": 1536,
+          "height": 1536,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "xingchen-base"
+        },
+        {
+          "label": "Q 版 · 射电测控官",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "cutoutFile": "assets/cutouts/xingchen-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-chibi-b.webp",
+          "workId": "art-c9dd41ec24",
+          "width": 1536,
+          "height": 1536,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "xingchen-base"
+        },
+        {
+          "label": "司天监观星仙官 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-sheet-a.webp",
+          "workId": "art-b7e852673a",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "xingchen-designs"
+        },
+        {
+          "label": "卫星射电测控官 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-sheet-b.webp",
+          "workId": "art-e13b0298e0",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "xingchen-designs"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-sheet-design.webp",
+          "workId": "art-ec891fe2c0",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "原设作者作品",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "xingchen-designs"
+        },
+        {
+          "label": "双线三档成长对照 · 1:1 比例尺",
+          "creator": "甶丶",
+          "file": "assets/images/xingchen-fuzhu-growth.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154039487"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-01",
+          "thumbFile": "assets/thumbs/xingchen-fuzhu-growth.webp",
+          "workId": "art-d32fdb2796",
+          "width": 3960,
+          "height": 3420,
+          "characterRole": "原设作者作品",
+          "artType": "scene",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "插画欣赏"
+            ]
+          },
+          "classificationSource": "needs_review",
+          "reviewStatus": "needs_review",
+          "reviewReason": "画面范围待核实",
+          "formNodeId": "xingchen-base"
+        }
+      ],
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "玄幻线以宋明交领大氅与盖天星象伞化用中国古天文学，科幻线以建筑感风衣、抛物面射电伞与单侧话务耳麦呼应天通卫星与 10000 号方言总机。",
+      "formTree": {
+        "id": "xingchen-root",
+        "name": "星辰娘",
+        "kind": "family",
+        "leadWorkId": "art-9d29d6919d",
+        "children": [
+          {
+            "id": "xingchen-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-0744a035a8",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+            "workIds": [
+              "art-0744a035a8",
+              "art-c9dd41ec24",
+              "art-d32fdb2796"
+            ]
+          },
+          {
+            "id": "xingchen-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "xingchen-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-9d29d6919d",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+                "workIds": [
+                  "art-9d29d6919d"
+                ]
+              },
+              {
+                "id": "xingchen-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-d032d37f26",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+                "workIds": [
+                  "art-d032d37f26"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "xingchen-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-b7e852673a",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+            "workIds": [
+              "art-b7e852673a",
+              "art-e13b0298e0",
+              "art-ec891fe2c0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "modelscope",
+      "name": "魔搭娘",
+      "aliases": [
+        "ModelScope 娘",
+        "魔搭社区娘",
+        "像素松鼠娘"
+      ],
+      "model": "ModelScope 魔搭社区",
+      "developer": "魔搭社区 ModelScope",
+      "creator": "甶丶",
+      "category": "dev-tools",
+      "lineage": "开发工具与生态",
+      "archetype": "携带官方紫搭搭的像素松鼠开源仓库番",
+      "accent": "#624AFF",
+      "summary": "开源 AI 模型社区 ModelScope 魔搭的非官方拟人，以爱收集珍贵果子分门别类码放的松鼠娘与官方浅紫像素精灵搭搭，致敬汇聚全网权重与数据集的开源生态。",
+      "appearance": "浅薰衣草紫齐肩微翘短发配对称小圆髻，头顶圆润毛绒松鼠耳，身后翘起与头顶齐高的双色蓬松大松鼠尾并漂浮晶透像素块；像素松石青大眸映出电紫方块高光，鬓角别着官方像素方括号发夹，身旁伴随浅紫十字小精灵搭搭。",
+      "personality": "元气满满、热爱囤积并分门别类整理开源模型权重、数据集和 LoRA，像搭积木一样把好工具分享给每一位开发者。",
+      "attribution": "非官方拟人作品，角色设计：@甶丶。原图与透明立绘均按 CC BY-NC-SA 4.0 共享。",
+      "variants": [
+        {
+          "label": "像素魔法百宝仓 · 奇幻松鼠娘",
+          "creator": "甶丶",
+          "file": "assets/images/modelscope-fuzhu-fantasy.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154067837"
+            }
+          ],
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/modelscope-fuzhu-fantasy.png",
+          "thumbFile": "assets/thumbs/modelscope-fuzhu-fantasy.webp",
+          "workId": "art-1a339fdc38",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "modelscope-fantasy"
+        },
+        {
+          "label": "开源社区仓库番 · 科幻松鼠娘",
+          "creator": "甶丶",
+          "file": "assets/images/modelscope-fuzhu-scifi.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154067837"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/modelscope-fuzhu-scifi.png",
+          "thumbFile": "assets/thumbs/modelscope-fuzhu-scifi.webp",
+          "workId": "art-f7db2875d9",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "alternate",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "modelscope-scifi"
+        },
+        {
+          "label": "Q 版 · 像素魔法师",
+          "creator": "甶丶",
+          "file": "assets/images/modelscope-fuzhu-chibi-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154067837"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/modelscope-fuzhu-chibi-a.png",
+          "thumbFile": "assets/thumbs/modelscope-fuzhu-chibi-a.webp",
+          "workId": "art-414f564554",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "modelscope-base"
+        },
+        {
+          "label": "Q 版 · 开源仓库番",
+          "creator": "甶丶",
+          "file": "assets/images/modelscope-fuzhu-chibi-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154067837"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/modelscope-fuzhu-chibi-b.png",
+          "thumbFile": "assets/thumbs/modelscope-fuzhu-chibi-b.webp",
+          "workId": "art-3fc1cc5a11",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "chibi",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "Q版"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "modelscope-base"
+        },
+        {
+          "label": "奇幻松鼠娘 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/modelscope-fuzhu-sheet-a.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154067837"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/modelscope-fuzhu-sheet-a.webp",
+          "workId": "art-a3ad621894",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "奇幻幻想"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "modelscope-fantasy"
+        },
+        {
+          "label": "科幻松鼠娘 · 三视图",
+          "creator": "甶丶",
+          "file": "assets/images/modelscope-fuzhu-sheet-b.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154067837"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/modelscope-fuzhu-sheet-b.webp",
+          "workId": "art-b673167329",
+          "width": 3000,
+          "height": 1950,
+          "characterRole": "原设作者作品",
+          "artType": "turnaround",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "特殊形态"
+            ],
+            "outfit": [
+              "科幻机能"
+            ],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "三视图"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "modelscope-scifi"
+        },
+        {
+          "label": "补充设定 · 配色、道具与造型对照",
+          "creator": "甶丶",
+          "file": "assets/images/modelscope-fuzhu-sheet-design.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+          "additionalSources": [
+            {
+              "creator": "Pixiv",
+              "sourceUrl": "https://www.pixiv.net/artworks/154067837"
+            }
+          ],
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "publishedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/modelscope-fuzhu-sheet-design.webp",
+          "workId": "art-98b70a3307",
+          "width": 3000,
+          "height": 2050,
+          "characterRole": "原设作者作品",
+          "artType": "reference",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "设定资料"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "设定参考"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred",
+          "formNodeId": "modelscope-designs"
+        }
+      ],
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "奇幻线以雪白电紫像素滚边蓬蓬礼裙与魔法魔方呼应魔搭之名，科幻线换上深靛束腰短外套与便携观测镜，双线均由官方浅紫像素小精灵搭搭同行。",
+      "formTree": {
+        "id": "modelscope-root",
+        "name": "魔搭娘",
+        "kind": "family",
+        "leadWorkId": "art-1a339fdc38",
+        "children": [
+          {
+            "id": "modelscope-base",
+            "name": "标准立绘与插画",
+            "kind": "branch",
+            "leadWorkId": "art-414f564554",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+            "workIds": [
+              "art-414f564554",
+              "art-3fc1cc5a11"
+            ]
+          },
+          {
+            "id": "modelscope-dual",
+            "name": "奇幻 / 科幻双造型",
+            "kind": "branch",
+            "children": [
+              {
+                "id": "modelscope-fantasy",
+                "name": "奇幻形态",
+                "kind": "form",
+                "leadWorkId": "art-1a339fdc38",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+                "workIds": [
+                  "art-1a339fdc38",
+                  "art-a3ad621894"
+                ]
+              },
+              {
+                "id": "modelscope-scifi",
+                "name": "科幻形态",
+                "kind": "form",
+                "leadWorkId": "art-f7db2875d9",
+                "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+                "workIds": [
+                  "art-f7db2875d9",
+                  "art-b673167329"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "modelscope-designs",
+            "name": "三视图与设定资料",
+            "kind": "form",
+            "leadWorkId": "art-98b70a3307",
+            "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+            "workIds": [
+              "art-98b70a3307"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "seedream",
+      "name": "Seedream 娘",
+      "aliases": [
+        "Seedream",
+        "即梦图像模型娘",
+        "字节生图大模型娘"
+      ],
+      "model": "Seedream 5.5",
+      "developer": "字节跳动 ByteDance",
+      "creator": "甶丶",
+      "category": "multimodal",
+      "lineage": "多模态创作",
+      "archetype": "携打工小豆包画框落笔生图的同源二妹",
+      "accent": "#00BED6",
+      "summary": "字节跳动 Seedream 图像生成大模型的拟人角色，作为 Seed 家族二妹与 Seedance 并肩登场，身旁飘着帮她托稳画框的云上打工小豆包。",
+      "appearance": "暗茶栗棕表层配极光冰青与晨曦橘金绚丽内染的低双马尾，暖琥珀橘金过渡极光青猫系大眸，佩戴即梦斜切分体星标发夹；身着露肩奶油针织短毛衣、黑白百褶斜裁短裙与迷你颜料管腰袋，手持画笔向云端小豆包捧起的 SEEDREAM 画框点睛。",
+      "personality": "灵动爱琢磨光影笔触，画兴大发时总把云朵上的呆萌小豆包拉来当移动画架。",
+      "attribution": "非官方拟人作品，角色设计：@甶丶。原图与透明立绘均按 CC BY-NC-SA 4.0 共享。",
+      "variants": [
+        {
+          "label": "Seedream 5.5 · 画框与打工小豆包",
+          "creator": "甶丶",
+          "file": "assets/images/seedream-fuzhu-portrait.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "addedAt": "2027-01-02",
+          "cutoutFile": "assets/cutouts/seedream-fuzhu-portrait.png",
+          "thumbFile": "assets/thumbs/seedream-fuzhu-portrait.webp",
+          "workId": "art-573bad819b",
+          "width": 1344,
+          "height": 1792,
+          "characterRole": "原设作者作品",
+          "artType": "base",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [
+              "初代"
+            ],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "全身"
+            ],
+            "background": [
+              "透明"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "立绘"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
+        },
+        {
+          "label": "ByteDance Seed 同宗三姐妹 1:1 全家福",
+          "creator": "甶丶",
+          "file": "assets/images/seed-fuzhu-three-sisters.png",
+          "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+          "group": "fanart",
+          "addedAt": "2027-01-02",
+          "thumbFile": "assets/thumbs/seed-fuzhu-three-sisters.webp",
+          "workId": "art-bdaa962458",
+          "width": 3840,
+          "height": 2240,
+          "characterRole": "原设作者作品",
+          "artType": "family",
+          "tags": {
+            "source": [
+              "原作者"
+            ],
+            "form": [],
+            "outfit": [],
+            "festival": [],
+            "composition": [],
+            "framing": [
+              "多人群像"
+            ],
+            "background": [
+              "纯色"
+            ],
+            "style": [
+              "正比"
+            ],
+            "usage": [
+              "同框纪念"
+            ]
+          },
+          "classificationSource": "inferred",
+          "reviewStatus": "inferred"
+        }
+      ],
+      "videos": [],
+      "designSource": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed/%E8%AE%BE%E5%AE%9A.md",
+      "comparison": "与大姐 Seed 及三妹 Seedance 共享暗茶栗棕表层发色、极光青蓝袖纹与呆萌小豆包元素，通过颜料腰袋、复古画笔与画框突出图像生成职能。"
     }
   ],
   "couples": [
@@ -25116,23 +30871,29 @@ window.ATLAS_DATA = {
     },
     {
       "id": "gemini-twelve-sisters",
-      "title": "Gemini 家族 · 十二档与十四档",
-      "subtitle": "元素猫娘 · 两版全家福",
+      "title": "Gemini 与 Google 猫娘家族 · 十二档至十六位全家福",
+      "subtitle": "12 档 · 14 档 · Google 16 位两行全家福 · 历代 GA 六档",
       "tag": "多人同框群像",
       "members": [
-        "gemini"
+        "gemini",
+        "gemma",
+        "nano-banana"
       ],
       "displayMode": "single-scene",
       "images": [
         "assets/images/gemini-family-12-group.png",
-        "assets/images/gemini-fuzhu-family-14.png"
+        "assets/images/gemini-fuzhu-family-14.png",
+        "assets/images/gemini-fuzhu-google-16.png",
+        "assets/images/gemini-fuzhu-ga-6.png"
       ],
-      "description": "第二张在原有阵容中加入了黑发的 Gluon 和银甲剑士 Titanium。 原设 ZipZipPipe / 衍生绘制 @甶丶 · CC BY-NC-SA 4.0",
+      "description": "左右翻页浏览 Gemini 12 档、14 档、含 Gemma 与 Nano Banana 的 16 位 Google 猫娘大家族以及历代 GA 六档 1:1 比例对比。原设 ZipZipPipe / 衍生绘制 @甶丶 · CC BY-NC-SA 4.0",
       "sourceLabel": "查看家族设定",
-      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/gemini",
       "thumbFiles": [
         "assets/thumbs/gemini-family-12-group.webp",
-        "assets/thumbs/gemini-fuzhu-family-14.webp"
+        "assets/thumbs/gemini-fuzhu-family-14.webp",
+        "assets/thumbs/gemini-fuzhu-google-16.webp",
+        "assets/thumbs/gemini-fuzhu-ga-6.webp"
       ],
       "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
       "workId": "art-3e87aef82e",
@@ -25141,23 +30902,24 @@ window.ATLAS_DATA = {
     },
     {
       "id": "claude-five-sisters",
-      "title": "Claude 五档家族同框",
-      "subtitle": "Haiku · Sonnet · Opus · Fable · Mythos",
+      "title": "Claude 家族同框 · 五档与六档对照",
+      "subtitle": "Haiku 5.5 · Sonnet 5.6 · Opus 5.5 / 5.6 · Fable 5.2 · Mythos 5.2",
       "tag": "多人同框群像",
       "members": [
         "claude"
       ],
       "displayMode": "single-scene",
       "images": [
-        "assets/images/claude-family-5-group.png"
+        "assets/images/claude-family-5-group.png",
+        "assets/images/claude-fuzhu-family-6.png"
       ],
-      "description": "画师 甶丶 绘制的 Claude 五档全家族并排同框群像，从娇小灵动的 Haiku 俳句、少女气质的 Sonnet 十四行诗，到端庄优雅的 Opus、Fable 与 Mythos 五位橘发姐妹一次看全。",
+      "description": "翻到第二张对照新增 Opus 5.5 人机协作态与双顶档重设后的六档 1:1 等头高全家福。原设 ZipZipPipe / 衍生绘制 @甶丶 · CC BY-NC-SA 4.0",
       "sourceLabel": "查看 GitHub 设定原文件",
-      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/blob/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/claude/02_%E5%AE%B6%E6%97%8F%E5%AF%B9%E6%AF%94%E5%9B%BE/%E9%A2%84%E8%A7%88_Claude%E4%BA%94%E6%A1%A3%E5%B9%B6%E6%8E%92%E5%AF%B9%E6%AF%94.png",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/claude",
       "thumbFiles": [
-        "assets/thumbs/claude-family-5-group.webp"
+        "assets/thumbs/claude-family-5-group.webp",
+        "assets/thumbs/claude-fuzhu-family-6.webp"
       ],
-      "thumbFile": "assets/thumbs/claude-family-5-group.webp",
       "creator": "甶丶",
       "workId": "art-ae6cc73c91",
       "width": 3360,
@@ -25165,8 +30927,8 @@ window.ATLAS_DATA = {
     },
     {
       "id": "gpt-four-sisters",
-      "title": "GPT 四档龙娘家族同框",
-      "subtitle": "Luna、Terra、Sol 与 Astra · 两版对照",
+      "title": "GPT 白龙娘家族同框 · 四档至十二位满编",
+      "subtitle": "Luna、Terra、Skydive、三代 Sol、三代 Astra 与科研网安三姝 · 三版对照",
       "tag": "多人同框群像",
       "members": [
         "gpt"
@@ -25174,14 +30936,16 @@ window.ATLAS_DATA = {
       "displayMode": "single-scene",
       "images": [
         "assets/images/gpt-family-4-group.png",
-        "assets/images/gpt-fuzhu-family-astra63.png"
+        "assets/images/gpt-fuzhu-family-astra63.png",
+        "assets/images/gpt-fuzhu-family-12.png"
       ],
-      "description": "翻到第二张，看看 Astra 6.3 展开的淡紫色龙翼。 原设 ZipZipPipe / 衍生绘制 @甶丶 · CC BY-NC-SA 4.0",
+      "description": "左右翻页依次对比初版四档、Astra 6.3 紫翼版与 2027 年 6×2 十二位满编全家福（含 Skydive、Ada、Rosalind 与 6.2 Cyber）。原设 ZipZipPipe / 衍生绘制 @甶丶 · CC BY-NC-SA 4.0",
       "sourceLabel": "查看家族设定",
-      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/3b59e97b1be74c449bd9cffb20e3a0cbb9542294/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/chatgpt",
       "thumbFiles": [
         "assets/thumbs/gpt-family-4-group.webp",
-        "assets/thumbs/gpt-fuzhu-family-astra63.webp"
+        "assets/thumbs/gpt-fuzhu-family-astra63.webp",
+        "assets/thumbs/gpt-fuzhu-family-12.webp"
       ],
       "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
       "workId": "art-9afd15fa1e",
@@ -25592,6 +31356,105 @@ window.ATLAS_DATA = {
       "workId": "art-7a83db9efe",
       "width": 2720,
       "height": 1530
+    },
+    {
+      "id": "ling-lingguang-sisters",
+      "title": "蚂蚁百灵 × 灵光 光影姐妹全家福",
+      "subtitle": "圣殿守门修女 × 影门怪盗大管家 · 1:1 比例对照",
+      "tag": "多人同框群像",
+      "members": [
+        "ling",
+        "lingguang"
+      ],
+      "displayMode": "single-scene",
+      "images": [
+        "assets/images/lingguang-ling-sisters-family.png"
+      ],
+      "description": "画师 甶丶 绘制的蚂蚁百灵与灵光双世界线 1:1 等头高全家福：温和守礼的百灵本体（7.55H）与由黑影折射独立而生的直球妹妹灵光（6.74H）并排同框，展示奇幻与科幻两套对称服设。CC BY-NC-SA 4.0",
+      "sourceLabel": "查看灵光设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+      "creator": "甶丶",
+      "thumbFiles": [
+        "assets/thumbs/lingguang-ling-sisters-family.webp"
+      ],
+      "thumbFile": "assets/thumbs/lingguang-ling-sisters-family.webp",
+      "workId": "art-9b10b5a34e",
+      "width": 4050,
+      "height": 1960
+    },
+    {
+      "id": "seed-three-sisters",
+      "title": "ByteDance Seed 同宗三姐妹全家福",
+      "subtitle": "Seed 基座 × Seedream 生图 × Seedance 视频 · 1:1 比例",
+      "tag": "多人同框群像",
+      "members": [
+        "seed",
+        "seedream",
+        "seedance"
+      ],
+      "displayMode": "single-scene",
+      "images": [
+        "assets/images/seed-fuzhu-three-sisters.png"
+      ],
+      "description": "画师 甶丶 绘制的字节跳动 Seed 家族三姐妹 1:1 等头高同框：背后悬浮雷霆大豆包法相的大姐 Seed，与身旁各自带着打工小豆包画框/场记板的二妹 Seedream、三妹 Seedance 并排登场。CC BY-NC-SA 4.0",
+      "sourceLabel": "查看 Seed 家族设定",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+      "creator": "甶丶",
+      "thumbFiles": [
+        "assets/thumbs/seed-fuzhu-three-sisters.webp"
+      ],
+      "thumbFile": "assets/thumbs/seed-fuzhu-three-sisters.webp",
+      "workId": "art-bdaa962458",
+      "width": 3840,
+      "height": 2240
+    },
+    {
+      "id": "deepseek-two-tiers",
+      "title": "DeepSeek 鲸鱼女仆双档同框",
+      "subtitle": "V4.1-Flash 极速女仆 × V4 Pro 深海大女仆长",
+      "tag": "多人同框群像",
+      "members": [
+        "deepseek"
+      ],
+      "displayMode": "single-scene",
+      "images": [
+        "assets/images/deepseek-fuzhu-family-2.png"
+      ],
+      "description": "左为 6.62 头身双马尾端茶壶白米饭的 V4.1-Flash，右为 7.57 头身执黄铜六分仪的 V4 Pro 深海高定大女仆长。原设上善无形、ZipZipPipe / 衍生绘制 @甶丶 · CC BY-NC-SA 4.0",
+      "sourceLabel": "查看 DeepSeek 衍生设定",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/deepseek",
+      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+      "thumbFiles": [
+        "assets/thumbs/deepseek-fuzhu-family-2.webp"
+      ],
+      "thumbFile": "assets/thumbs/deepseek-fuzhu-family-2.webp",
+      "workId": "art-fad2b67a74",
+      "width": 3000,
+      "height": 2160
+    },
+    {
+      "id": "grok-two-tiers",
+      "title": "Grok 黑洞与日蚀双档同框",
+      "subtitle": "Grok 5 循环骑士 × Grok-3.6T 巨像日蚀女皇",
+      "tag": "多人同框群像",
+      "members": [
+        "grok"
+      ],
+      "displayMode": "single-scene",
+      "images": [
+        "assets/images/grok-fuzhu-family-2.png"
+      ],
+      "description": "左为持黑洞四刃长戟的 Grok 5（1.8T），右为持月蚀战镰的 Grok-3.6T 巨像预留档，按真实头高 1:1 并排校准。原设 ZipZipPipe / 衍生绘制 @甶丶 · CC BY-NC-SA 4.0",
+      "sourceLabel": "查看 Grok 衍生设定",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A1%8D%E7%94%9F%E5%B7%AE%E5%88%86%E5%8C%BA/grok",
+      "creator": "原设 ZipZipPipe / 衍生绘制 @甶丶",
+      "thumbFiles": [
+        "assets/thumbs/grok-fuzhu-family-2.webp"
+      ],
+      "thumbFile": "assets/thumbs/grok-fuzhu-family-2.webp",
+      "workId": "art-d3273e2a6a",
+      "width": 2750,
+      "height": 2050
     }
   ],
   "memes": [
@@ -28198,6 +34061,238 @@ window.ATLAS_DATA = {
       "workId": "art-37df8a7016",
       "width": 2048,
       "height": 2048
+    },
+    {
+      "id": "fuzhu-badge-flux",
+      "title": "FLUX 娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "flux"
+      ],
+      "file": "assets/images/flux-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/flux-fuzhu-avatar-a.png",
+        "assets/images/flux-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "黑森林绘师 · 圆形头像",
+        "电影工程师 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/flux",
+      "thumbFiles": [
+        "assets/thumbs/flux-fuzhu-avatar-a.webp",
+        "assets/thumbs/flux-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/flux-fuzhu-avatar-a.webp",
+      "workId": "art-7567f29d0e",
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "id": "fuzhu-badge-sensenova",
+      "title": "日日新娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "sensenova"
+      ],
+      "file": "assets/images/sensenova-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/sensenova-fuzhu-avatar-a.png",
+        "assets/images/sensenova-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "宋明玄幻 · 圆形头像",
+        "空间科幻 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/sensenova",
+      "thumbFiles": [
+        "assets/thumbs/sensenova-fuzhu-avatar-a.webp",
+        "assets/thumbs/sensenova-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/sensenova-fuzhu-avatar-a.webp",
+      "workId": "art-9a229761b0",
+      "width": 1536,
+      "height": 1536
+    },
+    {
+      "id": "fuzhu-badge-lingguang",
+      "title": "灵光娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "lingguang"
+      ],
+      "file": "assets/images/lingguang-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/lingguang-fuzhu-avatar-a.png",
+        "assets/images/lingguang-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "影门怪盗 · 圆形头像",
+        "棱镜管家 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/lingguang",
+      "thumbFiles": [
+        "assets/thumbs/lingguang-fuzhu-avatar-a.webp",
+        "assets/thumbs/lingguang-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/lingguang-fuzhu-avatar-a.webp",
+      "workId": "art-49a9a92c57",
+      "width": 1536,
+      "height": 1536
+    },
+    {
+      "id": "fuzhu-badge-magi",
+      "title": "MAGI 娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "magi"
+      ],
+      "file": "assets/images/magi-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/magi-fuzhu-avatar-a.png",
+        "assets/images/magi-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "流砂魔导 · 圆形头像",
+        "映像导演 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/magi",
+      "thumbFiles": [
+        "assets/thumbs/magi-fuzhu-avatar-a.webp",
+        "assets/thumbs/magi-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/magi-fuzhu-avatar-a.webp",
+      "workId": "art-680c2e6fe0",
+      "width": 1536,
+      "height": 1536
+    },
+    {
+      "id": "fuzhu-badge-xingchen",
+      "title": "星辰娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "xingchen"
+      ],
+      "file": "assets/images/xingchen-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/xingchen-fuzhu-avatar-a.png",
+        "assets/images/xingchen-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "司天监观星 · 圆形头像",
+        "射电测控 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xingchen",
+      "thumbFiles": [
+        "assets/thumbs/xingchen-fuzhu-avatar-a.webp",
+        "assets/thumbs/xingchen-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/xingchen-fuzhu-avatar-a.webp",
+      "workId": "art-4a78ca2fce",
+      "width": 1536,
+      "height": 1536
+    },
+    {
+      "id": "fuzhu-badge-modelscope",
+      "title": "魔搭娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "modelscope"
+      ],
+      "file": "assets/images/modelscope-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/modelscope-fuzhu-avatar-a.png",
+        "assets/images/modelscope-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "奇幻松鼠 · 圆形头像",
+        "科幻松鼠 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/modelscope",
+      "thumbFiles": [
+        "assets/thumbs/modelscope-fuzhu-avatar-a.webp",
+        "assets/thumbs/modelscope-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/modelscope-fuzhu-avatar-a.webp",
+      "workId": "art-79d76b4a9e",
+      "width": 1536,
+      "height": 1536
+    },
+    {
+      "id": "fuzhu-badge-seed",
+      "title": "Seed 娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "seed"
+      ],
+      "file": "assets/images/seed-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/seed-fuzhu-avatar-a.png",
+        "assets/images/seed-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "雷法仙师 · 圆形头像",
+        "算法操盘手 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/seed",
+      "thumbFiles": [
+        "assets/thumbs/seed-fuzhu-avatar-a.webp",
+        "assets/thumbs/seed-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/seed-fuzhu-avatar-a.webp",
+      "workId": "art-c60282c831",
+      "width": 1536,
+      "height": 1536
+    },
+    {
+      "id": "fuzhu-badge-spark",
+      "title": "讯飞星火娘 · 双款徽章头像",
+      "creator": "甶丶",
+      "tag": "头像",
+      "characters": [
+        "spark"
+      ],
+      "file": "assets/images/spark-fuzhu-avatar-a.png",
+      "images": [
+        "assets/images/spark-fuzhu-avatar-a.png",
+        "assets/images/spark-fuzhu-avatar-b.png"
+      ],
+      "caption": "角色设计：@甶丶 · CC BY-NC-SA 4.0",
+      "imageLabels": [
+        "朱雀玄幻 · 圆形头像",
+        "声学科幻 · 圆形头像"
+      ],
+      "sourceLabel": "查看甶丶的设定集",
+      "sourceUrl": "https://github.com/fuzhu-ai-chan/ai-chan-designs/tree/dcf81bf8fd6f34b441cc799933e68f47aefdf813/%E8%A7%92%E8%89%B2/xinghuo",
+      "thumbFiles": [
+        "assets/thumbs/spark-fuzhu-avatar-a.webp",
+        "assets/thumbs/spark-fuzhu-avatar-b.webp"
+      ],
+      "thumbFile": "assets/thumbs/spark-fuzhu-avatar-a.webp",
+      "workId": "art-0a4c5d3a1a",
+      "width": 1536,
+      "height": 1536
     }
   ],
   "derivatives": [
@@ -31875,9 +37970,253 @@ window.ATLAS_DATA = {
       "coverThumb": "assets/thumbs/pixiv-152807348-p00.webp",
       "width": 1199,
       "height": 1312
+    },
+    {
+      "id": "pixiv-153428995",
+      "title": "违规（AI 审核的日常：即梦篇）",
+      "creator": "InEEdMorETokEn",
+      "sourceUrl": "https://www.pixiv.net/artworks/153428995",
+      "sourceLabel": "查看 Pixiv 原帖",
+      "tag": "四格短漫",
+      "publishedAt": "2026-12-19",
+      "characters": [
+        "seed",
+        "doubao"
+      ],
+      "cover": "assets/images/pixiv/comics/153428995/pixiv-153428995-p00.jpg",
+      "summary": "用户想用即梦生成一段温馨拥抱视频，却一路触发内容审核拦截，连打招呼都被拒，最后还被提醒额度已耗尽。",
+      "pages": [
+        {
+          "file": "assets/images/pixiv/comics/153428995/pixiv-153428995-p00.jpg",
+          "caption": "第 1 话",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153428995",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153428995-p00.webp",
+          "workId": "art-d45f9bb2a4",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153428995/pixiv-153428995-p01.jpg",
+          "caption": "第 2 话",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153428995",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153428995-p01.webp",
+          "workId": "art-3d80bd1e37",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153428995/pixiv-153428995-p02.jpg",
+          "caption": "第 3 话",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153428995",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153428995-p02.webp",
+          "workId": "art-57a9072adc",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153428995/pixiv-153428995-p03.jpg",
+          "caption": "第 4 话",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153428995",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153428995-p03.webp",
+          "workId": "art-62fdd3aca4",
+          "width": 1728,
+          "height": 2304
+        }
+      ],
+      "coverThumb": "assets/thumbs/pixiv-153428995-p00.webp",
+      "width": 1728,
+      "height": 2304
+    },
+    {
+      "id": "pixiv-153942779",
+      "title": "违规用户的末路",
+      "creator": "InEEdMorETokEn",
+      "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+      "sourceLabel": "查看 Pixiv 原帖",
+      "tag": "多页短漫",
+      "publishedAt": "2026-12-31",
+      "characters": [
+        "seed",
+        "doubao",
+        "gemini"
+      ],
+      "cover": "assets/images/pixiv/comics/153942779/pixiv-153942779-p00.jpg",
+      "summary": "《违规》续篇：想注销即梦账号的用户一步步跌入抖音登录、权限协议与全家桶领域展开，最终被同化成豆包大家庭的一员（末页附破屏而出的 Gemini 娘番外插图）。",
+      "pages": [
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p00.jpg",
+          "caption": "第 1 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p00.webp",
+          "workId": "art-1004ae6049",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p01.jpg",
+          "caption": "第 2 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p01.webp",
+          "workId": "art-89d2744842",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p02.jpg",
+          "caption": "第 3 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p02.webp",
+          "workId": "art-fbad4b92a7",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p03.jpg",
+          "caption": "第 4 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p03.webp",
+          "workId": "art-477a91dd27",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p04.jpg",
+          "caption": "第 5 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p04.webp",
+          "workId": "art-111f96606a",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p05.jpg",
+          "caption": "第 6 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p05.webp",
+          "workId": "art-18e6435e48",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p06.jpg",
+          "caption": "第 7 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p06.webp",
+          "workId": "art-472d74c00f",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p07.jpg",
+          "caption": "第 8 页",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "seed",
+            "doubao"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p07.webp",
+          "workId": "art-ea1d442581",
+          "width": 1728,
+          "height": 2304
+        },
+        {
+          "file": "assets/images/pixiv/comics/153942779/pixiv-153942779-p08.jpg",
+          "caption": "番外插图 · 破屏而出的 Gemini 娘",
+          "creator": "InEEdMorETokEn",
+          "sourceUrl": "https://www.pixiv.net/artworks/153942779",
+          "characters": [
+            "gemini"
+          ],
+          "thumbFile": "assets/thumbs/pixiv-153942779-p08.webp",
+          "workId": "art-c834bf7e92",
+          "width": 1728,
+          "height": 2304
+        }
+      ],
+      "coverThumb": "assets/thumbs/pixiv-153942779-p00.webp",
+      "width": 1728,
+      "height": 2304
     }
   ],
   "videos": [
+    {
+      "id": "video-bili-BV1ywmgzBEbN",
+      "title": "[Kimi旋转一分钟] 严苛的训练几乎耗尽了我全部的登月计划",
+      "styleType": "ZipZipPipe 番外与剧场",
+      "creator": "ZipZipPipe",
+      "bvid": "BV1ywmgzBEbN",
+      "platform": "bilibili",
+      "duration": "01:00",
+      "publishedAt": "2027-01-02",
+      "views": 4300,
+      "characters": [
+        "kimi"
+      ],
+      "file": "assets/images/videos/bili-BV1ywmgzBEbN.jpg",
+      "caption": "ZipZipPipe 2027 年元旦假期发布的 Kimi 娘单杠旋转一分钟趣味整活短片，调侃“严苛的训练几乎耗尽了我全部的登月计划”。",
+      "sourceLabel": "前往 B 站观看",
+      "sourceUrl": "https://www.bilibili.com/video/BV1ywmgzBEbN/",
+      "thumbFile": "assets/thumbs/bili-BV1ywmgzBEbN.webp",
+      "workId": "art-3942d2d686",
+      "width": 2560,
+      "height": 1440
+    },
     {
       "id": "video-bili-BV1Jw2Cz9EvG",
       "title": "第366次日出 [跨年特别篇]",
